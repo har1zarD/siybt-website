@@ -5,7 +5,8 @@ import { Marquee } from "@/components/marquee";
 import { Reveal } from "@/components/reveal";
 import { Link } from "@/i18n/navigation";
 import { CONTACT } from "@/lib/facts";
-import { MessageCircle, Trophy, Eye, Tv, HeartHandshake } from "lucide-react";
+import { MessageCircle, Trophy, Eye, Tv, HeartHandshake, Check, Minus } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageMetadata("/sponsors", (await params).locale);
@@ -18,10 +19,11 @@ export default async function SponsorsPage({ params }: { params: Promise<{ local
   const nav = await getTranslations("nav");
 
   const channels = t.raw("channels") as string[];
+  // Each package includes the first `count` channels; every package lists all of them in the same order.
   const tiers = [
-    { k: "gold", offers: channels },
-    { k: "silver", offers: channels.slice(0, 4) },
-    { k: "bronze", offers: channels.slice(0, 2) },
+    { k: "gold", count: channels.length },
+    { k: "silver", count: 4 },
+    { k: "bronze", count: 2 },
   ];
   const common = await getTranslations("common");
 
@@ -37,22 +39,32 @@ export default async function SponsorsPage({ params }: { params: Promise<{ local
       <PageHero eyebrow={nav("sponsors")} title={t("title")} lead={t("lead")} meta={t("countMeta")} variant="sponsors" index={6} />
 
       <section className="container-edge mx-auto py-16 md:py-32 space-y-12 md:space-y-16">
-        {tiers.map(({ k, offers }) => (
+        {tiers.map(({ k, count }) => (
           <Reveal key={k}>
-            <article className="grid gap-8 border-t border-[var(--color-line-strong)] pt-10 md:grid-cols-12">
-              <div className="md:col-span-4">
+            <article className="grid gap-8 border-t border-[var(--color-line-strong)] pt-10 md:grid-cols-12 md:gap-x-12">
+              <div className="md:col-span-5">
                 <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t(`tiers.${k}`)}</div>
                 <h3 className="mt-2 text-big text-[var(--color-ink)]">{t(`tierTitles.${k}`)}</h3>
-                <div className="mt-6 font-mono text-3xl tabular-nums"><span className="text-xl">{common("price")}</span></div>
+                <div className="mt-6 font-mono text-xl">{common("price")}</div>
               </div>
-              <div className="md:col-span-5 text-[var(--color-ink)]/70 leading-relaxed">{t(`tierBodies.${k}`)}</div>
-              <div className="md:col-span-3">
-                <ul className="grid grid-cols-2 gap-2">
-                  {offers.map((l) => (
-                    <li key={l} className="grid h-16 place-items-center rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-2 font-display text-sm text-[var(--color-ink)]/75 text-center">
-                      {l}
-                    </li>
-                  ))}
+              <div className="flex flex-col justify-between gap-8 md:col-span-7">
+                <p className="max-w-[58ch] text-lg leading-relaxed text-[var(--color-ink)]/70">{t(`tierBodies.${k}`)}</p>
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                  {channels.map((channel, i) => {
+                    const included = i < count;
+                    const Mark = included ? Check : Minus;
+                    return (
+                      <li key={channel} className={cn(
+                        "flex h-20 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-2 text-center font-display text-sm leading-tight max-sm:last:col-span-2",
+                        included
+                          ? "border-[var(--color-line-strong)] bg-[var(--color-snow)] text-[var(--color-ink)]"
+                          : "border-dashed border-[var(--color-line-strong)] text-[var(--color-ink)]/40",
+                      )}>
+                        <Mark aria-hidden className="size-4" />
+                        <span>{channel}<span className="sr-only">: {t(included ? "included" : "notIncluded")}</span></span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </article>

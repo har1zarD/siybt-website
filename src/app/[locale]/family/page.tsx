@@ -26,9 +26,9 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
 
       {/* winter hero image strip */}
       <section className="container-edge mx-auto pt-16">
-        <div className="relative aspect-[16/7] overflow-hidden rounded-[var(--radius-md)]">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-md)] md:aspect-[16/9]">
           <Image
-            src="/photos/sebilj-team.jpg"
+            src="/highlights/sebilj-winter.jpg"
             alt={t("imageAlt")}
             fill
             className="object-cover"

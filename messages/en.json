@@ -101,7 +101,7 @@
   },
   "clubsWall": {
     "eyebrow": "Clubs",
-    "title": "From Stockholm to Skopje.",
+    "title": "From Stockholm to Izmir.",
     "subtitle": "36 clubs from 14 countries are coming to Sarajevo. Choose a country to see who is on the way.",
     "all": "All clubs",
     "more": "All teams"
@@ -231,7 +231,7 @@
   "family": {
     "title": "Family package",
     "lead": "A room with breakfast, access to every game and an optional Sarajevo tour. Price on request.",
-    "imageAlt": "Team by the Sebilj fountain in Sarajevo",
+    "imageAlt": "The Sebilj fountain on Baščaršija on a winter evening",
     "imageCaption": "Baščaršija · Sarajevo",
     "imageHeadline": "Between games.",
     "includes": "What's included",
@@ -324,7 +324,9 @@
     },
     "ctaEyebrow": "Next step",
     "ctaTitle": "Talk to the organiser.",
-    "becomePartner": "Become a partner"
+    "becomePartner": "Become a partner",
+    "included": "Included",
+    "notIncluded": "Not included"
   },
   "register": {
     "title": "Applications closed",

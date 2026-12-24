@@ -15,7 +15,7 @@ const ICONS = {
   sponsors: Handshake,
 } as const;
 
-const CELLS: Array<{ k: keyof typeof ICONS; cls: string; tone?: "accent" | "ink" | "paper"; image?: string }> = [
+const CELLS: Array<{ k: keyof typeof ICONS; cls: string; tone: "ink" | "paper"; image?: string }> = [
   {
     k: "venues",
     cls: "md:col-span-7 md:row-span-2",
@@ -28,7 +28,7 @@ const CELLS: Array<{ k: keyof typeof ICONS; cls: string; tone?: "accent" | "ink"
   {
     k: "family",
     cls: "md:col-span-5 md:row-span-2",
-    tone: "accent",
+    tone: "ink",
     image: "/highlights/parent-child-stands.jpg",
   },
   { k: "sponsors", cls: "md:col-span-7 md:row-span-2", tone: "ink", image: "/highlights/trophy-confetti.jpg" },
@@ -46,12 +46,10 @@ export function Bento() {
       <RevealStagger className="mt-10 md:mt-16 grid auto-rows-[180px] grid-cols-1 gap-3 md:grid-cols-12 md:auto-rows-[160px]">
         {CELLS.map(({ k, cls, tone, image }) => {
           const Icon = ICONS[k];
-          const toneCls =
-            tone === "accent"
-              ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
-              : tone === "ink"
-              ? "bg-[var(--color-ink)] text-[var(--color-snow)]"
-              : "bg-[var(--color-snow)] text-[var(--color-ink)]";
+          // A cell with a photo is always "ink": the photo is darkened, so its text must be light.
+          const toneCls = tone === "ink"
+            ? "bg-[var(--color-ink)] text-[var(--color-snow)]"
+            : "bg-[var(--color-snow)] text-[var(--color-ink)]";
           return (
             <RevealItem key={k} className={cls}>
               <article
@@ -67,15 +65,7 @@ export function Bento() {
                       alt="" fill src={image} sizes="(max-width: 767px) 90vw, 54vw"
                       className="object-cover opacity-90 transition-opacity duration-700 group-hover:opacity-100"
                     />
-                    <div
-                      aria-hidden
-                      className={cn(
-                        "absolute inset-0",
-                        tone === "accent"
-                          ? "bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/45 to-transparent"
-                          : "bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/45 to-transparent"
-                      )}
-                    />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/45 to-transparent" />
                   </>
                 ) : null}
                 <div className="relative flex h-full flex-col justify-between">

@@ -101,7 +101,7 @@
   },
   "clubsWall": {
     "eyebrow": "Kulüpler",
-    "title": "Stockholm'den Üsküp'e.",
+    "title": "Stockholm'den İzmir'e.",
     "subtitle": "14 ülkeden 36 kulüp Saraybosna'ya geliyor. Bir ülke seçin, kimlerin geldiğini görün.",
     "all": "Tüm kulüpler",
     "more": "Tüm takımlar"
@@ -231,7 +231,7 @@
   "family": {
     "title": "Aile paketi",
     "lead": "Kahvaltı dahil oda, tüm maçlara giriş ve isteğe bağlı Saraybosna turu. Fiyat için iletişime geçin.",
-    "imageAlt": "Saraybosna'da Sebil Çeşmesi önünde bir takım",
+    "imageAlt": "Kış akşamında Başçarşı'daki Sebil Çeşmesi",
     "imageCaption": "Başçarşı · Saraybosna",
     "imageHeadline": "Maç aralarında.",
     "includes": "Pakete dahil",
@@ -324,7 +324,9 @@
     },
     "ctaEyebrow": "Sonraki adım",
     "ctaTitle": "Organizatörle görüşün.",
-    "becomePartner": "Sponsor olun"
+    "becomePartner": "Sponsor olun",
+    "included": "dahil",
+    "notIncluded": "dahil değil"
   },
   "register": {
     "title": "Başvurular kapandı",

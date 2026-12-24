@@ -101,7 +101,7 @@
   },
   "clubsWall": {
     "eyebrow": "Klubovi",
-    "title": "Od Stockholma do Skoplja.",
+    "title": "Od Stockholma do Izmira.",
     "subtitle": "36 klubova iz 14 zemalja dolazi u Sarajevo. Odaberite zemlju i pogledajte ko stiže.",
     "all": "Svi klubovi",
     "more": "Sve ekipe"
@@ -231,7 +231,7 @@
   "family": {
     "title": "Porodični paket",
     "lead": "Soba s doručkom, ulaz na sve utakmice i mogućnost obilaska Sarajeva. Cijena na upit.",
-    "imageAlt": "Ekipa kod Sebilja u Sarajevu",
+    "imageAlt": "Sebilj na Baščaršiji u zimsku večer",
     "imageCaption": "Baščaršija · Sarajevo",
     "imageHeadline": "Između utakmica.",
     "includes": "Šta uključuje",
@@ -324,7 +324,9 @@
     },
     "ctaEyebrow": "Sljedeći korak",
     "ctaTitle": "Javite se organizatoru.",
-    "becomePartner": "Postanite partner"
+    "becomePartner": "Postanite partner",
+    "included": "uključeno",
+    "notIncluded": "nije uključeno"
   },
   "register": {
     "title": "Prijave su zatvorene",
