@@ -58,6 +58,14 @@ export function Score({ game }: { game: Game }) {
   return <span className="whitespace-nowrap tabular-nums">{score.join(" – ")}</span>;
 }
 
+/** A game's two clubs and its score, inside an `@container`. Where the row is too narrow for
+    both clubs side by side, each club gets its own line and the score sits beside both,
+    so a long club name wraps between words and never inside one. */
+export const sides = "grid grid-cols-[minmax(0,1fr)_auto] items-center @min-lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]";
+export const sidesHome = "@max-lg:text-left";
+export const sidesScore = "@max-lg:col-start-2 @max-lg:row-span-2 @max-lg:row-start-1";
+export const sidesAway = "@max-lg:col-start-1 @max-lg:row-start-2 @max-lg:text-left";
+
 export function TeamLink({ team }: { team: Team }) {
   return (
     <Link href={{ pathname: "/live/team/[id]", params: { id: team.id } }} prefetch={false}
@@ -72,7 +80,7 @@ export function SideName({ game, side, link = false, reverse = false }: { game: 
   if (!known) return <>{t.winner} {side + 1}</>;
   if (link) return <TeamLink team={team} />;
   return (
-    <span className={"inline-flex items-center gap-2 align-middle " + (reverse ? "flex-row-reverse" : "")}>
+    <span className={"inline-flex items-center gap-2 align-middle " + (reverse ? "flex-row-reverse @max-lg:flex-row" : "")}>
       <TeamCrest team={team} /><Name>{team.name}</Name>
     </span>
   );
@@ -86,11 +94,11 @@ export const Fixture = memo(function Fixture({ game, compact }: { game: Game; co
       <Link href={matchHref(game)} prefetch={false}
         className={"grid items-center gap-2 py-5 hover:bg-paper-warm " + (compact ? "" : "md:grid-cols-[1fr_3fr_1fr_auto] md:gap-6 md:px-3")}>
         <span className="font-mono text-xs tracking-wide text-ink/70">{dateLabel(t, game.day)} · {game.time}</span>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 font-display text-xl uppercase leading-tight [overflow-wrap:anywhere] md:text-2xl">
+        <div className="@container"><div className={"gap-3 font-display text-xl uppercase leading-tight md:text-2xl " + sides}>
           <span><SideName game={game} side={0} /></span>
-          {status === "upcoming" ? <span className="text-ink/45">×</span> : <Score game={game} />}
-          <span className="text-right"><SideName game={game} side={1} reverse /></span>
-        </div>
+          <span className={sidesScore}>{status === "upcoming" ? <span className="text-ink/45">×</span> : <Score game={game} />}</span>
+          <span className={"text-right " + sidesAway}><SideName game={game} side={1} reverse /></span>
+        </div></div>
         <div className="flex flex-wrap justify-between gap-2 text-xs text-ink/70 md:justify-end">
           <span>{game.venue}</span>
           <span>{status === "live" ? <Clock game={game} /> : t.stages[game.stage]}</span>

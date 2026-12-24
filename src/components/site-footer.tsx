@@ -30,7 +30,7 @@ export function SiteFooter() {
     <footer className="relative isolate bg-[var(--color-ink)] text-[var(--color-snow)] overflow-hidden">
       <div className="container-edge mx-auto pt-16 md:pt-24 pb-10 relative z-10">
         {/* columns */}
-        <div className="grid gap-14 text-center md:grid-cols-12 md:gap-12 md:text-left">
+        <div className="grid gap-14 text-center md:grid-cols-12 md:gap-6 md:text-left lg:gap-12">
           <div className="md:col-span-5">
             <div className="text-eyebrow text-[var(--color-snow)]/55 flex flex-col items-center gap-5 md:flex-row md:gap-3"><Image src={LOGOS.crest} width={88} height={88} className="size-22 md:size-13" unoptimized alt={EVENT.name} />{EVENT.date[lang]}</div>
             <h2 className="mt-6 whitespace-pre-line font-display leading-[1.04] tracking-[-0.008em] text-[clamp(44px,4.6vw,76px)] [hyphens:none]" lang="en">{t("title")}</h2>
@@ -57,7 +57,7 @@ export function SiteFooter() {
             <ul className="mt-6 space-y-3 text-sm text-[var(--color-snow)]/75">
               <li><a href={CONTACT.whatsappUrl} className="hover:text-accent">WhatsApp<br />{CONTACT.whatsapp}</a></li>
               <li><a href={CONTACT.phoneUrl} className="hover:text-accent">BiH<br />{CONTACT.phone}</a></li>
-              <li><a href={`mailto:${CONTACT.email}`} className="wrap-anywhere hover:text-accent">{CONTACT.email}</a></li>
+              <li><a href={`mailto:${CONTACT.email}`} className="wrap-anywhere hover:text-accent">{CONTACT.email.replace("@", "@\u200b")}</a></li>
               <li className="pt-2 text-snow/55"><Name>{CONTACT.name}</Name><br />{CONTACT.role[lang]} · {CONTACT.organization}</li>
             </ul>
           </div>

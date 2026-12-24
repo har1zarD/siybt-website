@@ -10,6 +10,14 @@ import { TeamCrest } from "./crest";
 import { Clock, Score } from "./score";
 import { Name } from "@/components/name";
 
+/* The card sizes its names and score from its own width, so the longest club name always fits
+   on whole words. Under 17.5rem the clubs go one per line with the score beside both. */
+const sides = "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-balance font-display text-lg uppercase leading-tight @min-[17.5rem]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] @min-[17.5rem]:gap-2 @min-[17.5rem]:text-[clamp(16px,5.8cqi,24px)]";
+const club = "@max-[17.5rem]:flex @max-[17.5rem]:items-center @max-[17.5rem]:gap-3";
+const crest = "block h-9 w-8 @min-[17.5rem]:mb-2 @min-[17.5rem]:h-14 @min-[17.5rem]:w-12";
+const score = "text-[clamp(24px,8vw,30px)] @max-[17.5rem]:col-start-2 @max-[17.5rem]:row-span-2 @max-[17.5rem]:row-start-1 @min-[17.5rem]:text-[clamp(24px,9cqi,36px)]";
+const away = "@max-[17.5rem]:col-start-1 @max-[17.5rem]:row-start-2 @min-[17.5rem]:text-right";
+
 const GameCard = memo(function GameCard({ game }: { game: Game }) {
   const t = useCopy();
   return (
@@ -20,11 +28,11 @@ const GameCard = memo(function GameCard({ game }: { game: Game }) {
           <span className="flex items-center gap-2"><span className="size-2 rounded-full bg-accent" />{game.category}</span>
           <Clock game={game} />
         </div>
-        <div className="my-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-balance [overflow-wrap:anywhere] font-display text-xl uppercase leading-tight sm:text-2xl">
-          <span><TeamCrest team={game.home} className="mb-2 block h-14 w-12" /><Name>{game.home.name}</Name></span>
-          <span className="text-3xl sm:text-4xl"><Score game={game} /></span>
-          <span className="text-right"><TeamCrest team={game.away} className="mb-2 ml-auto block h-14 w-12" /><Name>{game.away.name}</Name></span>
-        </div>
+        <div className="@container my-5"><div className={sides}>
+          <span className={club}><TeamCrest team={game.home} className={crest} /><Name>{game.home.name}</Name></span>
+          <span className={score}><Score game={game} /></span>
+          <span className={club + " " + away}><TeamCrest team={game.away} className={crest + " @min-[17.5rem]:ml-auto"} /><Name>{game.away.name}</Name></span>
+        </div></div>
         <div className="flex items-center justify-between gap-2 border-t border-line-strong pt-4 text-sm text-ink/70">
           <span>{game.venue} · {t.stages[game.stage]}</span>
           <ArrowUpRight className="size-5 motion-safe:transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />

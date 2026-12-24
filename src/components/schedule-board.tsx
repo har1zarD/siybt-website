@@ -9,7 +9,7 @@ import { GAMES } from "@/lib/tournament/schedule";
 import type { Game } from "@/lib/tournament/types";
 import { useFeed } from "@/lib/tournament/store";
 import { matchHref, useCopy } from "./live/copy";
-import { Score, SideName } from "./live/score";
+import { Score, SideName, sides, sidesAway, sidesHome, sidesScore } from "./live/score";
 import { cn } from "@/lib/utils";
 import { Download } from "lucide-react";
 
@@ -30,11 +30,11 @@ function LiveBanner() {
       </Link>
       <Link href="/results" className="ml-auto text-sm text-[var(--color-snow)]/75 underline decoration-[var(--color-snow)]/30 underline-offset-4 hover:decoration-[var(--color-accent)] md:order-last">{t.results}</Link>
       {liveMatch && (
-        <Link href={matchHref(liveMatch)} className="grid basis-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 [overflow-wrap:anywhere] border-t border-white/15 pt-4 font-display text-lg leading-tight md:basis-0 md:grow md:gap-5 md:border-0 md:pt-0 md:text-2xl">
-          <span className="text-right"><SideName game={liveMatch} side={0} reverse /></span>
-          <span className="text-3xl text-[var(--color-accent)] md:text-4xl"><Score game={liveMatch} /></span>
-          <span><SideName game={liveMatch} side={1} /></span>
-        </Link>
+        <div className="@container basis-full md:basis-0 md:grow"><Link href={matchHref(liveMatch)} className={sides + " gap-3 border-t border-white/15 pt-4 font-display text-lg leading-tight md:gap-5 md:border-0 md:pt-0 md:text-2xl"}>
+          <span className={"text-right " + sidesHome}><SideName game={liveMatch} side={0} reverse /></span>
+          <span className={"text-3xl text-[var(--color-accent)] md:text-4xl " + sidesScore}><Score game={liveMatch} /></span>
+          <span className={sidesAway}><SideName game={liveMatch} side={1} /></span>
+        </Link></div>
       )}
     </div>
   );
@@ -148,13 +148,13 @@ function ScheduleRow({ game }: { game: Game }) {
           {status === "live" && <span className="mr-2 inline-flex items-center gap-1.5 font-medium text-[var(--color-ink)]"><span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />{t.live}</span>}
           {game.venue}
         </span>
-        <span className="col-span-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 [overflow-wrap:anywhere] font-display text-lg leading-tight md:col-span-1 md:gap-5 md:text-2xl">
-          <span className="text-right"><SideName game={game} side={0} reverse /></span>
-          <span className={cn("min-w-[4.25rem] text-center md:min-w-[5.5rem]", status === "final" && "text-[var(--color-ink)]/75")}>
+        <span className="@container col-span-2 md:col-span-1"><span className={sides + " gap-3 font-display text-lg leading-tight md:gap-5 md:text-2xl"}>
+          <span className={"text-right " + sidesHome}><SideName game={game} side={0} reverse /></span>
+          <span className={cn(sidesScore, "text-center @min-lg:min-w-[4.25rem] md:@min-lg:min-w-[5.5rem]", status === "final" && "text-[var(--color-ink)]/75")}>
             {status === "upcoming" ? <span className="text-[var(--color-ink)]/35">–</span> : <Score game={game} />}
           </span>
-          <span><SideName game={game} side={1} /></span>
-        </span>
+          <span className={sidesAway}><SideName game={game} side={1} /></span>
+        </span></span>
       </Link>
     </li>
   );

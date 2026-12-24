@@ -10,7 +10,7 @@ export function OrganiserContact({ showLogo = false }: { showLogo?: boolean }) {
   const channels = [
     ["whatsapp", CONTACT.whatsapp, CONTACT.whatsappUrl],
     ["phone", CONTACT.phone, CONTACT.phoneUrl],
-    ["email", CONTACT.email, `mailto:${CONTACT.email}`],
+    ["email", CONTACT.email.replace("@", "@\u200b"), `mailto:${CONTACT.email}`],
   ];
   return (
     <div className="min-w-0 md:col-span-5">
@@ -24,7 +24,7 @@ export function OrganiserContact({ showLogo = false }: { showLogo?: boolean }) {
         {channels.map(([k, label, href]) => (
           <li key={k} className="py-5">
             <div className="text-eyebrow text-ink/55">{t(`channels.${k}`)}</div>
-            <a href={href} className="mt-2 inline-block max-w-full wrap-anywhere font-display text-3xl md:max-lg:text-2xl tracking-tight hover:text-accent transition-colors">{label}</a>
+            <a href={href} className="mt-2 inline-block max-w-full wrap-anywhere font-display text-[clamp(22px,7.5vw,30px)] leading-[1.2] md:max-lg:text-2xl tracking-tight hover:text-accent transition-colors">{label}</a>
           </li>
         ))}
       </ul>
