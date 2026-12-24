@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
     deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920, 2560],
     minimumCacheTTL: 2678400,
   },
+  // The Media page was removed; its old addresses lead to the home page of the same language.
+  redirects: async () => [
+    { source: "/media", destination: "/", permanent: false },
+    { source: "/bs/medija", destination: "/bs", permanent: false },
+    { source: "/tr/medya", destination: "/tr", permanent: false },
+  ],
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },

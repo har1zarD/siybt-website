@@ -10,7 +10,6 @@
     "teams": "Ekipe",
     "family": "Porodica",
     "sponsors": "Sponzori",
-    "media": "Mediji",
     "contact": "Kontakt",
     "register": "Prijave",
     "menu": "Meni",
@@ -326,46 +325,6 @@
     "ctaEyebrow": "Sljedeći korak",
     "ctaTitle": "Javite se organizatoru.",
     "becomePartner": "Postanite partner"
-  },
-  "media": {
-    "title": "Mediji",
-    "lead": "Fotografije s turnira, prijenos uživo i akreditacije za medije.",
-    "stream": "Prijenos uživo",
-    "streamTitle": "Prijenos uživo",
-    "soon": "Link za prijenos bit će objavljen ovdje. U međuvremenu pratite rezultate uživo.",
-    "playReel": "Uživo",
-    "reel": {
-      "1": {
-        "title": "Početno podbacivanje"
-      },
-      "2": {
-        "title": "Uz teren"
-      },
-      "3": {
-        "title": "Slavlje"
-      }
-    },
-    "galleryEyebrow": "Galerija",
-    "galleryTitle": "Kadrovi sa parketa.",
-    "press": {
-      "eyebrow": "Za medije",
-      "title": "Izvještavajte s turnira.",
-      "body": "Preuzmite grb turnira ili zatražite fotografije i dodatne informacije od organizatora.",
-      "kit": "Zatražite materijale",
-      "logos": "Grb (PNG)"
-    },
-    "accreditation": {
-      "eyebrow": "Akreditacija",
-      "title": "Zatražite akreditaciju.",
-      "fields": {
-        "fullName": "Ime i prezime",
-        "outlet": "Medijska kuća",
-        "email": "Email",
-        "phone": "Telefon",
-        "notes": "Napomene"
-      },
-      "submit": "Pošalji prijavu"
-    }
   },
   "register": {
     "title": "Prijave su zatvorene",

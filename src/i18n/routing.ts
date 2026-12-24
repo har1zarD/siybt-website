@@ -19,7 +19,6 @@ export const routing = defineRouting({
     "/stay": { en: "/stay", bs: "/smjestaj", tr: "/konaklama" },
     "/family": { en: "/family", bs: "/family", tr: "/aileler" },
     "/sponsors": { en: "/sponsors", bs: "/sponzori", tr: "/sponsorlar" },
-    "/media": { en: "/media", bs: "/medija", tr: "/medya" },
     "/register": { en: "/register", bs: "/prijava", tr: "/kayit" },
     "/contact": { en: "/contact", bs: "/kontakt", tr: "/iletisim" },
   },

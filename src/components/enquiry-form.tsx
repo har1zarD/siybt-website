@@ -5,7 +5,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { CONTACT } from "@/lib/facts";
 
-type Kind = "family" | "press" | "newsletter";
+type Kind = "family" | "newsletter";
 
 export function EnquiryForm({ kind, children, className }: {
   kind: Kind;
@@ -22,7 +22,7 @@ export function EnquiryForm({ kind, children, className }: {
     if (status === "pending") return;
     const entries = new FormData(form);
     const message = Array.from(entries, ([key, value]) => `${key}: ${value}`).join("\n");
-    const subject = { family: "Family package enquiry", press: "Press accreditation", newsletter: "Newsletter signup request" }[kind];
+    const subject = { family: "Family package enquiry", newsletter: "Newsletter signup request" }[kind];
     setStatus("pending");
     try {
       const response = await fetch("/api/contact", {

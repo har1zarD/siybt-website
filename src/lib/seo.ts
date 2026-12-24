@@ -72,11 +72,6 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
     bs: { title: "Postanite partner turnira", description: `Podržite ${teams}+ omladinskih ekipa i ${athletes}+ sportista u Sarajevu. Pogledajte kako vaša firma može postati partner turnira ${name}.` },
     tr: { title: "Turnuvanın partneri olun", description: `Saraybosna'da ${teams}+ altyapı takımına ve ${athletes}+ sporcuya destek olun. Şirketiniz ${name} partneri nasıl olur, inceleyin.` },
   },
-  "/media": {
-    en: { title: "Media centre, photos and accreditation", description: `Photos, logos, live stream information and press accreditation for ${name} ${year}.` },
-    bs: { title: "Medija centar, fotografije i akreditacije", description: `Fotografije, logotipi, informacije o prijenosu i akreditacije za novinare za ${name} ${year}.` },
-    tr: { title: "Medya merkezi, fotoğraflar ve akreditasyon", description: `${name} ${year} için fotoğraflar, logolar, canlı yayın bilgileri ve basın akreditasyonu.` },
-  },
   "/register": {
     en: { title: "Club applications are closed", description: `Applications for ${name}, ${date.en}, are closed. Contact BT Organization by WhatsApp or email with questions about participation.` },
     bs: { title: "Prijave klubova su zatvorene", description: `Prijave za ${name} su zatvorene. Za pitanja o učešću javite se BT Organization putem WhatsAppa ili emaila.` },

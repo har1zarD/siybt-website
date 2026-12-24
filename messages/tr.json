@@ -10,7 +10,6 @@
     "teams": "Takımlar",
     "family": "Aileler",
     "sponsors": "Sponsorlar",
-    "media": "Medya",
     "contact": "İletişim",
     "register": "Başvurular",
     "menu": "Menü",
@@ -326,46 +325,6 @@
     "ctaEyebrow": "Sonraki adım",
     "ctaTitle": "Organizatörle görüşün.",
     "becomePartner": "Sponsor olun"
-  },
-  "media": {
-    "title": "Medya",
-    "lead": "Turnuva fotoğrafları, canlı yayın ve basın akreditasyonu.",
-    "stream": "Canlı yayın",
-    "streamTitle": "Canlı yayın",
-    "soon": "Yayın bağlantısı burada paylaşılacak. O zamana kadar canlı skorları takip edin.",
-    "playReel": "Canlı",
-    "reel": {
-      "1": {
-        "title": "Hava atışı"
-      },
-      "2": {
-        "title": "Saha kenarında"
-      },
-      "3": {
-        "title": "Kutlamalar"
-      }
-    },
-    "galleryEyebrow": "Galeri",
-    "galleryTitle": "Parkeden kareler.",
-    "press": {
-      "eyebrow": "Basın için",
-      "title": "Turnuvadan haber yapın.",
-      "body": "Turnuva armasını indirin veya organizatörden fotoğraf ve ek bilgi isteyin.",
-      "kit": "Materyal isteyin",
-      "logos": "Arma (PNG)"
-    },
-    "accreditation": {
-      "eyebrow": "Akreditasyon",
-      "title": "Akreditasyon isteyin.",
-      "fields": {
-        "fullName": "Ad soyad",
-        "outlet": "Yayın kuruluşu",
-        "email": "E-posta",
-        "phone": "Telefon",
-        "notes": "Notlar"
-      },
-      "submit": "Başvuruyu gönder"
-    }
   },
   "register": {
     "title": "Başvurular kapandı",

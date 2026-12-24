@@ -15,7 +15,7 @@ Top-level keys group strings by surface area:
 - `common` - buttons and microcopy reused across pages.
 - `countdown` - labels for the countdown grid.
 - `hero`, `marquee`, `about`, `stats`, `bento`, `categories`, `venuesSection`, `clubsWall`, `sponsorsSection`, `ctaBlock` - homepage sections.
-- `tournament`, `teams`, `schedule`, `venuesPage`, `family`, `sponsors`, `media`, `register`, `contact` - per-route pages.
+- `tournament`, `teams`, `schedule`, `venuesPage`, `family`, `sponsors`, `register`, `contact` - per-route pages.
 - `languageSwitcher` - accessible label for the EN/BS/TR switcher.
 
 ## Conventions

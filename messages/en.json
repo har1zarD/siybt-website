@@ -10,7 +10,6 @@
     "teams": "Teams",
     "family": "Family",
     "sponsors": "Sponsors",
-    "media": "Media",
     "contact": "Contact",
     "register": "Applications",
     "menu": "Menu",
@@ -326,46 +325,6 @@
     "ctaEyebrow": "Next step",
     "ctaTitle": "Talk to the organiser.",
     "becomePartner": "Become a partner"
-  },
-  "media": {
-    "title": "Media",
-    "lead": "Tournament photography, live coverage and press accreditation.",
-    "stream": "Live stream",
-    "streamTitle": "Live stream",
-    "soon": "The stream link will be published here. Follow the live scores in the meantime.",
-    "playReel": "Live scores",
-    "reel": {
-      "1": {
-        "title": "Tip-off"
-      },
-      "2": {
-        "title": "On the sidelines"
-      },
-      "3": {
-        "title": "Celebrations"
-      }
-    },
-    "galleryEyebrow": "Gallery",
-    "galleryTitle": "Frames from the floor.",
-    "press": {
-      "eyebrow": "For the press",
-      "title": "Cover the tournament.",
-      "body": "Download the crest or ask the organiser for photos and further information.",
-      "kit": "Request materials",
-      "logos": "Crest (PNG)"
-    },
-    "accreditation": {
-      "eyebrow": "Accreditation",
-      "title": "Apply for press access.",
-      "fields": {
-        "fullName": "Full name",
-        "outlet": "Outlet",
-        "email": "Email",
-        "phone": "Phone",
-        "notes": "Notes"
-      },
-      "submit": "Send application"
-    }
   },
   "register": {
     "title": "Applications closed",
