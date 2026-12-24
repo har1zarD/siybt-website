@@ -56,7 +56,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
           {list.map((it, i) => (
             <Reveal key={i} delay={i * 0.05}>
               <li className="flex items-start gap-4 py-5">
-                <span className="mt-1 grid h-6 w-6 place-items-center rounded-[2px] bg-[var(--color-accent)] text-[var(--color-snow)]"><Check className="h-3.5 w-3.5" /></span>
+                <span className="mt-1 grid h-6 w-6 place-items-center rounded-[2px] bg-[var(--color-accent)] text-[var(--color-ink)]"><Check className="h-3.5 w-3.5" /></span>
                 <span className="text-lg leading-snug">{it}</span>
               </li>
             </Reveal>
@@ -107,7 +107,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
               />
             </label>
           ))}
-          <button type="submit" className="md:col-span-2 mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-ink)] transition-colors">
+          <button type="submit" className="md:col-span-2 mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
             {t("book.submit")}
           </button>
         </EnquiryForm>

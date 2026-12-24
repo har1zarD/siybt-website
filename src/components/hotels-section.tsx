@@ -80,14 +80,14 @@ function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
             <button
               onClick={() => api?.scrollPrev()}
               aria-label={lang === "bs" ? "Prethodna fotografija" : "Previous photo"}
-              className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:text-[var(--color-snow)] transition-colors"
+              className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={() => api?.scrollNext()}
               aria-label={lang === "bs" ? "Sljedeća fotografija" : "Next photo"}
-              className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:text-[var(--color-snow)] transition-colors"
+              className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -129,7 +129,7 @@ function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
             href={hotel.url}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] transition-colors"
+            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors"
           >
             {t("visit")} <ExternalLink className="h-3 w-3" />
           </a>

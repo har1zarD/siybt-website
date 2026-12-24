@@ -41,7 +41,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
               <p className="mt-4 mx-12 text-sm text-[var(--color-snow)]/75">{t("soon")}</p>
             </div>
           </div>
-          <Link href="/live" aria-label={t("playReel")} className="absolute bottom-2 right-2 md:bottom-6 md:right-6 grid size-9 md:size-14 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] text-[var(--color-snow)]">
+          <Link href="/live" aria-label={t("playReel")} className="absolute bottom-2 right-2 md:bottom-6 md:right-6 grid size-9 md:size-14 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] text-[var(--color-ink)]">
             <Play className="h-5 w-5" />
           </Link>
         </div>
@@ -112,7 +112,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
               <span className="text-eyebrow text-[var(--color-ink)]/55">{t("accreditation.fields.notes")}</span>
               <textarea name="notes" rows={4} className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none" />
             </label>
-            <button type="submit" className="md:col-span-2 mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-ink)] transition-colors">
+            <button type="submit" className="md:col-span-2 mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
               {t("accreditation.submit")}
             </button>
           </EnquiryForm>

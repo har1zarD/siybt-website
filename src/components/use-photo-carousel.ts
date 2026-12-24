@@ -25,6 +25,8 @@ export function usePhotoCarousel(delay: number) {
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      // The other slides are clipped, so the browser would only fetch each one as it slides in.
+      if (visible) api.rootNode().querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => { img.loading = "eager"; });
       update();
     });
     observer.observe(api.rootNode());

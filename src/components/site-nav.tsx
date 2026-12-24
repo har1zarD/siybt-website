@@ -77,7 +77,7 @@ export function SiteNav() {
           <Magnetic strength={0.22}>
             <Link
               href="/live"
-              className="hidden md:inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-transparent bg-[var(--color-accent)] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-snow)] transition-all hover:border-[var(--color-ink)] hover:bg-[var(--color-ink)]"
+              className="hidden md:inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-transparent bg-[var(--color-accent)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-ink)] transition-all hover:border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)]"
             >
               {t("live")}
             </Link>
@@ -104,7 +104,7 @@ export function SiteNav() {
                 {t(n.key)}
               </Link>
             ))}
-            <Link href="/live" onClick={() => setOpen(false)} className="mt-4 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-3 text-[11px] uppercase tracking-[0.18em] text-[var(--color-snow)]">
+            <Link href="/live" onClick={() => setOpen(false)} className="mt-4 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-3 text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink)]">
               {t("live")}
             </Link>
           </nav>

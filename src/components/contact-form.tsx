@@ -40,7 +40,7 @@ export function ContactForm() {
   if (status === "ok") {
     return (
       <div className="rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-12 text-center">
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-[var(--radius-md)] bg-[var(--color-accent)] text-[var(--color-snow)]">
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-[var(--radius-md)] bg-[var(--color-accent)] text-[var(--color-ink)]">
           <Check className="h-6 w-6" />
         </div>
         <h3 className="mt-6 text-big text-[var(--color-ink)]">{t("success")}</h3>
@@ -73,7 +73,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="md:col-span-2 mt-2 inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-ink)] transition-colors disabled:opacity-50"
+        className="md:col-span-2 mt-2 inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors disabled:opacity-50"
       >
         {status === "sending" ? "…" : t("submit")} <Send className="h-3.5 w-3.5" />
       </button>

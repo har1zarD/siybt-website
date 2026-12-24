@@ -87,7 +87,7 @@ export function Hero({ initialLive }: { initialLive: boolean }) {
               <Magnetic>
                 <Link
                   href="/live"
-                  className="group inline-flex items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--color-accent)] bg-[var(--color-accent)] px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-transparent hover:text-[var(--color-accent)] transition-colors"
+                  className="group inline-flex items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--color-accent)] bg-[var(--color-accent)] px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-ink)] hover:bg-transparent hover:text-[var(--color-accent)] transition-colors"
                 >
                   {t("ctaPrimary")}
                 </Link>

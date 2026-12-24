@@ -124,7 +124,7 @@ export function RegisterWizard() {
                         <span
                           className={cn(
                             "relative grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full border-2 font-mono text-[11px] transition-all bg-[var(--color-paper)]",
-                            state === "done" && "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-snow)]",
+                            state === "done" && "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-ink)]",
                             state === "active" && "border-[var(--color-accent)] text-[var(--color-accent)]",
                             state === "pending" && "border-[var(--color-line-strong)] text-[var(--color-ink)]/45 group-hover:border-[var(--color-ink)]/40",
                           )}
@@ -210,7 +210,7 @@ export function RegisterWizard() {
                     <button
                       type="button"
                       onClick={goNext}
-                      className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-7 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-ink)] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-7 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors"
                     >
                       {t("next")} <ArrowRight className="h-3.5 w-3.5" />
                     </button>
@@ -218,7 +218,7 @@ export function RegisterWizard() {
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-7 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-7 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                     >
                       {status === "sending" ? (
                         <>
@@ -377,7 +377,7 @@ function StepCategories() {
                   <span
                     className={cn(
                       "grid h-5 w-5 place-items-center rounded-full border transition-colors",
-                      isOn ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-snow)]" : "border-[var(--color-line-strong)]"
+                      isOn ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-ink)]" : "border-[var(--color-line-strong)]"
                     )}
                   >
                     {isOn && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -433,7 +433,7 @@ function StepAccommodation() {
                     </div>
                   ) : null}
                   {active && (
-                    <div className="absolute top-3 right-3 grid h-7 w-7 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-snow)] shadow-lg">
+                    <div className="absolute top-3 right-3 grid h-7 w-7 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-ink)] shadow-lg">
                       <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                     </div>
                   )}
@@ -594,7 +594,7 @@ function SuccessScreen({ data }: { data: FormData }) {
           initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-snow)] shadow-[0_8px_24px_-8px_rgba(244,180,28,0.6)]"
+          className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-ink)] shadow-[0_8px_24px_-8px_rgba(244,180,28,0.6)]"
         >
           <Check className="h-6 w-6" strokeWidth={2.5} />
         </motion.div>
@@ -626,7 +626,7 @@ function SuccessScreen({ data }: { data: FormData }) {
           </Link>
           <Link
             href="/stay"
-            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] transition-colors"
+            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors"
           >
             {t("seeStay")} →
           </Link>

@@ -63,7 +63,7 @@ export function AddRegistrationForm() {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] transition-colors"
+        className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors"
       >
         <Plus className="h-3.5 w-3.5" /> Add team manually
       </button>
@@ -99,7 +99,7 @@ export function AddRegistrationForm() {
                 type="button"
                 onClick={() => toggleCategory(c.code)}
                 className={`rounded-[2px] border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
-                  on ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-snow)]" : "border-[var(--color-line-strong)] text-[var(--color-ink)]/70 hover:border-[var(--color-ink)]"
+                  on ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-ink)]" : "border-[var(--color-line-strong)] text-[var(--color-ink)]/70 hover:border-[var(--color-ink)]"
                 }`}
               >
                 {c.code}
@@ -160,7 +160,7 @@ export function AddRegistrationForm() {
         <button
           onClick={submit}
           disabled={pending || done}
-          className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-2.5 text-[10px] uppercase tracking-[0.18em] text-[var(--color-snow)] hover:bg-[var(--color-ink)] transition-colors disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-2.5 text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors disabled:opacity-60"
         >
           {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : done ? <Check className="h-3.5 w-3.5" /> : null}
           {done ? "Added" : pending ? "Saving…" : "Save team"}

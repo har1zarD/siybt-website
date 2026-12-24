@@ -1,68 +1,27 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { watchReveal } from "@/lib/reveal";
 
-const v: Variants = {
-  hidden: { opacity: 0, y: 36 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
-};
-
-const vLight: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.4, ease: "easeOut" } },
-};
-
-function useLightMotion() {
-  const [light, setLight] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce), (max-width: 767px)");
-    const update = () => setLight(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return light;
+// The entrance itself is CSS (globals.css, [data-reveal]); this only marks the element once it is in view.
+function useReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => watchReveal(ref.current!), []);
+  return ref;
 }
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
-  const light = useLightMotion();
-  return (
-    <motion.div
-      variants={light ? vLight : v}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-      transition={{ delay: light ? 0 : delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  const style = delay ? ({ "--reveal-delay": delay + "s" } as CSSProperties) : undefined;
+  return <div ref={useReveal()} data-reveal style={style} className={className}>{children}</div>;
 }
 
+/** Children that come into view together follow each other `gap` seconds apart. */
 export function RevealStagger({ children, className, gap = 0.06 }: { children: ReactNode; className?: string; gap?: number }) {
-  const light = useLightMotion();
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-10% 0px" }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: light ? 0 : gap } } }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div data-reveal-group={gap} className={className}>{children}</div>;
 }
 
 export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
-  const light = useLightMotion();
-  return (
-    <motion.div variants={light ? vLight : v} className={className}>
-      {children}
-    </motion.div>
-  );
+  return <div ref={useReveal()} data-reveal className={className}>{children}</div>;
 }
 
 export function SplitWord({ text, className }: { text: string; className?: string }) {

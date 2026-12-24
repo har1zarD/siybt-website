@@ -14,7 +14,7 @@ type Props = {
 export function Button({ href, children, variant = "primary", className, showArrow = true }: Props) {
   const base = "group relative inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-medium tracking-wide uppercase transition-colors duration-300";
   const styles = {
-    primary: "bg-[var(--color-accent)] text-[var(--color-snow)] hover:bg-[var(--color-accent-glow)]",
+    primary: "bg-[var(--color-accent)] text-[var(--color-ink)] hover:bg-[var(--color-accent-glow)]",
     ghost: "border border-[var(--color-snow)]/40 text-[var(--color-snow)] hover:bg-[var(--color-snow)] hover:text-[var(--color-ink)]",
     ink: "bg-[var(--color-ink)] text-[var(--color-snow)] hover:bg-[var(--color-ink-soft)]",
   } as const;

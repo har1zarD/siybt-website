@@ -30,6 +30,14 @@ export function MotionProvider({ children }: { children: ReactNode }) {
         refresh(el);
       }
     });
+    // Start loading pictures three screens ahead, so a fast scroll does not outrun them.
+    const ahead = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        (entry.target as HTMLImageElement).loading = "eager";
+        ahead.unobserve(entry.target);
+      }
+    }, { rootMargin: "300% 0px" });
     const selector = "video[data-loop], [class*='animate-marquee'], .animate-bounce, .animate-pulse-dot, .animate-spin-slow";
     function visit(node: Node, add: boolean) {
       if (!(node instanceof HTMLElement)) return;
@@ -43,6 +51,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       };
       if (node.matches(selector)) track(node);
       node.querySelectorAll<HTMLElement>(selector).forEach(track);
+      if (add) node.querySelectorAll('img[loading="lazy"]').forEach(img => ahead.observe(img));
     }
     visit(document.body, true);
     const sync = () => visible.forEach(refresh);
@@ -66,6 +75,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     reduced.addEventListener("change", sync);
     return () => {
       changes.disconnect();
+      ahead.disconnect();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
       reduced.removeEventListener("change", sync);

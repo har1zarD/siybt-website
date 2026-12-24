@@ -48,7 +48,7 @@ export function Bento() {
           const Icon = ICONS[k];
           const toneCls =
             tone === "accent"
-              ? "bg-[var(--color-accent)] text-[var(--color-snow)]"
+              ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
               : tone === "ink"
               ? "bg-[var(--color-ink)] text-[var(--color-snow)]"
               : "bg-[var(--color-snow)] text-[var(--color-ink)]";
