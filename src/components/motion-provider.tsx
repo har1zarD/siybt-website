@@ -6,15 +6,15 @@ import { useEffect, type ReactNode } from "react";
 export function MotionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const mobile = matchMedia("(max-width: 767px)");
     const visible = new Set<HTMLElement>();
     let obscured = false;
     const refresh = (el: HTMLElement) => {
       const run = visible.has(el) && !document.hidden && !obscured && !reduced.matches;
       if (el instanceof HTMLVideoElement) {
-        if (el.querySelector("source[media]")) {
-          const poster = mobile.matches ? "/hero-poster-mobile.jpg" : "/hero-poster.jpg";
-          if (el.getAttribute("poster") !== poster) el.poster = poster;
+        // Let the page finish loading before the video starts to download.
+        if (run && document.readyState !== "complete") {
+          window.addEventListener("load", () => refresh(el), { once: true });
+          return;
         }
         if (run) void el.play().catch(() => {});
         else el.pause();
@@ -63,13 +63,11 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     });
     changes.observe(document.body, { childList: true, subtree: true, attributeFilter: ["open"] });
     document.addEventListener("visibilitychange", sync);
-    mobile.addEventListener("change", sync);
     reduced.addEventListener("change", sync);
     return () => {
       changes.disconnect();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
-      mobile.removeEventListener("change", sync);
       reduced.removeEventListener("change", sync);
     };
   }, []);

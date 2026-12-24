@@ -97,23 +97,13 @@ export function PageHero({
       <motion.div style={{ y: titleY, opacity: fade }} className="container-edge relative mx-auto w-full flex-1 flex flex-col justify-center py-16 md:py-20">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
-            <motion.h1
-              initial={{ y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="text-mega text-[var(--color-snow)] uppercase"
-            >
+            <h1 className="animate-rise text-mega text-[var(--color-snow)] uppercase">
               {title}
-            </motion.h1>
+            </h1>
           </div>
-          <motion.div
-            initial={{ y: 16, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-4"
-          >
+          <div style={{ animationDelay: "0.15s" }} className="animate-rise md:col-span-4">
             <p className="text-base md:text-lg leading-relaxed text-[var(--color-snow)]/80 max-w-md">{lead}</p>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
 

@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "api.maptiler.com" },
     ],
     formats: ["image/avif", "image/webp"],
+    // No 3840 px step: a 2560 px picture is enough for a full-width photo on a 2x laptop.
+    deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920, 2560],
+    minimumCacheTTL: 2678400,
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],

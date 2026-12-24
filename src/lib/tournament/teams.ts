@@ -19,7 +19,8 @@ export function makeTeams(): Team[] {
       // Rotate through the mascots so teams in a draw have distinct names.
       const index = group * 5 + slot;
       const place = places[index % places.length];
-      const mascot = mascots[(Math.floor(index / places.length) + slot) % mascots.length];
+      const emblem = (Math.floor(index / places.length) + slot) % mascots.length;
+      const mascot = mascots[emblem];
       const code = place.slice(0, 2).toUpperCase() + mascot.slice(0, 2).toUpperCase();
       const id = code.toLowerCase();
       const players = Array.from({ length: EVENT.minAthletes }, (_, i) => {
@@ -29,7 +30,7 @@ export function makeTeams(): Team[] {
         const number = i + 4;
         return { id: id + "-" + number, number, name: first + " " + last, position: positions[i % 5] };
       });
-      return { id, name: place + " " + mascot, category, code, players };
+      return { id, name: place + " " + mascot, category, code, crest: { place: index % places.length, emblem }, players };
     });
   });
 }

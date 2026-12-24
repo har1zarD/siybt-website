@@ -35,7 +35,7 @@
   },
   "hero": {
     "tagline": "GDJE SE BALKANSKA KOŠARKA SUSREĆE SA SVIJETOM.",
-    "subheadline": "Mjesto gdje se balkanska košarka susreće sa svijetom. {teams}+ ekipa. {categories} kategorija. {countries} zemalja. Tri dana takmičenja u Sarajevu.",
+    "subheadline": "{teams}+ ekipa, {categories} kategorija i {countries} zemalja. Tri dana takmičenja u Sarajevu.",
     "ctaPrimary": "Uživo",
     "ctaGhost": "Pogledaj raspored"
   },

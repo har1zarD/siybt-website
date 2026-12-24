@@ -49,7 +49,7 @@ export function SiteNav() {
     >
       <div className={cn("container-edge mx-auto flex items-center justify-between", scrolled ? "py-3" : "py-5")}>
         <Link href="/" className={cn("flex items-center gap-2 sm:gap-3 transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")} aria-label={EVENT.name}>
-          <Image src={LOGOS.crest} alt="" width={40} height={40} unoptimized loading="eager" className="h-9 w-9 object-contain" />
+          <Image src={LOGOS.crest} alt="" width={40} height={40} loading="eager" className="h-9 w-9 object-contain" />
           <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-20">{EVENT.name}<span className="hidden sm:inline"> {EVENT.year}</span></span>
         </Link>
 

@@ -15,7 +15,7 @@ export function OrganiserContact({ showLogo = false }: { showLogo?: boolean }) {
       <div className="text-eyebrow-soft text-accent/70">{t("channelsEyebrow")}</div>
       <h2 className="mt-2 text-big text-ink">{CONTACT.name}</h2>
       <div className="mt-3 flex items-center gap-3 text-ink/65">
-        {showLogo && <Image src={LOGOS.bt} unoptimized alt="" width={52} height={52} />}
+        {showLogo && <Image src={LOGOS.bt} alt="" width={52} height={52} />}
         {CONTACT.role[locale]} · {CONTACT.organization}
       </div>
       <ul className="mt-10 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)]">

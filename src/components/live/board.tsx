@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { useFeed } from "@/lib/tournament/store";
 import type { Game } from "@/lib/tournament/types";
 import { matchHref, useCopy } from "./copy";
+import { TeamCrest } from "./crest";
 import { Clock, Score } from "./score";
 
 const GameCard = memo(function GameCard({ game }: { game: Game }) {
@@ -19,9 +20,9 @@ const GameCard = memo(function GameCard({ game }: { game: Game }) {
           <Clock game={game} />
         </div>
         <div className="my-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 whitespace-pre-line font-display text-xl uppercase leading-tight sm:text-2xl">
-          <span>{game.home.name.replace(" ", "\n")}</span>
+          <span><TeamCrest team={game.home} className="mb-2 block h-14 w-12" />{game.home.name.replace(" ", "\n")}</span>
           <span className="text-3xl sm:text-4xl"><Score game={game} /></span>
-          <span className="text-right">{game.away.name.replace(" ", "\n")}</span>
+          <span className="text-right"><TeamCrest team={game.away} className="mb-2 ml-auto block h-14 w-12" />{game.away.name.replace(" ", "\n")}</span>
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-line-strong pt-4 text-sm text-ink/70">
           <span>{game.venue} · {t.stages[game.stage]}</span>

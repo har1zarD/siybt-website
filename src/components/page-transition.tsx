@@ -1,30 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { type ReactNode } from "react";
 
+// The wipe and the rise are CSS animations: the server-rendered page is visible
+// from the first paint, and the key restarts both on every navigation.
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   return (
     <>
-      <motion.div
-        key={pathname}
-        aria-hidden
-        initial={{ scaleX: 1 }}
-        animate={{ scaleX: 0 }}
-        transition={{ duration: 0.55, ease: [0.65, 0, 0.05, 1] }}
-        style={{ transformOrigin: "right center" }}
-        className="fixed inset-0 z-[80] bg-[var(--color-accent)] pointer-events-none"
-      />
-      <motion.div
-        key={`${pathname}-content`}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {children}
-      </motion.div>
+      <div key={pathname} aria-hidden className="animate-wipe pointer-events-none fixed inset-0 z-[80] bg-[var(--color-accent)]" />
+      <div key={`${pathname}-content`} className="animate-page">{children}</div>
     </>
   );
 }

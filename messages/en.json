@@ -35,7 +35,7 @@
   },
   "hero": {
     "tagline": "WHERE BALKAN BASKETBALL MEETS THE WORLD.",
-    "subheadline": "Where Balkan basketball meets the world. {teams}+ teams. {categories} categories. {countries} countries. Three days of competition in Sarajevo.",
+    "subheadline": "{teams}+ teams, {categories} categories and {countries} countries. Three days of competition in Sarajevo.",
     "ctaPrimary": "Live scores",
     "ctaGhost": "View the schedule"
   },

@@ -10,6 +10,7 @@ import { useFeed } from "@/lib/tournament/store";
 import type { Game, Side, Team } from "@/lib/tournament/types";
 import { dateLabel, matchHref, period, useCopy } from "./copy";
 import { ReplayButton } from "./controls";
+import { TeamCrest } from "./crest";
 
 export function LiveHeading({ title, children, page }: {
   title: string; children?: ReactNode; page: "scores" | "results" | "match" | "team";
@@ -59,16 +60,21 @@ export function Score({ game }: { game: Game }) {
 export function TeamLink({ team }: { team: Team }) {
   return (
     <Link href={{ pathname: "/live/team/[id]", params: { id: team.id } }} prefetch={false}
-      className="hover:underline decoration-accent underline-offset-4">{team.name}</Link>
+      className="inline-flex items-center gap-2 align-middle hover:underline decoration-accent underline-offset-4"><TeamCrest team={team} />{team.name}</Link>
   );
 }
 
-export function SideName({ game, side, link = false }: { game: Game; side: Side; link?: boolean }) {
+export function SideName({ game, side, link = false, reverse = false }: { game: Game; side: Side; link?: boolean; reverse?: boolean }) {
   const t = useCopy();
   const known = useFeed((s) => teamKnown(game, side, s));
   const team = side === 0 ? game.home : game.away;
   if (!known) return <>{t.winner} {side + 1}</>;
-  return link ? <TeamLink team={team} /> : <>{team.name}</>;
+  if (link) return <TeamLink team={team} />;
+  return (
+    <span className={"inline-flex items-center gap-2 align-middle " + (reverse ? "flex-row-reverse" : "")}>
+      <TeamCrest team={team} />{team.name}
+    </span>
+  );
 }
 
 export const Fixture = memo(function Fixture({ game, compact }: { game: Game; compact?: boolean }) {
@@ -82,7 +88,7 @@ export const Fixture = memo(function Fixture({ game, compact }: { game: Game; co
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 font-display text-xl uppercase leading-tight md:text-2xl">
           <span><SideName game={game} side={0} /></span>
           {status === "upcoming" ? <span className="text-ink/45">×</span> : <Score game={game} />}
-          <span className="text-right"><SideName game={game} side={1} /></span>
+          <span className="text-right"><SideName game={game} side={1} reverse /></span>
         </div>
         <div className="flex flex-wrap justify-between gap-2 text-xs text-ink/70 md:justify-end">
           <span>{game.venue}</span>

@@ -171,6 +171,16 @@
   }
   .animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
 
+  /* Entrances run in CSS so the first view does not wait for JavaScript. */
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  .animate-rise { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes word-rise { from { transform: translateY(110%); } }
+  .animate-word { animation: word-rise 0.95s cubic-bezier(0.65, 0, 0.05, 1) both; }
+  @keyframes wipe { from { transform: scaleX(1); } }
+  .animate-wipe { transform: scaleX(0); transform-origin: right center; animation: wipe 0.55s cubic-bezier(0.65, 0, 0.05, 1) both; }
+  @keyframes page-in { from { transform: translateY(12px); } }
+  .animate-page { animation: page-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
   .rounded-pill { border-radius: var(--radius-pill); }
   .rounded-card { border-radius: var(--radius-md); }
   .rounded-input { border-radius: var(--radius-sm); }

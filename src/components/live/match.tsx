@@ -6,6 +6,7 @@ import { gameById } from "@/lib/tournament/schedule";
 import { useFeed } from "@/lib/tournament/store";
 import type { Game, Play, Side } from "@/lib/tournament/types";
 import { dateLabel, period, useCopy } from "./copy";
+import { TeamCrest } from "./crest";
 import { Clock, LiveHeading, Score, SideName, TeamLink } from "./score";
 import { PlayerTable } from "./stats";
 
@@ -62,7 +63,7 @@ const EventRow = memo(function EventRow({ play, game }: { play: Play; game: Game
     <li className="grid grid-cols-[auto_1fr_auto] items-start gap-3 py-3 text-sm">
       <span className="font-mono text-xs leading-5 text-ink/65">
         {period(t, play.quarter)} {play.clock}
-        <span className="block">{(play.side ? game.away : game.home).code}</span>
+        <span className="mt-1 flex items-center gap-1.5"><TeamCrest team={play.side ? game.away : game.home} />{(play.side ? game.away : game.home).code}</span>
       </span>
       <div>
         <p className="font-medium">#{play.player.number} {play.player.name}</p>
@@ -116,8 +117,8 @@ function ShotMap({ game }: { game: Game }) {
         <div className="mb-5 grid grid-cols-2 gap-2" role="group" aria-label={t.selection}>
           {[game.home, game.away].map((team, i) => (
             <button key={team.id} aria-pressed={side === i} onClick={() => setSide(i as Side)}
-              className="rounded-input border border-white/30 px-2 py-2 text-sm aria-pressed:bg-accent aria-pressed:text-ink">
-              {team.name}
+              className="flex items-center justify-center gap-2 rounded-input border border-white/30 px-2 py-2 text-sm aria-pressed:bg-accent aria-pressed:text-ink">
+              <TeamCrest team={team} />{team.name}
             </button>
           ))}
         </div>

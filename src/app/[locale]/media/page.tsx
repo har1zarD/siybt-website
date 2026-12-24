@@ -32,7 +32,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
       <section className="container-edge mx-auto pt-16">
         <div className="relative aspect-video overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-ink)] text-[var(--color-snow)]">
           <video data-loop muted loop playsInline preload="none" poster="/hero-poster.jpg" className="absolute inset-0 h-full w-full object-cover opacity-60">
-            <source src="/hero.mp4" type="video/mp4" />
+            <source src="/hero-v2.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/40 to-transparent" />
           <div className="absolute inset-0 grid place-items-center text-center">

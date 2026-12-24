@@ -6,6 +6,7 @@ import { CLOCK_MS, gameAt } from "../src/lib/tournament/possessions";
 import { createFeed, INITIAL, snapshotAt } from "../src/lib/tournament/mock";
 import { createFinishTracker } from "../src/lib/tournament/finishes";
 import { GAMES, TEAMS, gameById, leadersFor, standings, teamKnown, timelines, topScorers } from "../src/lib/tournament/schedule";
+import { createLeaders, playerIndex, POSITIONS } from "../src/lib/tournament/leaders";
 import type { Game } from "../src/lib/tournament/types";
 
 const lastEnd = Math.max(...GAMES.map((game) => game.end));
@@ -206,4 +207,29 @@ test("first paint contains eight live games and each scorer popup is emitted onc
   assert.equal(feed.snapshot().now, lastEnd);
   feed.advance(250);
   assert.equal(feed.snapshot(), INITIAL);
+});
+
+test("live leaders and the best five add up from the box scores and only change with them", () => {
+  const select = createLeaders("all");
+  const feed = createFeed();
+  const first = select(INITIAL);
+  feed.advance(1);
+  assert.equal(select(feed.snapshot()), first);
+  feed.advance(60_000);
+  const now = feed.snapshot();
+  const boards = select(now);
+  assert.deepEqual(boards, createLeaders("all")(now));
+  const total = (id: string, key: "points" | "assists" | "rebounds") => GAMES
+    .filter((g) => now.games[g.id].status !== "upcoming")
+    .reduce((sum, g) => sum + (now.games[g.id].box.find((row) => row.player.id === id)?.[key] ?? 0), 0);
+  for (const key of ["points", "assists", "rebounds"] as const) {
+    const best = Math.max(...TEAMS.flatMap((team) => team.players.map((p) => total(p.id, key))));
+    assert.equal(boards[key][0][key], best);
+    assert.equal(boards[key].length, 5);
+    for (const row of boards[key]) assert.equal(row[key], total(row.player.id, key));
+  }
+  assert.deepEqual(boards.five.map((row) => row.player.position), [...POSITIONS]);
+  assert.ok(boards.five.includes(boards.mvp[0]));
+  assert.ok(boards.mvp.every((row, i, rows) => row.index === playerIndex(row) && (!i || rows[i - 1].index >= row.index)));
+  assert.equal(new Set(TEAMS.map((team) => JSON.stringify(team.crest))).size, 80);
 });

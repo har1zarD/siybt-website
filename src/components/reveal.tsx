@@ -71,14 +71,9 @@ export function SplitWord({ text, className }: { text: string; className?: strin
     <span className={className}>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden align-bottom mr-[0.22em] last:mr-0">
-          <motion.span
-            initial={{ y: "110%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 0.95, ease: [0.65, 0, 0.05, 1], delay: i * 0.05 }}
-            className="inline-block"
-          >
+          <span className="animate-word inline-block" style={{ animationDelay: `${i * 0.05}s` }}>
             {w}{i < words.length - 1 ? " " : ""}
-          </motion.span>
+          </span>
         </span>
       ))}
     </span>

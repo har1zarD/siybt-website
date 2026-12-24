@@ -63,7 +63,7 @@ export function SiteFooter() {
             <ul className="mt-6 space-y-3 text-sm text-[var(--color-snow)]/75">
               <li><a href={CONTACT.instagram} className="hover:text-accent">Instagram</a></li>
               <li><a href={CONTACT.facebook} className="hover:text-accent">Facebook</a></li>
-              <li><Image className="mx-auto md:mx-0" src={LOGOS.bt} unoptimized alt={CONTACT.organization} width={60} height={60} /></li>
+              <li><Image className="mx-auto md:mx-0" src={LOGOS.bt} alt={CONTACT.organization} width={60} height={60} /></li>
             </ul>
           </div>
         </div>

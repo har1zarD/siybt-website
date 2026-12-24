@@ -19,7 +19,11 @@ const en = {
   losses: "Losses", diff: "Difference", fixtures: "Games", roster: "Roster", position: "Position",
   winner: "Winner SF", recent: "Latest results", pending: "Stats will appear at tip-off.",
   finished: "All games have finished.", clock: "Game clock", court: "Court",
-  selection: "Shot selection", explanation: "Fictional teams and players. All times are local to Sarajevo.",
+  selection: "Shot selection", leadersTitle: "Tournament leaders", five: "Best five", allCategories: "All categories", playing: "Playing now",
+  lists: { points: "Top scorers", assists: "Assists", rebounds: "Rebounds", mvp: "MVP" },
+  positions: { PG: "Point guard", SG: "Shooting guard", SF: "Small forward", PF: "Power forward", C: "Centre" },
+  indexNote: "Tournament totals, updated live. MVP index: points, rebounds and assists, minus missed shots.",
+  explanation: "Fictional teams and players. All times are local to Sarajevo.",
 };
 const bs: typeof en = {
   live: "Uživo", now: "Na terenu", scores: "Rezultati uživo", results: "Rezultati", schedule: "Raspored",
@@ -38,7 +42,11 @@ const bs: typeof en = {
   losses: "Porazi", diff: "Razlika", fixtures: "Utakmice", roster: "Sastav", position: "Pozicija",
   winner: "Pobjednik PF", recent: "Posljednji rezultati", pending: "Statistika će biti dostupna na početku utakmice.",
   finished: "Sve utakmice su završene.", clock: "Vrijeme do kraja", court: "Teren",
-  selection: "Izbor šuteva", explanation: "Ekipe i imena su izmišljeni. Sva vremena su po lokalnom vremenu u Sarajevu.",
+  selection: "Izbor šuteva", leadersTitle: "Lideri turnira", five: "Najbolja petorka", allCategories: "Sve kategorije", playing: "Trenutno igra",
+  lists: { points: "Strijelci", assists: "Asistenti", rebounds: "Skakači", mvp: "MVP" },
+  positions: { PG: "Plej", SG: "Bek", SF: "Krilo", PF: "Krilni centar", C: "Centar" },
+  indexNote: "Ukupno na turniru, osvježava se uživo. MVP indeks: poeni, skokovi i asistencije, minus promašeni šutevi.",
+  explanation: "Ekipe i imena su izmišljeni. Sva vremena su po lokalnom vremenu u Sarajevu.",
 };
 
 export function copy(locale: string) {

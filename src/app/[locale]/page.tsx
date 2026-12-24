@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { setRequestLocale } from "next-intl/server";
 import { isLiveDate } from "@/lib/tournament/phase";
 import { Hero } from "@/components/sections/hero";
+import { HomeLeaders } from "@/components/live/home-leaders";
 import { MarqueeBar } from "@/components/sections/marquee-bar";
 import { About } from "@/components/sections/about";
 import { Stats } from "@/components/sections/stats";
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <Hero initialLive={initialLive} />
+      <HomeLeaders initialLive={initialLive} />
       <MarqueeBar />
       <About />
       <Stats />

@@ -2,18 +2,22 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { getImageProps } from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ChevronDown } from "lucide-react";
 import { Magnetic } from "@/components/magnetic";
 import { EVENT, CATEGORIES } from "@/lib/facts";
 import { LiveHero } from "@/components/live/hero";
 import { Countdown } from "@/components/countdown";
 import { SplitWord } from "@/components/reveal";
 
+const poster = {
+  desktop: getImageProps({ src: "/hero-poster.jpg", alt: "", width: 1600, height: 900, sizes: "100vw" }).props.srcSet,
+  mobile: getImageProps({ src: "/hero-poster-mobile.jpg", alt: "", width: 720, height: 1280, sizes: "100vw" }).props,
+};
+
 export function Hero({ initialLive }: { initialLive: boolean }) {
   const t = useTranslations("hero");
-  const c = useTranslations("common");
   const lang = useLocale() === "bs" ? "bs" : "en";
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -24,17 +28,14 @@ export function Hero({ initialLive }: { initialLive: boolean }) {
   return (
     <section ref={ref} className="relative min-h-svh w-full overflow-hidden bg-[var(--color-ink)] text-[var(--color-snow)]">
       <motion.div style={{ y, scale }} className="absolute inset-0">
-        <video
-          data-loop
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster="/hero-poster.jpg"
-          className="h-full w-full object-cover"
-        >
-          <source src="/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/hero.mp4" type="video/mp4" />
+        {/* The still frame is in the first HTML, so it paints before any script or video. */}
+        <picture>
+          <source media="(min-width: 768px)" srcSet={poster.desktop} sizes="100vw" />
+          <img {...poster.mobile} alt="" fetchPriority="high" decoding="sync" className="absolute inset-0 h-full w-full object-cover" />
+        </picture>
+        <video data-loop muted loop playsInline preload="none" className="relative h-full w-full object-cover">
+          <source src="/hero-mobile-v2.mp4" type="video/mp4" media="(max-width: 767px)" />
+          <source src="/hero-v2.mp4" type="video/mp4" />
         </video>
       </motion.div>
 
@@ -58,46 +59,31 @@ export function Hero({ initialLive }: { initialLive: boolean }) {
       {/* court grid */}
       <div aria-hidden className="absolute inset-0 grid-court opacity-[0.07]" />
 
-      <motion.div style={{ opacity }} className="relative z-10 container-edge mx-auto flex min-h-svh flex-col justify-between pt-32 pb-12">
+      <motion.div style={{ opacity }} className="relative z-10 container-edge mx-auto flex min-h-svh flex-col justify-between pt-28 pb-8 md:pt-32 md:pb-10">
         <div className="flex items-center justify-between text-eyebrow text-[var(--color-snow)]/65">
-          <motion.span
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="flex items-center gap-3 text-[var(--color-accent)]"
-          >
+          <span className="animate-rise flex items-center gap-3 text-[var(--color-accent)]">
             <span className="inline-block h-1.5 w-1.5 bg-[var(--color-accent)] animate-pulse-dot" />
             {EVENT.date[lang]} · Sarajevo
-          </motion.span>
+          </span>
           <span className="hidden md:inline">N 43°51′ · E 18°25′</span>
         </div>
 
-        <div className="flex flex-col gap-10">
-          <h1 className="text-mega text-[var(--color-snow)]" aria-label={`${EVENT.name} · ${EVENT.title[lang]}`}>
-            <span className="block text-[min(13vw,240px)]"><SplitWord text={EVENT.name} /></span>{" "}
-            <span className="mt-[0.08em] block text-[min(9vw,172px)] leading-[1.14] text-[var(--color-accent)]"><SplitWord text={EVENT.title[lang]} /></span>
+        <div className="flex flex-col gap-8 md:gap-10">
+          <h1 className="text-[var(--color-snow)]" aria-label={`${EVENT.name} · ${EVENT.title[lang]}`}>
+            <span className="block text-[min(13.2vw,76px)] md:text-[clamp(64px,min(9.6vw,19svh),172px)]"><SplitWord text={EVENT.name} /></span>{" "}
+            <span className="mt-[0.08em] block text-[min(6.8vw,40px)] leading-[1.14] md:text-[clamp(32px,min(4.7vw,9.3svh),84px)] text-[var(--color-accent)]"><SplitWord text={EVENT.title[lang]} /></span>
           </h1>
 
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.6 }}
-              className="lg:col-span-5 max-w-md text-base text-[var(--color-snow)]/80 leading-relaxed"
-            >
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <p style={{ animationDelay: "0.35s" }} className="animate-rise max-w-md text-base leading-relaxed text-[var(--color-snow)]/85 md:text-lg lg:col-span-4">
               {t("subheadline", { teams: EVENT.teams, countries: EVENT.countries, categories: CATEGORIES.length })}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.7 }}
-              className="lg:col-span-4"
-            >
+            <div style={{ animationDelay: "0.45s" }} className="animate-rise lg:col-span-4">
               <LiveHero initialLive={initialLive}><Countdown tone="snow" /></LiveHero>
-            </motion.div>
+            </div>
 
-            <div className="lg:col-span-3 flex flex-wrap items-center gap-3 lg:justify-end">
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
               <Magnetic>
                 <Link
                   href="/live"
@@ -118,18 +104,7 @@ export function Hero({ initialLive }: { initialLive: boolean }) {
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="mt-16 flex items-center justify-between text-eyebrow text-[var(--color-snow)]/55"
-        >
-          <span className="hidden md:inline">{t("tagline")}</span>
-          <span className="flex items-center gap-3">
-            {c("scroll")}
-            <ChevronDown className="h-4 w-4 animate-bounce" />
-          </span>
-        </motion.div>
+        <p className="mt-8 hidden text-eyebrow text-[var(--color-snow)]/55 md:block">{t("tagline")}</p>
       </motion.div>
     </section>
   );

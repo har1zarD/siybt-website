@@ -4,8 +4,12 @@
   "buildCommand": "next build",
   "headers": [
     {
-      "source": "/hero.mp4",
+      "source": "/(hero.*-v2.*).mp4",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(clubs|crests|brand)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     },
     {
       "source": "/(logo|icon-192).png",
