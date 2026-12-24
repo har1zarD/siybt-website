@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useWords } from "@/lib/words";
+import { useLang } from "@/i18n/lang";
+import { useTranslations } from "next-intl";
 import { useForm, FormProvider, useFormContext, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,6 +13,7 @@ import { CATEGORIES, HOTELS, PACKAGE } from "@/lib/facts";
 import { cn } from "@/lib/utils";
 import { ArrowLeft, ArrowRight, Check, Loader2, Star, AlertCircle, Pencil } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { Name } from "@/components/name";
 
 const schema = z.object({
   clubName: z.string().min(2),
@@ -36,7 +39,7 @@ const STEP_FIELDS: (keyof FormData)[][] = [
 ];
 
 export function RegisterWizard() {
-  const bs = useLocale() === "bs";
+  const w = useWords();
   const t = useTranslations("register");
   const steps = t.raw("steps") as string[];
   const hints = t.raw("stepHints") as string[];
@@ -161,7 +164,7 @@ export function RegisterWizard() {
                 {/* Header */}
                 <div className="border-b border-[var(--color-line)] px-6 py-6 md:px-10 md:py-8">
                   <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                    {bs ? "Korak" : "Step"} 0{step + 1} / 0{steps.length}
+                    {w.step} 0{step + 1} / 0{steps.length}
                   </div>
                   <h3 className="mt-2 font-display text-3xl md:text-4xl leading-tight tracking-tight">
                     {steps[step]}
@@ -297,7 +300,7 @@ function Input({
 }
 
 function StepClub() {
-  const bs = useLocale() === "bs";
+  const w = useWords();
   const t = useTranslations("register.fields");
   const tg = useTranslations("register.fieldGroups");
   return (
@@ -311,7 +314,7 @@ function StepClub() {
         <div className="grid gap-4 md:grid-cols-2">
           <Input name="clubName" label={t("clubName")} />
           <Input name="city" label={t("city")} placeholder="Sarajevo" />
-          <Input name="country" label={t("country")} placeholder={bs ? "Bosna i Hercegovina" : "Bosnia and Herzegovina"} />
+          <Input name="country" label={t("country")} placeholder={w.countryExample} />
         </div>
       </div>
       <div>
@@ -321,7 +324,7 @@ function StepClub() {
           <span className="h-px flex-1 bg-[var(--color-line-strong)]" />
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <Input name="contact" label={t("contact")} placeholder={bs ? "Ime i prezime" : "Full name"} />
+          <Input name="contact" label={t("contact")} placeholder={w.fullName} />
           <Input name="email" type="email" label={t("email")} placeholder="name@example.com" />
           <Input name="phone" type="tel" label={t("phone")} placeholder="+387 XX XXX XXX" />
         </div>
@@ -331,7 +334,7 @@ function StepClub() {
 }
 
 function StepCategories() {
-  const bs = useLocale() === "bs";
+  const lang = useLang();
   const t = useTranslations("register");
   const tFields = useTranslations("register.fields");
   const { register, control, setValue } = useFormContext<FormData>();
@@ -383,7 +386,7 @@ function StepCategories() {
                     {isOn && <Check className="h-3 w-3" strokeWidth={3} />}
                   </span>
                 </div>
-                <span className="font-display text-xl leading-tight">{bs ? c.label : c.en}</span>
+                <span className="font-display text-xl leading-tight">{c.name[lang]}</span>
                 <span className="text-xs text-[var(--color-ink)]/55">{c.year}</span>
               </label>
             </li>
@@ -395,7 +398,7 @@ function StepCategories() {
 }
 
 function StepAccommodation() {
-  const lang = useLocale() === "bs" ? "bs" : "en";
+  const lang = useLang();
   const t = useTranslations("register.fields");
   const tStay = useTranslations("register.stay");
   const { register, control, setValue } = useFormContext<FormData>();
@@ -438,7 +441,7 @@ function StepAccommodation() {
                     </div>
                   )}
                   <div className="absolute bottom-3 left-3 right-3">
-                    <h4 className="font-display text-lg leading-tight text-[var(--color-snow)]">{h.name}</h4>
+                    <h4 className="font-display text-lg leading-tight text-[var(--color-snow)]"><Name>{h.name}</Name></h4>
                     <p className="text-[11px] text-[var(--color-snow)]/75">{h.area}</p>
                   </div>
                 </div>
@@ -588,7 +591,7 @@ function SuccessScreen({ data }: { data: FormData }) {
   const tFields = useTranslations("register.fields");
   const hotel = HOTELS.find((h) => h.id === data.hotelChoice);
   return (
-    <section className="container-edge mx-auto py-20 md:py-28">
+    <section className="container-edge mx-auto py-14 md:py-28">
       <div className="mx-auto max-w-2xl">
         <motion.div
           initial={{ scale: 0.85, opacity: 0 }}

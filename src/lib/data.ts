@@ -1,3 +1,4 @@
+import type { Lang } from "@/i18n/lang";
 import { CLUBS, COUNTRIES, CRESTS } from "./facts";
 
 // The organiser announced clubs by country, without age divisions or team rosters.
@@ -9,7 +10,7 @@ function normalize(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{Mark}/gu, "").replaceAll("đ", "d").trim();
 }
 
-export function findClubs(query: string, country: string, sort: string, locale: "en" | "bs") {
+export function findClubs(query: string, country: string, sort: string, locale: Lang) {
   const search = normalize(query);
   const clubs = ANNOUNCED_CLUBS.filter((club) =>
     (country === "all" || club.country.code === country) &&

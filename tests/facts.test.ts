@@ -7,7 +7,7 @@ import {
   CATEGORIES, CLUBS, COUNTRIES, COURTS, EVENT, HOTELS, LOGOS, PACKAGE, TOURNAMENT_START, VENUES,
 } from "../src/lib/facts";
 
-test("36 distinct announced clubs from 14 countries, independent of the demo", () => {
+test("36 distinct announced clubs from 14 countries, each with its own crest", () => {
   const clubs = new Set(ANNOUNCED_CLUBS.map((club) => club.name));
   const countries = new Set(ANNOUNCED_CLUBS.map((club) => club.country.code));
   assert.equal(clubs.size, 36);
@@ -30,6 +30,7 @@ test("club filters work with both languages and keyboards without diacritics", (
   assert.equal(findClubs("goraZDe", "BA", "asc", "bs")[0].name, "KK Radnički Goražde");
   assert.equal(findClubs("goraZDe", "HR", "asc", "bs").length, 0);
   assert.equal(findClubs("turska", "all", "announced", "bs").length, 4);
+  assert.equal(findClubs("karadağ", "all", "announced", "tr").length, 5);
   assert.equal(findClubs("turkiye", "all", "announced", "en").length, 4);
   const asc = findClubs("", "all", "asc", "en");
   const desc = findClubs("", "all", "desc", "en");

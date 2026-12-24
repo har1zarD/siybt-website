@@ -7,8 +7,8 @@ export type Team = {
   name: string;
   code: string;
   category: Category;
-  /** Path of a real club crest, or the parts of a demo crest. */
-  crest: string | { place: number; emblem: number };
+  /** Path of the club crest. */
+  crest: string;
   players: Player[];
 };
 export type Game = {

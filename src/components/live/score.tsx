@@ -11,6 +11,7 @@ import type { Game, Side, Team } from "@/lib/tournament/types";
 import { dateLabel, matchHref, period, useCopy } from "./copy";
 import { ReplayButton } from "./controls";
 import { TeamCrest } from "./crest";
+import { Name } from "@/components/name";
 
 export function LiveHeading({ title, children, page }: {
   title: string; children?: ReactNode; page: "scores" | "results" | "match" | "team";
@@ -23,14 +24,14 @@ export function LiveHeading({ title, children, page }: {
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-transparent to-ink/50" />
       <div className="container-edge mx-auto pb-8 pt-28 md:pb-10 md:pt-36">
         <div className="flex flex-wrap items-center justify-between gap-3 text-eyebrow">
-          <span className="text-accent">{EVENT.name} · {t.demo}</span>
+          <span className="text-accent"><Name>{EVENT.name}</Name> · {t.demo}</span>
           <div className="flex items-center gap-4">
             <span className="hidden text-snow/65 md:inline">{EVENT.dateNumeric}</span>
             <ReplayButton compact />
           </div>
         </div>
         <div className="my-6 flex flex-wrap items-end justify-between gap-5 md:my-10">
-          <h1 className="text-giant">{title}</h1>
+          <h1 className="text-giant" lang={page === "team" ? "en" : undefined}>{title}</h1>
           <p className="max-w-xs text-sm leading-relaxed text-snow/70">{t.explanation}</p>
         </div>
         {children}
@@ -60,7 +61,7 @@ export function Score({ game }: { game: Game }) {
 export function TeamLink({ team }: { team: Team }) {
   return (
     <Link href={{ pathname: "/live/team/[id]", params: { id: team.id } }} prefetch={false}
-      className="inline-flex items-center gap-2 align-middle hover:underline decoration-accent underline-offset-4"><TeamCrest team={team} />{team.name}</Link>
+      className="inline-flex items-center gap-2 align-middle hover:underline decoration-accent underline-offset-4"><TeamCrest team={team} /><Name>{team.name}</Name></Link>
   );
 }
 
@@ -72,7 +73,7 @@ export function SideName({ game, side, link = false, reverse = false }: { game: 
   if (link) return <TeamLink team={team} />;
   return (
     <span className={"inline-flex items-center gap-2 align-middle " + (reverse ? "flex-row-reverse" : "")}>
-      <TeamCrest team={team} />{team.name}
+      <TeamCrest team={team} /><Name>{team.name}</Name>
     </span>
   );
 }
@@ -85,7 +86,7 @@ export const Fixture = memo(function Fixture({ game, compact }: { game: Game; co
       <Link href={matchHref(game)} prefetch={false}
         className={"grid items-center gap-2 py-5 hover:bg-paper-warm " + (compact ? "" : "md:grid-cols-[1fr_3fr_1fr_auto] md:gap-6 md:px-3")}>
         <span className="font-mono text-xs tracking-wide text-ink/70">{dateLabel(t, game.day)} · {game.time}</span>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 font-display text-xl uppercase leading-tight md:text-2xl">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 font-display text-xl uppercase leading-tight [overflow-wrap:anywhere] md:text-2xl">
           <span><SideName game={game} side={0} /></span>
           {status === "upcoming" ? <span className="text-ink/45">×</span> : <Score game={game} />}
           <span className="text-right"><SideName game={game} side={1} reverse /></span>

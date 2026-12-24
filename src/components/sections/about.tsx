@@ -13,7 +13,7 @@ export function About() {
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-[var(--color-paper)] py-32 md:py-40">
+    <section ref={ref} className="relative overflow-hidden bg-[var(--color-paper)] py-20 md:py-40">
       <motion.div
         style={{ y }}
         aria-hidden
@@ -23,7 +23,7 @@ export function About() {
           style={{ filter: "grayscale(100%) contrast(1.1)" }} />
       </motion.div>
 
-      <div className="container-edge relative mx-auto grid gap-16 md:grid-cols-12">
+      <div className="container-edge relative mx-auto grid gap-10 md:gap-16 md:grid-cols-12">
         <div className="md:col-span-6">
           <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("eyebrow")}</div>
           <h2 className="mt-2 text-giant text-[var(--color-ink)]">

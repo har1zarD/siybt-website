@@ -1,6 +1,7 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useLang } from "@/i18n/lang";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { CATEGORIES } from "@/lib/facts";
@@ -13,7 +14,7 @@ const IMAGES = [
 
 export function Categories() {
   const t = useTranslations("categories");
-  const bs = useLocale() === "bs";
+  const lang = useLang();
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -64,7 +65,7 @@ export function Categories() {
 
   return (
     <section ref={sectionRef} className="relative bg-[var(--color-ink)] text-[var(--color-snow)] overflow-hidden">
-      <div className="container-edge mx-auto pt-24">
+      <div className="container-edge mx-auto pt-16 md:pt-24">
         <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("eyebrow")}</div>
         <h2 className="mt-2 text-giant whitespace-pre-line">{t("title")}</h2>
         <div className="mt-6 text-eyebrow text-[var(--color-snow)]/55 md:hidden">{t("drag")} →</div>
@@ -93,7 +94,7 @@ export function Categories() {
                 </div>
                 <div>
                   <div className="font-mono text-[11px] tracking-[0.2em] text-[var(--color-snow)]/60">{c.code}</div>
-                  <h3 className="mt-3 text-4xl font-display leading-[0.92]">{bs ? c.label : c.en}</h3>
+                  <h3 className="mt-3 text-4xl font-display leading-[0.92]">{c.name[lang]}</h3>
                 </div>
               </div>
             </article>
@@ -124,7 +125,7 @@ export function Categories() {
                 </div>
                 <div>
                   <div className="font-mono text-[11px] tracking-[0.2em] text-[var(--color-snow)]/60">{c.code}</div>
-                  <h3 className="mt-3 text-5xl md:text-6xl font-display leading-[0.92]">{bs ? c.label : c.en}</h3>
+                  <h3 className="mt-3 text-5xl md:text-6xl font-display leading-[0.92]">{c.name[lang]}</h3>
                 </div>
               </div>
             </article>

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Magnetic } from "./magnetic";
 import { LanguageSwitcher } from "./language-switcher";
 import Image from "next/image";
+import { Name } from "@/components/name";
 
 const NAV = [
   { href: "/tournament" as const, key: "tournament" },
@@ -36,21 +37,36 @@ export function SiteNav() {
 
   // Every page sits on a dark hero at the top - keep the navbar in "snow" tone
   // until the user scrolls past it, then switch to "ink" once the paper backdrop kicks in.
-  const tone = scrolled ? "ink" : "snow";
+  const tone = scrolled || open ? "ink" : "snow";
+
+  // The open menu is the whole screen: the page behind it neither shows nor scrolls.
+  useEffect(() => {
+    if (!open) return;
+    document.documentElement.style.overflow = "hidden";
+    const wide = matchMedia("(min-width: 1024px)");
+    const close = () => setOpen(false);
+    wide.addEventListener("change", close);
+    return () => {
+      document.documentElement.style.overflow = "";
+      wide.removeEventListener("change", close);
+    };
+  }, [open]);
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-opacity duration-500",
-        scrolled
+        open
+          ? "flex h-dvh flex-col bg-[var(--color-paper)] max-lg:border-0"
+          : scrolled
           ? "bg-[var(--color-paper)]/85 backdrop-blur-2xl border-b border-[var(--color-line)]"
           : "bg-gradient-to-b from-[rgba(0,0,0,0.45)] via-[rgba(0,0,0,0.18)] to-transparent"
       )}
     >
-      <div className={cn("container-edge mx-auto flex items-center justify-between", scrolled ? "py-3" : "py-5")}>
+      <div className={cn("container-edge mx-auto flex w-full items-center justify-between", scrolled ? "py-3" : "py-5")}>
         <Link href="/" className={cn("flex items-center gap-2 sm:gap-3 transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")} aria-label={EVENT.name}>
           <Image src={LOGOS.crest} alt="" width={40} height={40} loading="eager" className="h-9 w-9 object-contain" />
-          <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-20">{EVENT.name}<span className="hidden sm:inline"> {EVENT.year}</span></span>
+          <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-20"><Name>{EVENT.name}<span className="hidden sm:inline"> {EVENT.year}</span></Name></span>
         </Link>
 
         <nav className={cn("hidden lg:flex items-center gap-4 xl:gap-7 text-sm transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")}>
@@ -85,6 +101,7 @@ export function SiteNav() {
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label={t("menu")}
+            aria-expanded={open}
             className={cn(
               "lg:hidden inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border",
               tone === "snow" ? "border-white/30 text-[var(--color-snow)]" : "border-[var(--color-line-strong)] text-[var(--color-ink)]"
@@ -97,14 +114,15 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <div data-lenis-prevent className="max-h-[calc(100svh-80px)] overflow-y-auto lg:hidden border-t border-[var(--color-line)] bg-[var(--color-paper)]">
-          <nav className="container-edge mx-auto flex flex-col py-4 text-[var(--color-ink)]">
+        <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-[var(--color-line)] lg:hidden">
+          <nav className="container-edge mx-auto flex min-h-full flex-col py-4 text-[var(--color-ink)]">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-[var(--color-line)] py-3 font-display text-2xl">
+              <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="border-b border-[var(--color-line)] py-[clamp(7px,1.3svh,14px)] font-display text-[clamp(22px,3.6svh,34px)] leading-tight">
                 {t(n.key)}
               </Link>
             ))}
-            <Link href="/live" onClick={() => setOpen(false)} className="mt-4 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-3 text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink)]">
+            <span className="h-5 shrink-0" />
+            <Link href="/live" onClick={() => setOpen(false)} className="mt-auto inline-flex shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]">
               {t("live")}
             </Link>
           </nav>

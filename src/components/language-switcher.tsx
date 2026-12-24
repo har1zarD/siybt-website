@@ -7,10 +7,12 @@ import { useParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import GB from "country-flag-icons/react/3x2/GB";
 import BA from "country-flag-icons/react/3x2/BA";
+import TR from "country-flag-icons/react/3x2/TR";
 
 const LOCALES = [
   { code: "en", label: "EN", Flag: GB },
   { code: "bs", label: "BS", Flag: BA },
+  { code: "tr", label: "TR", Flag: TR },
 ] as const;
 
 export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
@@ -52,8 +54,9 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
             disabled={pending}
             aria-pressed={active}
             aria-label={label}
+            lang={code}
             className={cn(
-              "group relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition-all",
+              "group relative inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-all sm:px-2.5",
               active
                 ? tone === "snow"
                   ? "bg-[var(--color-snow)] text-[var(--color-ink)] shadow-[0_2px_10px_-3px_rgba(0,0,0,0.35)]"
@@ -71,7 +74,7 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
             >
               <Flag className="absolute left-1/2 top-1/2 h-full w-auto min-w-[150%] -translate-x-1/2 -translate-y-1/2" />
             </span>
-            <span>{label}</span>
+            <span className={cn(!active && "max-sm:hidden")}>{label}</span>
           </button>
         );
       })}

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import test from "node:test";
-import { CATEGORIES, CLUBS, COURTS } from "../src/lib/facts";
+import { CATEGORIES, COURTS, CRESTS } from "../src/lib/facts";
 import { isLiveDate } from "../src/lib/tournament/phase";
 import { CLOCK_MS, gameAt } from "../src/lib/tournament/possessions";
 import { createFeed, INITIAL, snapshotAt } from "../src/lib/tournament/mock";
@@ -19,14 +20,20 @@ test("home live mode starts and ends at Sarajevo midnight", () => {
   assert.equal(isLiveDate(Date.parse("2027-01-24T23:00:00Z")), false);
 });
 
-test("80 fictional teams and 960 distinct players are separate from the announced clubs", () => {
-  const real = new Set(Object.values(CLUBS).flat());
+test("80 demo teams are announced clubs with their crests, five per age group, with 960 invented players", () => {
   assert.equal(CATEGORIES.length, 16);
   assert.equal(TEAMS.length, 80);
   assert.equal(new Set(TEAMS.map((team) => team.id)).size, 80);
-  assert.equal(new Set(TEAMS.map((team) => team.name)).size, 80);
+  // Every club plays, and none enters the same age group twice.
+  assert.equal(new Set(TEAMS.map((team) => team.name)).size, 36);
+  for (const { code, gender } of CATEGORIES) {
+    const draw = TEAMS.filter((team) => team.category === code);
+    assert.equal(new Set(draw.map((team) => team.name)).size, 5);
+    if (gender === "M") assert.ok(draw.every((team) => !team.name.startsWith("ŽKK")));
+  }
   for (const team of TEAMS) {
-    assert.ok(!real.has(team.name));
+    assert.equal(team.crest, `/clubs/${CRESTS[team.name]}.webp`);
+    assert.ok(existsSync(`public${team.crest}`));
     assert.equal(new Set(team.players.map((p) => p.number)).size, 12);
   }
   const players = TEAMS.flatMap((team) => team.players);
@@ -231,5 +238,4 @@ test("live leaders and the best five add up from the box scores and only change 
   assert.deepEqual(boards.five.map((row) => row.player.position), [...POSITIONS]);
   assert.ok(boards.five.includes(boards.mvp[0]));
   assert.ok(boards.mvp.every((row, i, rows) => row.index === playerIndex(row) && (!i || rows[i - 1].index >= row.index)));
-  assert.equal(new Set(TEAMS.map((team) => JSON.stringify(team.crest))).size, 80);
 });

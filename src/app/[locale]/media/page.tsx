@@ -48,7 +48,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* video reel cards */}
-      <section className="container-edge mx-auto py-24 grid gap-3 md:grid-cols-3">
+      <section className="container-edge mx-auto py-16 md:py-24 grid gap-3 md:grid-cols-3">
         {([1, 2, 3] as const).map((i) => (
           <Reveal key={i} delay={i * 0.05}>
             <a href={`/photos/${FEATURES[i - 1]}.jpg`} className="group relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)]">
@@ -64,7 +64,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* gallery masonry */}
-      <section className="container-edge mx-auto pb-24">
+      <section className="container-edge mx-auto pb-16 md:pb-24">
         <div className="mb-10 grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("galleryEyebrow")}</div>
@@ -83,7 +83,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* press kit + accreditation */}
-      <section className="bg-[var(--color-paper-warm)] py-24 md:py-32">
+      <section className="bg-[var(--color-paper-warm)] py-16 md:py-32">
         <div className="container-edge mx-auto grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("press.eyebrow")}</div>

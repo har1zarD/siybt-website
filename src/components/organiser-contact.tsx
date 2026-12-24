@@ -1,10 +1,12 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useLang } from "@/i18n/lang";
 import Image from "next/image";
 import { CONTACT, LOGOS } from "@/lib/facts";
+import { Name } from "@/components/name";
 
 export function OrganiserContact({ showLogo = false }: { showLogo?: boolean }) {
   const t = useTranslations("contact");
-  const locale = useLocale() === "bs" ? "bs" : "en";
+  const locale = useLang();
   const channels = [
     ["whatsapp", CONTACT.whatsapp, CONTACT.whatsappUrl],
     ["phone", CONTACT.phone, CONTACT.phoneUrl],
@@ -13,7 +15,7 @@ export function OrganiserContact({ showLogo = false }: { showLogo?: boolean }) {
   return (
     <div className="min-w-0 md:col-span-5">
       <div className="text-eyebrow-soft text-accent/70">{t("channelsEyebrow")}</div>
-      <h2 className="mt-2 text-big text-ink">{CONTACT.name}</h2>
+      <h2 className="mt-2 text-big text-ink"><Name>{CONTACT.name}</Name></h2>
       <div className="mt-3 flex items-center gap-3 text-ink/65">
         {showLogo && <Image src={LOGOS.bt} alt="" width={52} height={52} />}
         {CONTACT.role[locale]} · {CONTACT.organization}

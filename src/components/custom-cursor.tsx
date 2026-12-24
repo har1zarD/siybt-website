@@ -77,7 +77,7 @@ export function CustomCursor() {
     <div
       ref={wrapRef}
       aria-hidden
-      className="fixed left-0 top-0 z-[9999] pointer-events-none"
+      className="custom-cursor fixed left-0 top-0 z-[9999] pointer-events-none"
       style={{ opacity: visible ? 1 : 0, transition: "opacity 200ms ease-out" }}
     >
       {/* Arrow (idle) */}

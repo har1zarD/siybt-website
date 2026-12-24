@@ -37,13 +37,13 @@ const CELLS: Array<{ k: keyof typeof ICONS; cls: string; tone?: "accent" | "ink"
 export function Bento() {
   const t = useTranslations("bento");
   return (
-    <section className="container-edge relative mx-auto py-32 md:py-40">
+    <section className="container-edge relative mx-auto py-20 md:py-40">
       <div>
         <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("eyebrow")}</div>
         <h2 className="mt-2 text-giant text-[var(--color-ink)]">{t("title")}</h2>
       </div>
 
-      <RevealStagger className="mt-16 grid auto-rows-[180px] grid-cols-1 gap-3 md:grid-cols-12 md:auto-rows-[160px]">
+      <RevealStagger className="mt-10 md:mt-16 grid auto-rows-[180px] grid-cols-1 gap-3 md:grid-cols-12 md:auto-rows-[160px]">
         {CELLS.map(({ k, cls, tone, image }) => {
           const Icon = ICONS[k];
           const toneCls =

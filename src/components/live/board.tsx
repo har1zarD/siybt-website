@@ -8,6 +8,7 @@ import type { Game } from "@/lib/tournament/types";
 import { matchHref, useCopy } from "./copy";
 import { TeamCrest } from "./crest";
 import { Clock, Score } from "./score";
+import { Name } from "@/components/name";
 
 const GameCard = memo(function GameCard({ game }: { game: Game }) {
   const t = useCopy();
@@ -19,10 +20,10 @@ const GameCard = memo(function GameCard({ game }: { game: Game }) {
           <span className="flex items-center gap-2"><span className="size-2 rounded-full bg-accent" />{game.category}</span>
           <Clock game={game} />
         </div>
-        <div className="my-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 whitespace-pre-line font-display text-xl uppercase leading-tight sm:text-2xl">
-          <span><TeamCrest team={game.home} className="mb-2 block h-14 w-12" />{game.home.name.replace(" ", "\n")}</span>
+        <div className="my-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-balance [overflow-wrap:anywhere] font-display text-xl uppercase leading-tight sm:text-2xl">
+          <span><TeamCrest team={game.home} className="mb-2 block h-14 w-12" /><Name>{game.home.name}</Name></span>
           <span className="text-3xl sm:text-4xl"><Score game={game} /></span>
-          <span className="text-right"><TeamCrest team={game.away} className="mb-2 ml-auto block h-14 w-12" />{game.away.name.replace(" ", "\n")}</span>
+          <span className="text-right"><TeamCrest team={game.away} className="mb-2 ml-auto block h-14 w-12" /><Name>{game.away.name}</Name></span>
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-line-strong pt-4 text-sm text-ink/70">
           <span>{game.venue} · {t.stages[game.stage]}</span>

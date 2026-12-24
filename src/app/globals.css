@@ -63,7 +63,8 @@
   .lenis.lenis-stopped { overflow: clip; }
 
   @media (pointer: fine) {
-    body.has-cursor, body.has-cursor * { cursor: none !important; }
+    /* A modal dialog sits above the custom cursor, so inside it the system cursor stays. */
+    body.has-cursor, body.has-cursor *:not(dialog, dialog *) { cursor: none !important; }
   }
 
   h1, h2, h3, h4 {
@@ -109,6 +110,10 @@
     height: 1px;
     background: currentColor;
     opacity: 0.6;
+  }
+  /* On a phone the large eyebrow must stay on one line. */
+  @media (max-width: 480px) {
+    .text-eyebrow-soft { font-size: clamp(14px, 4.4vw, 20px); letter-spacing: 0.18em; }
   }
   .text-eyebrow-section {
     font-family: var(--font-mono), ui-monospace, monospace;
@@ -179,7 +184,9 @@
   @keyframes wipe { from { transform: scaleX(1); } }
   .animate-wipe { transform: scaleX(0); transform-origin: right center; animation: wipe 0.55s cubic-bezier(0.65, 0, 0.05, 1) both; }
   @keyframes page-in { from { transform: translateY(12px); } }
-  .animate-page { animation: page-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  /* No fill after the end: a transform animation that stays applied turns this wrapper into
+     the containing block for position: fixed, and the pinned categories section scrolls away. */
+  .animate-page { animation: page-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 
   .rounded-pill { border-radius: var(--radius-pill); }
   .rounded-card { border-radius: var(--radius-md); }
@@ -211,8 +218,9 @@
 }
 
 @media (pointer: fine) {
-  body.has-cursor dialog, body.has-cursor dialog * { cursor: auto !important; }
-  body.has-cursor dialog button { cursor: pointer !important; }
+  body.has-cursor dialog { cursor: auto; }
+  body.has-cursor dialog button, body.has-cursor dialog a { cursor: pointer; }
+  body:has(dialog:modal) .custom-cursor { display: none; }
 }
 
 /* One chevron for every select, inset like the text. Unlayered so it also wins over px-* utilities. */

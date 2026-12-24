@@ -1,4 +1,5 @@
 import { CLUBS, CONTACT, COUNTRIES, EVENT, HOTELS, PACKAGE, VENUES } from "@/lib/facts";
+import { routing } from "@/i18n/routing";
 import { isIndexable, localPath, pageCopy, STATIC_ROUTES } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
 
@@ -36,7 +37,7 @@ ${list(COUNTRIES.map((country) => `${country.en}: ${CLUBS[country.code].join(", 
 ${list([`WhatsApp: ${CONTACT.whatsapp}`, `Phone (Bosnia and Herzegovina): ${CONTACT.phone}`, `Email: ${CONTACT.email}`, `Instagram: ${CONTACT.instagram}`])}
 
 ## Pages
-${(["en", "bs"] as const).flatMap((lang) => STATIC_ROUTES.filter(isIndexable).map((route) => `- [${pageCopy(route, lang).title}](${origin}${localPath(route, lang)}): ${pageCopy(route, lang).description}`)).join("\n")}
+${routing.locales.flatMap((lang) => STATIC_ROUTES.filter(isIndexable).map((route) => `- [${pageCopy(route, lang).title}](${origin}${localPath(route, lang)}): ${pageCopy(route, lang).description}`)).join("\n")}
 `;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

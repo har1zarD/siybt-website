@@ -6,7 +6,7 @@ import { Marquee } from "@/components/marquee";
 export function SponsorsStrip() {
   const t = useTranslations("sponsorsSection");
   return (
-    <section className="relative bg-[var(--color-paper)] py-24 md:py-32">
+    <section className="relative bg-[var(--color-paper)] py-16 md:py-32">
       <div className="container-edge mx-auto">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">

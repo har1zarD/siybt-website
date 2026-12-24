@@ -1,16 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useWords } from "@/lib/words";
+import { useLang } from "@/i18n/lang";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { HOTELS, PACKAGE, type Hotel } from "@/lib/facts";
 import { usePhotoCarousel } from "./use-photo-carousel";
 import { Star, ExternalLink, MapPin, Navigation, ChevronLeft, ChevronRight } from "lucide-react";
+import { Name } from "@/components/name";
 
 export function HotelsSection() {
   const t = useTranslations("hotels");
   return (
-    <section className="bg-[var(--color-paper-warm)] py-24 md:py-32">
+    <section className="bg-[var(--color-paper-warm)] py-16 md:py-32">
       <div className="container-edge mx-auto">
         <div className="grid gap-10 md:grid-cols-12 mb-14">
           <div className="md:col-span-5">
@@ -34,7 +37,8 @@ export function HotelsSection() {
 
 function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
   const t = useTranslations("hotels");
-  const lang = useLocale() === "bs" ? "bs" : "en";
+  const lang = useLang();
+  const w = useWords();
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${hotel.name}, ${hotel.address}, Sarajevo`)}`;
   const [ref, api] = usePhotoCarousel(5000 + index * 400);
 
@@ -59,7 +63,7 @@ function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/75 via-[var(--color-ink)]/15 to-transparent" />
 
         <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]">
-          <span className="sr-only">{hotel.stars} {lang === "bs" ? "zvjezdica" : "stars"}</span>
+          <span className="sr-only">{hotel.stars} {w.stars}</span>
           {Array.from({ length: hotel.stars }).map((_, k) => (
             <Star key={k} className="h-3 w-3 fill-[var(--color-accent)] text-[var(--color-accent)]" />
           ))}
@@ -71,22 +75,22 @@ function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
 
         <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
           <div>
-            <h3 className="font-display text-3xl text-[var(--color-snow)] leading-tight">{hotel.name}</h3>
+            <h3 className="font-display text-3xl text-[var(--color-snow)] leading-tight"><Name>{hotel.name}</Name></h3>
             <div className="mt-1 inline-flex items-center gap-1.5 text-[var(--color-snow)]/85 text-xs">
-              <MapPin className="h-3 w-3" /> {hotel.address}
+              <MapPin className="h-3 w-3" /> <Name>{hotel.address}</Name>
             </div>
           </div>
           <div className="flex shrink-0 gap-1.5">
             <button
               onClick={() => api?.scrollPrev()}
-              aria-label={lang === "bs" ? "Prethodna fotografija" : "Previous photo"}
+              aria-label={w.previousPhoto}
               className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={() => api?.scrollNext()}
-              aria-label={lang === "bs" ? "Sljedeća fotografija" : "Next photo"}
+              aria-label={w.nextPhoto}
               className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors"
             >
               <ChevronRight className="h-4 w-4" />
@@ -106,7 +110,7 @@ function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
           <div className="flex flex-wrap gap-1.5">
             {PACKAGE.nights.map((r) => (
               <span key={r} className="rounded-[2px] border border-[var(--color-line-strong)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-ink)]/75">
-                {r} {lang === "bs" ? "noćenja" : "nights"}
+                {r} {w.nights}
               </span>
             ))}
           </div>

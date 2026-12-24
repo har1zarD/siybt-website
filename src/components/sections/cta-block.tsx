@@ -9,7 +9,7 @@ import { Reveal, SplitWord } from "@/components/reveal";
 export function CtaBlock() {
   const t = useTranslations("ctaBlock");
   return (
-    <section className="relative bg-[var(--color-accent)] text-[var(--color-ink)] py-32 md:py-44 overflow-hidden">
+    <section className="relative bg-[var(--color-accent)] text-[var(--color-ink)] py-20 md:py-44 overflow-hidden">
       <div aria-hidden className="absolute inset-0 grain opacity-60" />
       <div aria-hidden className="absolute inset-0 grid-court opacity-[0.06]" />
       <div className="container-edge relative mx-auto">

@@ -1,9 +1,10 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useLang } from "@/i18n/lang";
 import { useRef } from "react";
 import { getImageProps } from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Magnetic } from "@/components/magnetic";
 import { EVENT, CATEGORIES } from "@/lib/facts";
@@ -18,7 +19,7 @@ const poster = {
 
 export function Hero({ initialLive }: { initialLive: boolean }) {
   const t = useTranslations("hero");
-  const lang = useLocale() === "bs" ? "bs" : "en";
+  const lang = useLang();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
@@ -70,7 +71,7 @@ export function Hero({ initialLive }: { initialLive: boolean }) {
 
         <div className="flex flex-col gap-8 md:gap-10">
           <h1 className="text-[var(--color-snow)]" aria-label={`${EVENT.name} · ${EVENT.title[lang]}`}>
-            <span className="block text-[min(13.2vw,76px)] md:text-[clamp(64px,min(9.6vw,19svh),172px)]"><SplitWord text={EVENT.name} /></span>{" "}
+            <span lang="en" className="block text-[min(13.2vw,76px)] md:text-[clamp(64px,min(9.6vw,19svh),172px)]"><SplitWord text={EVENT.name} /></span>{" "}
             <span className="mt-[0.08em] block text-[min(6.8vw,40px)] leading-[1.14] md:text-[clamp(32px,min(4.7vw,9.3svh),84px)] text-[var(--color-accent)]"><SplitWord text={EVENT.title[lang]} /></span>
           </h1>
 

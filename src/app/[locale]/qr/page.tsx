@@ -1,3 +1,4 @@
+import { langOf } from "@/i18n/lang";
 import { pageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
@@ -28,6 +29,17 @@ const labels = {
     note: "Kod koristi trenutnu adresu stranice. Prije štampanja provjerite mogu li je navijači otvoriti.",
     error: "Plakat nije sačuvan. Pokušajte ponovo ili ga odštampajte kao PDF.",
   },
+  tr: {
+    title: "QR afişi",
+    lead: "Salon için bir afiş yazdırın. Taraftarlar kodu okutarak maçları, sonuçları ve oyuncu istatistiklerini takip edebilir.",
+    size: "Kâğıt boyutu",
+    print: "Yazdır",
+    download: "İndir",
+    scan: "Canlı skorlar için okutun",
+    demo: "Demo veriler",
+    note: "Kod, sitenin şu anki adresini kullanır. Yazdırmadan önce taraftarların açabildiğini kontrol edin.",
+    error: "Afiş kaydedilemedi. Tekrar deneyin veya PDF olarak yazdırın.",
+  },
 };
 
 export type Labels = typeof labels.en;
@@ -38,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function QRPage({ params, searchParams }: Props) {
-  const locale = (await params).locale === "bs" ? "bs" : "en";
+  const locale = langOf((await params).locale);
   setRequestLocale(locale);
   const size = (await searchParams).size === "A5" ? "A5" : "A4";
   return (

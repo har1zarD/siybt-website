@@ -1,17 +1,19 @@
 "use client";
 
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type { Lang } from "@/i18n/lang";
 import { Download, Printer } from "lucide-react";
 import QRCode from "qrcode";
 import { EVENT, LOGOS } from "@/lib/facts";
 import type { Labels } from "./page";
 import "./print.css";
+import { Name } from "@/components/name";
 
 const paper = { A4: [210, 297], A5: [148, 210] } as const;
 type Size = keyof typeof paper;
 type Props = {
   initialSize: Size;
-  locale: "en" | "bs";
+  locale: Lang;
   labels: Labels;
   origin: string;
   path: string;
@@ -73,7 +75,7 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
       <style media="print">{`@page { size: ${size} portrait; margin: 0; }`}</style>
       <div className="container-edge mx-auto grid max-w-7xl items-center gap-10 pt-32 pb-16 md:grid-cols-2 md:py-32">
         <div className="min-w-0">
-          <p className="text-eyebrow-section text-accent">{EVENT.name} · {date}</p>
+          <p className="text-eyebrow-section text-accent"><span><Name>{EVENT.name}</Name> · {date}</span></p>
           <h1 className="text-giant mt-3">{labels.title}</h1>
           <p className="mt-4 max-w-md text-base leading-relaxed text-snow/80 md:text-lg">{labels.lead}</p>
           <fieldset className="mt-8">
@@ -132,7 +134,7 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
             <text x="210" y="138" fontSize="49" textLength="364" lengthAdjust="spacingAndGlyphs">
               {EVENT.name.toUpperCase()}
             </text>
-            <text x="210" y="174" fontSize={locale === "bs" ? 27 : 30} fill="var(--color-accent)">
+            <text x="210" y="174" fontSize={locale === "en" ? 30 : 27} fill="var(--color-accent)">
               {labels.scan.toUpperCase()}
             </text>
           </g>

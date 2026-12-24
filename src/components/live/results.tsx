@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useLocale } from "next-intl";
+import { useLang } from "@/i18n/lang";
 import { CATEGORIES } from "@/lib/facts";
 import { GAMES, leadersFor, standings } from "@/lib/tournament/schedule";
 import { useFeed } from "@/lib/tournament/store";
@@ -16,18 +16,20 @@ function GroupTable({ category }: { category: string }) {
   return (
     <section>
       <h2 className="text-eyebrow-section mb-5">{t.table}</h2>
-      <table className="w-full text-right font-mono text-xs tabular-nums md:text-sm">
+      <table className="w-full text-right font-mono text-xs tabular-nums md:text-sm [&_td]:pl-3 [&_th+th]:pl-3">
         <thead className="border-b border-line-strong text-[10px] uppercase text-ink/60 md:text-xs">
           <tr>
             <th className="py-3 text-left">{t.team}</th>
-            <th>{t.played}</th><th>{t.wins}</th><th>{t.losses}</th><th>{t.diff}</th>
+            {([["played", "playedShort"], ["wins", "winsShort"], ["losses", "lossesShort"], ["diff", "diffShort"]] as const).map(([full, short]) => (
+              <th key={full}><span aria-hidden className="sm:hidden">{t[short]}</span><span className="max-sm:sr-only">{t[full]}</span></th>
+            ))}
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
           {table.map(({ team, played, wins, losses, diff }, i) => (
             <tr key={team.id}>
               <th scope="row" className="py-4 text-left font-sans text-sm font-medium md:text-base">
-                <span className="mr-1 font-mono text-xs text-ink/60">{i + 1}</span> <TeamLink team={team} />
+                <span className="flex items-center gap-2"><span className="w-3 shrink-0 font-mono text-xs text-ink/60">{i + 1}</span><TeamLink team={team} /></span>
               </th>
               <td>{played}</td><td>{wins}</td><td>{losses}</td><td>{diff > 0 ? "+" : ""}{diff}</td>
             </tr>
@@ -52,7 +54,7 @@ function Leaders({ category }: { category: string }) {
 
 export function Results() {
   const t = useCopy();
-  const locale = useLocale();
+  const lang = useLang();
   const [category, setCategory] = useState(CATEGORIES[0].code);
   const fixtures = GAMES.filter((game) => game.category === category);
   const groups = fixtures.filter((game) => game.stage === "group");
@@ -63,7 +65,7 @@ export function Results() {
         <span className="text-eyebrow text-ink/55">{t.category}</span>
         <select value={category} onChange={(e) => setCategory(e.target.value)}
           className="mt-2 block w-full rounded-input border border-line-strong bg-snow px-4 py-3 text-sm focus:border-accent">
-          {CATEGORIES.map((c) => <option key={c.code} value={c.code}>{c.code} · {locale === "bs" ? c.label : c.en}</option>)}
+          {CATEGORIES.map((c) => <option key={c.code} value={c.code}>{c.code} · {c.name[lang]}</option>)}
         </select>
       </label>
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">

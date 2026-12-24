@@ -9,13 +9,14 @@ import { dateLabel, period, useCopy } from "./copy";
 import { TeamCrest } from "./crest";
 import { Clock, LiveHeading, Score, SideName, TeamLink } from "./score";
 import { PlayerTable } from "./stats";
+import { Name } from "@/components/name";
 
 function QuarterScores({ game }: { game: Game }) {
   const t = useCopy();
   const quarters = useFeed((s) => s.games[game.id].quarters);
   const columns = Array.from({ length: Math.max(quarters.length, EVENT.quarters) }, (_, i) => i);
   return (
-    <table className="w-full text-right font-mono text-xs md:text-base">
+    <table className="w-full text-right font-mono text-xs tabular-nums md:text-base [&_td]:pl-3 [&_th+th]:pl-3 md:[&_td]:pl-5 md:[&_th+th]:pl-5">
       <caption className="mb-5 text-left"><span className="text-eyebrow-section">{t.recap}</span></caption>
       <thead className="border-b border-line-strong text-ink/60">
         <tr>
@@ -118,7 +119,7 @@ function ShotMap({ game }: { game: Game }) {
           {[game.home, game.away].map((team, i) => (
             <button key={team.id} aria-pressed={side === i} onClick={() => setSide(i as Side)}
               className="flex items-center justify-center gap-2 rounded-input border border-white/30 px-2 py-2 text-sm aria-pressed:bg-accent aria-pressed:text-ink">
-              <TeamCrest team={team} />{team.name}
+              <TeamCrest team={team} /><Name>{team.name}</Name>
             </button>
           ))}
         </div>
@@ -152,9 +153,9 @@ export function Match({ id }: { id: string }) {
           <span>{game.category} · {t.stages[game.stage]} · {dateLabel(t, game.day)} · {game.time}</span>
           <span>{game.venue}</span>
         </div>
-        <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center font-display text-[clamp(21px,4vw,66px)] uppercase leading-tight">
+        <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center font-display text-[clamp(16px,4vw,66px)] uppercase leading-tight sm:gap-3 max-sm:[&_a]:flex-col">
           <span><SideName game={game} side={0} link /></span>
-          <span className="text-[clamp(30px,7.5vw,120px)] text-accent">{status === "upcoming" ? "×" : <Score game={game} />}</span>
+          <span className="text-[clamp(27px,7.5vw,120px)] text-accent">{status === "upcoming" ? "×" : <Score game={game} />}</span>
           <span><SideName game={game} side={1} link /></span>
         </div>
         <p className="mt-4 text-center text-eyebrow text-accent">

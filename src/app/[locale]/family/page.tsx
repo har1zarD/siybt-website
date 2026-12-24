@@ -46,7 +46,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
       </section>
 
       {/* what's included */}
-      <section className="container-edge mx-auto py-24 md:py-32 grid gap-12 md:grid-cols-12">
+      <section className="container-edge mx-auto py-16 md:py-32 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("includes")}</div>
           <h2 className="mt-2 text-big text-[var(--color-ink)]">{t("includesTitle")}</h2>
@@ -65,7 +65,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
       </section>
 
       {/* family package */}
-      <section className="bg-[var(--color-paper-warm)] py-24 md:py-32">
+      <section className="bg-[var(--color-paper-warm)] py-16 md:py-32">
         <div className="container-edge mx-auto grid gap-10 md:grid-cols-3">
           {(["room", "games", "city"] as const).map((k) => (
             <article key={k} className="rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-8">
@@ -78,7 +78,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
       </section>
 
       {/* booking form */}
-      <section className="container-edge mx-auto py-24 md:py-32 grid gap-12 md:grid-cols-12">
+      <section className="container-edge mx-auto py-16 md:py-32 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("book.eyebrow")}</div>
           <h2 className="mt-2 text-big text-[var(--color-ink)]">{t("book.title")}</h2>

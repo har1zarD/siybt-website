@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useLang } from "@/i18n/lang";
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { FLAGS } from "@/components/flags";
 import { Link } from "@/i18n/navigation";
 import { ANNOUNCED_CLUBS } from "@/lib/data";
@@ -10,7 +11,7 @@ import { COUNTRIES } from "@/lib/facts";
 
 export function ClubsWall() {
   const t = useTranslations("clubsWall");
-  const lang = useLocale() === "bs" ? "bs" : "en";
+  const lang = useLang();
   const [code, setCode] = useState<string | null>(null);
   const country = COUNTRIES.find((c) => c.code === code);
   const toggle = (next: string) => setCode((current) => (current === next ? null : next));
@@ -25,7 +26,7 @@ export function ClubsWall() {
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#e6eef6] to-transparent" />
       </div>
 
-      <div className="container-edge relative mx-auto pb-24 pt-24 md:pb-32 md:pt-32">
+      <div className="container-edge relative mx-auto pb-16 pt-16 md:pb-32 md:pt-32">
         <div className="min-h-[112vw] md:min-h-[32vw]">
           <div className="text-eyebrow-soft text-[var(--color-accent)]">{t("eyebrow")}</div>
           <h2 className="mt-2 text-giant text-[var(--color-snow)] md:max-w-[48vw] md:text-[length:clamp(52px,6.8vw,132px)]!">{t("title")}</h2>

@@ -8,6 +8,7 @@ import { GAMES } from "@/lib/tournament/schedule";
 import { createFinishTracker, type Finish } from "@/lib/tournament/finishes";
 import { useCopy } from "./copy";
 import { TeamCrest } from "./crest";
+import { Name } from "@/components/name";
 
 const finishes = createFinishTracker(() => localStorage);
 
@@ -69,9 +70,9 @@ function ScorerDialog({ game, state, close }: Finish & { close: () => void }) {
           {state.leaders.map(({ team, player, points, rebounds, assists }) => (
             <div key={player.id} className="border-b border-white/20 py-6">
               <p className="font-display text-[clamp(29px,7vw,80px)] uppercase leading-[1.12]">
-                <span className="text-accent">#{player.number}</span> {player.name}
+                <span className="text-accent">#{player.number}</span> <Name>{player.name}</Name>
               </p>
-              <p className="mt-3 flex items-center gap-3 text-lg text-white/80"><TeamCrest team={team} className="h-11 w-10" />{team.name}</p>
+              <p className="mt-3 flex items-center gap-3 text-lg text-white/80"><TeamCrest team={team} className="h-11 w-10" /><Name>{team.name}</Name></p>
               <dl className="mt-5 grid grid-cols-3 divide-x divide-white/20 text-center">
                 {[[t.points, points], [t.rebounds, rebounds], [t.assists, assists]].map(([name, value]) => (
                   <div key={name} className="flex flex-col-reverse">
@@ -84,9 +85,9 @@ function ScorerDialog({ game, state, close }: Finish & { close: () => void }) {
           ))}
           <p className="mt-5 text-center text-eyebrow text-white/65">{t.final}</p>
           <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center font-display text-lg uppercase sm:text-3xl">
-            <span><TeamCrest team={game.home} className="mx-auto mb-2 block h-14 w-12" />{game.home.name}</span>
+            <span><TeamCrest team={game.home} className="mx-auto mb-2 block h-14 w-12" /><Name>{game.home.name}</Name></span>
             <span className="text-3xl text-accent sm:text-5xl">{state.score.join(" – ")}</span>
-            <span><TeamCrest team={game.away} className="mx-auto mb-2 block h-14 w-12" />{game.away.name}</span>
+            <span><TeamCrest team={game.away} className="mx-auto mb-2 block h-14 w-12" /><Name>{game.away.name}</Name></span>
           </div>
         </div>
       </motion.div>

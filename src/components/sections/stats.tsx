@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useLang } from "@/i18n/lang";
+import { useTranslations } from "next-intl";
 import { COUNTRIES, EVENT } from "@/lib/facts";
 import { NumberTicker } from "@/components/number-ticker";
 import { FLAGS } from "@/components/flags";
@@ -9,7 +10,7 @@ import { Reveal } from "@/components/reveal";
 
 export function Stats() {
   const t = useTranslations("stats");
-  const locale = useLocale() === "bs" ? "bs" : "en";
+  const locale = useLang();
   const items = [
     { k: "teams", n: EVENT.teams, plus: true },
     { k: "clubs", n: EVENT.clubs, plus: false },

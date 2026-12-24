@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLang } from "@/i18n/lang";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CATEGORIES, COURTS, EVENT } from "@/lib/facts";
 import { GAMES } from "@/lib/tournament/schedule";
@@ -29,7 +30,7 @@ function LiveBanner() {
       </Link>
       <Link href="/results" className="ml-auto text-sm text-[var(--color-snow)]/75 underline decoration-[var(--color-snow)]/30 underline-offset-4 hover:decoration-[var(--color-accent)] md:order-last">{t.results}</Link>
       {liveMatch && (
-        <Link href={matchHref(liveMatch)} className="grid basis-full grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-white/15 pt-4 font-display text-lg leading-tight md:basis-0 md:grow md:gap-5 md:border-0 md:pt-0 md:text-2xl">
+        <Link href={matchHref(liveMatch)} className="grid basis-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 [overflow-wrap:anywhere] border-t border-white/15 pt-4 font-display text-lg leading-tight md:basis-0 md:grow md:gap-5 md:border-0 md:pt-0 md:text-2xl">
           <span className="text-right"><SideName game={liveMatch} side={0} reverse /></span>
           <span className="text-3xl text-[var(--color-accent)] md:text-4xl"><Score game={liveMatch} /></span>
           <span><SideName game={liveMatch} side={1} /></span>
@@ -41,7 +42,7 @@ function LiveBanner() {
 
 export function ScheduleBoard() {
   const t = useTranslations("schedule");
-  const locale = useLocale();
+  const lang = useLang();
   const labels = useCopy();
   const [day, setDay] = useState<(typeof DAYS)[number]>("fri");
   const [cat, setCat] = useState<string>("all");
@@ -101,7 +102,7 @@ export function ScheduleBoard() {
           label={t("filterCategory")}
           value={categories.some((c) => c.code === cat) ? cat : "all"}
           onChange={setCat}
-          options={[{ v: "all", l: t("all") }, ...categories.map((c) => ({ v: c.code, l: `${c.code} - ${locale === "bs" ? c.label : c.en}` }))]}
+          options={[{ v: "all", l: t("all") }, ...categories.map((c) => ({ v: c.code, l: `${c.code} - ${c.name[lang]}` }))]}
         />
         <FilterSelect
           label={t("filterVenue")}
@@ -147,7 +148,7 @@ function ScheduleRow({ game }: { game: Game }) {
           {status === "live" && <span className="mr-2 inline-flex items-center gap-1.5 font-medium text-[var(--color-ink)]"><span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />{t.live}</span>}
           {game.venue}
         </span>
-        <span className="col-span-2 grid grid-cols-[1fr_auto_1fr] items-center gap-3 font-display text-lg leading-tight md:col-span-1 md:gap-5 md:text-2xl">
+        <span className="col-span-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 [overflow-wrap:anywhere] font-display text-lg leading-tight md:col-span-1 md:gap-5 md:text-2xl">
           <span className="text-right"><SideName game={game} side={0} reverse /></span>
           <span className={cn("min-w-[4.25rem] text-center md:min-w-[5.5rem]", status === "final" && "text-[var(--color-ink)]/75")}>
             {status === "upcoming" ? <span className="text-[var(--color-ink)]/35">–</span> : <Score game={game} />}

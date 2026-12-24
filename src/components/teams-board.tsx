@@ -1,19 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import { useWords } from "@/lib/words";
+import { useLang } from "@/i18n/lang";
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { ANNOUNCED_CLUBS, findClubs } from "@/lib/data";
 import { COUNTRIES } from "@/lib/facts";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, Search } from "lucide-react";
 import { NumberTicker } from "./number-ticker";
+import { Name } from "@/components/name";
 
 export function TeamsBoard() {
   const t = useTranslations("teams");
   const [query, setQuery] = useState("");
   const common = useTranslations("common");
-  const lang = useLocale() === "bs" ? "bs" : "en";
+  const lang = useLang();
+  const w = useWords();
   const [sort, setSort] = useState("announced");
   const [country, setCountry] = useState<string>("all");
 
@@ -58,10 +62,10 @@ export function TeamsBoard() {
             className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] py-3 pl-9 pr-4 text-sm focus:border-[var(--color-accent)] outline-none"
           />
         </label>
-        <select aria-label={lang === "bs" ? "Redoslijed" : "Sort by"} value={sort} onChange={(e) => setSort(e.target.value)} className="md:col-span-3 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
-          <option value="announced">{lang === "bs" ? "Po zemljama" : "By country"}</option>
-          <option value="asc">{lang === "bs" ? "Klub" : "Club"} A–Z</option>
-          <option value="desc">{lang === "bs" ? "Klub" : "Club"} Z–A</option>
+        <select aria-label={w.sortBy} value={sort} onChange={(e) => setSort(e.target.value)} className="md:col-span-3 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
+          <option value="announced">{w.byCountry}</option>
+          <option value="asc">{w.club} A–Z</option>
+          <option value="desc">{w.club} Z–A</option>
         </select>
         <select aria-label={t("filterCountry")} value={country} onChange={(e) => setCountry(e.target.value)} className="md:col-span-4 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
           <option value="all">{t("filterCountry")}</option>
@@ -86,7 +90,7 @@ export function TeamsBoard() {
               <div className="relative h-20 md:h-28">
                 <Image src={tm.crest} alt="" fill sizes="180px" className="object-contain object-left" />
               </div>
-              <h3 className="mt-5 font-display text-xl leading-tight tracking-tight md:mt-6 md:text-3xl">{tm.name}</h3>
+              <h3 className="mt-5 font-display text-xl leading-tight tracking-tight md:mt-6 md:text-3xl"><Name>{tm.name}</Name></h3>
               <div className="mt-2 text-sm text-[var(--color-ink)]/65">{tm.country[lang]}</div>
               <span className="mt-6 block h-px w-12 origin-left scale-x-0 bg-[var(--color-accent)] motion-safe:transition-transform duration-500 group-hover:scale-x-100" />
             </article>

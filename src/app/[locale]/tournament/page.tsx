@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { langOf } from "@/i18n/lang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Countdown } from "@/components/countdown";
@@ -16,7 +17,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
   const t = await getTranslations("tournament");
   const nav = await getTranslations("nav");
 
-  const lang = locale === "bs" ? "bs" : "en";
+  const lang = langOf(locale);
   const faqs: Array<{ q: string; a: string }> = [
     { q: t("faq.q1"), a: t("faq.a1") },
     { q: t("faq.q2"), a: t("faq.a2") },
@@ -36,7 +37,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
       />
 
       {/* big countdown block */}
-      <section className="border-y border-[var(--color-line)] bg-[var(--color-paper)] py-20">
+      <section className="border-y border-[var(--color-line)] bg-[var(--color-paper)] py-14 md:py-20">
         <div className="container-edge mx-auto grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5">
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("countdownLabel")}</div>
@@ -49,7 +50,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
       </section>
 
       {/* categories grid */}
-      <section className="container-edge mx-auto py-24 md:py-32">
+      <section className="container-edge mx-auto py-16 md:py-32">
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("categoriesEyebrow")}</div>
@@ -65,7 +66,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
                 <span>{c.year}</span>
               </div>
               <div className="mt-8 font-mono text-xs tracking-[0.18em] text-[var(--color-ink)]/60">{c.code}</div>
-              <div className="mt-2 font-display text-2xl sm:text-3xl md:max-lg:text-[26px] text-[var(--color-ink)]">{lang === "bs" ? c.label : c.en}</div>
+              <div className="mt-2 font-display text-2xl sm:text-3xl md:max-lg:text-[26px] text-[var(--color-ink)]">{c.name[lang]}</div>
               <span className="mt-6 block h-px w-12 origin-left scale-x-0 bg-[var(--color-accent)] transition-transform duration-500 group-hover:scale-x-100" />
             </article>
           ))}
@@ -73,7 +74,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
       </section>
 
       {/* games + format */}
-      <section className="bg-[var(--color-ink)] text-[var(--color-snow)] py-24 md:py-32 grain">
+      <section className="bg-[var(--color-ink)] text-[var(--color-snow)] py-16 md:py-32 grain">
         <div className="container-edge mx-auto grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("games")}</div>
@@ -112,7 +113,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
       <Editions />
 
       {/* rules + faq */}
-      <section className="container-edge mx-auto py-24 md:py-32">
+      <section className="container-edge mx-auto py-16 md:py-32">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("rules")}</div>

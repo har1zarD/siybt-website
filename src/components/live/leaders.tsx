@@ -1,13 +1,14 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { useLocale } from "next-intl";
+import { useLang } from "@/i18n/lang";
 import { motion } from "framer-motion";
 import { CATEGORIES } from "@/lib/facts";
 import { createLeaders, type LeaderLine } from "@/lib/tournament/leaders";
 import { useFeed } from "@/lib/tournament/store";
 import { useCopy } from "./copy";
 import { TeamCrest } from "./crest";
+import { Name } from "@/components/name";
 
 const everyone = createLeaders("all");
 const LISTS = [["points", "points"], ["assists", "assists"], ["rebounds", "rebounds"], ["mvp", "index"]] as const;
@@ -54,7 +55,7 @@ function List({ title, rows, value }: { title: string; rows: LeaderLine[]; value
                 <span className="truncate font-medium">{row.player.name}</span>
                 {row.live && <span role="img" aria-label={t.playing} title={t.playing} className="size-1.5 shrink-0 rounded-full bg-accent" />}
               </span>
-              <span className="block truncate text-xs text-snow/60">{row.team.name}, {row.team.category}</span>
+              <span className="block truncate text-xs text-snow/60"><Name>{row.team.name}</Name>, {row.team.category}</span>
             </span>
             <span className={"font-display text-2xl tabular-nums " + (i ? "" : "text-accent")}>{row[value]}</span>
           </motion.li>
@@ -98,7 +99,7 @@ function BestFive({ rows }: { rows: LeaderLine[] }) {
 
 export function LeadersBoard() {
   const t = useCopy();
-  const bs = useLocale() === "bs";
+  const lang = useLang();
   const id = useId();
   const [category, setCategory] = useState("all");
   const select = useMemo(() => (category === "all" ? everyone : createLeaders(category)), [category]);
@@ -115,7 +116,7 @@ export function LeadersBoard() {
           <select id={id} value={category} onChange={(e) => setCategory(e.target.value)}
             className="w-full rounded-input border border-white/30 bg-ink px-4 py-3 text-sm sm:w-64">
             <option value="all">{t.allCategories}</option>
-            {CATEGORIES.map((c) => <option key={c.code} value={c.code}>{bs ? c.label : c.en}</option>)}
+            {CATEGORIES.map((c) => <option key={c.code} value={c.code}>{c.name[lang]}</option>)}
           </select>
         </div>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">

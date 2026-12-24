@@ -1,0 +1,484 @@
+{
+  "meta": {
+    "description": "{date} · {clubs} kulüp ve {countries} ülkeden {teams}+ takım. Saraybosna'daki altyapı basketbolunu canlı skorlar, fikstür ve sonuçlarla takip edin."
+  },
+  "nav": {
+    "tournament": "Turnuva",
+    "schedule": "Program",
+    "venues": "Salonlar",
+    "stay": "Konaklama",
+    "teams": "Takımlar",
+    "family": "Aileler",
+    "sponsors": "Sponsorlar",
+    "media": "Medya",
+    "contact": "İletişim",
+    "register": "Başvurular",
+    "menu": "Menü",
+    "live": "Canlı",
+    "results": "Sonuçlar",
+    "qr": "QR afişi"
+  },
+  "common": {
+    "price": "Fiyat talep üzerine",
+    "scroll": "Kaydır",
+    "viewAll": "Tüm salonları gör",
+    "learnMore": "Daha fazlası",
+    "viewSchedule": "Programı gör",
+    "becomePartner": "Sponsor olun",
+    "bookFamily": "Aile paketi talebi"
+  },
+  "countdown": {
+    "days": "GÜN",
+    "hours": "SAAT",
+    "minutes": "DK",
+    "seconds": "SN"
+  },
+  "hero": {
+    "tagline": "BALKAN BASKETBOLUNUN DÜNYAYLA BULUŞTUĞU YER.",
+    "subheadline": "{teams}+ takım, {categories} kategori ve {countries} ülke. Saraybosna'da üç gün süren mücadele.",
+    "ctaPrimary": "Canlı",
+    "ctaGhost": "Programı gör"
+  },
+  "marquee": {
+    "boys": "Erkekler",
+    "girls": "Kızlar",
+    "courts": "{n} saha",
+    "teams": "{n}+ takım",
+    "countries": "{n} ülke"
+  },
+  "about": {
+    "eyebrow": "Turnuva hakkında",
+    "title": "Avrupa basketbolu. Saraybosna ev sahipliği.",
+    "p1": "Sarajevo Winter, Avrupa'nın dört bir yanından genç basketbolcuları Saraybosna'da buluşturuyor. Takımlar perşembe günü geliyor, maçlar cumadan pazara kadar oynanıyor.",
+    "p2": "Maç aralarında gençler şehri keşfediyor, rakipleriyle saha dışında kaynaşıyor ve takım arkadaşlarını destekliyor.",
+    "p3": "Ana salon, Hotel Hills bünyesindeki Hills Sports Center. Aileler maçları tribünden, canlı yayından veya online istatistiklerden takip edebilir."
+  },
+  "stats": {
+    "teams": "Takım",
+    "athletes": "Genç sporcu",
+    "clubs": "Kulüp",
+    "countries": "Ülke",
+    "venues": "Saha"
+  },
+  "bento": {
+    "eyebrow": "Turnuvada",
+    "title": "Büyükler turnuvası standardında.",
+    "items": {
+      "venues": {
+        "title": "Saraybosna sahaları",
+        "body": "Hotel Hills'te dört FIBA sahası, Saraybosna genelinde beş saha daha."
+      },
+      "stream": {
+        "title": "Canlı yayın",
+        "body": "Maçları ve skorları evinizden takip edin."
+      },
+      "tv": {
+        "title": "İstatistik",
+        "body": "Her maçı online takip edin."
+      },
+      "hotel": {
+        "title": "Oteller",
+        "body": "Tam pansiyon."
+      },
+      "family": {
+        "title": "Aileler için",
+        "body": "Kahvaltı dahil oda, tüm maçlara giriş ve isteğe bağlı Saraybosna turu."
+      },
+      "sponsors": {
+        "title": "Sponsorluk",
+        "body": "Altyapı basketbolunu salonda ve online destekleyin."
+      }
+    }
+  },
+  "categories": {
+    "eyebrow": "Erkekler ve kızlar",
+    "title": "16 kategori. Tek turnuva.",
+    "drag": "Sürükle · Kaydır"
+  },
+  "venuesSection": {
+    "eyebrow": "{courts} saha. Tek şehir.",
+    "title": "Saraybosna, saha saha.",
+    "subtitle": "Maçlar Saraybosna genelinde {locations} noktada oynanıyor. Ana salonda {mainCourts} FIBA sahası var."
+  },
+  "clubsWall": {
+    "eyebrow": "Kulüpler",
+    "title": "Stockholm'den Üsküp'e.",
+    "subtitle": "14 ülkeden 36 kulüp Saraybosna'ya geliyor. Bir ülke seçin, kimlerin geldiğini görün.",
+    "all": "Tüm kulüpler",
+    "more": "Tüm takımlar"
+  },
+  "sponsorsSection": {
+    "eyebrow": "Sponsorlar",
+    "title": "Turnuvaya destek olun.",
+    "pitch": "Saha kenarı panolarından canlı yayına, genç basketbolculara nasıl destek olacağınızı siz seçin.",
+    "benefits": [
+      "Altın sponsor",
+      "Gümüş sponsor",
+      "Bronz sponsor",
+      "Canlı yayın",
+      "Sosyal medya",
+      "Saha kenarı panoları",
+      "Turnuva materyalleri"
+    ]
+  },
+  "ctaBlock": {
+    "eyebrow": "Başvurular kapandı",
+    "title": "Her maçı takip edin.",
+    "body": "Programa göz atın, skorları çeyrek çeyrek takip edin ve en çok sayıyı kimin attığını görün.",
+    "cta": "Canlı"
+  },
+  "tournament": {
+    "title": "Turnuva",
+    "lead": "Saraybosna'da dört gün. Takımlar perşembe günü geliyor, cuma ve cumartesi sahaya çıkıyor, pazar günü madalya için mücadele ediyor.",
+    "countdownLabel": "Turnuvaya kalan süre",
+    "categoriesEyebrow": "Kategoriler",
+    "categoriesTitle": "Parkede 16 kategori.",
+    "categoriesLead": "Erkekler ve kızlar U11'den U18'e ayrı kategorilerde mücadele ediyor. 2016'dan 2009'a her doğum yılının kendi kategorisi var.",
+    "games": "Maçlar",
+    "gamesTitle": "Sahada.",
+    "minimum": "Takım başına en az maç",
+    "duration": "Maç süresi",
+    "courts": "Sahalar",
+    "format": "Format",
+    "formatTitle": "Gruplardan finale.",
+    "formatBody": "Perşembe günü takımlar geliyor, akreditasyon ve açılış töreni yapılıyor. Maçlar cuma ve cumartesi oynanıyor. Pazar günkü finallerin ardından kapanış töreninde kupalar ve madalyalar veriliyor, MVP açıklanıyor.",
+    "formatDays": {
+      "thu": {
+        "day": "Perşembe",
+        "label": "Geliş ve açılış"
+      },
+      "fri": {
+        "day": "Cuma",
+        "label": "Grup maçları"
+      },
+      "sat": {
+        "day": "Cumartesi",
+        "label": "Grup maçları"
+      },
+      "sun": {
+        "day": "Pazar",
+        "label": "Finaller ve ödüller"
+      }
+    },
+    "rules": "Kurallar",
+    "rulesTitle": "FIBA kuralları.",
+    "rulesBody": "Maçları {referees} yönetir. Tüm kategorilerde on dakikalık dört çeyrek oynanır. Sağlık ve güvenlik önlemleri turnuva boyunca uygulanır.",
+    "faq": {
+      "q1": "Katılım hakkı nasıl kontrol ediliyor?",
+      "a1": "Perşembe günkü akreditasyona her oyuncunun geçerli pasaportunu ve güncel kulüp lisansını getirin. Yaş kategorisi doğum yılına göre belirlenir.",
+      "q2": "Seyahat sigortası zorunlu mu?",
+      "a2": "Evet. Her kulüp, kendi kafilesi için seyahat ve sağlık sigortası yaptırır.",
+      "q3": "Her takım kaç maç oynayacak?",
+      "a3": "Her takım en az dört maç oynar. Maçlar on dakikalık dört çeyrek üzerinden oynanır.",
+      "q4": "Veliler turnuvaya gelebilir mi?",
+      "a4": "Evet. Aile paketi kahvaltıyı ve tüm maçlara girişi kapsar. Teklif için organizatörle iletişime geçin."
+    }
+  },
+  "editions": {
+    "eyebrow": "Önceki turnuvalar",
+    "title": "Bu ilk turnuvamız değil.",
+    "lead": "Eski Fenerbahçe oyuncusu Hasan İbrahimoğlu, yıllardır altyapı takımlarını Saraybosna'ya getiriyor. Bugüne kadar turnuvalarında 100'den fazla kulüpten 5.000'i aşkın sporcu forma giydi.",
+    "sebilj": "Başçarşı'daki Sebil Çeşmesi önünde bir takım",
+    "cathedral": "Saraybosna Katedrali önünde bir takım",
+    "tour": "Maç aralarında takımlar şehri geziyor."
+  },
+  "teams": {
+    "title": "Takımlar",
+    "lead": "{countries} ülkeden, {clubs} kulüpten {teams}+ takım. Açıklanan kulüpler aşağıda.",
+    "confirmed": "Açıklanan kulüp",
+    "of": "/",
+    "search": "Kulüp veya ülke ara",
+    "filterCategory": "Kategori",
+    "filterCountry": "Ülke",
+    "all": "Tümü",
+    "empty": "Eşleşen kulüp bulunamadı."
+  },
+  "schedule": {
+    "title": "Program",
+    "lead": "Örnek programı güne, kategoriye ve sahaya göre inceleyin. Devam eden maçlar ayrıca işaretlenir.",
+    "live": "Canlı",
+    "tip": "Tüm saatler Saraybosna saatiyledir.",
+    "filterCategory": "Kategori",
+    "filterVenue": "Saha",
+    "all": "Tümü",
+    "empty": "Bu filtrelere uygun maç yok.",
+    "download": "Yazdır / PDF"
+  },
+  "venuesPage": {
+    "title": "Salonlar",
+    "lead": "Saraybosna'da {locations} noktada {courts} saha. Ana salon: {mainVenue} ({mainCourts} FIBA sahası).",
+    "primary": "Ana salon",
+    "address": "Adres",
+    "mapNote": "Adres ve yol tarifi için bir numara seçin.",
+    "openDirections": "Google Haritalar'da aç",
+    "directions": "Yol tarifi",
+    "stayTeaserTitle": "Konaklama mı arıyorsunuz?",
+    "stayTeaserBody": "Ilidža'daki Hotel Hills (5★) ve Hotel Hollywood (4★), tam pansiyon ve kapalı havuz kullanımı sunuyor.",
+    "stayTeaserCta": "Konaklamayı incele"
+  },
+  "hotels": {
+    "eyebrow": "Konaklama",
+    "title": "Takım otelleri.",
+    "lead": "Tam pansiyon ve kapalı havuz kullanımıyla iki, üç veya dört gecelik konaklama seçin. Teklif için organizatörle iletişime geçin.",
+    "rooms": "Konaklama süresi",
+    "amenities": "Pakete dahil olanlar",
+    "visit": "Web sitesine git",
+    "directions": "Yol tarifi"
+  },
+  "stayPage": {
+    "title": "Konaklama",
+    "lead": "Ilidža'daki Hotel Hills (5★) ve Hotel Hollywood (4★), tam pansiyon ve kapalı havuz kullanımı sunuyor."
+  },
+  "family": {
+    "title": "Aile paketi",
+    "lead": "Kahvaltı dahil oda, tüm maçlara giriş ve isteğe bağlı Saraybosna turu. Fiyat için iletişime geçin.",
+    "imageAlt": "Saraybosna'da Sebil Çeşmesi önünde bir takım",
+    "imageCaption": "Başçarşı · Saraybosna",
+    "imageHeadline": "Maç aralarında.",
+    "includes": "Pakete dahil",
+    "includesTitle": "Veliler için her şey.",
+    "includesBody": "Açılış töreninden son finale kadar takımınızı destekleyin. Maç aralarında vaktiniz olursa Saraybosna turu hakkında bilgi alın.",
+    "list": [
+      "Kahvaltı dahil otel odası",
+      "Tüm maçlara giriş",
+      "Açılış töreni ve finaller",
+      "İsteğe bağlı Saraybosna turu"
+    ],
+    "rooms": {
+      "room": {
+        "title": "Kahvaltı dahil oda",
+        "body": "Konaklama tarihlerinizi ve kişi sayısını gönderin."
+      },
+      "games": {
+        "title": "Tüm maçlar",
+        "body": "Takımınızı açılıştan finallere kadar takip edin."
+      },
+      "city": {
+        "title": "Şehir turu",
+        "body": "Dilerseniz Saraybosna turu da talep edebilirsiniz."
+      }
+    },
+    "book": {
+      "eyebrow": "Bilgi talebi",
+      "title": "Teklif isteyin.",
+      "body": "Ne zaman geleceğinizi ve kaç kişi olacağınızı bize bildirin. Organizatör müsaitlik durumunu teyit edip teklifini iletecek.",
+      "fields": {
+        "fullName": "Ad soyad",
+        "email": "E-posta",
+        "phone": "Telefon",
+        "club": "Çocuğun kulübü",
+        "arrival": "Geliş tarihi",
+        "departure": "Ayrılış tarihi",
+        "adults": "Yetişkin",
+        "children": "Çocuk"
+      },
+      "submit": "Talep gönder"
+    },
+    "cta": "Talep gönder"
+  },
+  "sponsors": {
+    "title": "Sponsorlar",
+    "lead": "Genç basketbolculara salonda ve online destek olmanın üç yolu. Sponsorluk görüşmesi için organizatörle iletişime geçin.",
+    "countMeta": "3 sponsorluk seviyesi",
+    "tiers": {
+      "gold": "Altın paket",
+      "silver": "Gümüş paket",
+      "bronze": "Bronz paket"
+    },
+    "tierTitles": {
+      "gold": "Ana sponsor",
+      "silver": "Turnuva sponsoru",
+      "bronze": "Saha sponsoru"
+    },
+    "tierBodies": {
+      "gold": "Logonuz turnuva materyallerinde, web sitesinde ve canlı yayında yer alır. Pakete salonda görünürlük ve özel sosyal medya paylaşımları da dahildir.",
+      "silver": "Logonuz web sitesinde ve turnuva materyallerinde yer alır. Salonda görünürlük ve sosyal medya paylaşımlarıyla taraftarlara ulaşırsınız.",
+      "bronze": "Logonuzu saha kenarında ve turnuvanın web sitesinde gösterin."
+    },
+    "channels": [
+      "Salonda",
+      "Web sitesi",
+      "Paylaşımlar",
+      "Materyaller",
+      "Canlı yayın"
+    ],
+    "whyEyebrow": "Neden sponsorluk",
+    "whyTitle": "Sahada gençlerin yanında.",
+    "whyBody": "Saraybosna'da oyuncular, antrenörler ve ailelerle tanışın; turnuvayı evinden takip eden taraftarlara ulaşın.",
+    "benefits": {
+      "reach": {
+        "title": "Salonda",
+        "body": "Maçlar boyunca logonuz saha kenarında yer alsın."
+      },
+      "broadcast": {
+        "title": "Canlı yayın",
+        "body": "Maçları evinden izleyen ailelere ulaşın."
+      },
+      "trophy": {
+        "title": "Materyaller",
+        "body": "Logonuz turnuva materyallerinde yer alsın."
+      },
+      "community": {
+        "title": "Sosyal medya",
+        "body": "Sosyal medyada basketbol camiasına kendinizi tanıtın."
+      }
+    },
+    "ctaEyebrow": "Sonraki adım",
+    "ctaTitle": "Organizatörle görüşün.",
+    "becomePartner": "Sponsor olun"
+  },
+  "media": {
+    "title": "Medya",
+    "lead": "Turnuva fotoğrafları, canlı yayın ve basın akreditasyonu.",
+    "stream": "Canlı yayın",
+    "streamTitle": "Canlı yayın",
+    "soon": "Yayın bağlantısı burada paylaşılacak. O zamana kadar canlı skorları takip edin.",
+    "playReel": "Canlı",
+    "reel": {
+      "1": {
+        "title": "Hava atışı"
+      },
+      "2": {
+        "title": "Saha kenarında"
+      },
+      "3": {
+        "title": "Kutlamalar"
+      }
+    },
+    "galleryEyebrow": "Galeri",
+    "galleryTitle": "Parkeden kareler.",
+    "press": {
+      "eyebrow": "Basın için",
+      "title": "Turnuvadan haber yapın.",
+      "body": "Turnuva armasını indirin veya organizatörden fotoğraf ve ek bilgi isteyin.",
+      "kit": "Materyal isteyin",
+      "logos": "Arma (PNG)"
+    },
+    "accreditation": {
+      "eyebrow": "Akreditasyon",
+      "title": "Akreditasyon isteyin.",
+      "fields": {
+        "fullName": "Ad soyad",
+        "outlet": "Yayın kuruluşu",
+        "email": "E-posta",
+        "phone": "Telefon",
+        "notes": "Notlar"
+      },
+      "submit": "Başvuruyu gönder"
+    }
+  },
+  "register": {
+    "title": "Başvurular kapandı",
+    "lead": "Sarajevo Winter için kulüp başvuruları kapandı. Takımınızla ilgili sorularınız için organizatöre WhatsApp veya e-posta üzerinden ulaşın.",
+    "steps": [
+      "Kulüp",
+      "Kategoriler",
+      "Konaklama",
+      "Onay"
+    ],
+    "stepHints": [
+      "Kulübün temel bilgileri ve iletişim kuracağımız kişi.",
+      "Kulübünüzün katılacağı kategorileri seçin.",
+      "Takımınız için oteli seçin.",
+      "Göndermeden önce özeti kontrol edin."
+    ],
+    "fieldGroups": {
+      "club": "Kulüp",
+      "contact": "İrtibat kişisi"
+    },
+    "required": "Bu alan zorunludur",
+    "invalidEmail": "Geçerli bir e-posta girin",
+    "edit": "Düzenle",
+    "selectAll": "Tümünü seç",
+    "clear": "Temizle",
+    "fields": {
+      "clubName": "Kulüp adı",
+      "city": "Şehir",
+      "country": "Ülke",
+      "contact": "İrtibat kişisi",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "categories": "Seçilen kategoriler",
+      "needsAccommodation": "Konaklamaya ihtiyacımız var",
+      "rooms": "Oda",
+      "nights": "Gece",
+      "notes": "Notlar (isteğe bağlı)"
+    },
+    "next": "Devam",
+    "back": "Geri",
+    "submit": "Başvuruyu gönder",
+    "sending": "Gönderiliyor…",
+    "success": "Başvurunuz alındı.",
+    "successEyebrow": "Başvuru alındı",
+    "successTitle": "Teşekkürler - başvurunuz bize ulaştı.",
+    "successBody": "Organizatör başvurunuzu inceleyip sizinle iletişime geçecek.",
+    "successSummary": "Özet",
+    "backHome": "Ana sayfaya dön",
+    "seeStay": "Konaklamayı incele",
+    "error": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+    "confirm": {
+      "eyebrow": "Onayla ve gönder"
+    },
+    "stay": {
+      "pickHotel": "Konaklamanızı seçin",
+      "details": "Detaylar",
+      "hotel": "Otel",
+      "selected": "Seçildi"
+    },
+    "openTitle": "Kulübünüzü kaydedin",
+    "openLead": "Kulüp bilgilerinizi dört adımda girin."
+  },
+  "contact": {
+    "title": "İletişim",
+    "lead": "Organizatöre WhatsApp, telefon veya e-posta ile doğrudan ulaşın.",
+    "channelsEyebrow": "Organizatör",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "phone": "Bosna-Hersek",
+      "email": "E-posta"
+    },
+    "addressLabel": "Ofis",
+    "hoursLabel": "Çalışma saatleri",
+    "socialLabel": "Sosyal medya",
+    "form": {
+      "name": "Adınız",
+      "email": "E-postanız",
+      "subject": "Konu",
+      "message": "Mesaj",
+      "submit": "Mesaj gönder",
+      "success": "Teşekkürler. Mesajınız bize ulaştı.",
+      "error": "Gönderilemedi. Lütfen WhatsApp veya e-posta ile bize ulaşın.",
+      "invalid": "Lütfen bu alanı kontrol edin."
+    }
+  },
+  "footer": {
+    "title": "Sarajevo\nWinter 2027.",
+    "lead": "Saraybosna'da altyapı basketbolu. {teams}+ takım, {clubs} kulüp ve {countries} ülke. Cumadan pazara üç gün maç.",
+    "navHeading": "Sayfalar",
+    "contactHeading": "İletişim",
+    "followHeading": "Takip edin",
+    "rights": "Tüm hakları saklıdır.",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "madeIn": "Saraybosna'da özenle hazırlandı."
+  },
+  "languageSwitcher": {
+    "label": "Dil"
+  },
+  "galleryHome": {
+    "eyebrow": "Parkeden",
+    "title": "Parkeden anlar.",
+    "subtitle": "Altyapı turnuvalarından maç öncesi konuşmalar, her top için mücadele ve galibiyet sevinci.",
+    "creditPhotography": "Fotoğraf",
+    "creditCamera": "Takım konuşması",
+    "creditVenue": "Salon kareleri",
+    "creditAction": "Maç anları",
+    "creditCrowd": "Seyirci",
+    "creditAward": "Kupalar"
+  },
+  "newsletter": {
+    "title": "Turnuva bülteni",
+    "submit": "Bültene kaydolun",
+    "success": "Bülten talebiniz alındı."
+  }
+}

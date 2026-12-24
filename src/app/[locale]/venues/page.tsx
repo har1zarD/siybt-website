@@ -33,7 +33,7 @@ export default async function VenuesPage({ params }: { params: Promise<{ locale:
           </Link>
         </div>
       </section>
-      <section className="container-edge mx-auto pb-24 md:pb-32 pt-16 md:pt-24">
+      <section className="container-edge mx-auto pb-16 md:pb-32 pt-16 md:pt-24">
         <div className="mb-6 flex items-end justify-between gap-6">
           <div>
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("openDirections")}</div>

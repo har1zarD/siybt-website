@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useWords } from "@/lib/words";
+import { useTranslations } from "next-intl";
 import { VENUES, type Venue } from "@/lib/facts";
 import { cn } from "@/lib/utils";
 import "leaflet/dist/leaflet.css";
@@ -14,7 +15,7 @@ export function directionsTo(venue: Venue) {
 // Where there is no verified hall photo, show the venue location in the same frame.
 export function VenuesMap({ venue }: { venue?: Venue }) {
   const t = useTranslations("venuesPage");
-  const bs = useLocale() === "bs";
+  const w = useWords();
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -74,9 +75,9 @@ export function VenuesMap({ venue }: { venue?: Venue }) {
         if (preview) continue;
         marker.bindPopup(`
           <div class="winter-popup">
-            <div class="pp-eyebrow">${bs ? "Dvorana" : "Venue"} 0${number}</div>
-            <div class="pp-name">${v.name}</div>
-            <div class="pp-area">${v.address}</div>
+            <div class="pp-eyebrow">${w.venue} 0${number}</div>
+            <div class="pp-name" lang="en">${v.name}</div>
+            <div class="pp-area" lang="en">${v.address}</div>
             <a class="pp-link" href="${directionsTo(v)}" target="_blank" rel="noreferrer noopener">${t("openDirections")} →</a>
           </div>`);
       }
@@ -88,13 +89,13 @@ export function VenuesMap({ venue }: { venue?: Venue }) {
       observer.disconnect();
       map?.remove();
     };
-  }, [venue, t, bs]);
+  }, [venue, t, w]);
 
   return (
     <div
       ref={containerRef}
       role="region"
-      aria-label={`${bs ? "Karta" : "Map"} · ${venue?.name ?? "Sarajevo"}`}
+      aria-label={`${w.map} · ${venue?.name ?? "Sarajevo"}`}
       className={cn(
         "winter-map relative w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-paper-warm)] z-0",
         venue ? "aspect-[16/10]" : "aspect-[16/8]"
