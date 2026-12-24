@@ -18,7 +18,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
   const Wizard = EVENT.registrationOpen ? (await import("@/components/register-wizard")).RegisterWizard : null;
   return (
     <>
-      <PageHero eyebrow={nav("register")} title={t(EVENT.registrationOpen ? "openTitle" : "title")} lead={t(EVENT.registrationOpen ? "openLead" : "lead")} variant="register" index={8} />
+      <PageHero eyebrow={nav("register")} title={t(EVENT.registrationOpen ? "openTitle" : "title")} lead={t(EVENT.registrationOpen ? "openLead" : "lead")} variant="register" index={9} />
       {Wizard ? <Wizard /> : (
         <section className="container-edge mx-auto py-16 md:py-24 grid gap-12 md:grid-cols-12">
           <OrganiserContact />

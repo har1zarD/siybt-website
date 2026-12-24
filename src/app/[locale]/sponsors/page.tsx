@@ -36,7 +36,7 @@ export default async function SponsorsPage({ params }: { params: Promise<{ local
 
   return (
     <>
-      <PageHero eyebrow={nav("sponsors")} title={t("title")} lead={t("lead")} meta={t("countMeta")} variant="sponsors" index={6} />
+      <PageHero eyebrow={nav("sponsors")} title={t("title")} lead={t("lead")} meta={t("countMeta")} variant="sponsors" index={7} />
 
       <section className="container-edge mx-auto py-16 md:py-32 space-y-12 md:space-y-16">
         {tiers.map(({ k, count }) => (

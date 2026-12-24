@@ -19,7 +19,7 @@ export function LiveHeading({ title, children, page }: {
   const t = useCopy();
   return (
     <section className="relative isolate overflow-hidden bg-ink text-snow">
-      <Image src={page === "results" ? "/highlights/net-swish.jpg" : "/highlights/tipoff-top.jpg"} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
+      <Image src={page === "results" ? "/photos/celebration-court.jpg" : "/photos/rebound.jpg"} alt="" fill preload sizes="100vw" className="-z-20 object-cover object-[50%_35%]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ink/85 via-ink/50 to-ink/25" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-transparent to-ink/50" />
       <div className="container-edge mx-auto pb-8 pt-28 md:pb-10 md:pt-36">

@@ -17,7 +17,7 @@ export default async function TeamsPage({ params }: { params: Promise<{ locale: 
   const nav = await getTranslations("nav");
   return (
     <>
-      <PageHero eyebrow={nav("teams")} title={t("title")} lead={t("lead", counts)} variant="teams" index={4} />
+      <PageHero eyebrow={nav("teams")} title={t("title")} lead={t("lead", counts)} variant="teams" index={5} />
       <TeamsBoard />
     </>
   );

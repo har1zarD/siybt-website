@@ -8,7 +8,7 @@ import { Marquee } from "@/components/marquee";
 
 const SHOTS = [
   ["layup-crowd", "Drive to the basket", "Prodor do koša", "Potaya penetre"],
-  ["stands-hills", "In the stands", "Na tribinama", "Tribünlerde"],
+  ["tipoff-close", "Tip-off", "Podbacivanje", "Hava atışı"],
   ["rebound", "Rebound", "Skok", "Ribaund"],
   ["coach-back", "Time-out", "Minuta odmora", "Mola"],
   ["layup-red", "Layup", "Polaganje", "Turnike"],

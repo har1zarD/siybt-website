@@ -6,16 +6,15 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
 const HERO_IMAGES = {
-  tournament: "/highlights/dunk-silhouette.jpg",
-  schedule: "/highlights/ball-parquet.jpg",
+  tournament: "/photos/tipoff-hills.jpg",
+  schedule: "/photos/layup-crowd.jpg",
   venues: "/photos/court-hills-wide.jpg",
-  teams: "/highlights/jerseys-locker.jpg",
-  family: "/highlights/parent-child-stands.jpg",
+  teams: "/photos/huddle-white.jpg",
+  family: "/photos/stands-hills.jpg",
   stay: "/hotels/hills-exterior.jpg",
-  sponsors: "/highlights/trophy-confetti.jpg",
-  media: "/highlights/courtside-camera.jpg",
-  register: "/highlights/sneakers-cut.jpg",
-  contact: "/highlights/hands-in.jpg",
+  sponsors: "/photos/trophy-lift.jpg",
+  register: "/photos/team-girls-blue.jpg",
+  contact: "/photos/coach-back.jpg",
 } as const;
 
 export type HeroVariant = keyof typeof HERO_IMAGES;

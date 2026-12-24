@@ -22,16 +22,16 @@ const CELLS: Array<{ k: keyof typeof ICONS; cls: string; tone: "ink" | "paper"; 
     tone: "ink",
     image: "/photos/court-hills-wide.jpg",
   },
-  { k: "stream", cls: "md:col-span-5", tone: "ink", image: "/highlights/courtside-camera.jpg" },
+  { k: "stream", cls: "md:col-span-5", tone: "ink", image: "/photos/action-wide-hills.jpg" },
   { k: "tv", cls: "md:col-span-3", tone: "paper" },
   { k: "hotel", cls: "md:col-span-2", tone: "paper" },
   {
     k: "family",
     cls: "md:col-span-5 md:row-span-2",
     tone: "ink",
-    image: "/highlights/parent-child-stands.jpg",
+    image: "/photos/stands-hills.jpg",
   },
-  { k: "sponsors", cls: "md:col-span-7 md:row-span-2", tone: "ink", image: "/highlights/trophy-confetti.jpg" },
+  { k: "sponsors", cls: "md:col-span-7 md:row-span-2", tone: "ink", image: "/photos/flags-hills.jpg" },
 ];
 
 export function Bento() {

@@ -20,13 +20,17 @@ export function Stats() {
 
   return (
     <section className="grain relative overflow-hidden bg-[var(--color-ink)] text-[var(--color-snow)]">
-      <Image
-        src="/highlights/stats-arena.jpg"
-        alt=""
-        fill
-        sizes="(max-width: 767px) 160vw, 100vw"
-        className="object-cover object-[84%_50%] md:object-[60%_30%]"
-      />
+      {/* The photo sits right of the big number on wide screens and fades into the background on its left. */}
+      <div className="absolute inset-0 md:left-auto md:w-[64%]">
+        <Image
+          src="/photos/layup-red.jpg"
+          alt=""
+          fill
+          sizes="(max-width: 767px) 160vw, 64vw"
+          className="object-cover object-[56%_30%]"
+        />
+        <div aria-hidden className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-[var(--color-ink)] to-transparent md:block" />
+      </div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] from-25% via-[var(--color-ink)]/65 via-55% to-[var(--color-ink)]/10" />
       <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-[var(--color-ink)]/80 to-transparent to-60% md:block" />
 
