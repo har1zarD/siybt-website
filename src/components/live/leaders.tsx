@@ -20,16 +20,16 @@ export function LeaderStrip() {
   const t = useCopy();
   const leaders = useFeed(everyone);
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/20 pt-5 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/20 pt-5 sm:gap-x-6 lg:grid-cols-4">
       {LISTS.map(([list, value]) => {
         const row = leaders[list][0];
         return row && (
-          <a key={list} href="#leaders" className="group flex items-center gap-3">
-            <TeamCrest team={row.team} className="h-12 w-11" />
+          <a key={list} href="#leaders" className="group flex items-center gap-2 sm:gap-3">
+            <TeamCrest team={row.team} className="h-10 w-9 sm:h-12 sm:w-11" />
             <div className="min-w-0">
               <dt className="text-sm text-snow/70">{t.lists[list]}</dt>
               <dd className="flex items-baseline gap-2 font-display text-lg leading-tight md:text-xl">
-                <span className="truncate decoration-accent underline-offset-4 group-hover:underline">{row.player.name}</span>
+                <span className="decoration-accent underline-offset-4 group-hover:underline">{row.player.name}</span>
                 <span className="text-accent tabular-nums">{row[value]}</span>
               </dd>
             </div>
