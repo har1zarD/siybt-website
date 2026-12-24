@@ -13,7 +13,7 @@ export function CustomCursor() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
     document.body.classList.add("has-cursor");
 
     let x = window.innerWidth / 2;
@@ -23,7 +23,8 @@ export function CustomCursor() {
     const onMove = (e: MouseEvent) => {
       x = e.clientX;
       y = e.clientY;
-      setVisible((v) => v || true);
+      setVisible(true);
+      requestTick();
     };
     const onOver = (e: MouseEvent) => {
       const t = e.target as HTMLElement | null;
@@ -36,8 +37,8 @@ export function CustomCursor() {
         setMode(next);
       }
     };
-    const onDown = () => { pressedRef.current = true; };
-    const onUp = () => { pressedRef.current = false; };
+    const onDown = () => { pressedRef.current = true; requestTick(); };
+    const onUp = () => { pressedRef.current = false; requestTick(); };
     const onLeave = () => setVisible(false);
     const onEnter = () => setVisible(true);
 
@@ -55,9 +56,11 @@ export function CustomCursor() {
       if (wrapRef.current) {
         wrapRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale.toFixed(3)})`;
       }
-      raf = requestAnimationFrame(tick);
+      raf = Math.abs(target - scale) > 0.001 ? requestAnimationFrame(tick) : 0;
     };
-    raf = requestAnimationFrame(tick);
+    function requestTick() {
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
@@ -101,12 +104,13 @@ export function CustomCursor() {
 
       {/* Click ring (hover) */}
       <div
-        className="absolute transition-[width,height,opacity,border-color,background-color] duration-[220ms] ease-out rounded-full"
+        className="absolute transition-[transform,opacity] duration-[220ms] ease-out rounded-full"
         style={{
-          width: mode === "hover" ? 36 : 14,
-          height: mode === "hover" ? 36 : 14,
-          left: mode === "hover" ? -18 : -7,
-          top: mode === "hover" ? -18 : -7,
+          width: 36,
+          height: 36,
+          left: -18,
+          top: -18,
+          transform: mode === "hover" ? "scale(1)" : "scale(0.39)",
           opacity: mode === "hover" ? 1 : 0,
           backgroundColor: "var(--color-accent)",
           boxShadow: "0 6px 18px -4px rgba(244,180,28,0.55)",

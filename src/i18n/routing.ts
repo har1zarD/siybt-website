@@ -4,7 +4,13 @@ export const routing = defineRouting({
   locales: ["en", "bs"],
   defaultLocale: "en",
   localePrefix: { mode: "as-needed" },
+  localeDetection: false,
   pathnames: {
+    "/live": { en: "/live", bs: "/uzivo" },
+    "/live/match/[id]": { en: "/live/match/[id]", bs: "/uzivo/utakmica/[id]" },
+    "/live/team/[id]": { en: "/live/team/[id]", bs: "/uzivo/ekipa/[id]" },
+    "/results": { en: "/results", bs: "/rezultati" },
+    "/qr": "/qr",
     "/": "/",
     "/tournament": { en: "/tournament", bs: "/turnir" },
     "/teams": { en: "/teams", bs: "/ekipe" },

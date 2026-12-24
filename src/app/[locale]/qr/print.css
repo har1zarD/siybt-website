@@ -1,0 +1,35 @@
+@media print {
+  /* Remove the nav, footer, controls and fixed overlays from the print flow. */
+  body:has(.qr-page) > :not(:has(.qr-page)),
+  body :has(.qr-page) > :not(.qr-page, :has(.qr-page)),
+  .qr-page > div > :not(.qr-sheet) {
+    display: none !important;
+  }
+
+  html:has(.qr-page),
+  body:has(.qr-page),
+  body :has(.qr-page),
+  .qr-page,
+  .qr-page > div {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    background: white !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .qr-page .qr-sheet {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 99.8vh;
+    border-radius: 0;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

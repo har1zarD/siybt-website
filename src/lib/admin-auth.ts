@@ -20,7 +20,7 @@ export async function requireAdmin(): Promise<{ ok: true } | { ok: false; respon
       ok: false,
       response: new Response("Unauthorized", {
         status: 401,
-        headers: { "WWW-Authenticate": 'Basic realm="SIYBT Admin", charset="UTF-8"' },
+        headers: { "WWW-Authenticate": 'Basic realm="Sarajevo Winter Admin", charset="UTF-8"' },
       }),
     };
   }

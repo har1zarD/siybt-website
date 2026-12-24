@@ -1,7 +1,6 @@
 {
   "meta": {
-    "title": "SIYBT 2027 - Sarajevo International Youth Basketball Tournament",
-    "description": "28–31 January 2027. Sarajevo becomes the epicenter of youth basketball. 70 teams, 8 categories, 16 countries, 7 venues."
+    "description": "{date} · {teams}+ teams from {clubs} clubs in {countries} countries. Follow youth basketball in Sarajevo with live scores, fixtures and results."
   },
   "nav": {
     "tournament": "Tournament",
@@ -13,17 +12,20 @@
     "sponsors": "Sponsors",
     "media": "Media",
     "contact": "Contact",
-    "register": "Register a club",
-    "menu": "Menu"
+    "register": "Applications",
+    "menu": "Menu",
+    "live": "Live scores",
+    "results": "Results",
+    "qr": "QR poster"
   },
   "common": {
+    "price": "Price on request",
     "scroll": "Scroll",
     "viewAll": "View all venues",
     "learnMore": "Learn more",
     "viewSchedule": "View schedule",
     "becomePartner": "Become a partner",
-    "downloadDeck": "Download partner deck",
-    "bookFamily": "Book the family package"
+    "bookFamily": "Family enquiry"
   },
   "countdown": {
     "days": "DAYS",
@@ -32,187 +34,234 @@
     "seconds": "SEC"
   },
   "hero": {
-    "eyebrow": "28 - 31 JANUARY 2027 · SARAJEVO",
-    "line1": "SARAJEVO INTERNATIONAL",
-    "line2": "YOUTH BASKETBALL",
     "tagline": "WHERE BALKAN BASKETBALL MEETS THE WORLD.",
-    "subheadline": "Where Balkan basketball meets the world. 70 teams. 8 categories. 16 countries. 3 days of competition in Sarajevo.",
-    "ctaPrimary": "Register a club",
+    "subheadline": "Where Balkan basketball meets the world. {teams}+ teams. {categories} categories. {countries} countries. Three days of competition in Sarajevo.",
+    "ctaPrimary": "Live scores",
     "ctaGhost": "View the schedule"
   },
   "marquee": {
-    "items": ["U12", "U14", "U16", "U18", "BOYS", "GIRLS", "7 VENUES", "70 TEAMS", "16 COUNTRIES", "SARAJEVO 2027"]
+    "boys": "Boys",
+    "girls": "Girls",
+    "courts": "{n} courts",
+    "teams": "{n}+ teams",
+    "countries": "{n} countries"
   },
   "about": {
     "eyebrow": "About the tournament",
     "title": "Continental scale. Sarajevo precision.",
-    "p1": "The Sarajevo International Youth Basketball Tournament gathers the strongest youth programs from the BiH diaspora, the region and wider Europe across four days of competition in six premium Sarajevo venues.",
-    "p2": "Our mission is to build the meeting point where young athletes discover Sarajevo for the first time, and where Sarajevo welcomes the most talented youth basketball generation in the Balkans.",
-    "p3": "The tournament is delivered by an organizing committee with decades of combined experience in sport, basketball operations and large-scale event production."
+    "p1": "Sarajevo Winter brings young basketball players from across Europe to Sarajevo. Teams arrive on Thursday and play from Friday through Sunday.",
+    "p2": "Between games, players get to know the city, meet their opponents off the court and cheer on their teammates.",
+    "p3": "Hills Sports Center at Hotel Hills is the main venue. Families can follow the action in the stands, on the live stream or through online statistics."
   },
   "stats": {
     "teams": "Teams",
     "athletes": "Young athletes",
+    "clubs": "Clubs",
     "countries": "Countries",
-    "venues": "Venues"
+    "venues": "Courts"
   },
   "bento": {
     "eyebrow": "What we deliver",
     "title": "Built like a senior tournament.",
     "items": {
-      "venues": { "title": "Premium venues", "body": "Seven certified arenas across Sarajevo, anchored by Arena Hotel Hills 1." },
-      "stream": { "title": "Live stream", "body": "Every court streamed in HD. Family at home never misses a quarter." },
-      "tv": { "title": "TV production", "body": "Multi-camera production for finals, with broadcast-ready highlight reels." },
-      "hotel": { "title": "Hotel package", "body": "Curated club housing with shuttles to every venue." },
-      "family": { "title": "Family experience", "body": "Parent package with arena access, hotel rate and a city programme." },
-      "sponsors": { "title": "First-tier partners", "body": "BH Telecom and other category leaders stand behind SIYBT." }
+      "venues": {
+        "title": "Tournament courts",
+        "body": "Four FIBA courts at Hotel Hills and five more courts across Sarajevo."
+      },
+      "stream": {
+        "title": "Live stream",
+        "body": "Watch from home and follow the scores online."
+      },
+      "tv": {
+        "title": "Statistics",
+        "body": "Follow each game online."
+      },
+      "hotel": {
+        "title": "Hotels",
+        "body": "Full board."
+      },
+      "family": {
+        "title": "Family experience",
+        "body": "A room with breakfast, access to every game and an optional city tour."
+      },
+      "sponsors": {
+        "title": "Partnerships",
+        "body": "Support youth basketball in the hall and online."
+      }
     }
   },
   "categories": {
-    "eyebrow": "Eight competitions",
-    "title": "Eight categories. One arena week.",
+    "eyebrow": "Boys & girls",
+    "title": "16 categories. One tournament.",
     "drag": "Drag · Scroll"
   },
   "venuesSection": {
-    "eyebrow": "Seven venues. One city.",
+    "eyebrow": "{courts} courts. One city.",
     "title": "Sarajevo, court by court.",
-    "subtitle": "From Ilidža to the city centre - every game inside a 20-minute radius."
+    "subtitle": "{locations} locations across Sarajevo, including {mainCourts} FIBA courts at {mainVenue}."
   },
-  "globe": {
-    "eyebrow": "Sixteen countries on the floor",
+  "clubsWall": {
+    "eyebrow": "Clubs",
     "title": "From Stockholm to Skopje.",
-    "subtitle": "Programs travel from across Europe to share four days of basketball in Sarajevo."
+    "subtitle": "36 clubs from 14 countries are coming to Sarajevo. Choose a country to see who is on the way.",
+    "all": "All clubs",
+    "more": "All teams"
   },
   "sponsorsSection": {
-    "eyebrow": "Standing with the tournament",
-    "title": "Partner with SIYBT.",
-    "pitch": "Partner with the tournament. BH Telecom and other leading brands stand behind SIYBT."
+    "eyebrow": "Partners",
+    "title": "Partner with Sarajevo Winter.",
+    "pitch": "From courtside signs to the live stream, find a way to support young players that fits your organisation.",
+    "benefits": [
+      "Gold partner",
+      "Silver partner",
+      "Bronze partner",
+      "Live stream",
+      "Social media",
+      "Courtside signage",
+      "Tournament materials"
+    ]
   },
   "ctaBlock": {
-    "eyebrow": "Registration is open",
-    "title": "Seventy teams. Not one more.",
-    "body": "Capacity is fixed. Club registrations close 30 November 2026.",
-    "cta": "Register a club"
+    "eyebrow": "Applications closed",
+    "title": "Follow every game.",
+    "body": "Check the schedule, follow scores by quarter and see who led the scoring.",
+    "cta": "Live scores"
   },
   "tournament": {
     "title": "Tournament",
-    "lead": "Three days of competition (Friday - Sunday), eight categories, seven venues across Sarajevo. Teams arrive on Thursday, finals on Sunday.",
-    "dates": "28 - 31 January 2027",
-    "countdownLabel": "Tip-off in",
+    "lead": "Four days in Sarajevo. Teams arrive on Thursday, play on Friday and Saturday, and compete for medals on Sunday.",
+    "countdownLabel": "Tournament starts in",
     "categoriesEyebrow": "Categories",
-    "categoriesTitle": "Eight categories on the floor.",
-    "categoriesLead": "Boys and girls, U12 through U18 - eight parallel competitions across three days, with finals on Sunday.",
-    "fees": "Fees",
-    "feesTitle": "Transparent club pricing.",
-    "feesMen": "Boys categories - per registered team",
-    "feesWomen": "Girls categories - per registered team",
-    "feesAthlete": "Athlete fee - per child",
-    "feesClub": "Club fee - per registered team",
+    "categoriesTitle": "16 categories on the floor.",
+    "categoriesLead": "Boys and girls compete in separate divisions from U11 to U18. Each birth year from 2016 to 2009 has its own category.",
+    "games": "Games",
+    "gamesTitle": "On the court.",
+    "minimum": "Minimum games per team",
+    "duration": "Playing time",
+    "courts": "Courts",
     "format": "Format",
     "formatTitle": "Group stage to finals.",
-    "formatBody": "Teams arrive Thursday. Group stage on Friday. Crossover knockout on Saturday. Finals on Sunday with broadcast production. All games are 4 × 8 minutes for U12/U14 and 4 × 10 minutes for U16/U18.",
+    "formatBody": "Thursday brings team arrivals, accreditation and the opening ceremony. Games run on Friday and Saturday. After Sunday’s finals, the closing ceremony celebrates the teams and the MVP with trophies and medals.",
     "formatDays": {
-      "thu": { "day": "Thursday", "label": "Team arrivals" },
-      "fri": { "day": "Friday", "label": "Group stage" },
-      "sat": { "day": "Saturday", "label": "Knockouts" },
-      "sun": { "day": "Sunday", "label": "Finals & departure" }
+      "thu": {
+        "day": "Thursday",
+        "label": "Arrivals & opening"
+      },
+      "fri": {
+        "day": "Friday",
+        "label": "Group games"
+      },
+      "sat": {
+        "day": "Saturday",
+        "label": "Group games"
+      },
+      "sun": {
+        "day": "Sunday",
+        "label": "Finals & awards"
+      }
     },
     "rules": "Rules",
-    "rulesTitle": "FIBA youth, with a tournament edge.",
-    "rulesBody": "FIBA youth rules with modified game length per category. The full ruleset is distributed to clubs upon confirmation, including eligibility, refereeing standards, conduct and tie-break procedure.",
+    "rulesTitle": "FIBA rules.",
+    "rulesBody": "{referees} oversee the games. All categories play four ten-minute quarters. Health and safety measures apply throughout the tournament.",
     "faq": {
-      "eyebrow": "FAQ",
-      "q1": "How are eligibility and age verified?",
-      "a1": "Each athlete must hold a valid passport and a current club registration. Documents are checked at accreditation on the day before the first game.",
+      "q1": "How is eligibility checked?",
+      "a1": "Bring each player’s valid passport and current club registration to accreditation on Thursday. The birth year determines the age category.",
       "q2": "Is travel insurance required?",
-      "a2": "Yes. Each club is responsible for travel and medical insurance for its delegation. SIYBT provides arena medical staff during games.",
-      "q3": "Can clubs bring more than one team per category?",
-      "a3": "Up to two teams per category, subject to capacity. Multiple-team requests are handled on a first-come basis after club registration closes.",
-      "q4": "What is the refund policy?",
-      "a4": "Full refund up to 30 November 2026. After that date, fees are non-refundable but the slot can be transferred to another club from the waiting list."
-    },
-    "ctaTitle": "Reserve your place",
-    "ctaBody": "Registration closes 30 November 2026 or once 70 teams are confirmed."
+      "a2": "Yes. Each club arranges travel and medical insurance for its delegation.",
+      "q3": "How many games will each team play?",
+      "a3": "Every team plays at least four games, each with four ten-minute quarters.",
+      "q4": "Can parents attend?",
+      "a4": "Yes. The family package includes breakfast and access to every game. Ask the organiser for an offer."
+    }
+  },
+  "editions": {
+    "eyebrow": "Earlier editions",
+    "title": "We have done this before.",
+    "lead": "Hasan Ibrahimoglu, a former Fenerbahçe player, has been bringing youth teams to Sarajevo for years. More than 5,000 athletes from over 100 clubs have played at his tournaments.",
+    "sebilj": "A team at the Sebilj fountain in Baščaršija",
+    "cathedral": "A team in front of Sarajevo Cathedral",
+    "tour": "Between games, teams explore the city."
   },
   "teams": {
     "title": "Teams",
-    "lead": "Live count of confirmed clubs across categories and countries.",
-    "confirmed": "Confirmed",
+    "lead": "{teams}+ teams from {clubs} clubs across {countries} countries. Browse the announced clubs below.",
+    "confirmed": "Announced club",
     "of": "of",
-    "search": "Search clubs or cities",
+    "search": "Search clubs or countries",
     "filterCategory": "Category",
     "filterCountry": "Country",
     "all": "All",
-    "empty": "No teams match your filters yet.",
-    "submit": "Submit your club"
+    "empty": "No matching clubs."
   },
   "schedule": {
     "title": "Schedule",
-    "lead": "Filter by day, category and venue. Live games are highlighted.",
+    "lead": "Browse the demo schedule by day, category and court. Live games are highlighted.",
     "live": "Live now",
     "tip": "All times are local Sarajevo time.",
     "filterCategory": "Category",
-    "filterVenue": "Venue",
+    "filterVenue": "Court",
     "all": "All",
-    "empty": "No matches scheduled for this slice.",
-    "download": "PDF schedule"
+    "empty": "No games match these filters.",
+    "download": "Print / PDF"
   },
   "venuesPage": {
     "title": "Venues",
-    "lead": "Seven certified arenas across Sarajevo. Every game within a 20-minute radius.",
-    "capacity": "Capacity",
+    "lead": "{courts} courts at {locations} locations across Sarajevo. The main venue is {mainVenue} ({mainCourts} FIBA courts).",
     "primary": "Main venue",
     "address": "Address",
-    "parking": "Parking",
-    "parkingValue": "On-site for delegations",
-    "transit": "Transit",
-    "transitValue": "Tram + bus connection",
-    "mapNote": "Sarajevo · 7 venues · 20-minute radius",
+    "mapNote": "Select a number for the address and directions.",
     "openDirections": "Open in Google Maps",
     "directions": "Directions",
     "stayTeaserTitle": "Need somewhere to stay?",
-    "stayTeaserBody": "Four partner hotels on Ilidža with pools, spa and the thermal complex - all walking distance from the arenas.",
+    "stayTeaserBody": "Stay at Hotel Hills (5★) or Hotel Hollywood (4★) in Ilidža, with full board and indoor pool access.",
     "stayTeaserCta": "See accommodation"
   },
   "hotels": {
     "eyebrow": "Where you stay",
-    "title": "Partner hotels.",
-    "lead": "Four hotels on Ilidža walking distance from the arenas. Pools, spa and thermal complex included for all delegation guests.",
-    "rooms": "Room types",
-    "amenities": "Amenities",
+    "title": "Tournament hotels.",
+    "lead": "Choose two, three or four nights with full board and indoor pool access. Contact the organiser for an offer.",
+    "rooms": "Length of stay",
+    "amenities": "Included in the package",
     "visit": "Visit website",
     "directions": "Directions"
   },
   "stayPage": {
     "title": "Stay",
-    "lead": "Four partner hotels on Ilidža - pools, spa and thermal complex included. Built for teams, parents and delegations alike."
+    "lead": "Stay at Hotel Hills (5★) or Hotel Hollywood (4★) in Ilidža, with full board and indoor pool access."
   },
   "family": {
     "title": "Family package",
-    "lead": "Built for parents. Hotel night, arena access and a city programme - all bundled.",
-    "price": "100 BAM / night per parent",
-    "imageAlt": "Snowy Sarajevo cityscape with mountains",
-    "imageCaption": "Late January in Sarajevo",
-    "imageHeadline": "Cold city. Warm arenas.",
+    "lead": "A room with breakfast, access to every game and an optional Sarajevo tour. Price on request.",
+    "imageAlt": "Team by the Sebilj fountain in Sarajevo",
+    "imageCaption": "Baščaršija · Sarajevo",
+    "imageHeadline": "Between games.",
     "includes": "What's included",
     "includesTitle": "Everything a parent needs.",
-    "includesBody": "We worked with hotels, transport providers and arenas to deliver one bundle that removes the logistics from a family weekend in Sarajevo.",
+    "includesBody": "Cheer from the opening ceremony to the last final. If you have time between games, ask about an optional tour of Sarajevo.",
     "list": [
-      "Hotel night with breakfast in a partner hotel",
-      "Daily shuttle to all six venues",
-      "Reserved family seating in the arenas",
-      "City programme on Saturday evening",
-      "Welcome kit on arrival"
+      "Hotel room with breakfast",
+      "Admission to all games",
+      "Opening ceremony and finals",
+      "Optional city tour of Sarajevo"
     ],
     "rooms": {
-      "single": { "tag": "Single room", "title": "Solo parent", "body": "One parent, one bed, one breakfast. Built for the cleanest stay." },
-      "double": { "tag": "Double room", "title": "Two parents", "body": "Two parents sharing a room with twin or queen bed configuration." },
-      "pool": { "tag": "Included", "title": "Pool access", "body": "Hotel Hills and Hotel Terme include indoor pool access for guests - perfect for unwinding between games." }
+      "room": {
+        "title": "Room with breakfast",
+        "body": "Send your dates and the number of people travelling."
+      },
+      "games": {
+        "title": "All games",
+        "body": "Follow your team from the opening ceremony to the finals."
+      },
+      "city": {
+        "title": "City tour",
+        "body": "Ask the organiser to include an optional Sarajevo tour."
+      }
     },
     "book": {
-      "eyebrow": "Booking",
-      "title": "Reserve in one form.",
-      "body": "Submit your dates and party size. The team replies with a confirmation and payment instructions within 48 hours.",
+      "eyebrow": "Enquiries",
+      "title": "Request an offer.",
+      "body": "Tell us when you plan to arrive and how many people are coming. The organiser will confirm availability and pricing.",
       "fields": {
         "fullName": "Full name",
         "email": "Email",
@@ -223,60 +272,87 @@
         "adults": "Adults",
         "children": "Children"
       },
-      "submit": "Send booking request"
+      "submit": "Send enquiry"
     },
     "cta": "Talk to us"
   },
   "sponsors": {
     "title": "Sponsors",
-    "lead": "Partner tiers, brand benefits and a downloadable deck.",
-    "countMeta": "3 TIERS · 12 SLOTS",
-    "tiers": { "gold": "Gold tier", "silver": "Silver tier", "bronze": "Bronze tier" },
+    "lead": "Three ways to support young basketball players, in the hall and online. Contact the organiser to discuss a partnership.",
+    "countMeta": "3 partnership levels",
+    "tiers": {
+      "gold": "Gold tier",
+      "silver": "Silver tier",
+      "bronze": "Bronze tier"
+    },
     "tierTitles": {
       "gold": "Title partner",
       "silver": "Tournament partner",
       "bronze": "Court partner"
     },
     "tierBodies": {
-      "gold": "Title status across all venues, full broadcast presence, named centre court at Arena Hotel Hills 1, brand integration in the opening and closing ceremonies, premium hospitality.",
-      "silver": "On-court LED rotation, branded zones in two venues, broadcast inserts, hospitality for senior partners and on-site activation space.",
-      "bronze": "Court-side signage in one venue, partner mention in broadcast graphics, partner badge across digital channels and event entry tickets."
+      "gold": "Feature your logo on tournament materials, the website and the live stream. The package also includes a presence in the hall and dedicated social posts.",
+      "silver": "Your logo appears on the website and tournament materials. Reach supporters in the hall and through social posts.",
+      "bronze": "Show your logo courtside and on the tournament website."
     },
-    "perEdition": "edition",
+    "channels": [
+      "In the hall",
+      "Website",
+      "Social posts",
+      "Materials",
+      "Live stream"
+    ],
     "whyEyebrow": "Why partner",
-    "whyTitle": "A tournament with a real audience.",
-    "whyBody": "Three days of competition, seven venues, eight categories. The tournament reaches families across Bosnia, the wider region and the diaspora - both in arenas and through the multi-court live stream.",
+    "whyTitle": "A place in the game.",
+    "whyBody": "Meet players, coaches and families in Sarajevo and reach supporters following the tournament from home.",
     "benefits": {
-      "reach": { "title": "Reach", "body": "840 athletes, families and basketball professionals on site, plus an estimated 60.000 stream viewers." },
-      "broadcast": { "title": "Broadcast", "body": "TV-grade production for finals with regional broadcaster distribution." },
-      "trophy": { "title": "Trophy moment", "body": "Title partners on every podium and every official photograph." },
-      "community": { "title": "Community", "body": "A long-standing, year-round programme through partner schools and academies." }
+      "reach": {
+        "title": "In the hall",
+        "body": "Put your logo where supporters can see it during games."
+      },
+      "broadcast": {
+        "title": "Live stream",
+        "body": "Join families watching the games from home."
+      },
+      "trophy": {
+        "title": "Materials",
+        "body": "Include your logo on tournament materials."
+      },
+      "community": {
+        "title": "Social media",
+        "body": "Introduce your organisation to the basketball community."
+      }
     },
     "ctaEyebrow": "Next step",
-    "ctaTitle": "Take a slot before they're gone.",
-    "becomePartner": "Become a partner",
-    "downloadDeck": "Download partner deck"
+    "ctaTitle": "Talk to the organiser.",
+    "becomePartner": "Become a partner"
   },
   "media": {
     "title": "Media",
-    "lead": "Photos, video and the live stream from all six courts.",
+    "lead": "Tournament photography, live coverage and press accreditation.",
     "stream": "Live stream",
-    "streamTitle": "All six courts. One feed.",
-    "soon": "The live broadcast goes live on the first match day.",
-    "playReel": "Play reel",
+    "streamTitle": "Live stream",
+    "soon": "The stream link will be published here. Follow the live scores in the meantime.",
+    "playReel": "Live scores",
     "reel": {
-      "1": { "title": "Tip-off reel", "duration": "0:90" },
-      "2": { "title": "Behind the scenes", "duration": "2:14" },
-      "3": { "title": "Sarajevo in winter", "duration": "1:42" }
+      "1": {
+        "title": "Tip-off"
+      },
+      "2": {
+        "title": "On the sidelines"
+      },
+      "3": {
+        "title": "Celebrations"
+      }
     },
     "galleryEyebrow": "Gallery",
     "galleryTitle": "Frames from the floor.",
     "press": {
-      "eyebrow": "Press kit",
-      "title": "Everything you need for a story.",
-      "body": "Logo pack, photography pack, fact sheet, organizing committee statement and brand guidelines.",
-      "kit": "Press kit (.zip)",
-      "logos": "Logo pack (.zip)"
+      "eyebrow": "For the press",
+      "title": "Cover the tournament.",
+      "body": "Download the crest or ask the organiser for photos and further information.",
+      "kit": "Request materials",
+      "logos": "Crest (PNG)"
     },
     "accreditation": {
       "eyebrow": "Accreditation",
@@ -292,16 +368,24 @@
     }
   },
   "register": {
-    "title": "Register a club",
-    "lead": "Four-step registration. Confirmation on completion.",
-    "steps": ["Club", "Categories", "Accommodation", "Confirm"],
+    "title": "Applications closed",
+    "lead": "Club applications for Sarajevo Winter are closed. For questions about your team, contact the organiser on WhatsApp or by email.",
+    "steps": [
+      "Club",
+      "Categories",
+      "Accommodation",
+      "Confirm"
+    ],
     "stepHints": [
       "Basic club details and the contact person we'll work with.",
       "Pick the categories your club is entering.",
-      "Pick a hotel - or tell us you're handling stay yourselves.",
+      "Choose the hotel for your team.",
       "Review the summary before sending."
     ],
-    "fieldGroups": { "club": "Club", "contact": "Contact person" },
+    "fieldGroups": {
+      "club": "Club",
+      "contact": "Contact person"
+    },
     "required": "This field is required",
     "invalidEmail": "Enter a valid email",
     "edit": "Edit",
@@ -324,38 +408,34 @@
     "back": "Back",
     "submit": "Send registration",
     "sending": "Sending…",
-    "success": "Registration received. The team replies within 48 hours.",
+    "success": "Registration received.",
     "successEyebrow": "Submission received",
     "successTitle": "Thanks - your registration is in.",
-    "successBody": "We've recorded your club's request. The organising team will review and reply within 48 hours with payment details and next steps.",
+    "successBody": "The organiser will review your request and contact you.",
     "successSummary": "Summary",
     "backHome": "Back to home",
     "seeStay": "See accommodation",
     "error": "Something went wrong. Please try again.",
-    "confirm": { "eyebrow": "Confirm and submit" },
+    "confirm": {
+      "eyebrow": "Confirm and submit"
+    },
     "stay": {
       "pickHotel": "Choose your accommodation",
-      "from": "From",
-      "perPersonNight": "KM / person / night",
       "details": "Details",
-      "noneEyebrow": "Self-arranged",
-      "noneTitle": "We don't need accommodation",
-      "noneBody": "Your delegation will arrange its own stay. We'll only confirm matches and shuttle slots.",
-      "selected": "Selected",
-      "estimatedTotal": "Estimated total",
-      "estimatedNote": "Indicative - based on 2 people per room. Final invoice issued by hotel.",
-      "hotel": "Hotel"
-    }
+      "hotel": "Hotel",
+      "selected": "Selected"
+    },
+    "openTitle": "Register a club",
+    "openLead": "Enter your club details in four steps."
   },
   "contact": {
     "title": "Contact",
-    "lead": "Reach the organizing committee directly.",
-    "channelsEyebrow": "Channels",
-    "channelsTitle": "Three inboxes. One team.",
+    "lead": "Contact the organiser directly by WhatsApp, phone or email.",
+    "channelsEyebrow": "Organiser",
     "channels": {
-      "general": "General",
-      "register": "Club registrations",
-      "partners": "Sponsorship & partnerships"
+      "whatsapp": "WhatsApp",
+      "phone": "Bosnia and Herzegovina",
+      "email": "E-mail"
     },
     "addressLabel": "Office",
     "hoursLabel": "Hours",
@@ -366,14 +446,14 @@
       "subject": "Subject",
       "message": "Message",
       "submit": "Send message",
-      "success": "Message sent. The team replies within 48 hours.",
-      "error": "Something went wrong. Please try again."
+      "success": "Thank you. Your message was received.",
+      "error": "Unable to send. Please use WhatsApp or email.",
+      "invalid": "Please check this field."
     }
   },
   "footer": {
-    "tag": "Sarajevo · 28 - 31 January 2027",
-    "title": "Sarajevo\nInternational\nYouth Basketball.",
-    "lead": "70 teams. 16 countries. 7 venues. Three days of competition that turn Sarajevo into the epicenter of youth basketball.",
+    "title": "Sarajevo\nWinter 2027.",
+    "lead": "Youth basketball in Sarajevo. {teams}+ teams, {clubs} clubs and {countries} countries. Three days of games, from Friday to Sunday.",
     "navHeading": "Navigate",
     "contactHeading": "Contact",
     "followHeading": "Follow",
@@ -382,16 +462,23 @@
     "terms": "Terms",
     "madeIn": "Built with care in Sarajevo."
   },
-  "languageSwitcher": { "label": "Language" },
+  "languageSwitcher": {
+    "label": "Language"
+  },
   "galleryHome": {
     "eyebrow": "From the floor",
-    "title": "Frames from the tournament.",
-    "subtitle": "Selected stills from previous training camps and friendlies - a preview of what 2027 will look like inside the arenas.",
+    "title": "Frames from the floor.",
+    "subtitle": "Team talks, close calls and celebrations from youth basketball tournaments.",
     "creditPhotography": "Photography",
-    "creditCamera": "Multi-camera",
+    "creditCamera": "Team talks",
     "creditVenue": "Venue stills",
     "creditAction": "Action shots",
     "creditCrowd": "Crowd",
     "creditAward": "Trophy room"
+  },
+  "newsletter": {
+    "title": "Tournament newsletter",
+    "submit": "Request newsletter",
+    "success": "Newsletter request received."
   }
 }

@@ -1,20 +1,21 @@
 "use client";
 
+import { EVENT } from "@/lib/facts";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
 const HERO_IMAGES = {
-  tournament: "https://images.pexels.com/photos/1080884/pexels-photo-1080884.jpeg?auto=compress&cs=tinysrgb&w=2400",
-  schedule: "/venues/hills-c.jpg",
-  venues: "/venues/hills1-b.jpg",
-  teams: "https://images.pexels.com/photos/2277981/pexels-photo-2277981.jpeg?auto=compress&cs=tinysrgb&w=2400",
-  family: "/family-arena.jpg",
+  tournament: "/highlights/dunk-silhouette.jpg",
+  schedule: "/highlights/ball-parquet.jpg",
+  venues: "/photos/court-hills-wide.jpg",
+  teams: "/highlights/jerseys-locker.jpg",
+  family: "/highlights/parent-child-stands.jpg",
   stay: "/hotels/hills-exterior.jpg",
-  sponsors: "https://images.pexels.com/photos/2834914/pexels-photo-2834914.jpeg?auto=compress&cs=tinysrgb&w=2400",
-  media: "https://images.pexels.com/photos/1752757/pexels-photo-1752757.jpeg?auto=compress&cs=tinysrgb&w=2400",
-  register: "https://images.pexels.com/photos/2961961/pexels-photo-2961961.jpeg?auto=compress&cs=tinysrgb&w=2400",
-  contact: "https://images.pexels.com/photos/3621104/pexels-photo-3621104.jpeg?auto=compress&cs=tinysrgb&w=2400",
+  sponsors: "/highlights/trophy-confetti.jpg",
+  media: "/highlights/courtside-camera.jpg",
+  register: "/highlights/sneakers-cut.jpg",
+  contact: "/highlights/hands-in.jpg",
 } as const;
 
 export type HeroVariant = keyof typeof HERO_IMAGES;
@@ -23,7 +24,6 @@ export function PageHero({
   eyebrow,
   title,
   lead,
-  meta,
   variant,
   index,
   total = 9,
@@ -58,17 +58,17 @@ export function PageHero({
             src={img}
             alt=""
             fill
-            priority
+            preload
             sizes="100vw"
             className="object-cover"
-            style={{ filter: "grayscale(100%) brightness(0.4) contrast(1.1)" }}
+            style={{ filter: "brightness(0.9)" }}
           />
         </motion.div>
       ) : null}
 
       {/* layered overlays */}
       <div aria-hidden className="absolute inset-0 -z-10" style={{
-        background: "linear-gradient(to bottom, rgba(5,6,8,0.72) 0%, rgba(5,6,8,0.4) 40%, rgba(5,6,8,0.95) 100%)",
+        background: "linear-gradient(to bottom, rgba(5,6,8,0.6) 0%, rgba(5,6,8,0.08) 30%, rgba(5,6,8,0.72) 66%, rgba(5,6,8,0.95) 100%), linear-gradient(to right, rgba(5,6,8,0.55), rgba(5,6,8,0) 60%)",
       }} />
       <div aria-hidden className="absolute inset-0 -z-10 mix-blend-multiply" style={{
         background: "linear-gradient(135deg, rgba(14,42,68,0.55), rgba(7,24,43,0.2) 60%, rgba(5,6,8,0))",
@@ -88,7 +88,7 @@ export function PageHero({
           <span>{eyebrow}</span>
         </div>
         <div className="hidden md:flex items-center gap-3">
-          <span>SARAJEVO · 28 - 31 / 01 / 2027</span>
+          <span>SARAJEVO · {EVENT.dateNumeric}</span>
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse-dot" />
         </div>
       </div>

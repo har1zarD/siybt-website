@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Countdown } from "@/components/countdown";
-import { CATEGORIES } from "@/lib/utils";
+import { CATEGORIES, EVENT } from "@/lib/facts";
+import { Editions } from "@/components/sections/editions";
 import { CtaBlock } from "@/components/sections/cta-block";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "tournament" });
-  return { title: t("title"), description: t("lead") };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata("/tournament", (await params).locale);
 }
 
 export default async function TournamentPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -17,6 +16,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
   const t = await getTranslations("tournament");
   const nav = await getTranslations("nav");
 
+  const lang = locale === "bs" ? "bs" : "en";
   const faqs: Array<{ q: string; a: string }> = [
     { q: t("faq.q1"), a: t("faq.a1") },
     { q: t("faq.q2"), a: t("faq.a2") },
@@ -30,7 +30,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
         eyebrow={nav("tournament")}
         title={t("title")}
         lead={t("lead")}
-        meta={t("dates")}
+        meta={EVENT.date[lang]}
         variant="tournament"
         index={1}
       />
@@ -40,7 +40,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
         <div className="container-edge mx-auto grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5">
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("countdownLabel")}</div>
-            <h2 className="mt-2 text-big text-[var(--color-ink)]">{t("dates")}</h2>
+            <h2 className="mt-2 text-big text-[var(--color-ink)]">{EVENT.date[lang]}</h2>
           </div>
           <div className="md:col-span-7">
             <Countdown tone="ink" />
@@ -59,37 +59,37 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
         </div>
         <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
           {CATEGORIES.map((c, i) => (
-            <article key={c.code} className="group rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-6 transition-all hover:-translate-y-1.5">
+            <article key={c.code} className="group rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-6 transition-transform hover:-translate-y-1.5">
               <div className="flex items-center justify-between text-eyebrow text-[var(--color-ink)]/55">
-                <span className="text-[var(--color-accent)]">0{i + 1}</span>
+                <span className="text-[var(--color-accent)]">{String(i + 1).padStart(2, "0")}</span>
                 <span>{c.year}</span>
               </div>
               <div className="mt-8 font-mono text-xs tracking-[0.18em] text-[var(--color-ink)]/60">{c.code}</div>
-              <div className="mt-2 font-display text-3xl text-[var(--color-ink)]">{c.label}</div>
-              <span className="mt-6 block h-px w-0 bg-[var(--color-accent)] transition-all duration-500 group-hover:w-12" />
+              <div className="mt-2 font-display text-2xl sm:text-3xl md:max-lg:text-[26px] text-[var(--color-ink)]">{lang === "bs" ? c.label : c.en}</div>
+              <span className="mt-6 block h-px w-12 origin-left scale-x-0 bg-[var(--color-accent)] transition-transform duration-500 group-hover:scale-x-100" />
             </article>
           ))}
         </div>
       </section>
 
-      {/* fees + format */}
+      {/* games + format */}
       <section className="bg-[var(--color-ink)] text-[var(--color-snow)] py-24 md:py-32 grain">
         <div className="container-edge mx-auto grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("fees")}</div>
-            <h3 className="mt-2 text-big">{t("feesTitle")}</h3>
+            <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("games")}</div>
+            <h3 className="mt-2 text-big">{t("gamesTitle")}</h3>
             <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
               <li className="flex items-baseline justify-between py-5">
-                <span className="text-base">{t("feesMen")}</span>
-                <span className="font-mono text-3xl tabular-nums text-[var(--color-accent)]">300 KM</span>
+                <span className="text-base">{t("minimum")}</span>
+                <span className="font-mono text-3xl tabular-nums text-[var(--color-accent)]">{EVENT.minGames}</span>
               </li>
               <li className="flex items-baseline justify-between py-5">
-                <span className="text-base">{t("feesWomen")}</span>
-                <span className="font-mono text-3xl tabular-nums text-[var(--color-accent)]">150 KM</span>
+                <span className="text-base">{t("duration")}</span>
+                <span className="font-mono text-3xl tabular-nums text-[var(--color-accent)]">{EVENT.quarters}×{EVENT.quarterMinutes} min</span>
               </li>
               <li className="flex items-baseline justify-between py-5">
-                <span className="text-base">{t("feesAthlete")}</span>
-                <span className="font-mono text-3xl tabular-nums text-[var(--color-accent)]">20 KM</span>
+                <span className="text-base">{t("courts")}</span>
+                <span className="font-mono text-3xl tabular-nums text-[var(--color-accent)]">{EVENT.courts}</span>
               </li>
             </ul>
           </div>
@@ -109,13 +109,15 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
         </div>
       </section>
 
+      <Editions />
+
       {/* rules + faq */}
       <section className="container-edge mx-auto py-24 md:py-32">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("rules")}</div>
             <h3 className="mt-2 text-big text-[var(--color-ink)]">{t("rulesTitle")}</h3>
-            <p className="mt-6 text-[var(--color-ink)]/65 leading-relaxed">{t("rulesBody")}</p>
+            <p className="mt-6 text-[var(--color-ink)]/65 leading-relaxed">{t("rulesBody", { referees: EVENT.referees[lang] })}</p>
           </div>
           <div className="md:col-span-7">
             <ul className="mt-6 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)]">

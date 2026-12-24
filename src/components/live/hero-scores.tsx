@@ -1,0 +1,38 @@
+"use client";
+
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { useFeed } from "@/lib/tournament/store";
+import { matchHref, useCopy } from "./copy";
+import { Clock, Score } from "./score";
+
+export default function HeroScores() {
+  const t = useCopy();
+  const live = useFeed((s) => s.live);
+  const [index, setIndex] = useState(0);
+  const pages = Math.ceil(live.length / 2);
+  const page = index < pages ? index : 0;
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-2 text-accent">
+        <Link href="/live" className="font-mono text-[10px] uppercase tracking-widest">{t.live} · {t.demo}</Link>
+        {pages > 1 && (
+          <div className="flex items-center gap-2 font-mono text-[11px]">
+            <button aria-label="←" onClick={() => setIndex((page + pages - 1) % pages)} className="p-1.5"><ChevronLeft size={15} /></button>
+            {page + 1}/{pages}
+            <button aria-label="→" onClick={() => setIndex((page + 1) % pages)} className="p-1.5"><ChevronRight size={15} /></button>
+          </div>
+        )}
+      </div>
+      {live.slice(page * 2, page * 2 + 2).map((game) => (
+        <Link key={game.id} href={matchHref(game)} prefetch={false} title={game.home.name + " × " + game.away.name}
+          className="flex items-center justify-between gap-2 border-t border-white/20 py-2 font-display text-lg uppercase hover:text-accent">
+          <span className="flex items-center gap-2">{game.home.code} <span className="text-accent"><Score game={game} /></span> {game.away.code}</span>
+          <span className="text-xs"><Clock game={game} /></span>
+        </Link>
+      ))}
+      {!live.length && <Link href="/results">{t.results}</Link>}
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { CONTACT, EVENT } from "@/lib/facts";
 import { prisma } from "@/lib/prisma";
 
 const schema = z.object({
@@ -16,8 +17,8 @@ async function sendMail(data: z.infer<typeof schema>) {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "SIYBT <noreply@siybt.ba>",
-      to: ["info@siybt.ba"],
+      from: process.env.RESEND_FROM || `${EVENT.name} <${CONTACT.email}>`,
+      to: [CONTACT.email],
       reply_to: data.email,
       subject: `[Contact] ${data.subject}`,
       text: `From: ${data.name} <${data.email}>\n\n${data.message}`,
@@ -42,5 +43,5 @@ export async function POST(req: Request) {
   }
 
   const sent = await sendMail(parsed.data).catch(() => false);
-  return NextResponse.json({ ok: true, stored, sent });
+  return NextResponse.json({ ok: stored || sent, stored, sent }, { status: stored || sent ? 200 : 503 });
 }

@@ -77,7 +77,7 @@ export function SplitWord({ text, className }: { text: string; className?: strin
             transition={{ duration: 0.95, ease: [0.65, 0, 0.05, 1], delay: i * 0.05 }}
             className="inline-block"
           >
-            {w}
+            {w}{i < words.length - 1 ? " " : ""}
           </motion.span>
         </span>
       ))}

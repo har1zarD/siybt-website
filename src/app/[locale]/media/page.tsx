@@ -1,25 +1,21 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { Download, Play } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { CONTACT, LOGOS } from "@/lib/facts";
+import { EnquiryForm } from "@/components/enquiry-form";
+import { Download, ArrowUpRight, Play } from "lucide-react";
 import Image from "next/image";
 
 const GALLERY = [
-  "https://images.pexels.com/photos/1080884/pexels-photo-1080884.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/2304478/pexels-photo-2304478.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/1752757/pexels-photo-1752757.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/2277981/pexels-photo-2277981.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/2961948/pexels-photo-2961948.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/2834914/pexels-photo-2834914.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/2961961/pexels-photo-2961961.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/3621104/pexels-photo-3621104.jpeg?auto=compress&cs=tinysrgb&w=1200",
-];
+  "rebound", "huddle-girls-red", "layup-crowd", "trophy-lift",
+  "shot-in-air", "stands-hills", "layup-red", "opening-hills",
+].map((photo) => `/photos/${photo}.jpg`);
+const FEATURES = ["tipoff-hills", "coach-back", "celebration-red"];
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "media" });
-  return { title: t("title"), description: t("lead") };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata("/media", (await params).locale);
 }
 
 export default async function MediaPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -35,19 +31,19 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
       {/* livestream */}
       <section className="container-edge mx-auto pt-16">
         <div className="relative aspect-video overflow-hidden rounded-[var(--radius-md)] bg-[var(--color-ink)] text-[var(--color-snow)]">
-          <video autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover opacity-60">
+          <video data-loop muted loop playsInline preload="none" poster="/hero-poster.jpg" className="absolute inset-0 h-full w-full object-cover opacity-60">
             <source src="/hero.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/40 to-transparent" />
           <div className="absolute inset-0 grid place-items-center text-center">
             <div>
               <h2 className="text-giant">{t("streamTitle")}</h2>
-              <p className="mt-4 text-sm text-[var(--color-snow)]/75">{t("soon")}</p>
+              <p className="mt-4 mx-12 text-sm text-[var(--color-snow)]/75">{t("soon")}</p>
             </div>
           </div>
-          <button aria-label={t("playReel")} className="absolute bottom-6 right-6 grid h-14 w-14 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] text-[var(--color-snow)]">
+          <Link href="/live" aria-label={t("playReel")} className="absolute bottom-2 right-2 md:bottom-6 md:right-6 grid size-9 md:size-14 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] text-[var(--color-snow)]">
             <Play className="h-5 w-5" />
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -55,14 +51,14 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
       <section className="container-edge mx-auto py-24 grid gap-3 md:grid-cols-3">
         {([1, 2, 3] as const).map((i) => (
           <Reveal key={i} delay={i * 0.05}>
-            <article className="group relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)]">
-              <Image src={GALLERY[i]} alt={t(`reel.${i}.title`)} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <a href={`/photos/${FEATURES[i - 1]}.jpg`} className="group relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)]">
+              <Image src={`/photos/${FEATURES[i - 1]}.jpg`} sizes="(max-width: 767px) 90vw, 30vw" alt={t(`reel.${i}.title`)} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/80 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-[var(--color-snow)]">
                 <div className="mt-2 font-display text-2xl">{t(`reel.${i}.title`)}</div>
               </div>
-              <Play className="absolute right-4 top-4 h-5 w-5 text-[var(--color-snow)]" />
-            </article>
+              <ArrowUpRight className="absolute right-4 top-4 h-5 w-5 text-[var(--color-snow)]" />
+            </a>
           </Reveal>
         ))}
       </section>
@@ -79,7 +75,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
           {GALLERY.map((src, i) => (
             <div key={src + i} className="mb-3 break-inside-avoid overflow-hidden rounded-[var(--radius-md)]">
               <div className="relative" style={{ aspectRatio: i % 3 === 0 ? "3/4" : i % 3 === 1 ? "4/5" : "1/1" }}>
-                <Image src={src} alt="" fill className="object-cover transition-transform duration-700 hover:scale-105" />
+                <Image src={src} alt="" fill sizes="(max-width: 767px) 45vw, (max-width: 1023px) 30vw, 23vw" className="object-cover transition-transform duration-700 hover:scale-105" />
               </div>
             </div>
           ))}
@@ -94,32 +90,32 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
             <h2 className="mt-2 text-big text-[var(--color-ink)]">{t("press.title")}</h2>
             <p className="mt-4 text-[var(--color-ink)]/65 leading-relaxed">{t("press.body")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/press-kit.zip" className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
-                <Download className="h-3.5 w-3.5" /> {t("press.kit")}
+              <a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(t("press.kit"))}`} className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
+                <ArrowUpRight className="h-3.5 w-3.5" /> {t("press.kit")}
               </a>
-              <a href="/logo-pack.zip" className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
+              <a download href={LOGOS.crest} className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-[11px] uppercase tracking-[0.2em] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
                 <Download className="h-3.5 w-3.5" /> {t("press.logos")}
               </a>
             </div>
           </div>
 
-          <form className="md:col-span-7 grid gap-3 rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-8 md:grid-cols-2">
+          <EnquiryForm kind="press" className="md:col-span-7 grid gap-3 rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-8 md:grid-cols-2">
             <div className="md:col-span-2 text-eyebrow-soft text-[var(--color-accent)]/70">{t("accreditation.eyebrow")}</div>
             <h3 className="md:col-span-2 text-big text-[var(--color-ink)]">{t("accreditation.title")}</h3>
             {(["fullName", "outlet", "email", "phone"] as const).map((k) => (
               <label key={k}>
                 <span className="text-eyebrow text-[var(--color-ink)]/55">{t(`accreditation.fields.${k}`)}</span>
-                <input className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none" />
+                <input name={k} required type={k === "email" ? "email" : k === "phone" ? "tel" : "text"} className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none" />
               </label>
             ))}
             <label className="md:col-span-2">
               <span className="text-eyebrow text-[var(--color-ink)]/55">{t("accreditation.fields.notes")}</span>
-              <textarea rows={4} className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none" />
+              <textarea name="notes" rows={4} className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none" />
             </label>
             <button type="submit" className="md:col-span-2 mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-ink)] transition-colors">
               {t("accreditation.submit")}
             </button>
-          </form>
+          </EnquiryForm>
         </div>
       </section>
     </>

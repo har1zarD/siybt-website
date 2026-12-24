@@ -32,7 +32,7 @@ const createSchema = z.object({
   email: z.string().email(),
   phone: z.string().min(1),
   categories: z.array(z.string()).min(1),
-  hotelChoice: z.enum(["hills", "malak", "hollywood", "none"]).default("none"),
+  hotelChoice: z.enum(["hills", "hollywood", "none"]).default("none"),
   rooms: z.number().int().min(0).optional(),
   nights: z.number().int().min(0).optional(),
   notes: z.string().optional(),

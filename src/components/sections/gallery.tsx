@@ -1,22 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Reveal } from "@/components/reveal";
 import { Marquee } from "@/components/marquee";
 
 const SHOTS = [
-  { src: "https://images.pexels.com/photos/2304478/pexels-photo-2304478.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Layup attack", tag: "Quarterfinal", aspect: "4/5" },
-  { src: "https://images.pexels.com/photos/1080884/pexels-photo-1080884.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Crowd cheering", tag: "Arena Hotel Hills 1", aspect: "1/1" },
-  { src: "https://images.pexels.com/photos/2961948/pexels-photo-2961948.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Three-point shot", tag: "U16 final", aspect: "4/5" },
-  { src: "https://images.pexels.com/photos/1752757/pexels-photo-1752757.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Coach huddle", tag: "Time-out", aspect: "1/1" },
-  { src: "https://images.pexels.com/photos/2277981/pexels-photo-2277981.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Fast break", tag: "Group stage", aspect: "4/5" },
-  { src: "https://images.pexels.com/photos/2961961/pexels-photo-2961961.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Defensive press", tag: "Malak Regency", aspect: "1/1" },
-  { src: "https://images.pexels.com/photos/2834914/pexels-photo-2834914.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Trophy ceremony", tag: "Awards", aspect: "4/5" },
-  { src: "https://images.pexels.com/photos/3621104/pexels-photo-3621104.jpeg?auto=compress&cs=tinysrgb&w=1600", alt: "Bench reaction", tag: "Final 4", aspect: "1/1" },
-];
+  ["layup-crowd", "Drive to the basket", "Prodor do koša"],
+  ["stands-hills", "In the stands", "Na tribinama"],
+  ["rebound", "Rebound", "Skok"],
+  ["coach-back", "Time-out", "Minuta odmora"],
+  ["layup-red", "Layup", "Polaganje"],
+  ["huddle-girls-red", "Team talk", "Dogovor ekipe"],
+  ["trophy-lift", "Trophy lift", "Podizanje pehara"],
+  ["celebration-red", "Celebration", "Slavlje"],
+].map(([photo, en, bs], i) => ({ src: `/photos/${photo}.jpg`, en, bs, aspect: i % 2 === 0 ? "4/5" : "1/1" }));
 
 export function Gallery() {
+  const lang = useLocale() === "bs" ? "bs" : "en";
   const t = useTranslations("galleryHome");
   return (
     <section className="relative bg-[var(--color-paper)] py-32 md:py-40">
@@ -35,7 +36,7 @@ export function Gallery() {
               <figure className="group relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-ink)]" style={{ aspectRatio: s.aspect }}>
                 <Image
                   src={s.src}
-                  alt={s.alt}
+                  alt={s[lang]}
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
@@ -44,7 +45,7 @@ export function Gallery() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/85 via-transparent to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-4 text-[var(--color-snow)]">
                   <div className="font-mono text-[10px] tracking-[0.22em] text-[var(--color-accent)]">0{i + 1}</div>
-                  <div className="mt-1 font-display text-lg leading-tight">{s.tag}</div>
+                  <div className="mt-1 font-display text-lg leading-tight">{s[lang]}</div>
                 </figcaption>
               </figure>
             </Reveal>

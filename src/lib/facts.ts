@@ -1,0 +1,352 @@
+// Public information from the organiser. Keep fictional fixtures and players separate.
+export const CONTACT = {
+  name: "Hasan Ibrahimoglu",
+  organization: "BT Organization",
+  role: { en: "Founder", bs: "Osnivač" },
+  whatsapp: "+90 532 364 71 56",
+  whatsappUrl: "https://wa.me/905323647156",
+  phone: "+387 62 530 374",
+  phoneUrl: "tel:+38762530374",
+  email: "ibrahimogluh@gmail.com",
+  instagram: "https://www.instagram.com/bt.org_sarajevo.basketball/",
+  facebook: "https://www.facebook.com/ibrahimogluh",
+} as const;
+
+export const LOGOS = {
+  crest: "/brand/sarajevo-winter-crest.png",
+  bt: "/brand/bt-organization.png",
+} as const;
+
+export const EVENT = {
+  name: "Sarajevo Winter",
+  title: {
+    en: "7th International Basketball Tournament",
+    bs: "7. međunarodni košarkaški turnir",
+  },
+  year: 2027,
+  timeZone: "Europe/Sarajevo",
+  start: "2027-01-21T00:00:00+01:00",
+  endDate: "2027-01-24",
+  endExclusive: "2027-01-25T00:00:00+01:00",
+  dateNumeric: "21 – 24 / 01 / 2027",
+  date: { en: "21–24 January 2027", bs: "21–24. januara 2027." },
+  days: { thu: 21, fri: 22, sat: 23, sun: 24 },
+  mainVenue: "Hills Sports Center, Hotel Hills",
+  registrationOpen: false,
+  teams: 80,
+  athletes: 900,
+  clubs: 36,
+  countries: 14,
+  courts: 9,
+  minGames: 4,
+  quarters: 4,
+  quarterMinutes: 10,
+  minAthletes: 12,
+  rules: "FIBA",
+  referees: {
+    en: "Official referees of the Basketball Federation of Bosnia and Herzegovina",
+    bs: "Službene sudije Košarkaškog saveza Bosne i Hercegovine",
+  },
+  coverage: {
+    en: "Live stream and online statistics",
+    bs: "Prijenos uživo i online statistika",
+  },
+} as const;
+
+export const TOURNAMENT_START = new Date(EVENT.start);
+
+export const CATEGORIES = (["M", "F"] as const).flatMap((gender) =>
+  Array.from({ length: 8 }, (_, i) => {
+    const age = 11 + i;
+    return {
+      code: `U${age}${gender}`,
+      year: EVENT.year - age,
+      age,
+      gender,
+      label: `${gender === "M" ? "Dječaci" : "Djevojčice"} U${age}`,
+      en: `${gender === "M" ? "Boys" : "Girls"} U${age}`,
+    };
+  })
+);
+
+// Introductions are shortened from the organiser's own country posts (Lithuania and North Macedonia written to match).
+export const COUNTRIES = [
+  { code: "BA", en: "Bosnia and Herzegovina", bs: "Bosna i Hercegovina",
+    intro: {
+      en: "KK Bosna were champions of Europe in 1979 with Mirza Delibašić, and the national team carries the name Dragons. Jusuf Nurkić and Džanan Musa grew up here.",
+      bs: "KK Bosna je 1979. bila prvak Evrope s Mirzom Delibašićem, a reprezentaciju svi zovu Zmajevi. Odavde su i Jusuf Nurkić i Džanan Musa.",
+    } },
+  { code: "HR", en: "Croatia", bs: "Hrvatska",
+    intro: {
+      en: "The country of Dražen Petrović, Toni Kukoč and Dino Rađa. Four clubs bring that school of basketball to Sarajevo.",
+      bs: "Zemlja Dražena Petrovića, Tonija Kukoča i Dina Rađe. Četiri kluba donose tu školu košarke u Sarajevo.",
+    } },
+  { code: "SI", en: "Slovenia", bs: "Slovenija",
+    intro: {
+      en: "Unbeaten champions of Europe in 2017 and the home of Luka Dončić.",
+      bs: "Neporaženi prvaci Evrope 2017. i domovina Luke Dončića.",
+    } },
+  { code: "RS", en: "Serbia", bs: "Srbija",
+    intro: {
+      en: "Professors of basketball: tough defence, discipline and patience until the right shot opens up.",
+      bs: "Profesori košarke: čvrsta odbrana, disciplina i strpljenje dok se ne otvori pravi šut.",
+    } },
+  { code: "ME", en: "Montenegro", bs: "Crna Gora",
+    intro: {
+      en: "Small in size, tall under the basket. Nikola Vučević comes from here, and so do five clubs at this tournament.",
+      bs: "Mala zemlja, a visoka pod košem. Odavde je Nikola Vučević, a na turnir stiže i pet klubova.",
+    } },
+  { code: "TR", en: "Türkiye", bs: "Turska",
+    intro: {
+      en: "Basketball is the second most loved sport in Türkiye, and the national team won World Championship silver in 2010.",
+      bs: "Košarka je drugi najomiljeniji sport u Turskoj, a reprezentacija je 2010. osvojila srebro na Svjetskom prvenstvu.",
+    } },
+  { code: "DE", en: "Germany", bs: "Njemačka",
+    intro: {
+      en: "World champions in 2023. From Dirk Nowitzki to Dennis Schröder and Franz Wagner.",
+      bs: "Prvaci svijeta 2023. Od Dirka Nowitzkog do Dennisa Schrödera i Franza Wagnera.",
+    } },
+  { code: "CH", en: "Switzerland", bs: "Švicarska",
+    intro: {
+      en: "Thabo Sefolosha and Clint Capela opened the way to the NBA, and youth academies keep growing.",
+      bs: "Thabo Sefolosha i Clint Capela otvorili su put do NBA lige, a omladinske akademije i dalje rastu.",
+    } },
+  { code: "SE", en: "Sweden", bs: "Švedska",
+    intro: {
+      en: "The longest road from the north. Swedish basketball is on the rise, with players such as Bobi Klintman.",
+      bs: "Najduži put sa sjevera. Švedska košarka je u usponu, s igračima kao što je Bobi Klintman.",
+    } },
+  { code: "CZ", en: "Czechia", bs: "Češka",
+    intro: {
+      en: "A long tradition, from Jiří Zídek to Jan Veselý and Tomáš Satoranský.",
+      bs: "Duga tradicija, od Jiříja Zídeka do Jana Veselog i Tomáša Satoranskog.",
+    } },
+  { code: "LT", en: "Lithuania", bs: "Litvanija",
+    intro: {
+      en: "In Lithuania basketball comes first. This is the country of Arvydas Sabonis and Šarūnas Jasikevičius.",
+      bs: "U Litvaniji je košarka na prvom mjestu. Ovo je zemlja Arvydasa Sabonisa i Šarūnasa Jasikevičiusa.",
+    } },
+  { code: "MK", en: "North Macedonia", bs: "Sjeverna Makedonija",
+    intro: {
+      en: "Fourth in Europe in 2011, one of the great surprises in EuroBasket history.",
+      bs: "Četvrti u Evropi 2011, jedno od najvećih iznenađenja u historiji Eurobasketa.",
+    } },
+  { code: "BG", en: "Bulgaria", bs: "Bugarska",
+    intro: {
+      en: "European silver in 1957 and bronze in 1961, and today Sasha Vezenkov.",
+      bs: "Evropsko srebro 1957. i bronza 1961, a danas Sasha Vezenkov.",
+    } },
+  { code: "SK", en: "Slovakia", bs: "Slovačka",
+    intro: {
+      en: "We aim high, they say. Slovak teams bring colour to the stands and parents who never stop cheering.",
+      bs: "Kažu da ciljaju visoko. Slovačke ekipe donose boje na tribine i roditelje koji ne prestaju navijati.",
+    } },
+] as const satisfies readonly { code: string; en: string; bs: string; intro: { en: string; bs: string } }[];
+
+export const CLUBS: Record<(typeof COUNTRIES)[number]["code"], readonly string[]> = {
+  BA: ["KK Bosna BH Telecom", "KK Ilidža", "KK Realway", "KK MVP Sarajevo", "Huskies", "KK Radnički Goražde", "KK Lokomotiva Mostar"],
+  HR: ["KK Belišće", "KK Dubrava", "KK Larus", "KK Vrijednosnice Osijek"],
+  SI: ["Kansai Helios Domžale", "KK Triglav"],
+  RS: ["KK Danubius", "Basketball Academy Vizura", "ŽKK Proleter", "KK Budućnost Novi Sad", "KK Čubi"],
+  ME: ["KK Mne Team Nikšić", "KK Nikšić Basket", "KK Probasket 2005", "OKK Montenegro", "ŽKK Bar Basket"],
+  TR: ["Göztepe Basketbol Akademi", "Çengel Akademi", "Lima Spor Kulübü", "Irmak Okulları Spor Kulübü"],
+  DE: ["Dresden Titans"],
+  CH: ["BC Rivers"],
+  SE: ["Drillo Basketball"],
+  CZ: ["BŠ Tygři Praha"],
+  LT: ["VKM Basketball"],
+  MK: ["BC Feniks 2010"],
+  BG: ["BC Spartak Pleven"],
+  SK: ["RIM Basket Košice", "Basketbal Malacky"],
+};
+
+// Club crests from the organiser's welcome posters, files in public/clubs.
+export const CRESTS: Record<string, string> = {
+  "KK Bosna BH Telecom": "bosna",
+  "KK Ilidža": "ilidza",
+  "KK Realway": "realway",
+  "KK MVP Sarajevo": "mvp",
+  "Huskies": "huskies",
+  "KK Radnički Goražde": "radnicki",
+  "KK Lokomotiva Mostar": "lokomotiva",
+  "KK Belišće": "belisce",
+  "KK Dubrava": "dubrava",
+  "KK Larus": "larus",
+  "KK Vrijednosnice Osijek": "vros",
+  "Kansai Helios Domžale": "domzale",
+  "KK Triglav": "triglav",
+  "KK Danubius": "danubius",
+  "Basketball Academy Vizura": "vizura",
+  "ŽKK Proleter": "proleter",
+  "KK Budućnost Novi Sad": "buducnost-ns",
+  "KK Čubi": "cubi",
+  "KK Mne Team Nikšić": "mne-team",
+  "KK Nikšić Basket": "niksic",
+  "KK Probasket 2005": "probasket",
+  "OKK Montenegro": "montenegro",
+  "ŽKK Bar Basket": "bar-basket",
+  "Göztepe Basketbol Akademi": "goztepe",
+  "Çengel Akademi": "cengel",
+  "Lima Spor Kulübü": "lima",
+  "Irmak Okulları Spor Kulübü": "irmak",
+  "Dresden Titans": "titans",
+  "BC Rivers": "rivers",
+  "Drillo Basketball": "drillo",
+  "BŠ Tygři Praha": "tygri",
+  "VKM Basketball": "vilnius",
+  "BC Feniks 2010": "feniks",
+  "BC Spartak Pleven": "spartak",
+  "RIM Basket Košice": "rim",
+  "Basketbal Malacky": "malacky",
+};
+
+export type Venue = {
+  name: string;
+  courts: number;
+  primary?: boolean;
+  address: string;
+  lat: number;
+  lng: number;
+  photos: readonly string[];
+  /** Said on the photo when it shows the building or complex, not the court itself. */
+  caption?: { en: string; bs: string };
+};
+
+// Addresses and photos come from each hall's own website, map points from OpenStreetMap (24 December 2026).
+export const VENUES: readonly Venue[] = [
+  {
+    name: "Hotel Hills", courts: 4, primary: true, address: "Butmirska cesta 18, Ilidža", lat: 43.82681, lng: 18.31317,
+    photos: ["/photos/court-hills-wide.jpg", "/venues/hills1-b.jpg", "/photos/opening-hills.jpg"],
+  },
+  {
+    name: "Malak", courts: 1, address: "Hrasnička cesta bb, Ilidža", lat: 43.82325, lng: 18.30907,
+    photos: ["/venues/malak-1.jpg", "/venues/malak-2.jpg"],
+  },
+  {
+    name: "Skenderija 2", courts: 1, address: "Terezije bb, Sarajevo", lat: 43.85436, lng: 18.41436,
+    photos: ["/venues/skenderija.jpg"], caption: { en: "Skenderija Centre", bs: "Centar Skenderija" },
+  },
+  {
+    name: "Goran Čengić", courts: 1, address: "Bulevar Ivice Osima 23, Grbavica", lat: 43.84738, lng: 18.38886,
+    photos: ["/venues/goran-cengic.jpg"],
+  },
+  {
+    name: "Ivan Pavao II", courts: 1, address: "Gatačka 18, Sarajevo", lat: 43.84528, lng: 18.36278,
+    photos: ["/venues/ivan-pavao.jpg"],
+  },
+  {
+    name: "Richmond Park", courts: 1, address: "Francuske revolucije bb, Ilidža", lat: 43.81888, lng: 18.31117,
+    photos: ["/venues/richmond-hall.jpg", "/venues/richmond.jpg"],
+  },
+];
+
+export const VENUE_SUMMARY = {
+  courts: EVENT.courts,
+  locations: VENUES.length,
+  mainVenue: EVENT.mainVenue,
+  mainCourts: VENUES.find((v) => v.primary)!.courts,
+};
+
+export const COURTS = VENUES.flatMap(({ name, courts }) =>
+  Array.from({ length: courts }, (_, i) => courts > 1 ? `${name} ${i + 1}` : name)
+);
+
+export const PACKAGE = {
+  price: { en: "Price on request", bs: "Cijena na upit" },
+  nights: [2, 3, 4],
+  terms: {
+    en: `Teams must have at least ${EVENT.minAthletes} athletes. Parents can request a special offer from the organiser.`,
+    bs: `Ekipa mora imati najmanje ${EVENT.minAthletes} sportista. Roditelji mogu zatražiti posebnu ponudu od organizatora.`,
+  },
+  includes: {
+    en: [
+      "Full board with three buffet meals a day",
+      "All tournament costs, including courts, referees and health and safety measures",
+      "Transfers to and from Sarajevo Airport",
+      "Trophies and medals",
+      "Photos, videos and reels",
+      "Bottled water and ice",
+      "Access to the hotel’s indoor pool",
+      "One coach per team and the bus driver stay free",
+    ],
+    bs: [
+      "Puni pansion s tri obroka dnevno na bazi švedskog stola",
+      "Svi troškovi organizacije turnira, uključujući dvorane, sudije te zdravstvene i sigurnosne mjere",
+      "Prijevoz od i do Međunarodnog aerodroma Sarajevo",
+      "Pehari i medalje",
+      "Fotografije, videozapisi i kratki snimci za društvene mreže",
+      "Flaširana voda i led",
+      "Korištenje zatvorenog hotelskog bazena",
+      "Besplatan boravak za jednog trenera po ekipi i vozača autobusa",
+    ],
+  },
+} as const;
+
+export type Hotel = {
+  id: "hills" | "hollywood";
+  name: string;
+  stars: 4 | 5;
+  address: string;
+  area: string;
+  url: string;
+  images: { src: string; en: string; bs: string }[];
+};
+
+export const HOTELS: readonly Hotel[] = [
+  {
+    id: "hills",
+    name: "Hotel Hills",
+    stars: 5,
+    address: "Butmirska cesta 18, Ilidža",
+    area: "Ilidža",
+    url: "https://hotelhills.ba/",
+    images: [
+      { src: "/hotels/hills-exterior.jpg", en: "Hotel at night", bs: "Hotel noću" },
+      { src: "/hotels/hills-room.jpg", en: "Guest room", bs: "Hotelska soba" },
+      { src: "/hotels/hills-interior.jpg", en: "Twin room", bs: "Soba s dva kreveta" },
+      { src: "/hotels/hills-spa.jpg", en: "Guest room", bs: "Hotelska soba" },
+    ],
+  },
+  {
+    id: "hollywood",
+    name: "Hotel Hollywood",
+    stars: 4,
+    address: "Dr. Mustafe Pintola 23, Ilidža",
+    area: "Ilidža",
+    url: "https://www.hotel-hollywood.ba/",
+    images: [
+      { src: "/hotels/hollywood-exterior.png", en: "Hotel exterior", bs: "Pogled na hotel" },
+      { src: "/hotels/hollywood-room.jpg", en: "Restaurant", bs: "Restoran" },
+      { src: "/hotels/hollywood-interior.jpg", en: "Massage room", bs: "Prostorija za masažu" },
+      { src: "/hotels/hollywood-event.jpg", en: "Conference room", bs: "Konferencijska sala" },
+    ],
+  },
+];
+
+// Earlier events by the same organiser: his posters and the 2025 press report.
+export const EDITIONS = [
+  {
+    name: "Sarajevo Spring",
+    date: { en: "15–17 May 2026", bs: "15–17. maja 2026." },
+    note: {
+      en: "24 teams from 15 clubs and 7 countries played 48 games in 4 halls.",
+      bs: "24 ekipe iz 15 klubova i 7 zemalja odigrale su 48 utakmica u 4 dvorane.",
+    },
+  },
+  {
+    name: "Sarajevo Realway Winter Cup",
+    date: { en: "17–19 January 2025", bs: "17–19. januara 2025." },
+    note: {
+      en: "More than 500 players from 7 countries, organised together with KK Realway.",
+      bs: "Više od 500 igrača iz 7 zemalja, u saradnji s KK Realway.",
+    },
+  },
+  {
+    name: "Sarajevo U16",
+    date: { en: "24–26 November 2023", bs: "24–26. novembra 2023." },
+    note: {
+      en: "Fenerbahçe won the title. Bayern, Budućnost VOLI and KK Ilidža played at Hotel Hills too.",
+      bs: "Titulu je osvojio Fenerbahçe. U hotelu Hills igrali su i Bayern, Budućnost VOLI i KK Ilidža.",
+    },
+  },
+] as const;

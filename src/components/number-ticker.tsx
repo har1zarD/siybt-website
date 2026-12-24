@@ -10,6 +10,7 @@ export function NumberTicker({ value, duration = 1.6, className }: { value: numb
   const out = useTransform(mv, (v) => Math.floor(v).toLocaleString("bs-BA"));
   useEffect(() => {
     if (inView) {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return mv.set(value);
       const c = animate(mv, value, { duration, ease: [0.16, 1, 0.3, 1] });
       return () => c.stop();
     }

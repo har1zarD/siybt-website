@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
+import { siteOrigin } from "@/lib/site-url";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const origin = await siteOrigin();
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }],
-    sitemap: "https://siybt.ba/sitemap.xml",
-    host: "https://siybt.ba",
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] }],
+    sitemap: `${origin}/sitemap.xml`,
+    host: origin,
   };
 }

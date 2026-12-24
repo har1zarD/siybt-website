@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
@@ -18,16 +19,8 @@ export function About() {
         aria-hidden
         className="pointer-events-none absolute right-[-10%] top-[-10%] h-[120%] w-[60%] opacity-[0.08]"
       >
-        <div
-          className="h-full w-full"
-          style={{
-            backgroundImage:
-              "url(https://images.pexels.com/photos/1080884/pexels-photo-1080884.jpeg?auto=compress&cs=tinysrgb&w=1200)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            filter: "grayscale(100%) contrast(1.1)",
-          }}
-        />
+        <Image src="/photos/shot-in-air.jpg" alt="" fill sizes="60vw" className="object-cover"
+          style={{ filter: "grayscale(100%) contrast(1.1)" }} />
       </motion.div>
 
       <div className="container-edge relative mx-auto grid gap-16 md:grid-cols-12">

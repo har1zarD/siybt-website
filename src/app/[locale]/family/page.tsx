@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
 import { Magnetic } from "@/components/magnetic";
 import { Reveal } from "@/components/reveal";
+import { EnquiryForm } from "@/components/enquiry-form";
 import { Check } from "lucide-react";
 import Image from "next/image";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "family" });
-  return { title: t("title"), description: t("lead") };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata("/family", (await params).locale);
 }
 
 export default async function FamilyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,21 +17,22 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const t = await getTranslations("family");
   const nav = await getTranslations("nav");
+  const common = await getTranslations("common");
   const list = (t.raw("list") as string[]);
 
   return (
     <>
-      <PageHero eyebrow={nav("family")} title={t("title")} lead={t("lead")} meta={t("price")} variant="family" index={5} />
+      <PageHero eyebrow={nav("family")} title={t("title")} lead={t("lead")} variant="family" index={5} />
 
       {/* winter hero image strip */}
       <section className="container-edge mx-auto pt-16">
         <div className="relative aspect-[16/7] overflow-hidden rounded-[var(--radius-md)]">
           <Image
-            src="https://images.pexels.com/photos/3601094/pexels-photo-3601094.jpeg?auto=compress&cs=tinysrgb&w=2000"
+            src="/photos/sebilj-team.jpg"
             alt={t("imageAlt")}
             fill
             className="object-cover"
-            priority
+            sizes="90vw"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/70 via-transparent to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-[var(--color-snow)]">
@@ -40,7 +40,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
               <div className="text-eyebrow text-[var(--color-snow)]/85">{t("imageCaption")}</div>
               <div className="mt-2 font-display text-3xl md:text-5xl">{t("imageHeadline")}</div>
             </div>
-            <div className="hidden md:block font-mono text-sm tabular-nums">−4°C · SARAJEVO</div>
+            <div className="hidden md:block font-mono text-sm tabular-nums">SARAJEVO · BiH</div>
           </div>
         </div>
       </section>
@@ -64,20 +64,14 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
         </ul>
       </section>
 
-      {/* room types + pool perk */}
+      {/* family package */}
       <section className="bg-[var(--color-paper-warm)] py-24 md:py-32">
         <div className="container-edge mx-auto grid gap-10 md:grid-cols-3">
-          {([
-            { k: "single", price: "100", showPrice: true },
-            { k: "double", price: "160", showPrice: true },
-            { k: "pool", price: "", showPrice: false },
-          ] as const).map(({ k, price, showPrice }) => (
+          {(["room", "games", "city"] as const).map((k) => (
             <article key={k} className="rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-8">
               <h3 className="mt-4 font-display text-3xl">{t(`rooms.${k}.title`)}</h3>
               <p className="mt-3 text-sm text-[var(--color-ink)]/65 leading-relaxed">{t(`rooms.${k}.body`)}</p>
-              {showPrice && (
-                <div className="mt-8 font-mono text-4xl tabular-nums">{price} <span className="text-base text-[var(--color-ink)]/55">KM</span></div>
-              )}
+              {k !== "games" && <Link href="/contact" className="mt-8 block font-mono text-xl hover:text-accent">{common("price")}</Link>}
             </article>
           ))}
         </div>
@@ -97,7 +91,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
             </Magnetic>
           </div>
         </div>
-        <form className="md:col-span-7 grid gap-3 rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-8 md:grid-cols-2">
+        <EnquiryForm kind="family" className="md:col-span-7 grid gap-3 rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-8 md:grid-cols-2">
           {([
             ["fullName", "text"], ["email", "email"], ["phone", "tel"], ["club", "text"],
             ["arrival", "date"], ["departure", "date"], ["adults", "number"], ["children", "number"],
@@ -107,6 +101,8 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
               <input
                 type={type}
                 name={k}
+                required={k !== "children" && k !== "club"}
+                min={type === "number" ? k === "adults" ? 1 : 0 : undefined}
                 className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none"
               />
             </label>
@@ -114,7 +110,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
           <button type="submit" className="md:col-span-2 mt-2 inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-ink)] transition-colors">
             {t("book.submit")}
           </button>
-        </form>
+        </EnquiryForm>
       </section>
     </>
   );

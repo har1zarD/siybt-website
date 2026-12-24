@@ -1,0 +1,62 @@
+.winter-map .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.8) contrast(0.93);
+}
+.winter-pin {
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  color: var(--color-snow);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 0 0 5px rgba(244, 180, 28, 0.18), 0 4px 14px rgba(0,0,0,0.35);
+}
+.winter-pin .pin-num { line-height: 1; }
+/* Keep the edge of each marker on its actual map point. Leaflet owns transform. */
+.winter-compact .winter-pin-1 { translate: 13px -13px; border-bottom-left-radius: 2px; }
+.winter-compact .winter-pin-2 { translate: -14px 0; }
+.winter-compact .winter-pin-6 { translate: 13px 13px; border-top-left-radius: 2px; }
+@media (max-width: 600px) {
+  .winter-map:has(.leaflet-popup) .leaflet-control-zoom { visibility: hidden; }
+}
+.winter-popup { font-family: var(--font-sans); min-width: 200px; }
+.winter-popup .pp-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+.winter-popup .pp-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--color-ink);
+  margin-top: 4px;
+}
+.winter-popup .pp-area {
+  font-size: 12px;
+  color: rgba(5,6,8,0.6);
+  margin-top: 4px;
+}
+.winter-popup .pp-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-snow);
+  background: var(--color-ink);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.winter-popup .pp-link:hover { background: var(--color-accent); }
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line-strong);
+}
+.leaflet-popup-content { margin: 14px 16px; }
+.leaflet-container { background: var(--color-paper-warm); }

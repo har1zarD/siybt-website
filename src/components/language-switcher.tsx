@@ -23,7 +23,6 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
 
   const switchTo = (next: string) => {
     if (next === locale) return;
-    document.cookie = `NEXT_LOCALE=${next};path=/;max-age=31536000;samesite=lax`;
     start(() => {
       router.replace(
         // @ts-expect-error pathnames typing

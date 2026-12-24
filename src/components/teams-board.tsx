@@ -1,27 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
-import { TEAMS } from "@/lib/data";
-import { CATEGORIES, COUNTRIES } from "@/lib/utils";
+import { useState } from "react";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { ANNOUNCED_CLUBS, findClubs } from "@/lib/data";
+import { COUNTRIES } from "@/lib/facts";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, Search } from "lucide-react";
 import { NumberTicker } from "./number-ticker";
-import { cn } from "@/lib/utils";
 
 export function TeamsBoard() {
   const t = useTranslations("teams");
   const [query, setQuery] = useState("");
-  const [cat, setCat] = useState<string>("all");
+  const common = useTranslations("common");
+  const lang = useLocale() === "bs" ? "bs" : "en";
+  const [sort, setSort] = useState("announced");
   const [country, setCountry] = useState<string>("all");
 
-  const rows = useMemo(
-    () =>
-      TEAMS.filter((tm) => (cat === "all" || tm.category === cat))
-        .filter((tm) => (country === "all" || tm.country === country))
-        .filter((tm) => tm.name.toLowerCase().includes(query.toLowerCase()) || tm.city.toLowerCase().includes(query.toLowerCase())),
-    [query, cat, country]
-  );
+  const selected = COUNTRIES.find((c) => c.code === country);
+  const rows = findClubs(query, country, sort, lang);
 
   return (
     <section className="container-edge mx-auto py-16 md:py-24">
@@ -30,20 +27,20 @@ export function TeamsBoard() {
         <div className="md:col-span-7">
           <div className="mt-3 flex items-baseline gap-3">
             <span className="font-mono text-7xl tabular-nums leading-none">
-              <NumberTicker value={TEAMS.length} />
+              <NumberTicker value={rows.length} />
             </span>
-            <span className="font-mono text-3xl text-[var(--color-ink)]/55 tabular-nums">{t("of")} 70</span>
+            <span className="font-mono text-3xl text-[var(--color-ink)]/55 tabular-nums">{t("of")} {ANNOUNCED_CLUBS.length}</span>
           </div>
         </div>
         <div className="md:col-span-5">
           <div className="h-2 w-full overflow-hidden rounded-[2px] bg-[var(--color-line-strong)]">
             <div
-              className="h-full bg-[var(--color-accent)]"
-              style={{ width: `${(TEAMS.length / 70) * 100}%` }}
+              className="h-full origin-left bg-[var(--color-accent)] motion-safe:transition-transform"
+              style={{ transform: `scaleX(${rows.length / ANNOUNCED_CLUBS.length})` }}
             />
           </div>
-          <Link href="/register" className="mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-[11px] uppercase tracking-[0.18em] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
-            {t("submit")} <ArrowUpRight className="h-3.5 w-3.5" />
+          <Link href="/schedule" className="mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-[11px] uppercase tracking-[0.18em] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
+            {common("viewSchedule")} <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
@@ -54,41 +51,44 @@ export function TeamsBoard() {
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-ink)]/40" />
           <input
             type="search"
+            aria-label={t("search")}
             placeholder={t("search")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] py-3 pl-9 pr-4 text-sm focus:border-[var(--color-accent)] outline-none"
           />
         </label>
-        <select value={cat} onChange={(e) => setCat(e.target.value)} className="md:col-span-3 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
-          <option value="all">{t("filterCategory")}</option>
-          {CATEGORIES.map((c) => <option key={c.code} value={c.code}>{c.code}</option>)}
+        <select aria-label={lang === "bs" ? "Redoslijed" : "Sort by"} value={sort} onChange={(e) => setSort(e.target.value)} className="md:col-span-3 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
+          <option value="announced">{lang === "bs" ? "Po zemljama" : "By country"}</option>
+          <option value="asc">{lang === "bs" ? "Klub" : "Club"} A–Z</option>
+          <option value="desc">{lang === "bs" ? "Klub" : "Club"} Z–A</option>
         </select>
-        <select value={country} onChange={(e) => setCountry(e.target.value)} className="md:col-span-4 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
+        <select aria-label={t("filterCountry")} value={country} onChange={(e) => setCountry(e.target.value)} className="md:col-span-4 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
           <option value="all">{t("filterCountry")}</option>
-          {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+          {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c[lang]}</option>)}
         </select>
       </div>
 
+      {selected && (
+        <p className="mt-10 max-w-3xl text-xl leading-relaxed text-[var(--color-ink)]/80">{selected.intro[lang]}</p>
+      )}
+
       {/* grid */}
-      <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
         {rows.length === 0 ? (
           <div className="col-span-full py-16 text-center text-[var(--color-ink)]/55">{t("empty")}</div>
         ) : (
-          rows.map((tm, i) => (
+          rows.map((tm) => (
             <article
-              key={`${tm.name}-${i}`}
-              className={cn(
-                "group rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-6 transition-all hover:-translate-y-1.5"
-              )}
+              key={tm.name}
+              className="group rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-4 motion-safe:transition-transform motion-safe:hover:-translate-y-1.5 md:p-6"
             >
-              <div className="flex items-center justify-between text-eyebrow text-[var(--color-ink)]/55">
-                <span>{tm.category}</span>
-                <span className="rounded-[2px] border border-[var(--color-line-strong)] px-2 py-0.5 text-[9px]">{tm.country}</span>
+              <div className="relative h-20 md:h-28">
+                <Image src={tm.crest} alt="" fill sizes="180px" className="object-contain object-left" />
               </div>
-              <h3 className="mt-6 font-display text-3xl tracking-tight">{tm.name}</h3>
-              <div className="mt-2 text-sm text-[var(--color-ink)]/55">{tm.city}</div>
-              <span className="mt-6 block h-px w-0 bg-[var(--color-accent)] transition-all duration-500 group-hover:w-12" />
+              <h3 className="mt-5 font-display text-xl leading-tight tracking-tight md:mt-6 md:text-3xl">{tm.name}</h3>
+              <div className="mt-2 text-sm text-[var(--color-ink)]/65">{tm.country[lang]}</div>
+              <span className="mt-6 block h-px w-12 origin-left scale-x-0 bg-[var(--color-accent)] motion-safe:transition-transform duration-500 group-hover:scale-x-100" />
             </article>
           ))
         )}

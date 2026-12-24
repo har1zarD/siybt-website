@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { ScheduleBoard } from "@/components/schedule-board";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "schedule" });
-  return { title: t("title"), description: t("lead") };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata("/schedule", (await params).locale);
 }
 
 export default async function SchedulePage({ params }: { params: Promise<{ locale: string }> }) {

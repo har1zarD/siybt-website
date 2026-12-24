@@ -7,7 +7,6 @@ import { createRegistration } from "@/app/admin/registrations/actions";
 
 const HOTELS = [
   { id: "hills", label: "Hotel Hills" },
-  { id: "malak", label: "Malak Regency" },
   { id: "hollywood", label: "Hotel Hollywood" },
   { id: "none", label: "Self-arranged" },
 ] as const;
@@ -26,7 +25,7 @@ export function AddRegistrationForm() {
     email: "",
     phone: "",
     categories: [] as string[],
-    hotelChoice: "none" as "hills" | "malak" | "hollywood" | "none",
+    hotelChoice: "none" as "hills" | "hollywood" | "none",
     rooms: 0,
     nights: 0,
     notes: "",

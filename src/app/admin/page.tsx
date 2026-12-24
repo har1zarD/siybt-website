@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EVENT } from "@/lib/facts";
 import { getOverview } from "@/lib/admin-data";
 import { PageHeader, StatCard, DataTable, ModeBadge, fmtDate, type Column } from "@/components/admin/data-table";
 
@@ -27,7 +28,7 @@ export default async function AdminHome() {
     <>
       <PageHeader title="Overview" subtitle="Recent activity across registrations, contact messages, family bookings and press accreditations." action={<ModeBadge mode={data.mode} />} />
       <div className="grid gap-3 md:grid-cols-4">
-        <StatCard label="Registrations" value={data.counts.registrations} sub={`of 70 capacity`} />
+        <StatCard label="Registrations" value={data.counts.registrations} sub={EVENT.registrationOpen ? "Applications open" : "Applications closed"} />
         <StatCard label="Contact" value={data.counts.contact} sub={`messages`} />
         <StatCard label="Family bookings" value={data.counts.family} />
         <StatCard label="Press" value={data.counts.press} sub={`accreditations`} />

@@ -21,7 +21,7 @@ export default function proxy(req: NextRequest) {
     if (auth !== expected) {
       return new NextResponse("Unauthorized", {
         status: 401,
-        headers: { "WWW-Authenticate": 'Basic realm="SIYBT Admin", charset="UTF-8"' },
+        headers: { "WWW-Authenticate": 'Basic realm="Sarajevo Winter Admin", charset="UTF-8"' },
       });
     }
     return NextResponse.next();

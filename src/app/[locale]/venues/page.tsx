@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { VenuesGallery } from "@/components/venues-gallery";
 import { VenuesMap } from "@/components/venues-map";
 import { Link } from "@/i18n/navigation";
+import { VENUE_SUMMARY } from "@/lib/facts";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "venuesPage" });
-  return { title: t("title"), description: t("lead") };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata("/venues", (await params).locale);
 }
 
 export default async function VenuesPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,7 +17,7 @@ export default async function VenuesPage({ params }: { params: Promise<{ locale:
   const nav = await getTranslations("nav");
   return (
     <>
-      <PageHero eyebrow={nav("venues")} title={t("title")} lead={t("lead")} meta="6 / 06" variant="venues" index={3} />
+      <PageHero eyebrow={nav("venues")} title={t("title")} lead={t("lead", VENUE_SUMMARY)} variant="venues" index={3} />
       <VenuesGallery />
       <section className="bg-[var(--color-paper-warm)] py-16 md:py-20">
         <div className="container-edge mx-auto flex flex-col gap-6 md:flex-row md:items-center md:justify-between">

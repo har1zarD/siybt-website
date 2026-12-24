@@ -7,7 +7,7 @@ const sans = Inter_Tight({ subsets: ["latin", "latin-ext"], variable: "--font-sa
 const display = Anton({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-display", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-mono", display: "swap" });
 
-export const metadata: Metadata = { title: "SIYBT - Admin", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Sarajevo Winter - Admin", robots: { index: false, follow: false } };
 
 const NAV = [
   ["/admin", "Overview"],
@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <header className="border-b border-[var(--color-line-strong)] bg-[var(--color-snow)]">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
             <Link href="/admin" className="font-display text-xl tracking-tight">
-              SIYBT <span className="text-[var(--color-accent)]">·</span> Admin
+              Sarajevo Winter <span className="text-[var(--color-accent)]">·</span> Admin
             </Link>
             <nav className="flex flex-wrap gap-1 text-xs">
               {NAV.map(([h, l]) => (

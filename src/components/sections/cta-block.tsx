@@ -24,7 +24,7 @@ export function CtaBlock() {
           <div className="md:col-span-6 md:flex md:justify-end">
             <Magnetic>
               <Link
-                href="/register"
+                href="/live"
                 className="group inline-flex items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--color-snow)] bg-[var(--color-snow)] px-8 py-5 text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-ink)] hover:bg-transparent hover:text-[var(--color-snow)] transition-colors"
               >
                 {t("cta")}

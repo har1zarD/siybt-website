@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
-import { RegisterWizard } from "@/components/register-wizard";
+import { EVENT } from "@/lib/facts";
+import { OrganiserContact } from "@/components/organiser-contact";
+import { Link } from "@/i18n/navigation";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "register" });
-  return { title: t("title"), description: t("lead") };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata("/register", (await params).locale);
 }
 
 export default async function RegisterPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -14,10 +14,21 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const t = await getTranslations("register");
   const nav = await getTranslations("nav");
+  const Wizard = EVENT.registrationOpen ? (await import("@/components/register-wizard")).RegisterWizard : null;
   return (
     <>
-      <PageHero eyebrow={nav("register")} title={t("title")} lead={t("lead")} meta="04 / STEPS" variant="register" index={8} />
-      <RegisterWizard />
+      <PageHero eyebrow={nav("register")} title={t(EVENT.registrationOpen ? "openTitle" : "title")} lead={t(EVENT.registrationOpen ? "openLead" : "lead")} variant="register" index={8} />
+      {Wizard ? <Wizard /> : (
+        <section className="container-edge mx-auto py-16 md:py-24 grid gap-12 md:grid-cols-12">
+          <OrganiserContact />
+          <div className="md:col-span-7 self-start rounded-card border border-line-strong bg-snow p-8">
+            <div className="text-eyebrow text-ink/55">{EVENT.name} · {EVENT.year}</div>
+            <h2 className="mt-2 text-big">{t("title")}</h2>
+            <p className="mt-4 text-ink/70">{t("lead")}</p>
+            <Link className="mt-8 inline-block rounded-input bg-accent px-6 py-4 text-xs uppercase tracking-widest text-ink" href="/schedule">{nav("schedule")} →</Link>
+          </div>
+        </section>
+      )}
     </>
   );
 }

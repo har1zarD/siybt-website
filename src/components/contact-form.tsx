@@ -58,7 +58,7 @@ export function ContactForm() {
             {...register(k)}
             className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none"
           />
-          {errors[k] && <span className="mt-1 block text-xs text-[var(--color-accent)]">required</span>}
+          {errors[k] && <span className="mt-1 block text-xs text-[var(--color-accent)]">{t("invalid")}</span>}
         </label>
       ))}
       <label className="md:col-span-2">
@@ -68,7 +68,7 @@ export function ContactForm() {
           {...register("message")}
           className="mt-2 w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none"
         />
-        {errors.message && <span className="mt-1 block text-xs text-[var(--color-accent)]">required</span>}
+        {errors.message && <span className="mt-1 block text-xs text-[var(--color-accent)]">{t("invalid")}</span>}
       </label>
       <button
         type="submit"

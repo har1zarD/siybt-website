@@ -1,17 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { useForm, FormProvider, useFormContext } from "react-hook-form";
+import { useLocale, useTranslations } from "next-intl";
+import { useForm, FormProvider, useFormContext, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { CATEGORIES, HOTELS, cn } from "@/lib/utils";
+import { CATEGORIES, HOTELS, PACKAGE } from "@/lib/facts";
+import { cn } from "@/lib/utils";
 import { ArrowLeft, ArrowRight, Check, Loader2, Star, AlertCircle, Pencil } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-
-const HOTEL_CHOICES = ["hills", "malak", "hollywood"] as const;
 
 const schema = z.object({
   clubName: z.string().min(2),
@@ -21,9 +20,9 @@ const schema = z.object({
   email: z.string().email(),
   phone: z.string().min(5),
   categories: z.array(z.string()).min(1),
-  hotelChoice: z.enum(HOTEL_CHOICES),
+  hotelChoice: z.enum(HOTELS.map(({ id }) => id)),
   rooms: z.number().int().min(0).optional(),
-  nights: z.number().int().min(0).optional(),
+  nights: z.literal(PACKAGE.nights),
   notes: z.string().optional(),
 });
 
@@ -37,6 +36,7 @@ const STEP_FIELDS: (keyof FormData)[][] = [
 ];
 
 export function RegisterWizard() {
+  const bs = useLocale() === "bs";
   const t = useTranslations("register");
   const steps = t.raw("steps") as string[];
   const hints = t.raw("stepHints") as string[];
@@ -45,7 +45,7 @@ export function RegisterWizard() {
 
   const methods = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { categories: [], hotelChoice: "hills", rooms: 4, nights: 3 },
+    defaultValues: { categories: [], hotelChoice: HOTELS[0].id, rooms: 4, nights: PACKAGE.nights[1] },
     mode: "onTouched",
   });
 
@@ -109,7 +109,7 @@ export function RegisterWizard() {
 
             {/* Desktop vertical */}
             <div className="hidden md:block">
-              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-ink)]/55">{t("title")}</div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-ink)]/55">{t("openTitle")}</div>
               <ol className="mt-8 relative">
                 <span className="absolute left-[15px] top-3 bottom-3 w-px bg-[var(--color-line-strong)]" aria-hidden />
                 {steps.map((label, i) => {
@@ -161,7 +161,7 @@ export function RegisterWizard() {
                 {/* Header */}
                 <div className="border-b border-[var(--color-line)] px-6 py-6 md:px-10 md:py-8">
                   <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                    Step 0{step + 1} / 0{steps.length}
+                    {bs ? "Korak" : "Step"} 0{step + 1} / 0{steps.length}
                   </div>
                   <h3 className="mt-2 font-display text-3xl md:text-4xl leading-tight tracking-tight">
                     {steps[step]}
@@ -257,8 +257,8 @@ function Input({
   placeholder?: string;
 }) {
   const t = useTranslations("register");
-  const { register, formState: { errors }, watch } = useFormContext<FormData>();
-  const value = watch(name);
+  const { register, formState: { errors }, control } = useFormContext<FormData>();
+  const value = useWatch({ control, name });
   const err = errors[name];
   const hasValue = value !== undefined && value !== "" && value !== 0;
 
@@ -297,6 +297,7 @@ function Input({
 }
 
 function StepClub() {
+  const bs = useLocale() === "bs";
   const t = useTranslations("register.fields");
   const tg = useTranslations("register.fieldGroups");
   return (
@@ -310,7 +311,7 @@ function StepClub() {
         <div className="grid gap-4 md:grid-cols-2">
           <Input name="clubName" label={t("clubName")} />
           <Input name="city" label={t("city")} placeholder="Sarajevo" />
-          <Input name="country" label={t("country")} placeholder="Bosna i Hercegovina" />
+          <Input name="country" label={t("country")} placeholder={bs ? "Bosna i Hercegovina" : "Bosnia and Herzegovina"} />
         </div>
       </div>
       <div>
@@ -320,7 +321,7 @@ function StepClub() {
           <span className="h-px flex-1 bg-[var(--color-line-strong)]" />
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <Input name="contact" label={t("contact")} placeholder="Ime i prezime" />
+          <Input name="contact" label={t("contact")} placeholder={bs ? "Ime i prezime" : "Full name"} />
           <Input name="email" type="email" label={t("email")} placeholder="name@example.com" />
           <Input name="phone" type="tel" label={t("phone")} placeholder="+387 XX XXX XXX" />
         </div>
@@ -330,10 +331,11 @@ function StepClub() {
 }
 
 function StepCategories() {
+  const bs = useLocale() === "bs";
   const t = useTranslations("register");
   const tFields = useTranslations("register.fields");
-  const { register, watch, setValue } = useFormContext<FormData>();
-  const selected = watch("categories");
+  const { register, control, setValue } = useFormContext<FormData>();
+  const selected = useWatch({ control, name: "categories" });
   const allCodes = CATEGORIES.map((c) => c.code);
   const allSelected = selected.length === allCodes.length;
 
@@ -381,7 +383,7 @@ function StepCategories() {
                     {isOn && <Check className="h-3 w-3" strokeWidth={3} />}
                   </span>
                 </div>
-                <span className="font-display text-xl leading-tight">{c.label}</span>
+                <span className="font-display text-xl leading-tight">{bs ? c.label : c.en}</span>
                 <span className="text-xs text-[var(--color-ink)]/55">{c.year}</span>
               </label>
             </li>
@@ -393,31 +395,26 @@ function StepCategories() {
 }
 
 function StepAccommodation() {
+  const lang = useLocale() === "bs" ? "bs" : "en";
   const t = useTranslations("register.fields");
   const tStay = useTranslations("register.stay");
-  const { register, watch, setValue } = useFormContext<FormData>();
-  const choice = watch("hotelChoice");
-  const rooms = watch("rooms") ?? 0;
-  const nights = watch("nights") ?? 0;
-  const hotelOptions = HOTELS.filter((h) => h.kind === "hotel");
-  const selectedHotel = hotelOptions.find((h) => h.id === choice);
-  const peoplePerRoom = 2;
-  const estimatedTotal = selectedHotel?.pricePerPerson
-    ? selectedHotel.pricePerPerson * rooms * peoplePerRoom * nights
-    : 0;
+  const { register, control, setValue } = useFormContext<FormData>();
+  const choice = useWatch({ control, name: "hotelChoice" });
+  const selectedHotel = HOTELS.find((h) => h.id === choice);
 
   return (
     <div className="space-y-8">
       <div>
         <FieldLabel>{tStay("pickHotel")}</FieldLabel>
-        <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {hotelOptions.map((h) => {
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          {HOTELS.map((h) => {
             const active = choice === h.id;
             return (
               <button
                 key={h.id}
                 type="button"
-                onClick={() => setValue("hotelChoice", h.id as (typeof HOTEL_CHOICES)[number], { shouldValidate: true })}
+                aria-pressed={active}
+                onClick={() => setValue("hotelChoice", h.id, { shouldValidate: true })}
                 className={cn(
                   "group relative overflow-hidden rounded-[var(--radius-md)] border bg-[var(--color-paper)]/40 text-left transition-all hover:-translate-y-0.5",
                   active
@@ -426,7 +423,7 @@ function StepAccommodation() {
                 )}
               >
                 <div className="relative aspect-[16/10]">
-                  <Image src={h.images[0]} alt={h.name} fill sizes="33vw" className="object-cover" />
+                  <Image src={h.images[0].src} alt={h.name} fill sizes="(min-width: 768px) 32vw, 90vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/85 via-[var(--color-ink)]/15 to-transparent" />
                   {h.stars ? (
                     <div className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 px-2 py-1">
@@ -446,19 +443,7 @@ function StepAccommodation() {
                   </div>
                 </div>
                 <div className="flex items-end justify-between gap-2 p-4 bg-[var(--color-snow)]">
-                  <div>
-                    <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--color-ink)]/55">{tStay("from")}</div>
-                    <div className="font-mono text-2xl tabular-nums">
-                      {h.pricePerPerson} <span className="text-xs text-[var(--color-ink)]/55">{tStay("perPersonNight")}</span>
-                    </div>
-                  </div>
-                  <Link
-                    href="/stay"
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-accent)] hover:underline"
-                  >
-                    {tStay("details")} →
-                  </Link>
+                  <span className="font-mono text-sm">{PACKAGE.price[lang]}</span>
                 </div>
               </button>
             );
@@ -475,14 +460,22 @@ function StepAccommodation() {
         >
           <div className="grid gap-5 md:grid-cols-3">
             <Input name="rooms" type="number" label={t("rooms")} />
-            <Input name="nights" type="number" label={t("nights")} />
+            <label className="block">
+              <FieldLabel>{t("nights")}</FieldLabel>
+              <select
+                {...register("nights", { valueAsNumber: true })}
+                className="mt-2 block w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)]/40 px-4 py-3 text-[15px]"
+              >
+                {PACKAGE.nights.map((n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+            </label>
             <div className="rounded-[var(--radius-sm)] bg-[var(--color-snow)] p-4 border border-[var(--color-line-strong)]">
-              <FieldLabel>{tStay("estimatedTotal")}</FieldLabel>
-              <div className="mt-2 font-mono text-3xl tabular-nums leading-none">
-                {estimatedTotal > 0 ? estimatedTotal.toLocaleString("de-DE") : "-"}{" "}
-                <span className="text-sm text-[var(--color-ink)]/55">KM</span>
-              </div>
-              <p className="mt-2 text-[11px] text-[var(--color-ink)]/55 leading-snug">{tStay("estimatedNote")}</p>
+              <Link href="/contact" className="block font-mono text-sm underline underline-offset-4">
+                {PACKAGE.price[lang]}
+              </Link>
+              <Link href="/stay" className="text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)] hover:underline">
+                {tStay("details")} →
+              </Link>
             </div>
           </div>
         </motion.div>
@@ -504,8 +497,8 @@ function StepConfirm({ goTo }: { goTo: (i: number) => void }) {
   const t = useTranslations("register");
   const tFields = useTranslations("register.fields");
   const tStay = useTranslations("register.stay");
-  const { watch } = useFormContext<FormData>();
-  const v = watch();
+  const { getValues } = useFormContext<FormData>();
+  const v = getValues();
   const hotel = HOTELS.find((h) => h.id === v.hotelChoice);
 
   return (

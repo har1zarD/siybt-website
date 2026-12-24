@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { TeamsBoard } from "@/components/teams-board";
+import { EVENT } from "@/lib/facts";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "teams" });
-  return { title: t("title"), description: t("lead") };
+const counts = { teams: EVENT.teams, clubs: EVENT.clubs, countries: EVENT.countries };
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata("/teams", (await params).locale);
 }
 
 export default async function TeamsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -16,7 +17,7 @@ export default async function TeamsPage({ params }: { params: Promise<{ locale: 
   const nav = await getTranslations("nav");
   return (
     <>
-      <PageHero eyebrow={nav("teams")} title={t("title")} lead={t("lead")} meta="52 / 70" variant="teams" index={4} />
+      <PageHero eyebrow={nav("teams")} title={t("title")} lead={t("lead", counts)} variant="teams" index={4} />
       <TeamsBoard />
     </>
   );

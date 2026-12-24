@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TOURNAMENT_START } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
@@ -15,12 +15,29 @@ function diff(target: Date) {
 
 export function Countdown({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   const [t, setT] = useState({ d: 0, h: 0, m: 0, s: 0 });
+  const ref = useRef<HTMLDivElement>(null);
   const tCd = useTranslations("countdown");
 
   useEffect(() => {
-    setT(diff(TOURNAMENT_START));
-    const id = setInterval(() => setT(diff(TOURNAMENT_START)), 1000);
-    return () => clearInterval(id);
+    let id: number;
+    let visible = false;
+    const update = () => {
+      clearTimeout(id);
+      if (!visible || document.hidden) return;
+      setT(diff(TOURNAMENT_START));
+      if (Date.now() < TOURNAMENT_START.getTime()) id = window.setTimeout(update, 1000);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(ref.current!);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearTimeout(id);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
   }, []);
 
   const isSnow = tone === "snow";
@@ -36,7 +53,7 @@ export function Countdown({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   ];
 
   return (
-    <div className={`flex items-stretch ${text}`}>
+    <div ref={ref} className={`flex items-stretch ${text}`}>
       {items.map(({ label, pad, n }, i) => (
         <div key={label} className="flex flex-1 items-stretch">
           <div className="flex-1 text-center">

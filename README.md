@@ -1,6 +1,6 @@
-# SIYBT 2027 - Sarajevo International Youth Basketball Tournament
+# Sarajevo Winter 2027 - 7th International Basketball Tournament
 
-Production website for SIYBT 2027 (28 - 31 January 2027, Sarajevo).
+Website for Sarajevo Winter 2027 (21 - 24 January 2027, Sarajevo). Facts live in `src/lib/facts.ts`, search metadata in `src/lib/seo.ts`.
 
 ## Stack
 

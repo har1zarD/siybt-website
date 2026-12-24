@@ -1,7 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Reveal, RevealStagger, RevealItem } from "@/components/reveal";
+import Image from "next/image";
+import { RevealStagger, RevealItem } from "@/components/reveal";
 import { Building2, Radio, Tv, Hotel, Heart, Handshake } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,18 +20,18 @@ const CELLS: Array<{ k: keyof typeof ICONS; cls: string; tone?: "accent" | "ink"
     k: "venues",
     cls: "md:col-span-7 md:row-span-2",
     tone: "ink",
-    image: "/venues/hills1-b.jpg",
+    image: "/photos/court-hills-wide.jpg",
   },
-  { k: "stream", cls: "md:col-span-5", tone: "paper" },
+  { k: "stream", cls: "md:col-span-5", tone: "ink", image: "/highlights/courtside-camera.jpg" },
   { k: "tv", cls: "md:col-span-3", tone: "paper" },
   { k: "hotel", cls: "md:col-span-2", tone: "paper" },
   {
     k: "family",
     cls: "md:col-span-5 md:row-span-2",
     tone: "accent",
-    image: "/family-arena.jpg",
+    image: "/highlights/parent-child-stands.jpg",
   },
-  { k: "sponsors", cls: "md:col-span-7", tone: "paper" },
+  { k: "sponsors", cls: "md:col-span-7 md:row-span-2", tone: "ink", image: "/highlights/trophy-confetti.jpg" },
 ];
 
 export function Bento() {
@@ -55,24 +56,24 @@ export function Bento() {
             <RevealItem key={k} className={cls}>
               <article
                 className={cn(
-                  "group relative h-full w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line)] p-6 md:p-8 transition-all duration-500 hover:-translate-y-1.5",
+                  "group relative h-full w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line)] p-6 md:p-8 transition-transform duration-500 hover:-translate-y-1.5",
+                  (k === "hotel" || k === "tv") && "md:max-lg:p-4 lg:max-xl:px-5",
                   toneCls
                 )}
               >
                 {image ? (
                   <>
-                    <div
-                      aria-hidden
-                      className="absolute inset-0 bg-cover bg-center opacity-55 transition-opacity duration-700 group-hover:opacity-70"
-                      style={{ backgroundImage: `url(${image})` }}
+                    <Image
+                      alt="" fill src={image} sizes="(max-width: 767px) 90vw, 54vw"
+                      className="object-cover opacity-90 transition-opacity duration-700 group-hover:opacity-100"
                     />
                     <div
                       aria-hidden
                       className={cn(
                         "absolute inset-0",
                         tone === "accent"
-                          ? "bg-gradient-to-t from-[var(--color-accent)] via-[var(--color-accent)]/70 to-[var(--color-accent)]/30"
-                          : "bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/70 to-[var(--color-ink)]/20"
+                          ? "bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/45 to-transparent"
+                          : "bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/45 to-transparent"
                       )}
                     />
                   </>
@@ -80,11 +81,11 @@ export function Bento() {
                 <div className="relative flex h-full flex-col justify-between">
                   <Icon className="h-6 w-6 opacity-80" />
                   <div>
-                    <h3 className="text-2xl md:text-3xl font-display tracking-tight">{t(`items.${k}.title`)}</h3>
+                    <h3 className="text-2xl lg:text-3xl font-display tracking-tight">{t(`items.${k}.title`)}</h3>
                     <p className="mt-3 text-sm leading-relaxed opacity-75 max-w-md">{t(`items.${k}.body`)}</p>
                   </div>
                 </div>
-                <span className="absolute inset-x-0 bottom-0 h-px w-0 bg-[var(--color-accent)] transition-all duration-500 group-hover:w-full" />
+                <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--color-accent)] transition-transform duration-500 group-hover:scale-x-100" />
               </article>
             </RevealItem>
           );

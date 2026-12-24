@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
+import { CONTACT, EVENT, HOTELS, PACKAGE } from "@/lib/facts";
 
 const schema = z.object({
   clubName: z.string().min(2),
@@ -11,9 +11,9 @@ const schema = z.object({
   phone: z.string().min(5),
   categories: z.array(z.string()).min(1),
   needsAccommodation: z.boolean(),
-  hotelChoice: z.enum(["hills", "malak", "hollywood"]).optional(),
+  hotelChoice: z.enum(HOTELS.map(({ id }) => id)).optional(),
   rooms: z.number().int().min(0).optional(),
-  nights: z.number().int().min(0).optional(),
+  nights: z.literal(PACKAGE.nights).optional(),
   notes: z.string().optional(),
 });
 
@@ -31,8 +31,8 @@ async function sendMail(d: z.infer<typeof schema>) {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "SIYBT <noreply@siybt.ba>",
-      to: ["register@siybt.ba"],
+      from: process.env.RESEND_FROM || `${EVENT.name} <${CONTACT.email}>`,
+      to: [CONTACT.email],
       reply_to: d.email,
       subject: `[Register] ${d.clubName}`,
       text,
@@ -42,6 +42,10 @@ async function sendMail(d: z.infer<typeof schema>) {
 }
 
 export async function POST(req: Request) {
+  if (!EVENT.registrationOpen) {
+    return NextResponse.json({ ok: false, error: "closed" }, { status: 403 });
+  }
+
   const body = await req.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
@@ -49,6 +53,7 @@ export async function POST(req: Request) {
   let stored = false;
   try {
     if (process.env.DATABASE_URL) {
+      const { prisma } = await import("@/lib/prisma");
       await prisma.registration.create({ data: parsed.data });
       stored = true;
     }

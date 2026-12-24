@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import { useTranslations } from "next-intl";
-import { HOTELS, type Hotel } from "@/lib/utils";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { HOTELS, PACKAGE, type Hotel } from "@/lib/facts";
+import { usePhotoCarousel } from "./use-photo-carousel";
 import { Star, ExternalLink, MapPin, Navigation, ChevronLeft, ChevronRight } from "lucide-react";
 
 export function HotelsSection() {
@@ -24,7 +24,7 @@ export function HotelsSection() {
 
         <div className="grid gap-10 lg:grid-cols-2">
           {HOTELS.map((h, i) => (
-            <HotelCard key={h.name} hotel={h} index={i} t={t} />
+            <HotelCard key={h.name} hotel={h} index={i} />
           ))}
         </div>
       </div>
@@ -32,30 +32,25 @@ export function HotelsSection() {
   );
 }
 
-function HotelCard({ hotel, index, t }: { hotel: Hotel; index: number; t: ReturnType<typeof useTranslations> }) {
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${hotel.lat},${hotel.lng}&destination_place_id=${encodeURIComponent(hotel.name)}`;
-  const [ref, api] = useEmblaCarousel({ loop: true });
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  useEffect(() => {
-    if (!api) return;
-    intervalRef.current = setInterval(() => api.scrollNext(), 5000 + index * 400);
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [api, index]);
+function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
+  const t = useTranslations("hotels");
+  const lang = useLocale() === "bs" ? "bs" : "en";
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${hotel.name}, ${hotel.address}, Sarajevo`)}`;
+  const [ref, api] = usePhotoCarousel(5000 + index * 400);
 
   return (
     <article className="group relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)]">
       <div className="relative">
         <div ref={ref} className="overflow-hidden">
           <div className="flex">
-            {hotel.images.map((src, k) => (
-              <div key={src} className="relative aspect-[16/10] min-w-full">
+            {hotel.images.map((photo) => (
+              <div key={photo.src} className="relative aspect-[16/10] min-w-full">
                 <Image
-                  src={src}
-                  alt={`${hotel.name} - ${k + 1}`}
+                  src={photo.src}
+                  alt={`${hotel.name} · ${photo[lang]}`}
                   fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) calc(46vw - 20px), 90vw"
                   className="object-cover"
-                  priority={k === 0 && index === 0}
                 />
               </div>
             ))}
@@ -64,11 +59,10 @@ function HotelCard({ hotel, index, t }: { hotel: Hotel; index: number; t: Return
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/75 via-[var(--color-ink)]/15 to-transparent" />
 
         <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]">
-          {hotel.kind === "hotel" && hotel.stars
-            ? Array.from({ length: hotel.stars }).map((_, k) => (
-                <Star key={k} className="h-3 w-3 fill-[var(--color-accent)] text-[var(--color-accent)]" />
-              ))
-            : <span className="text-[var(--color-accent)]">{hotel.badge ?? ""}</span>}
+          <span className="sr-only">{hotel.stars} {lang === "bs" ? "zvjezdica" : "stars"}</span>
+          {Array.from({ length: hotel.stars }).map((_, k) => (
+            <Star key={k} className="h-3 w-3 fill-[var(--color-accent)] text-[var(--color-accent)]" />
+          ))}
         </div>
 
         <div className="absolute top-4 right-4 font-mono text-[10px] tracking-[0.22em] text-[var(--color-snow)]/90">
@@ -85,14 +79,14 @@ function HotelCard({ hotel, index, t }: { hotel: Hotel; index: number; t: Return
           <div className="flex shrink-0 gap-1.5">
             <button
               onClick={() => api?.scrollPrev()}
-              aria-label="prev"
+              aria-label={lang === "bs" ? "Prethodna fotografija" : "Previous photo"}
               className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:text-[var(--color-snow)] transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={() => api?.scrollNext()}
-              aria-label="next"
+              aria-label={lang === "bs" ? "Sljedeća fotografija" : "Next photo"}
               className="grid h-8 w-8 place-items-center rounded-[var(--radius-sm)] bg-[var(--color-snow)]/95 text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:text-[var(--color-snow)] transition-colors"
             >
               <ChevronRight className="h-4 w-4" />
@@ -102,25 +96,26 @@ function HotelCard({ hotel, index, t }: { hotel: Hotel; index: number; t: Return
       </div>
 
       <div className="p-7">
-        <p className="text-sm leading-relaxed text-[var(--color-ink)]/70">{hotel.tagline}</p>
+        <p className="text-sm leading-relaxed text-[var(--color-ink)]/70">
+          {PACKAGE.terms[lang]}{" "}
+          <Link href="/contact" className="font-medium text-[var(--color-ink)] underline underline-offset-4">{PACKAGE.price[lang]}</Link>
+        </p>
 
-        {hotel.rooms.length > 0 && (
-          <div className="mt-6">
-            <div className="text-eyebrow text-[var(--color-ink)]/55 mb-2">{t("rooms")}</div>
-            <div className="flex flex-wrap gap-1.5">
-              {hotel.rooms.map((r) => (
-                <span key={r} className="rounded-[2px] border border-[var(--color-line-strong)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-ink)]/75">
-                  {r}
-                </span>
-              ))}
-            </div>
+        <div className="mt-6">
+          <div className="text-eyebrow text-[var(--color-ink)]/55 mb-2">{t("rooms")}</div>
+          <div className="flex flex-wrap gap-1.5">
+            {PACKAGE.nights.map((r) => (
+              <span key={r} className="rounded-[2px] border border-[var(--color-line-strong)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-ink)]/75">
+                {r} {lang === "bs" ? "noćenja" : "nights"}
+              </span>
+            ))}
           </div>
-        )}
+        </div>
 
         <div className="mt-5">
           <div className="text-eyebrow text-[var(--color-ink)]/55 mb-2">{t("amenities")}</div>
           <ul className="space-y-1.5">
-            {hotel.amenities.map((a) => (
+            {PACKAGE.includes[lang].map((a) => (
               <li key={a} className="flex items-start gap-2 text-sm text-[var(--color-ink)]/80">
                 <span className="mt-2 inline-block h-1 w-1 shrink-0 rounded-full bg-[var(--color-accent)]" />
                 {a}

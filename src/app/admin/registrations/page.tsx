@@ -24,7 +24,7 @@ export default async function RegistrationsPage() {
 
   return (
     <>
-      <PageHeader title="Registrations" subtitle={`${rows.length} of 70 slots used.`} action={<ModeBadge mode={mode} />} />
+      <PageHeader title="Registrations" subtitle={`${rows.length} registration${rows.length === 1 ? "" : "s"} received.`} action={<ModeBadge mode={mode} />} />
       <div className="mb-6">
         {mode === "live" ? (
           <AddRegistrationForm />

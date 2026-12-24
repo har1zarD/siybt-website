@@ -1,12 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { VENUES } from "@/lib/utils";
+import { useLocale, useTranslations } from "next-intl";
+import { VENUES, VENUE_SUMMARY } from "@/lib/facts";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/reveal";
 import { ArrowUpRight } from "lucide-react";
 
 export function VenuesPreview() {
+  const bs = useLocale() === "bs";
   const t = useTranslations("venuesSection");
   const v = useTranslations("venuesPage");
   const c = useTranslations("common");
@@ -16,9 +17,9 @@ export function VenuesPreview() {
       <div className="container-edge mx-auto">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
-            <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("eyebrow")}</div>
+            <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("eyebrow", VENUE_SUMMARY)}</div>
             <h2 className="mt-2 text-giant text-[var(--color-ink)]">{t("title")}</h2>
-            <p className="mt-6 max-w-md text-[var(--color-ink)]/65 text-lg">{t("subtitle")}</p>
+            <p className="mt-6 max-w-md text-[var(--color-ink)]/65 text-lg">{t("subtitle", VENUE_SUMMARY)}</p>
             <div className="mt-10">
               <Link
                 href="/venues"
@@ -33,25 +34,27 @@ export function VenuesPreview() {
           <div className="md:col-span-6">
             <ul className="divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)]">
               {VENUES.map((venue, i) => (
-                <Reveal key={venue.name} delay={i * 0.04}>
-                  <li className="group grid grid-cols-12 items-center gap-4 py-5">
+                <li key={venue.name}>
+                  <Reveal delay={i * 0.04} className="group grid grid-cols-12 items-center gap-4 py-5">
                     <div className="col-span-1 font-mono text-xs text-[var(--color-ink)]/55">0{i + 1}</div>
                     <div className="col-span-7">
                       <div className="font-display text-2xl tracking-tight">{venue.name}</div>
-                      <div className="mt-1 text-xs text-[var(--color-ink)]/55 uppercase tracking-wider">{venue.area}</div>
+                      <div className="mt-1 text-xs text-[var(--color-ink)]/55 uppercase tracking-wider">
+                        {venue.address}
+                      </div>
                     </div>
-                    <div className="col-span-3 text-right font-mono text-sm tabular-nums">
-                      {venue.capacity.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} <span className="text-xs text-[var(--color-ink)]/55">{v("capacity").toLowerCase()}</span>
-                    </div>
-                    <div className="col-span-1 text-right">
+                    <div className="col-span-4 text-right font-mono text-sm tabular-nums">
+                      {venue.courts} <span className="text-xs text-[var(--color-ink)]/55">
+                        {venue.courts === 1 ? (bs ? "teren" : "court") : (bs ? "FIBA terena" : "FIBA courts")}
+                      </span>{" "}
                       {venue.primary ? (
-                        <span className="inline-block rounded-[2px] bg-[var(--color-accent)] px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-[var(--color-snow)]">
+                        <span className="inline-block rounded-[2px] bg-[var(--color-accent)] px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-[var(--color-ink)]">
                           {v("primary")}
                         </span>
                       ) : null}
                     </div>
-                  </li>
-                </Reveal>
+                  </Reveal>
+                </li>
               ))}
             </ul>
           </div>
