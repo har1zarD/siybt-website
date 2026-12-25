@@ -1,86 +1,79 @@
-"use client";
-
+import { Photo } from "@/components/photo";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
-import { RevealStagger, RevealItem } from "@/components/reveal";
-import { Building2, Radio, Tv, Hotel, Heart, Handshake } from "lucide-react";
+import { ArrowUpRight, Building2, ChartColumn, Handshake, Heart, Hotel, Radio } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-const ICONS = {
-  venues: Building2,
-  stream: Radio,
-  tv: Tv,
-  hotel: Hotel,
-  family: Heart,
-  sponsors: Handshake,
-} as const;
-
-const CELLS: Array<{ k: keyof typeof ICONS; cls: string; tone: "ink" | "paper"; image?: string }> = [
+const cells = [
   {
-    k: "venues",
-    cls: "md:col-span-7 md:row-span-2",
-    tone: "ink",
-    image: "/photos/court-hills-wide.jpg",
+    key: "venues", href: "/venues", icon: Building2, image: "/photos/court-hills-wide.webp",
+    layout: "lg:col-span-7 lg:row-span-2", sizes: "(min-width: 1920px) 1022px, (min-width: 1024px) 53vw, (min-width: 640px) 45vw, 91vw",
   },
-  { k: "stream", cls: "md:col-span-5", tone: "ink", image: "/photos/action-wide-hills.jpg" },
-  { k: "tv", cls: "md:col-span-3", tone: "paper" },
-  { k: "hotel", cls: "md:col-span-2", tone: "paper" },
   {
-    k: "family",
-    cls: "md:col-span-5 md:row-span-2",
-    tone: "ink",
-    image: "/photos/stands-hills.jpg",
+    key: "stream", href: "/live", icon: Radio, image: "/photos/action-wide-hills.webp",
+    layout: "lg:col-span-5", sizes: "(min-width: 1920px) 726px, (min-width: 1024px) 38vw, (min-width: 640px) 45vw, 91vw",
   },
-  { k: "sponsors", cls: "md:col-span-7 md:row-span-2", tone: "ink", image: "/photos/flags-hills.jpg" },
-];
+  { key: "tv", href: "/results", icon: ChartColumn, layout: "lg:col-span-3" },
+  { key: "hotel", href: "/stay", icon: Hotel, layout: "lg:col-span-2" },
+  {
+    key: "family", href: "/family", icon: Heart, image: "/photos/stands-hills.webp",
+    layout: "lg:col-span-5", sizes: "(min-width: 1920px) 726px, (min-width: 1024px) 38vw, (min-width: 640px) 45vw, 91vw",
+  },
+  {
+    key: "sponsors", href: "/sponsors", icon: Handshake, image: "/photos/flags-hills.webp",
+    layout: "lg:col-span-7", sizes: "(min-width: 1920px) 1022px, (min-width: 1024px) 53vw, (min-width: 640px) 45vw, 91vw",
+  },
+] as const;
 
 export function Bento() {
   const t = useTranslations("bento");
   return (
-    <section className="container-edge relative mx-auto py-20 md:py-40">
-      <div>
-        <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("eyebrow")}</div>
-        <h2 className="mt-2 text-giant text-[var(--color-ink)]">{t("title")}</h2>
-      </div>
+    <section className="container-edge mx-auto py-12 md:py-20">
+      <p className="text-eyebrow-soft text-ochre">{t("eyebrow")}</p>
+      <h2 className="mt-2 text-big text-balance">{t("title")}</h2>
 
-      <RevealStagger className="mt-10 md:mt-16 grid auto-rows-[180px] grid-cols-1 gap-3 md:grid-cols-12 md:auto-rows-[160px]">
-        {CELLS.map(({ k, cls, tone, image }) => {
-          const Icon = ICONS[k];
-          // A cell with a photo is always "ink": the photo is darkened, so its text must be light.
-          const toneCls = tone === "ink"
-            ? "bg-[var(--color-ink)] text-[var(--color-snow)]"
-            : "bg-[var(--color-snow)] text-[var(--color-ink)]";
+      <div className="mt-6 grid grid-cols-2 gap-3 md:mt-9 lg:grid-cols-12">
+        {cells.map((cell) => {
+          const { key, icon: Icon, href, layout } = cell;
+          const hasPhoto = "image" in cell;
           return (
-            <RevealItem key={k} className={cls}>
-              <article
-                className={cn(
-                  "group relative h-full w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line)] p-6 md:p-8 transition-transform duration-500 hover:-translate-y-1.5",
-                  (k === "hotel" || k === "tv") && "md:max-lg:p-4 lg:max-xl:px-5",
-                  toneCls
-                )}
-              >
-                {image ? (
-                  <>
-                    <Image
-                      alt="" fill src={image} sizes="(max-width: 767px) 90vw, 54vw"
-                      className="object-cover opacity-90 transition-opacity duration-700 group-hover:opacity-100"
-                    />
-                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink)]/45 to-transparent" />
-                  </>
-                ) : null}
-                <div className="relative flex h-full flex-col justify-between">
-                  <Icon className="h-6 w-6 opacity-80" />
-                  <div>
-                    <h3 className="text-2xl lg:text-3xl font-display tracking-tight">{t(`items.${k}.title`)}</h3>
-                    <p className="mt-3 text-sm leading-relaxed opacity-75 max-w-md">{t(`items.${k}.body`)}</p>
-                  </div>
-                </div>
-                <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--color-accent)] transition-transform duration-500 group-hover:scale-x-100" />
-              </article>
-            </RevealItem>
+            <Link
+              key={key}
+              href={href}
+              className={cn(
+                "group relative isolate flex min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-card border p-4 transition-colors sm:p-5 xl:p-6",
+                hasPhoto
+                  ? "col-span-2 min-h-44 border-ink bg-ink text-snow sm:col-span-1"
+                  : "min-h-40 border-line-strong bg-snow text-ink hover:border-ink/50",
+                (key === "family" || key === "sponsors") && "lg:min-h-56",
+                layout
+              )}
+            >
+              {hasPhoto && (
+                <>
+                  <Photo src={cell.image} alt="" fill sizes={cell.sizes} className="absolute -z-20" />
+                  <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 to-ink/30" />
+                </>
+              )}
+              <div className="flex items-center justify-between gap-2">
+                <Icon aria-hidden className={cn("size-6", hasPhoto && "text-accent")} />
+                <span className={cn(
+                  "grid size-9 place-items-center rounded-full border transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-ink group-focus-visible:border-accent group-focus-visible:bg-accent group-focus-visible:text-ink group-active:bg-accent-glow",
+                  hasPhoto ? "border-white/50 bg-ink/50" : "border-line-strong"
+                )}>
+                  <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </div>
+              <div>
+                <h3 className="text-[clamp(1.25rem,2.1vw,2.25rem)] leading-tight">{t(`items.${key}.title`)}</h3>
+                <p className={cn("mt-1.5 max-w-md text-sm leading-relaxed sm:text-base", hasPhoto ? "text-snow/95" : "text-ink/80")}>
+                  {t(`items.${key}.body`)}
+                </p>
+              </div>
+            </Link>
           );
         })}
-      </RevealStagger>
+      </div>
     </section>
   );
 }

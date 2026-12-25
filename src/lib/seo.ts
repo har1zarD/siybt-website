@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { langOf, type Lang } from "@/i18n/lang";
 import { routing, type AppPathname } from "@/i18n/routing";
-import { CLUBS, CONTACT, COUNTRIES, EVENT, VENUES } from "@/lib/facts";
+import { CLUBS, CONTACT, COUNTRIES, EVENT, LOGOS, VENUES } from "@/lib/facts";
 import { siteOrigin } from "@/lib/site-url";
 
 export type StaticRoute = Exclude<AppPathname, `${string}[${string}`>;
@@ -133,7 +133,7 @@ export async function eventJsonLd(locale: string) {
         "@type": "Organization",
         "@id": `${origin}/#organizer`,
         name: CONTACT.organization,
-        logo: `${origin}/brand/bt-organization.png`,
+        logo: origin + LOGOS.bt,
         founder: { "@type": "Person", name: CONTACT.name },
         email: CONTACT.email,
         telephone: CONTACT.whatsapp.replaceAll(" ", ""),
@@ -147,7 +147,7 @@ export async function eventJsonLd(locale: string) {
         alternateName: Object.values(EVENT.title),
         description: PAGES["/"][lang].description,
         url: origin + localPath("/", lang),
-        image: [`${origin}/og/${lang}.jpg`, `${origin}/brand/sarajevo-winter-crest.png`],
+        image: [`${origin}/og/${lang}.webp`, origin + LOGOS.crest],
         startDate: EVENT.start.slice(0, 10),
         endDate: EVENT.endDate,
         eventStatus: "https://schema.org/EventScheduled",

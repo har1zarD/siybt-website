@@ -18,7 +18,7 @@ function QuarterScores({ game }: { game: Game }) {
   return (
     <table className="w-full text-right font-mono text-xs tabular-nums md:text-base [&_td]:pl-3 [&_th+th]:pl-3 md:[&_td]:pl-5 md:[&_th+th]:pl-5">
       <caption className="mb-5 text-left"><span className="text-eyebrow-section">{t.recap}</span></caption>
-      <thead className="border-b border-line-strong text-ink/60">
+      <thead className="border-b border-line-strong text-ink/75">
         <tr>
           <th className="py-3 text-left">{t.team}</th>
           {columns.map((i) => <th key={i}>{period(t, i + 1)}</th>)}
@@ -28,7 +28,7 @@ function QuarterScores({ game }: { game: Game }) {
       <tbody className="divide-y divide-line-strong">
         {[game.home, game.away].map((team, side) => (
           <tr key={team.id}>
-            <th scope="row" className="py-4 text-left font-display text-lg font-normal uppercase md:text-2xl">
+            <th scope="row" className="min-w-32 py-4 text-left font-display leading-tight text-lg font-normal uppercase md:text-2xl">
               <TeamLink team={team} />
             </th>
             {columns.map((i) => <td key={i}>{quarters[i]?.[side] ?? "–"}</td>)}
@@ -61,14 +61,14 @@ function BoxScore({ game }: { game: Game }) {
 const EventRow = memo(function EventRow({ play, game }: { play: Play; game: Game }) {
   const t = useCopy();
   return (
-    <li className="grid grid-cols-[auto_1fr_auto] items-start gap-3 py-3 text-sm">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 py-3 text-sm wrap-anywhere">
       <span className="font-mono text-xs leading-5 text-ink/65">
         {period(t, play.quarter)} {play.clock}
         <span className="mt-1 flex items-center gap-1.5"><TeamCrest team={play.side ? game.away : game.home} />{(play.side ? game.away : game.home).code}</span>
       </span>
       <div>
         <p className="font-medium">#{play.player.number} {play.player.name}</p>
-        <p className="text-xs leading-relaxed text-ink/70">
+        <p className="text-[0.8125rem] leading-relaxed text-ink/80">
           {[t.ft, t.two, t.three][play.value - 1]} · {play.made ? t.made : t.missed}
           {play.assist && <span className="block">{t.assisted} · {play.assist.name}</span>}
           {play.rebound && <span className="block">{t.rebound} · {play.rebound.name}</span>}
@@ -85,7 +85,7 @@ function PlayByPlay({ game }: { game: Game }) {
   return (
     <section>
       <h2 className="mb-5 text-eyebrow-section">{t.plays}</h2>
-      <ol tabIndex={0} aria-label={t.plays} data-lenis-prevent
+      <ol tabIndex={0} aria-label={t.plays}
         className="max-h-96 divide-y divide-line overflow-y-auto overscroll-contain border-y border-line-strong pr-2">
         {events.slice().reverse().map((play) => <EventRow key={play.id} play={play} game={game} />)}
       </ol>
@@ -118,7 +118,7 @@ function ShotMap({ game }: { game: Game }) {
         <div className="mb-5 grid grid-cols-2 gap-2" role="group" aria-label={t.selection}>
           {[game.home, game.away].map((team, i) => (
             <button key={team.id} aria-pressed={side === i} onClick={() => setSide(i as Side)}
-              className="flex items-center justify-center gap-2 rounded-input border border-white/30 px-2 py-2 text-sm aria-pressed:bg-accent aria-pressed:text-ink">
+              className="flex items-center justify-center gap-2 rounded-input wrap-anywhere max-sm:flex-col border border-white/30 px-2 py-2 text-sm aria-pressed:bg-accent aria-pressed:text-ink">
               <TeamCrest team={team} /><Name>{team.name}</Name>
             </button>
           ))}
@@ -153,7 +153,7 @@ export function Match({ id }: { id: string }) {
           <span>{game.category} · {t.stages[game.stage]} · {dateLabel(t, game.day)} · {game.time}</span>
           <span>{game.venue}</span>
         </div>
-        <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center font-display text-[clamp(16px,4vw,66px)] uppercase leading-tight sm:gap-3 max-sm:[&_a]:flex-col">
+        <div className="mt-7 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-center font-display text-[clamp(16px,4vw,66px)] uppercase leading-tight sm:gap-3 max-sm:[&_a]:flex-col">
           <span><SideName game={game} side={0} link /></span>
           <span className="text-[clamp(27px,7.5vw,120px)] text-accent">{status === "upcoming" ? "×" : <Score game={game} />}</span>
           <span><SideName game={game} side={1} link /></span>
@@ -166,7 +166,10 @@ export function Match({ id }: { id: string }) {
         {status === "upcoming" ? <p>{t.pending}</p> : (
           <>
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-              <div className="space-y-12"><QuarterScores game={game} /><PlayByPlay game={game} /></div>
+              <div className="min-w-0 space-y-12">
+                <div className="overflow-x-auto"><QuarterScores game={game} /></div>
+                <PlayByPlay game={game} />
+              </div>
               <ShotMap game={game} />
             </div>
             <BoxScore game={game} />

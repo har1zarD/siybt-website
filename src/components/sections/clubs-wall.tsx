@@ -18,21 +18,17 @@ export function ClubsWall() {
 
   return (
     <section className="relative overflow-hidden bg-[#e6eef6] text-[var(--color-ink)]">
-      {/* On phones extra sky above the picture leaves room for the title. */}
-      <div aria-hidden className="absolute inset-x-0 top-0 h-[50vw] bg-[#06203c] md:hidden" />
-      <div aria-hidden className="absolute inset-x-0 top-[44vw] h-[150vw] md:top-0 md:h-[66.7vw]">
-        <Image src="/highlights/vijecnica-snow.jpg" alt="" fill sizes="(max-width: 767px) 225vw, 100vw" className="object-cover object-[78%_0%] md:object-top" />
-        <div className="absolute inset-x-0 top-0 h-[14vw] bg-gradient-to-b from-[#06203c] to-transparent md:h-1/2 md:from-[var(--color-ink)]/70" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#e6eef6] to-transparent" />
+      <div className="relative isolate bg-primary-deep">
+        <Image src="/highlights/vijecnica-snow.webp" alt="" fill sizes="100vw" className="-z-20 object-cover object-[75%_45%]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ink/90 via-ink/60 to-ink/25" />
+        <div className="container-edge mx-auto flex min-h-[clamp(16rem,31vw,31rem)] flex-col justify-center py-12">
+          <div className="text-eyebrow-soft text-accent">{t("eyebrow")}</div>
+          <h2 className="text-giant text-snow md:max-w-[48vw]">{t("title")}</h2>
+        </div>
       </div>
 
-      <div className="container-edge relative mx-auto pb-16 pt-16 md:pb-32 md:pt-32">
-        <div className="min-h-[112vw] md:min-h-[32vw]">
-          <div className="text-eyebrow-soft text-[var(--color-accent)]">{t("eyebrow")}</div>
-          <h2 className="mt-2 text-giant text-[var(--color-snow)] md:max-w-[48vw] md:text-[length:clamp(52px,6.8vw,132px)]!">{t("title")}</h2>
-        </div>
-
-        <div className="mt-10 grid grid-cols-7 gap-2 md:flex md:gap-3">
+      <div className="container-edge mx-auto py-9 md:py-14">
+        <div className="grid grid-cols-7 gap-2 md:flex md:gap-3">
           {COUNTRIES.map((c) => {
             const Flag = FLAGS[c.code];
             const on = code === c.code;
@@ -43,7 +39,7 @@ export function ClubsWall() {
                 aria-label={c[lang]}
                 aria-pressed={on}
                 onClick={() => toggle(c.code)}
-                className={`cursor-pointer rounded-[var(--radius-xs)] py-1.5 transition-opacity duration-300 md:w-14 ${code && !on ? "opacity-45 hover:opacity-100" : ""}`}
+                className={`min-h-11 rounded-xs py-1.5 transition-opacity md:w-14 ${code && !on ? "opacity-55 hover:opacity-100" : ""}`}
               >
                 <Flag aria-hidden className="block w-full rounded-[var(--radius-xs)] shadow-[0_1px_5px_rgba(7,24,43,0.35)]" />
                 <span className={`mt-1.5 block h-0.5 origin-left bg-[var(--color-ink)] transition-transform duration-300 ${on ? "scale-x-100" : "scale-x-0"}`} />
@@ -52,12 +48,12 @@ export function ClubsWall() {
           })}
         </div>
 
-        <div aria-live="polite" className="mt-5 min-h-[11.5rem] md:min-h-[8rem]">
-          <h3 className="font-display text-3xl leading-tight md:text-5xl">{country ? country[lang] : t("all")}</h3>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[var(--color-ink)]/80">{country ? country.intro[lang] : t("subtitle")}</p>
+        <div aria-live="polite" className="mt-4 min-h-36 sm:min-h-32">
+          <h3 className="font-display text-3xl leading-tight md:text-4xl">{country ? country[lang] : t("all")}</h3>
+          <p className="mt-2 max-w-3xl text-base leading-relaxed md:text-lg text-[var(--color-ink)]/80">{country ? country.intro[lang] : t("subtitle")}</p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-4 gap-x-4 gap-y-7 md:grid-cols-9 md:gap-x-8 md:gap-y-12">
+        <ul className="mt-6 grid grid-cols-4 gap-3 sm:grid-cols-6 md:grid-cols-9 md:gap-5">
           {ANNOUNCED_CLUBS.map((club) => {
             const off = code !== null && code !== club.country.code;
             return (
@@ -65,17 +61,18 @@ export function ClubsWall() {
                 <button
                   type="button"
                   title={club.name}
+                  aria-pressed={code === club.country.code}
                   onClick={() => toggle(club.country.code)}
-                  className={`relative block aspect-square w-full cursor-pointer transition-[opacity,transform] duration-500 ease-out ${off ? "scale-90 opacity-15" : "motion-safe:hover:scale-110"}`}
+                  className={`relative mx-auto block aspect-square w-full max-w-28 rounded-card transition-colors hover:bg-white/75 ${off ? "opacity-35 hover:opacity-100" : ""}`}
                 >
-                  <Image src={club.crest} alt={club.name} fill sizes="(max-width: 767px) 22vw, 10vw" className="object-contain" />
+                  <Image src={club.crest} alt={club.name} width={112} height={112} className="absolute inset-0 size-full object-contain" />
                 </button>
               </li>
             );
           })}
         </ul>
 
-        <Link href="/teams" className="mt-14 inline-flex rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-7 py-4 text-[var(--color-snow)] transition-colors hover:bg-[var(--color-primary)]">
+        <Link href="/teams" className="mt-8 inline-flex rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-7 py-4 text-[var(--color-snow)] transition-colors hover:bg-[var(--color-primary)]">
           {t("more")}
         </Link>
       </div>

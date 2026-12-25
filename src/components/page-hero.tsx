@@ -1,21 +1,7 @@
-"use client";
-
 import { EVENT } from "@/lib/facts";
-import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, type ReactNode } from "react";
-
-const HERO_IMAGES = {
-  tournament: "/photos/tipoff-hills.jpg",
-  schedule: "/photos/layup-crowd.jpg",
-  venues: "/photos/court-hills-wide.jpg",
-  teams: "/photos/huddle-white.jpg",
-  family: "/photos/stands-hills.jpg",
-  stay: "/hotels/hills-exterior.jpg",
-  sponsors: "/photos/trophy-lift.jpg",
-  register: "/photos/team-girls-blue.jpg",
-  contact: "/photos/coach-back.jpg",
-} as const;
+import { HERO_IMAGES } from "@/lib/hero-images";
+import { Photo } from "@/components/photo";
+import type { ReactNode } from "react";
 
 export type HeroVariant = keyof typeof HERO_IMAGES;
 
@@ -25,7 +11,7 @@ export function PageHero({
   lead,
   variant,
   index,
-  total = 9,
+  meta,
 }: {
   eyebrow: string;
   title: string;
@@ -33,98 +19,30 @@ export function PageHero({
   meta?: ReactNode;
   variant?: HeroVariant;
   index?: number;
-  total?: number;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const titleY = useTransform(scrollYProgress, [0, 1], ["0%", "-25%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
-
   const img = variant ? HERO_IMAGES[variant] : null;
-  const indexLabel = (n?: number) => (n ? String(n).padStart(2, "0") : "-");
+  const compact = variant === "contact" || variant === "register";
 
   return (
-    <section
-      ref={ref}
-      className="relative isolate overflow-hidden bg-[var(--color-ink)] text-[var(--color-snow)] min-h-[80svh] flex flex-col"
-    >
-      {/* parallax image */}
-      {img ? (
-        <motion.div style={{ y, scale }} className="absolute inset-0 -z-10">
-          <Image
-            src={img}
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            className="object-cover"
-            style={{ filter: "brightness(0.9)" }}
-          />
-        </motion.div>
-      ) : null}
-
-      {/* layered overlays */}
-      <div aria-hidden className="absolute inset-0 -z-10" style={{
-        background: "linear-gradient(to bottom, rgba(5,6,8,0.6) 0%, rgba(5,6,8,0.08) 30%, rgba(5,6,8,0.72) 66%, rgba(5,6,8,0.95) 100%), linear-gradient(to right, rgba(5,6,8,0.55), rgba(5,6,8,0) 60%)",
-      }} />
-      <div aria-hidden className="absolute inset-0 -z-10 mix-blend-multiply" style={{
-        background: "linear-gradient(135deg, rgba(14,42,68,0.55), rgba(7,24,43,0.2) 60%, rgba(5,6,8,0))",
-      }} />
-      <div aria-hidden className="absolute inset-0 -z-10" style={{
-        background: "radial-gradient(60% 50% at 90% 10%, rgba(244,180,28,0.18), transparent 65%)",
-      }} />
-      <div aria-hidden className="absolute inset-0 -z-10 grid-court opacity-[0.07]" />
-      <div aria-hidden className="absolute inset-0 -z-10 grain" />
-      <div aria-hidden className="absolute inset-0 -z-10 vignette" />
-
-      {/* top meta bar */}
-      <div className="container-edge relative mx-auto w-full flex items-center justify-between pt-32 md:pt-36 text-eyebrow text-[var(--color-snow)]/60">
-        <div className="flex items-center gap-3">
-          <span className="text-[var(--color-accent)]">{indexLabel(index)}</span>
-          <span className="h-px w-8 bg-[var(--color-snow)]/30" />
-          <span>{eyebrow}</span>
-        </div>
-        <div className="hidden md:flex items-center gap-3">
-          <span>SARAJEVO · {EVENT.dateNumeric}</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)] animate-pulse-dot" />
-        </div>
-      </div>
-
-      {/* title block */}
-      <motion.div style={{ y: titleY, opacity: fade }} className="container-edge relative mx-auto w-full flex-1 flex flex-col justify-center py-16 md:py-20">
-        <div className="grid gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <h1 className="animate-rise text-mega text-[var(--color-snow)] uppercase">
-              {title}
-            </h1>
-          </div>
-          <div style={{ animationDelay: "0.15s" }} className="animate-rise md:col-span-4">
-            <p className="text-base md:text-lg leading-relaxed text-[var(--color-snow)]/80 max-w-md">{lead}</p>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* bottom meta strip */}
-      <div className="container-edge relative mx-auto w-full pb-8 md:pb-10">
-        <div className="flex items-end justify-between gap-6 border-t border-white/10 pt-6 text-eyebrow text-[var(--color-snow)]/55">
+    <section className="relative isolate overflow-hidden bg-ink text-snow">
+      {img && <Photo src={img} alt="" fill preload sizes="100vw" className="-z-20" style={{ objectPosition: "50% 40%" }} />}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/60 to-ink/40" />
+      <div className={`container-edge mx-auto flex flex-col justify-end gap-5 pt-28 pb-9 md:pt-32 md:pb-12 ${compact ? "" : "min-h-[clamp(20rem,47svh,34rem)]"}`}>
+        <div className="flex flex-wrap items-center justify-between gap-3 text-eyebrow">
           <div className="flex items-center gap-3">
-            <span className="font-mono">{indexLabel(index)} / {String(total).padStart(2, "0")}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="hidden md:inline">N 43°51′ · E 18°25′</span>
-            <span className="text-[var(--color-snow)]/30">·</span>
+            {index && <span className="text-accent">{String(index).padStart(2, "0")}</span>}
+            <span className="h-px w-8 bg-white/60" />
             <span>{eyebrow}</span>
           </div>
+          <span className="hidden md:inline">Sarajevo · {EVENT.dateNumeric}</span>
         </div>
-      </div>
-
-      {/* giant fade page mark */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 flex items-center justify-end pr-[3vw] overflow-hidden">
-        <span className="font-display text-[clamp(180px,28vw,420px)] tracking-[-0.04em] leading-[0.78] text-white opacity-[0.025] select-none whitespace-nowrap">
-          {indexLabel(index)}
-        </span>
+        <div className="grid items-end gap-4 md:grid-cols-12 md:gap-8">
+          <h1 className="animate-rise text-mega md:col-span-7">{title}</h1>
+          <div className="max-w-lg md:col-span-5">
+            <p className="text-base leading-relaxed text-snow md:text-lg">{lead}</p>
+            {meta && <p className="mt-2 text-sm text-snow/85">{meta}</p>}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -4,13 +4,10 @@ import { useEffect, useRef } from "react";
 import { useWords } from "@/lib/words";
 import { useTranslations } from "next-intl";
 import { VENUES, type Venue } from "@/lib/facts";
-import { cn } from "@/lib/utils";
+import { cn, directionsTo } from "@/lib/utils";
 import "leaflet/dist/leaflet.css";
 import "./venues-map.css";
 
-export function directionsTo(venue: Venue) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${venue.lat},${venue.lng}`;
-}
 
 // Where there is no verified hall photo, show the venue location in the same frame.
 export function VenuesMap({ venue }: { venue?: Venue }) {
@@ -81,7 +78,7 @@ export function VenuesMap({ venue }: { venue?: Venue }) {
             <a class="pp-link" href="${directionsTo(v)}" target="_blank" rel="noreferrer noopener">${t("openDirections")} →</a>
           </div>`);
       }
-    });
+    }, { rootMargin: "320px 0px" });
 
     observer.observe(element);
     return () => {
@@ -98,7 +95,7 @@ export function VenuesMap({ venue }: { venue?: Venue }) {
       aria-label={`${w.map} · ${venue?.name ?? "Sarajevo"}`}
       className={cn(
         "winter-map relative w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-paper-warm)] z-0",
-        venue ? "aspect-[16/10]" : "aspect-[16/8]"
+        venue ? "aspect-[16/10]" : "aspect-[16/8] min-h-80"
       )}
     />
   );

@@ -16,8 +16,8 @@ export function ReplayButton({ compact = false }: { compact?: boolean }) {
   return (
     <button onClick={() => window.dispatchEvent(new Event(replayEvent))}
       aria-label={t.replay} title={t.replay + " · " + t.top}
-      className="flex items-center gap-1 p-2 font-mono text-[10px] uppercase tracking-[0.1em] hover:text-accent print:hidden">
-      <RotateCcw size={12} /><span className={compact ? "hidden sm:inline" : undefined}>{t.replay}</span>
+      className="flex min-h-10 items-center gap-1.5 p-2 font-mono text-xs uppercase tracking-wide hover:text-accent print:hidden">
+      <RotateCcw size={14} /><span className={compact ? "hidden sm:inline" : undefined}>{t.replay}</span>
     </button>
   );
 }
@@ -41,10 +41,10 @@ export function LiveControls() {
     <>
       {previewEnabled && home && (
         <div role="group" aria-label={t.preview}
-          className="fixed bottom-3 right-3 z-40 flex items-center rounded-input border border-white/20 bg-ink p-1 font-mono text-[10px] uppercase tracking-[0.1em] text-snow print:hidden">
+          className="fixed bottom-3 right-3 z-40 flex items-center rounded-input border border-white/20 bg-ink p-1 font-mono text-xs uppercase tracking-wide text-snow print:hidden">
           {[false, true].map((mode) => (
             <button key={String(mode)} onClick={() => chooseMode(mode)} aria-pressed={live === mode}
-              className="rounded-input px-2 py-2 uppercase aria-pressed:bg-accent aria-pressed:text-ink">
+              className="min-h-10 rounded-input px-2 py-2 uppercase aria-pressed:bg-accent aria-pressed:text-ink">
               {mode ? t.live : t.general}
             </button>
           ))}

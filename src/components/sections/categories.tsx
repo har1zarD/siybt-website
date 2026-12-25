@@ -1,136 +1,104 @@
-"use client";
-
+import { Photo } from "@/components/photo";
 import { useTranslations } from "next-intl";
 import { useLang } from "@/i18n/lang";
-import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { CATEGORIES } from "@/lib/facts";
+import { useWords } from "@/lib/words";
+import { CategoryRail } from "./category-rail";
 
-const IMAGES = [
-  "layup-red", "rebound", "layup-crowd", "tipoff-hills", "coach-back", "shot-in-air",
-  "celebration-red", "trophy-lift", "huddle-girls-red", "court-hills-wide", "stands-hills",
-  "opening-hills", "flags-hills", "ceremony-ksc", "arena-ksc-wide", "huddle-girls-red",
-];
+const groups = [
+  {
+    gender: "M", label: "boys",
+    photos: [
+      ["layup-red", "50% 12%"], ["shot-in-air", "30% 8%"],
+      ["huddle-white", "50% 20%"], ["tipoff-close", "50% 3%"],
+    ],
+  },
+  {
+    gender: "F", label: "girls",
+    photos: [
+      ["huddle-girls-red", "50% 40%"], ["ceremony-ksc", "50% 45%"],
+      ["team-girls-blue", "50% 35%"], ["flags-hills", "50% 50%"],
+    ],
+  },
+] as const;
 
-export function Categories() {
+function AgeList({ items, dark = false }: { items: typeof CATEGORIES; dark?: boolean }) {
   const t = useTranslations("categories");
   const lang = useLang();
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  return (
+    <ul className={dark ? "grid grid-cols-2 divide-x divide-white/25" : "grid grid-cols-4 gap-px bg-line sm:grid-cols-8"}>
+      {items.map((category) => (
+        <li key={category.code} className={`flex items-center justify-center ${dark ? "gap-3" : "flex-col gap-1 bg-snow py-3.5 md:py-5"}`}>
+          <span className="sr-only">{category.name[lang]}</span>
+          <span aria-hidden className={`font-display leading-tight ${dark ? "text-[clamp(1.125rem,1.55vw,1.625rem)]" : "text-[clamp(1.375rem,2.3vw,2.5rem)]"}`}>
+            U{category.age}<span className={`ml-0.5 text-[0.72em] ${dark ? "text-accent" : "text-ochre"}`}>{category.gender}</span>
+          </span>
+          <span className={`font-mono text-xs tabular-nums sm:text-sm ${dark ? "text-snow/90" : "text-ink/75"}`}>
+            <span className="sr-only">{t("birthYear")} </span>{category.year}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-  useEffect(() => {
-    if (!sectionRef.current || !trackRef.current) return;
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    const desktop = matchMedia("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    let disposed = false;
-    let teardown: (() => void) | undefined;
+export function Categories({ tournament = false }: { tournament?: boolean }) {
+  const t = useTranslations("categories");
+  const guide = useTranslations("tournament");
+  const words = useWords();
 
-    async function setup() {
-      if (!desktop.matches) return;
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
-      if (disposed || !desktop.matches || teardown) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const width = () => track.scrollWidth - section.clientWidth;
-      const ctx = gsap.context(() => {
-        gsap.to(track, {
-          x: () => -width(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section, start: "top top", end: () => `+=${width()}`,
-            scrub: 0.6, pin: true, invalidateOnRefresh: true,
-          },
-        });
-      }, section);
-      teardown = () => ctx.revert();
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void setup();
-    }, { rootMargin: "1200px" });
-    const refresh = () => {
-      teardown?.();
-      teardown = undefined;
-      void setup();
-    };
-    observer.observe(section);
-    desktop.addEventListener("change", refresh);
-    return () => {
-      disposed = true;
-      observer.disconnect();
-      desktop.removeEventListener("change", refresh);
-      teardown?.();
-    };
-  }, []);
+  if (!tournament) {
+    return (
+      <CategoryRail
+        eyebrow={guide("categoriesEyebrow")}
+        title={t("title")}
+        previous={words.previousPhoto}
+        next={words.nextPhoto}
+      >
+        {groups.flatMap(({ gender, label, photos }) => {
+          const ages = CATEGORIES.filter((c) => c.gender === gender);
+          const perPhoto = ages.length / photos.length;
+          return photos.map(([photo, position], i) => {
+            const items = ages.slice(i * perPhoto, (i + 1) * perPhoto);
+            return (
+              <li key={photo} className="category-photo relative isolate flex shrink-0 snap-start flex-col justify-end overflow-hidden rounded-card border border-white/20 bg-ink-soft">
+                <Photo src={`/photos/${photo}.webp`} alt="" fill sizes="(min-width: 1920px) 792px, (min-width: 1024px) 41vw, (min-width: 640px) 60vw, 86vw" draggable={false}
+                  className="-z-20" style={{ objectPosition: position }} />
+                <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink from-5% via-ink/55 via-42% to-transparent" />
+                <h3 className="px-4 pb-3 text-[clamp(1.5rem,2.25vw,2.5rem)] leading-tight md:px-6">
+                  {words[label]} <span className="whitespace-nowrap text-accent">U{items[0].age}–U{items[items.length - 1].age}</span>
+                </h3>
+                <div className="border-t border-white/25 bg-ink/75 py-3.5 md:py-4">
+                  <AgeList items={items} dark />
+                </div>
+              </li>
+            );
+          });
+        })}
+      </CategoryRail>
+    );
+  }
 
   return (
-    <section ref={sectionRef} className="relative bg-[var(--color-ink)] text-[var(--color-snow)] overflow-hidden">
-      <div className="container-edge mx-auto pt-16 md:pt-24">
-        <div className="text-eyebrow-soft text-[var(--color-accent)]/70">{t("eyebrow")}</div>
-        <h2 className="mt-2 text-giant whitespace-pre-line">{t("title")}</h2>
-        <div className="mt-6 text-eyebrow text-[var(--color-snow)]/55 md:hidden">{t("drag")} →</div>
-        <div className="mt-6 text-eyebrow text-[var(--color-snow)]/55 hidden md:block">- {t("drag")}</div>
-      </div>
-
-      {/* Mobile: native horizontal scroll with snap */}
-      <div className="relative mt-12 md:hidden md:pointer-coarse:block md:motion-reduce:block">
-        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-[5vw] pb-12 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {CATEGORIES.map((c, i) => (
-            <article
-              key={c.code}
-              className="relative aspect-[3/4] w-[80vw] shrink-0 snap-center overflow-hidden rounded-[var(--radius-md)] border border-white/10"
-            >
-              <Image fill alt="" src={`/photos/${IMAGES[i]}.jpg`} sizes="(max-width: 767px) 80vw, (max-width: 1023px) 44vw, 34vw"
-                className="object-cover"
-                style={{
-                  filter: "grayscale(100%) brightness(0.6) contrast(1.1)",
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] via-transparent to-transparent" />
-              <div className="relative z-10 flex h-full flex-col justify-between p-6">
-                <div className="flex items-center justify-between text-eyebrow text-[var(--color-snow)]/65">
-                  <span className="text-[var(--color-accent)]">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{c.year}</span>
-                </div>
-                <div>
-                  <div className="font-mono text-[11px] tracking-[0.2em] text-[var(--color-snow)]/60">{c.code}</div>
-                  <h3 className="mt-3 text-4xl font-display leading-[0.92]">{c.name[lang]}</h3>
-                </div>
-              </div>
-            </article>
-          ))}
-          <div className="w-[5vw] shrink-0" aria-hidden />
+    <section className="container-edge mx-auto py-10 md:py-14">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <div>
+          <p className="text-eyebrow-soft text-ochre">{guide("categoriesEyebrow")}</p>
+          <h2 className="text-big">{guide("categoriesTitle")}</h2>
         </div>
+        <p className="max-w-md text-base leading-relaxed text-ink/75">{guide("categoriesLead")}</p>
       </div>
-
-      {/* Desktop: pinned horizontal scroll */}
-      <div className="relative mt-12 h-[70vh] overflow-hidden hidden md:block md:pointer-coarse:hidden md:motion-reduce:hidden">
-        <div ref={trackRef} className="absolute left-0 top-0 flex h-full items-stretch gap-6 pl-[5vw] pr-[5vw] will-change-transform">
-          {CATEGORIES.map((c, i) => (
-            <article
-              key={c.code}
-              className="relative h-full w-[60vw] md:w-[44vw] lg:w-[34vw] shrink-0 overflow-hidden rounded-[var(--radius-md)] border border-white/10 group"
-            >
-              <Image fill alt="" src={`/photos/${IMAGES[i]}.jpg`} sizes="(max-width: 767px) 80vw, (max-width: 1023px) 44vw, 34vw"
-                className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                style={{
-                  filter: "grayscale(100%) brightness(0.6) contrast(1.1)",
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] via-transparent to-transparent" />
-              <div className="relative z-10 flex h-full flex-col justify-between p-7">
-                <div className="flex items-center justify-between text-eyebrow text-[var(--color-snow)]/65">
-                  <span className="text-[var(--color-accent)]">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{c.year}</span>
-                </div>
-                <div>
-                  <div className="font-mono text-[11px] tracking-[0.2em] text-[var(--color-snow)]/60">{c.code}</div>
-                  <h3 className="mt-3 text-5xl md:text-6xl font-display leading-[0.92]">{c.name[lang]}</h3>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+      <div className="mt-6 grid gap-3 md:mt-8 md:gap-4">
+        {groups.map(({ gender, label, photos }) => (
+          <div key={gender} className="grid overflow-hidden rounded-card border border-line-strong bg-snow lg:grid-cols-[minmax(12rem,1.8fr)_8fr]">
+            <h3 className="relative isolate flex min-h-16 items-center overflow-hidden bg-ink px-4 py-3 text-2xl leading-tight text-snow sm:px-6 lg:text-[clamp(1.5rem,2vw,2.25rem)]">
+              <Photo src={`/photos/${photos[0][0]}.webp`} alt="" fill sizes="(min-width: 1920px) 324px, (min-width: 1024px) 17vw, 91vw" className="-z-20" style={{ objectPosition: "50% 40%" }} />
+              <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ink/90 to-ink/45" />
+              <span className="border-l-[3px] border-accent pl-3">{words[label]}</span>
+            </h3>
+            <AgeList items={CATEGORIES.filter((c) => c.gender === gender)} />
+          </div>
+        ))}
       </div>
     </section>
   );

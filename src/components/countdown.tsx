@@ -14,7 +14,7 @@ function diff(target: Date) {
 }
 
 export function Countdown({ tone = "snow" }: { tone?: "snow" | "ink" }) {
-  const [t, setT] = useState({ d: 0, h: 0, m: 0, s: 0 });
+  const [t, setT] = useState<ReturnType<typeof diff> | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const tCd = useTranslations("countdown");
 
@@ -41,31 +41,21 @@ export function Countdown({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   }, []);
 
   const isSnow = tone === "snow";
-  const text = isSnow ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]";
-  const sub = isSnow ? "text-[var(--color-snow)]/55" : "text-[var(--color-ink)]/50";
-  const divider = isSnow ? "bg-white/15" : "bg-[var(--color-ink)]/15";
-
-  // The snow version sits in the hero, where the picture leads.
-  const size = isSnow ? "text-[clamp(40px,min(5.2vw,11svh),80px)]" : "text-[clamp(40px,9vw,96px)]";
-
-  const items: { label: string; pad: number; n: number }[] = [
-    { label: tCd("days"), pad: 2, n: t.d },
-    { label: tCd("hours"), pad: 2, n: t.h },
-    { label: tCd("minutes"), pad: 2, n: t.m },
-    { label: tCd("seconds"), pad: 2, n: t.s },
+  const items = [
+    { label: tCd("days"), value: t?.d },
+    { label: tCd("hours"), value: t?.h },
+    { label: tCd("minutes"), value: t?.m },
+    { label: tCd("seconds"), value: t?.s },
   ];
 
   return (
-    <div ref={ref} className={`flex items-stretch ${text}`}>
-      {items.map(({ label, pad, n }, i) => (
-        <div key={label} className="flex flex-1 items-stretch">
-          <div className="flex-1 text-center">
-            <div className={`font-display tabular-nums leading-none tracking-tight ${size}`}>
-              {String(n).padStart(pad, "0")}
-            </div>
-            <div className={`mt-3 font-mono text-[10px] tracking-[0.3em] ${sub}`}>{label}</div>
-          </div>
-          {i < items.length - 1 && <span className={`mx-2 my-2 w-px ${divider}`} aria-hidden />}
+    <div ref={ref} role="timer" className={`grid grid-cols-4 divide-x text-center ${isSnow ? "divide-white/30 text-snow" : "divide-line-strong text-ink"}`}>
+      {items.map(({ label, value }) => (
+        <div key={label} className="flex flex-col items-center gap-2">
+          <span className={`font-display leading-none tabular-nums ${isSnow ? "text-[clamp(2.25rem,4vw,4rem)]" : "text-[clamp(2rem,3.5vw,3.5rem)]"}`}>
+            {value === undefined ? "––" : String(value).padStart(2, "0")}
+          </span>
+          <span className={`font-mono text-xs font-medium tracking-widest ${isSnow ? "text-snow/90" : "text-ink/75"}`}>{label}</span>
         </div>
       ))}
     </div>

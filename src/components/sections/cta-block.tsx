@@ -1,38 +1,21 @@
-"use client";
-
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Magnetic } from "@/components/magnetic";
 import { ArrowUpRight } from "lucide-react";
-import { Reveal, SplitWord } from "@/components/reveal";
 
 export function CtaBlock() {
   const t = useTranslations("ctaBlock");
   return (
-    <section className="relative bg-[var(--color-accent)] text-[var(--color-ink)] py-20 md:py-44 overflow-hidden">
-      <div aria-hidden className="absolute inset-0 grain opacity-60" />
-      <div aria-hidden className="absolute inset-0 grid-court opacity-[0.06]" />
-      <div className="container-edge relative mx-auto">
-        <Reveal>
-          <div className="text-eyebrow text-[var(--color-ink)]/80">{t("eyebrow")}</div>
-        </Reveal>
-        <h2 className="mt-6 text-mega whitespace-pre-line">
-          <SplitWord text={t("title").replace("\n", " ")} />
-        </h2>
-        <div className="mt-12 grid gap-10 md:grid-cols-12 md:items-end">
-          <p className="md:col-span-6 max-w-md text-lg text-[var(--color-ink)]/80 leading-relaxed">{t("body")}</p>
-          <div className="md:col-span-6 md:flex md:justify-end">
-            <Magnetic>
-              <Link
-                href="/live"
-                className="group inline-flex items-center gap-3 rounded-[var(--radius-sm)] border border-[var(--color-ink)] bg-[var(--color-ink)] px-8 py-5 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-snow)] hover:bg-transparent hover:text-[var(--color-ink)] transition-colors"
-              >
-                {t("cta")}
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
-            </Magnetic>
-          </div>
+    <section className="bg-accent py-12 text-ink md:py-20">
+      <div className="container-edge mx-auto flex flex-wrap items-end justify-between gap-7">
+        <div className="max-w-4xl">
+          <p className="text-eyebrow">{t("eyebrow")}</p>
+          <h2 className="mt-3 text-giant">{t("title")}</h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/85 md:text-lg">{t("body")}</p>
         </div>
+        <Link href="/live" className="group inline-flex min-h-12 items-center gap-4 rounded-input bg-ink px-7 py-4 text-sm font-semibold tracking-wider text-snow uppercase transition-colors hover:bg-snow hover:text-ink">
+          {t("cta")}
+          <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
       </div>
     </section>
   );

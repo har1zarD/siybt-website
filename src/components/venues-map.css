@@ -7,9 +7,9 @@
   width: 28px; height: 28px;
   border-radius: 9999px;
   background: var(--color-accent);
-  color: var(--color-snow);
+  color: var(--color-ink);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   box-shadow: 0 0 0 5px rgba(244, 180, 28, 0.18), 0 4px 14px rgba(0,0,0,0.35);
 }
@@ -24,9 +24,9 @@
 .winter-popup { font-family: var(--font-sans); min-width: 200px; }
 .winter-popup .pp-eyebrow {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  color: var(--color-accent);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-ochre);
   text-transform: uppercase;
 }
 .winter-popup .pp-name {
@@ -36,16 +36,16 @@
   margin-top: 4px;
 }
 .winter-popup .pp-area {
-  font-size: 12px;
-  color: rgba(5,6,8,0.6);
+  font-size: 14px;
+  color: var(--color-ink-soft);
   margin-top: 4px;
 }
 .winter-popup .pp-link {
   display: inline-block;
   margin-top: 10px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-snow);
   background: var(--color-ink);
@@ -53,7 +53,7 @@
   border-radius: var(--radius-sm);
   text-decoration: none;
 }
-.winter-popup .pp-link:hover { background: var(--color-accent); }
+.winter-popup .pp-link:hover { background: var(--color-accent); color: var(--color-ink); }
 .leaflet-popup-content-wrapper {
   border-radius: var(--radius-md);
   border: 1px solid var(--color-line-strong);

@@ -19,7 +19,7 @@ export function TeamPageContent({ id }: { id: string }) {
   return (
     <>
       <LiveHeading page="team" title={team.name}>
-        <TeamCrest team={team} className="mb-5 block h-28 w-24" />
+        <TeamCrest team={team} size={96} className="mb-5 block h-28 w-24" />
         <p className="text-eyebrow text-accent">{t.team} · {team.category} · {team.code}</p>
       </LiveHeading>
       <div className="container-edge mx-auto py-12 md:py-16">

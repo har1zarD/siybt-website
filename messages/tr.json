@@ -23,8 +23,7 @@
     "viewAll": "Tüm salonları gör",
     "learnMore": "Daha fazlası",
     "viewSchedule": "Programı gör",
-    "becomePartner": "Sponsor olun",
-    "bookFamily": "Aile paketi talebi"
+    "becomePartner": "Sponsor olun"
   },
   "countdown": {
     "days": "GÜN",
@@ -68,12 +67,12 @@
         "body": "Hotel Hills'te dört FIBA sahası, Saraybosna genelinde beş saha daha."
       },
       "stream": {
-        "title": "Canlı yayın",
-        "body": "Maçları ve skorları evinizden takip edin."
+        "title": "Canlı skorlar",
+        "body": "Skorları ve maç akışını takip edin."
       },
       "tv": {
         "title": "İstatistik",
-        "body": "Her maçı online takip edin."
+        "body": "Grup sıralaması ve en skorer oyuncular."
       },
       "hotel": {
         "title": "Oteller",
@@ -90,9 +89,8 @@
     }
   },
   "categories": {
-    "eyebrow": "Erkekler ve kızlar",
     "title": "16 kategori. Tek turnuva.",
-    "drag": "Sürükle · Kaydır"
+    "birthYear": "Doğum yılı"
   },
   "venuesSection": {
     "eyebrow": "{courts} saha. Tek şehir.",
@@ -132,7 +130,7 @@
     "countdownLabel": "Turnuvaya kalan süre",
     "categoriesEyebrow": "Kategoriler",
     "categoriesTitle": "Parkede 16 kategori.",
-    "categoriesLead": "Erkekler ve kızlar U11'den U18'e ayrı kategorilerde mücadele ediyor. 2016'dan 2009'a her doğum yılının kendi kategorisi var.",
+    "categoriesLead": "Erkekler ve kızlar U11’den U18’e kadar yarışır. Her kategorinin altında doğum yılı yer alır.",
     "games": "Maçlar",
     "gamesTitle": "Sahada.",
     "minimum": "Takım başına en az maç",
@@ -256,24 +254,7 @@
         "title": "Şehir turu",
         "body": "Dilerseniz Saraybosna turu da talep edebilirsiniz."
       }
-    },
-    "book": {
-      "eyebrow": "Bilgi talebi",
-      "title": "Teklif isteyin.",
-      "body": "Ne zaman geleceğinizi ve kaç kişi olacağınızı bize bildirin. Organizatör müsaitlik durumunu teyit edip teklifini iletecek.",
-      "fields": {
-        "fullName": "Ad soyad",
-        "email": "E-posta",
-        "phone": "Telefon",
-        "club": "Çocuğun kulübü",
-        "arrival": "Geliş tarihi",
-        "departure": "Ayrılış tarihi",
-        "adults": "Yetişkin",
-        "children": "Çocuk"
-      },
-      "submit": "Talep gönder"
-    },
-    "cta": "Talep gönder"
+    }
   },
   "sponsors": {
     "title": "Sponsorlar",
@@ -330,64 +311,7 @@
   },
   "register": {
     "title": "Başvurular kapandı",
-    "lead": "Sarajevo Winter için kulüp başvuruları kapandı. Takımınızla ilgili sorularınız için organizatöre WhatsApp veya e-posta üzerinden ulaşın.",
-    "steps": [
-      "Kulüp",
-      "Kategoriler",
-      "Konaklama",
-      "Onay"
-    ],
-    "stepHints": [
-      "Kulübün temel bilgileri ve iletişim kuracağımız kişi.",
-      "Kulübünüzün katılacağı kategorileri seçin.",
-      "Takımınız için oteli seçin.",
-      "Göndermeden önce özeti kontrol edin."
-    ],
-    "fieldGroups": {
-      "club": "Kulüp",
-      "contact": "İrtibat kişisi"
-    },
-    "required": "Bu alan zorunludur",
-    "invalidEmail": "Geçerli bir e-posta girin",
-    "edit": "Düzenle",
-    "selectAll": "Tümünü seç",
-    "clear": "Temizle",
-    "fields": {
-      "clubName": "Kulüp adı",
-      "city": "Şehir",
-      "country": "Ülke",
-      "contact": "İrtibat kişisi",
-      "email": "E-posta",
-      "phone": "Telefon",
-      "categories": "Seçilen kategoriler",
-      "needsAccommodation": "Konaklamaya ihtiyacımız var",
-      "rooms": "Oda",
-      "nights": "Gece",
-      "notes": "Notlar (isteğe bağlı)"
-    },
-    "next": "Devam",
-    "back": "Geri",
-    "submit": "Başvuruyu gönder",
-    "sending": "Gönderiliyor…",
-    "success": "Başvurunuz alındı.",
-    "successEyebrow": "Başvuru alındı",
-    "successTitle": "Teşekkürler - başvurunuz bize ulaştı.",
-    "successBody": "Organizatör başvurunuzu inceleyip sizinle iletişime geçecek.",
-    "successSummary": "Özet",
-    "backHome": "Ana sayfaya dön",
-    "seeStay": "Konaklamayı incele",
-    "error": "Bir sorun oluştu. Lütfen tekrar deneyin.",
-    "confirm": {
-      "eyebrow": "Onayla ve gönder"
-    },
-    "stay": {
-      "pickHotel": "Konaklamanızı seçin",
-      "details": "Detaylar",
-      "hotel": "Otel",
-      "selected": "Seçildi"
-    },
-    "openTitle": "Kulübünüzü kaydedin",
-    "openLead": "Kulüp bilgilerinizi dört adımda girin."
+    "lead": "Sarajevo Winter için kulüp başvuruları kapandı. Takımınızla ilgili sorularınız için organizatöre WhatsApp veya e-posta üzerinden ulaşın."
   },
   "contact": {
     "title": "İletişim",
@@ -400,17 +324,7 @@
     },
     "addressLabel": "Ofis",
     "hoursLabel": "Çalışma saatleri",
-    "socialLabel": "Sosyal medya",
-    "form": {
-      "name": "Adınız",
-      "email": "E-postanız",
-      "subject": "Konu",
-      "message": "Mesaj",
-      "submit": "Mesaj gönder",
-      "success": "Teşekkürler. Mesajınız bize ulaştı.",
-      "error": "Gönderilemedi. Lütfen WhatsApp veya e-posta ile bize ulaşın.",
-      "invalid": "Lütfen bu alanı kontrol edin."
-    }
+    "socialLabel": "Sosyal medya"
   },
   "footer": {
     "title": "Sarajevo\nWinter 2027.",
@@ -429,17 +343,6 @@
   "galleryHome": {
     "eyebrow": "Parkeden",
     "title": "Parkeden anlar.",
-    "subtitle": "Altyapı turnuvalarından maç öncesi konuşmalar, her top için mücadele ve galibiyet sevinci.",
-    "creditPhotography": "Fotoğraf",
-    "creditCamera": "Takım konuşması",
-    "creditVenue": "Salon kareleri",
-    "creditAction": "Maç anları",
-    "creditCrowd": "Seyirci",
-    "creditAward": "Kupalar"
-  },
-  "newsletter": {
-    "title": "Turnuva bülteni",
-    "submit": "Bültene kaydolun",
-    "success": "Bülten talebiniz alındı."
+    "subtitle": "Altyapı turnuvalarından maç öncesi konuşmalar, her top için mücadele ve galibiyet sevinci."
   }
 }

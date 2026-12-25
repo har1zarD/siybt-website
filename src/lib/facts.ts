@@ -15,8 +15,8 @@ export const CONTACT = {
 } as const;
 
 export const LOGOS = {
-  crest: "/brand/sarajevo-winter-crest.png",
-  bt: "/brand/bt-organization.png",
+  crest: "/brand/sarajevo-winter-crest.webp",
+  bt: "/brand/bt-organization.webp",
 } as const;
 
 export const EVENT = {
@@ -238,27 +238,27 @@ export type Venue = {
 export const VENUES: readonly Venue[] = [
   {
     name: "Hotel Hills", courts: 4, primary: true, address: "Butmirska cesta 18, Ilidža", lat: 43.82681, lng: 18.31317,
-    photos: ["/photos/court-hills-wide.jpg", "/venues/hills1-b.jpg", "/photos/opening-hills.jpg"],
+    photos: ["/photos/court-hills-wide.webp", "/venues/hills1-b.webp", "/photos/opening-hills.webp"],
   },
   {
     name: "Malak", courts: 1, address: "Hrasnička cesta bb, Ilidža", lat: 43.82325, lng: 18.30907,
-    photos: ["/venues/malak-1.jpg", "/venues/malak-2.jpg"],
+    photos: ["/venues/malak-1.webp", "/venues/malak-2.webp"],
   },
   {
     name: "Skenderija 2", courts: 1, address: "Terezije bb, Sarajevo", lat: 43.85436, lng: 18.41436,
-    photos: ["/venues/skenderija.jpg"], caption: { en: "Skenderija Centre", bs: "Centar Skenderija", tr: "Skenderija Merkezi" },
+    photos: ["/venues/skenderija.webp"], caption: { en: "Skenderija Centre", bs: "Centar Skenderija", tr: "Skenderija Merkezi" },
   },
   {
     name: "Goran Čengić", courts: 1, address: "Bulevar Ivice Osima 23, Grbavica", lat: 43.84738, lng: 18.38886,
-    photos: ["/venues/goran-cengic.jpg"],
+    photos: ["/venues/goran-cengic.webp"],
   },
   {
     name: "Ivan Pavao II", courts: 1, address: "Gatačka 18, Sarajevo", lat: 43.84528, lng: 18.36278,
-    photos: ["/venues/ivan-pavao.jpg"],
+    photos: ["/venues/ivan-pavao.webp"],
   },
   {
     name: "Richmond Park", courts: 1, address: "Francuske revolucije bb, Ilidža", lat: 43.81888, lng: 18.31117,
-    photos: ["/venues/richmond-hall.jpg", "/venues/richmond.jpg"],
+    photos: ["/venues/richmond-hall.webp", "/venues/richmond.webp"],
   },
 ];
 
@@ -334,10 +334,10 @@ export const HOTELS: readonly Hotel[] = [
     area: "Ilidža",
     url: "https://hotelhills.ba/",
     images: [
-      { src: "/hotels/hills-exterior.jpg", en: "Hotel at night", bs: "Hotel noću", tr: "Gece otel" },
-      { src: "/hotels/hills-room.jpg", en: "Guest room", bs: "Hotelska soba", tr: "Otel odası" },
-      { src: "/hotels/hills-interior.jpg", en: "Twin room", bs: "Soba s dva kreveta", tr: "İki yataklı oda" },
-      { src: "/hotels/hills-spa.jpg", en: "Guest room", bs: "Hotelska soba", tr: "Otel odası" },
+      { src: "/hotels/hills-exterior.webp", en: "Hotel at night", bs: "Hotel noću", tr: "Gece otel" },
+      { src: "/hotels/hills-room.webp", en: "Guest room", bs: "Hotelska soba", tr: "Otel odası" },
+      { src: "/hotels/hills-interior.webp", en: "Twin room", bs: "Soba s dva kreveta", tr: "İki yataklı oda" },
+      { src: "/hotels/hills-spa.webp", en: "Guest room", bs: "Hotelska soba", tr: "Otel odası" },
     ],
   },
   {
@@ -348,10 +348,10 @@ export const HOTELS: readonly Hotel[] = [
     area: "Ilidža",
     url: "https://www.hotel-hollywood.ba/",
     images: [
-      { src: "/hotels/hollywood-exterior.png", en: "Hotel exterior", bs: "Pogled na hotel", tr: "Otelin dış görünümü" },
-      { src: "/hotels/hollywood-room.jpg", en: "Restaurant", bs: "Restoran", tr: "Restoran" },
-      { src: "/hotels/hollywood-interior.jpg", en: "Massage room", bs: "Prostorija za masažu", tr: "Masaj odası" },
-      { src: "/hotels/hollywood-event.jpg", en: "Conference room", bs: "Konferencijska sala", tr: "Konferans salonu" },
+      { src: "/hotels/hollywood-exterior.webp", en: "Hotel exterior", bs: "Pogled na hotel", tr: "Otelin dış görünümü" },
+      { src: "/hotels/hollywood-room.webp", en: "Restaurant", bs: "Restoran", tr: "Restoran" },
+      { src: "/hotels/hollywood-interior.webp", en: "Massage room", bs: "Prostorija za masažu", tr: "Masaj odası" },
+      { src: "/hotels/hollywood-event.webp", en: "Conference room", bs: "Konferencijska sala", tr: "Konferans salonu" },
     ],
   },
 ];

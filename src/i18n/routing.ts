@@ -5,6 +5,7 @@ export const routing = defineRouting({
   defaultLocale: "en",
   localePrefix: { mode: "as-needed" },
   localeDetection: false,
+  localeCookie: false,
   pathnames: {
     "/live": { en: "/live", bs: "/uzivo", tr: "/canli" },
     "/live/match/[id]": { en: "/live/match/[id]", bs: "/uzivo/utakmica/[id]", tr: "/canli/mac/[id]" },

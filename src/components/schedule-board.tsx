@@ -8,7 +8,7 @@ import { GAMES } from "@/lib/tournament/schedule";
 import type { Game } from "@/lib/tournament/types";
 import { useFeed } from "@/lib/tournament/store";
 import { matchHref, useCopy } from "./live/copy";
-import { Score, SideName, sides, sidesAway, sidesHome, sidesScore } from "./live/score";
+import { MatchArrow, Score, SideName, sides, sidesAway, sidesHome, sidesScore } from "./live/score";
 import { CategorySelect } from "./category-select";
 import { Select } from "./select";
 import { cn } from "@/lib/utils";
@@ -26,13 +26,13 @@ function LiveBanner() {
         <span className="flex items-center gap-2 font-medium">
           <span className="h-2 w-2 rounded-full bg-[var(--color-accent)] animate-pulse-dot" /> {t.live}
         </span>
-        <span className="mt-1 block text-sm text-[var(--color-snow)]/60">
+        <span className="mt-1 block text-sm text-snow/85">
           {t.demo}{liveMatch && <>, {liveMatch.venue}, {liveMatch.category}</>}
         </span>
       </Link>
       <Link href="/results" className="ml-auto text-sm text-[var(--color-snow)]/75 underline decoration-[var(--color-snow)]/30 underline-offset-4 hover:decoration-[var(--color-accent)] md:order-last">{t.results}</Link>
       {liveMatch && (
-        <div className="@container basis-full md:basis-0 md:grow"><Link href={matchHref(liveMatch)} className={sides + " gap-3 border-t border-white/15 pt-4 font-display text-lg leading-tight md:gap-5 md:border-0 md:pt-0 md:text-2xl"}>
+        <div className="@container basis-full min-w-0 md:basis-0 md:grow"><Link href={matchHref(liveMatch)} className={sides + " gap-3 border-t border-white/15 pt-4 font-display text-lg leading-tight md:gap-5 md:border-0 md:pt-0 md:text-2xl"}>
           <span className={"text-right " + sidesHome}><SideName game={liveMatch} side={0} reverse /></span>
           <span className={"text-3xl text-[var(--color-accent)] md:text-4xl " + sidesScore}><Score game={liveMatch} /></span>
           <span className={sidesAway}><SideName game={liveMatch} side={1} /></span>
@@ -50,7 +50,7 @@ export function ScheduleBoard() {
   const [venue, setVenue] = useState<string>("all");
 
   // Offer only choices that have games, so a filter never leads to an empty list.
-  const { categories, courts, court, rows, slots } = useMemo(() => {
+  const { categories, courts, court, slots } = useMemo(() => {
     const ofDay = GAMES.filter((m) => m.day === day);
     const categories = CATEGORIES.filter((c) => ofDay.some((m) => m.category === c.code));
     const category = categories.some((c) => c.code === cat) ? cat : "all";
@@ -60,13 +60,15 @@ export function ScheduleBoard() {
     const slots = new Map<string, Game[]>();
     for (const game of inCategory) {
       if (court !== "all" && game.venue !== court) continue;
-      slots.set(game.time, [...(slots.get(game.time) ?? []), game]);
+      const slot = slots.get(game.time);
+      if (slot) slot.push(game);
+      else slots.set(game.time, [game]);
     }
-    return { categories, courts, court, rows: [...slots.values()].flat(), slots: [...slots] };
+    return { categories, courts, court, slots: [...slots] };
   }, [day, cat, venue]);
 
   return (
-    <section className="container-edge mx-auto py-16 md:py-24">
+    <section className="container-edge mx-auto py-10 md:py-14">
       <LiveBanner />
 
       {/* day tabs */}
@@ -78,14 +80,14 @@ export function ScheduleBoard() {
               onClick={() => setDay(d)}
               aria-pressed={day === d}
               className={cn(
-                "rounded-[var(--radius-sm)] px-3 py-3 text-left transition-colors md:px-5",
+                "rounded-[var(--radius-sm)] px-2 py-3 text-center transition-colors md:px-5",
                 day === d
                   ? "bg-[var(--color-ink)] text-[var(--color-snow)]"
-                  : "text-[var(--color-ink)]/60 hover:text-[var(--color-ink)]"
+                  : "text-ink/80 hover:bg-snow hover:text-ink"
               )}
             >
-              <div className="font-display text-xl leading-none md:text-2xl">{labels.days[d]}</div>
-              <div className="mt-1 text-xs tabular-nums opacity-75">{EVENT.days[d]}.01.</div>
+              <div className="font-display text-xl leading-tight md:text-2xl">{labels.days[d]}</div>
+              <div className="mt-1 text-sm tabular-nums">{EVENT.days[d]}.01.</div>
             </button>
           ))}
         </div>
@@ -120,12 +122,12 @@ export function ScheduleBoard() {
       {/* matches, grouped by tip-off time */}
       {day === "thu" ? (
         <p className="mt-8 border-y border-[var(--color-line-strong)] py-6 font-display text-2xl tracking-tight">{labels.arrivals}</p>
-      ) : rows.length === 0 ? (
+      ) : slots.length === 0 ? (
         <p className="mt-8 border-y border-[var(--color-line-strong)] py-12 text-center text-[var(--color-ink)]/60">{t("empty")}</p>
       ) : (
         <div className="mt-8 border-t border-[var(--color-line-strong)]">
           {slots.map(([time, games]) => (
-            <section key={time} className="border-b border-[var(--color-line-strong)] py-3 md:grid md:grid-cols-[7.5rem_1fr] md:py-4">
+            <section key={time} className="border-b border-[var(--color-line-strong)] py-3 md:grid md:grid-cols-[6rem_minmax(0,1fr)] md:py-4">
               <h3 className="px-3 pb-1 pt-2 text-2xl tabular-nums md:pt-3 md:text-3xl">{time}</h3>
               <ul className="divide-y divide-[var(--color-line)]">
                 {games.map((game) => <ScheduleRow key={game.id} game={game} />)}
@@ -145,21 +147,22 @@ function ScheduleRow({ game }: { game: Game }) {
     <li className="break-inside-avoid">
       <Link href={matchHref(game)} prefetch={false}
         className={cn(
-          "grid grid-cols-2 items-center gap-x-4 gap-y-2 rounded-[var(--radius-sm)] px-3 py-3 transition-colors hover:bg-[var(--color-paper-warm)] md:grid-cols-[4rem_1fr_11rem] print:py-1",
+          "match-link grid grid-cols-2 items-center gap-x-3 gap-y-2 py-3 md:grid-cols-[3rem_minmax(0,1fr)_8rem] print:py-1",
           status === "live" && "bg-[var(--color-accent)]/12",
         )}>
-        <span className="text-sm font-medium text-[var(--color-ink)]/70">{game.category}</span>
-        <span className="text-right text-sm text-[var(--color-ink)]/70 md:order-last">
+        <span className="font-mono text-sm font-semibold text-ink/80">{game.category}</span>
+        <span className="text-right text-sm text-ink/80 md:order-last">
           {status === "live" && <span className="mr-2 inline-flex items-center gap-1.5 font-medium text-[var(--color-ink)]"><span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />{t.live}</span>}
           {game.venue}
         </span>
-        <span className="@container col-span-2 md:col-span-1"><span className={sides + " gap-3 font-display text-lg leading-tight md:gap-5 md:text-2xl"}>
+        <span className="@container col-span-2 min-w-0 md:col-span-1"><span className={sides + " gap-x-3 gap-y-2 font-display text-lg leading-tight @min-lg:text-xl @min-3xl:text-2xl"}>
           <span className={"text-right " + sidesHome}><SideName game={game} side={0} reverse /></span>
-          <span className={cn(sidesScore, "text-center @min-lg:min-w-[4.25rem] md:@min-lg:min-w-[5.5rem]", status === "final" && "text-[var(--color-ink)]/75")}>
-            {status === "upcoming" ? <span className="text-[var(--color-ink)]/35">–</span> : <Score game={game} />}
+          <span className={sidesScore + " match-score"}>
+            {status === "upcoming" ? <span className="text-ink/65">–</span> : <Score game={game} />}
           </span>
           <span className={sidesAway}><SideName game={game} side={1} /></span>
         </span></span>
+        <MatchArrow />
       </Link>
     </li>
   );

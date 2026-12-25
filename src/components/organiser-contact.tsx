@@ -1,41 +1,53 @@
+import Image from "next/image";
+import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useLang } from "@/i18n/lang";
-import Image from "next/image";
 import { CONTACT, LOGOS } from "@/lib/facts";
 import { Name } from "@/components/name";
 
-export function OrganiserContact({ showLogo = false }: { showLogo?: boolean }) {
+const channels = [
+  { key: "whatsapp", icon: MessageCircle, label: CONTACT.whatsapp, href: CONTACT.whatsappUrl },
+  { key: "phone", icon: Phone, label: CONTACT.phone, href: CONTACT.phoneUrl },
+  { key: "email", icon: Mail, label: CONTACT.email, href: `mailto:${CONTACT.email}` },
+] as const;
+
+export function OrganiserContact() {
   const t = useTranslations("contact");
-  const locale = useLang();
-  const channels = [
-    ["whatsapp", CONTACT.whatsapp, CONTACT.whatsappUrl],
-    ["phone", CONTACT.phone, CONTACT.phoneUrl],
-    ["email", CONTACT.email.replace("@", "@\u200b"), `mailto:${CONTACT.email}`],
-  ];
+  const lang = useLang();
+
   return (
-    <div className="min-w-0 md:col-span-5">
-      <div className="text-eyebrow-soft text-accent/70">{t("channelsEyebrow")}</div>
-      <h2 className="mt-2 text-big text-ink"><Name>{CONTACT.name}</Name></h2>
-      <div className="mt-3 flex items-center gap-3 text-ink/65">
-        {showLogo && <Image src={LOGOS.bt} alt="" width={52} height={52} />}
-        {CONTACT.role[locale]} · {CONTACT.organization}
-      </div>
-      <ul className="mt-10 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)]">
-        {channels.map(([k, label, href]) => (
-          <li key={k} className="py-5">
-            <div className="text-eyebrow text-ink/55">{t(`channels.${k}`)}</div>
-            <a href={href} className="mt-2 inline-block max-w-full wrap-anywhere font-display text-[clamp(22px,7.5vw,30px)] leading-[1.2] md:max-lg:text-2xl tracking-tight hover:text-accent transition-colors">{label}</a>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-10">
-        <div className="text-eyebrow text-ink/55">{t("socialLabel")}</div>
-        <div className="mt-3 flex flex-wrap gap-2">
+    <section className="container-edge mx-auto grid items-center gap-7 py-10 md:grid-cols-2 md:gap-10 md:py-16">
+      <div className="min-w-0">
+        <p className="text-eyebrow-soft text-ochre">{t("channelsEyebrow")}</p>
+        <h2 className="mt-2 text-[clamp(2rem,4vw,4.5rem)] leading-tight"><Name>{CONTACT.name}</Name></h2>
+        <p className="mt-3 flex items-center gap-3 text-ink/80">
+          <Image src={LOGOS.bt} alt="" width={44} height={44} className="size-11 object-contain" />
+          {CONTACT.role[lang]} · {CONTACT.organization}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3" role="group" aria-label={t("socialLabel")}>
           {[["Instagram", CONTACT.instagram], ["Facebook", CONTACT.facebook]].map(([name, url]) => (
-            <a key={name} href={url} className="rounded-input border border-ink px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] hover:bg-ink hover:text-snow transition-colors">{name}</a>
+            <a key={name} href={url} className="inline-flex min-h-11 items-center gap-2 rounded-input border border-line-strong px-4 text-sm font-medium transition-colors hover:bg-ink hover:text-snow">
+              {name} <ArrowUpRight aria-hidden className="size-4" />
+            </a>
           ))}
         </div>
       </div>
-    </div>
+      <ul className="min-w-0 divide-y divide-line-strong rounded-card border border-line-strong bg-snow">
+        {channels.map(({ key, label, href, icon: Icon }) => (
+          <li key={key}>
+            <a href={href} className="group flex min-h-20 items-center gap-3 rounded-card p-4 transition-colors hover:bg-paper-warm/60 active:bg-paper-warm lg:gap-5 lg:px-6">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-ink lg:size-11">
+                <Icon aria-hidden className="size-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm text-ink/75">{t(`channels.${key}`)}</span>
+                <span className="block wrap-anywhere text-base font-semibold tabular-nums sm:text-lg lg:text-2xl">{label}</span>
+              </span>
+              <ArrowUpRight aria-hidden className="ml-auto size-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

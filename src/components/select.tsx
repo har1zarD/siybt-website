@@ -179,7 +179,7 @@ export function Select<T extends string>({
         </button>
 
         <dialog
-          ref={panel} className="select-panel" aria-labelledby={id + "label"} data-lenis-prevent
+          ref={panel} className="select-panel" aria-labelledby={id + "label"}
           onClose={() => setOpen(false)}
           onClick={(e) => { if (e.target === e.currentTarget) hide(); }}
         >

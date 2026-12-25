@@ -23,8 +23,7 @@
     "viewAll": "Pogledaj sve dvorane",
     "learnMore": "Saznaj više",
     "viewSchedule": "Pogledaj raspored",
-    "becomePartner": "Postani partner",
-    "bookFamily": "Upit za porodice"
+    "becomePartner": "Postani partner"
   },
   "countdown": {
     "days": "DANI",
@@ -68,12 +67,12 @@
         "body": "Četiri FIBA terena u hotelu Hills i još pet terena širom Sarajeva."
       },
       "stream": {
-        "title": "Prijenos uživo",
-        "body": "Pratite utakmice i rezultate od kuće."
+        "title": "Rezultati uživo",
+        "body": "Pratite rezultat i tok utakmice."
       },
       "tv": {
         "title": "Statistika",
-        "body": "Pratite igru online."
+        "body": "Tabele grupa i najbolji strijelci."
       },
       "hotel": {
         "title": "Hoteli",
@@ -90,9 +89,8 @@
     }
   },
   "categories": {
-    "eyebrow": "Dječaci i djevojčice",
     "title": "16 kategorija. Jedan turnir.",
-    "drag": "Povuci · Listaj"
+    "birthYear": "Godište"
   },
   "venuesSection": {
     "eyebrow": "{courts} terena. Jedan grad.",
@@ -132,7 +130,7 @@
     "countdownLabel": "Do početka turnira",
     "categoriesEyebrow": "Kategorije",
     "categoriesTitle": "16 kategorija na parketu.",
-    "categoriesLead": "Dječaci i djevojčice igraju u odvojenim kategorijama od U11 do U18. Svako godište od 2016. do 2009. ima svoju kategoriju.",
+    "categoriesLead": "Uzrast od U11 do U18 za dječake i djevojčice. Ispod oznake kategorije je godina rođenja.",
     "games": "Utakmice",
     "gamesTitle": "Na terenu.",
     "minimum": "Najmanje utakmica po ekipi",
@@ -256,24 +254,7 @@
         "title": "Obilazak grada",
         "body": "Po želji zatražite i obilazak Sarajeva."
       }
-    },
-    "book": {
-      "eyebrow": "Upiti",
-      "title": "Zatražite ponudu.",
-      "body": "Javite nam kada dolazite i koliko vas putuje. Organizator će vam potvrditi dostupnost smještaja i poslati ponudu.",
-      "fields": {
-        "fullName": "Ime i prezime",
-        "email": "Email",
-        "phone": "Telefon",
-        "club": "Klub djeteta",
-        "arrival": "Datum dolaska",
-        "departure": "Datum odlaska",
-        "adults": "Odrasli",
-        "children": "Djeca"
-      },
-      "submit": "Pošalji upit"
-    },
-    "cta": "Pošalji upit"
+    }
   },
   "sponsors": {
     "title": "Sponzori",
@@ -330,64 +311,7 @@
   },
   "register": {
     "title": "Prijave su zatvorene",
-    "lead": "Prijave klubova za Sarajevo Winter su zatvorene. Za pitanja o svojoj ekipi javite se organizatoru putem WhatsAppa ili e-maila.",
-    "steps": [
-      "Klub",
-      "Kategorije",
-      "Smještaj",
-      "Potvrda"
-    ],
-    "stepHints": [
-      "Osnovni podaci o klubu i kontakt osobi.",
-      "Odaberi kategorije sa kojima se prijavljujete.",
-      "Odaberite hotel za svoju ekipu.",
-      "Provjeri sažetak prije slanja."
-    ],
-    "fieldGroups": {
-      "club": "Klub",
-      "contact": "Kontakt osoba"
-    },
-    "required": "Polje je obavezno",
-    "invalidEmail": "Unesi ispravan email",
-    "edit": "Izmijeni",
-    "selectAll": "Odaberi sve",
-    "clear": "Poništi",
-    "fields": {
-      "clubName": "Naziv kluba",
-      "city": "Grad",
-      "country": "Zemlja",
-      "contact": "Kontakt osoba",
-      "email": "Email",
-      "phone": "Telefon",
-      "categories": "Odabrane kategorije",
-      "needsAccommodation": "Potreban nam je smještaj",
-      "rooms": "Sobe",
-      "nights": "Noći",
-      "notes": "Napomene (opcionalno)"
-    },
-    "next": "Dalje",
-    "back": "Nazad",
-    "submit": "Pošalji prijavu",
-    "sending": "Šaljemo…",
-    "success": "Prijava je primljena.",
-    "successEyebrow": "Prijava primljena",
-    "successTitle": "Hvala - vaša prijava je zaprimljena.",
-    "successBody": "Organizator će pregledati vašu prijavu i javiti vam se.",
-    "successSummary": "Sažetak",
-    "backHome": "Nazad na početnu",
-    "seeStay": "Pogledaj smještaj",
-    "error": "Nešto je pošlo po zlu. Pokušaj ponovo.",
-    "confirm": {
-      "eyebrow": "Potvrdi i pošalji"
-    },
-    "stay": {
-      "pickHotel": "Odaberi smještaj",
-      "details": "Detalji",
-      "hotel": "Hotel",
-      "selected": "Odabrano"
-    },
-    "openTitle": "Prijavite klub",
-    "openLead": "Unesite podatke o klubu u četiri koraka."
+    "lead": "Prijave klubova za Sarajevo Winter su zatvorene. Za pitanja o svojoj ekipi javite se organizatoru putem WhatsAppa ili e-maila."
   },
   "contact": {
     "title": "Kontakt",
@@ -400,17 +324,7 @@
     },
     "addressLabel": "Ured",
     "hoursLabel": "Radno vrijeme",
-    "socialLabel": "Društvene mreže",
-    "form": {
-      "name": "Vaše ime",
-      "email": "Vaš email",
-      "subject": "Tema",
-      "message": "Poruka",
-      "submit": "Pošalji poruku",
-      "success": "Hvala. Primili smo vašu poruku.",
-      "error": "Slanje nije uspjelo. Javite nam se putem WhatsAppa ili e-maila.",
-      "invalid": "Provjerite ovo polje."
-    }
+    "socialLabel": "Društvene mreže"
   },
   "footer": {
     "title": "Sarajevo\nWinter 2027.",
@@ -429,17 +343,6 @@
   "galleryHome": {
     "eyebrow": "Sa parketa",
     "title": "Trenuci s parketa.",
-    "subtitle": "Dogovori pred utakmicu, borba za svaku loptu i slavlje na omladinskim turnirima.",
-    "creditPhotography": "Fotografija",
-    "creditCamera": "Dogovori ekipe",
-    "creditVenue": "Kadrovi dvorana",
-    "creditAction": "Akcije",
-    "creditCrowd": "Publika",
-    "creditAward": "Trofeji"
-  },
-  "newsletter": {
-    "title": "Novosti s turnira",
-    "submit": "Prijavi se za novosti",
-    "success": "Primili smo prijavu za novosti."
+    "subtitle": "Dogovori pred utakmicu, borba za svaku loptu i slavlje na omladinskim turnirima."
   }
 }

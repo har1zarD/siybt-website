@@ -2,26 +2,22 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Anton, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import "../globals.css";
-import { LenisProvider } from "@/components/lenis-provider";
 import { CustomCursor } from "@/components/custom-cursor";
+import { RouteTransition } from "@/components/route-transition";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { PageTransition } from "@/components/page-transition";
 import { EVENT } from "@/lib/facts";
 import { eventJsonLd, jsonLd, pageMetadata } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
 import { LiveControls } from "@/components/live/controls";
-import { MotionProvider } from "@/components/motion-provider";
 import { routing } from "@/i18n/routing";
 
 const sans = Inter_Tight({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
 const display = Anton({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-display", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-mono", display: "swap", preload: false });
-
-
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -55,25 +51,23 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const [messages, event] = await Promise.all([getMessages(), eventJsonLd(locale)]);
+  const { nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage } = messages;
 
   return (
-    <html lang={locale} className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
-      <body className="min-h-svh bg-[var(--color-paper)] text-[var(--color-ink)]">
-        <NextIntlClientProvider>
-          <MotionProvider>
-          <LenisProvider />
+    <html lang={locale} className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+      <body className="public-site min-h-svh bg-[var(--color-paper)] text-[var(--color-ink)]">
+        <NextIntlClientProvider locale={locale} messages={{ nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage }}>
           <CustomCursor />
           <ScrollProgress />
-          <SiteNav />
-          <PageTransition><main>{children}</main></PageTransition>
-          <SiteFooter />
-          <LiveControls />
-          </MotionProvider>
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={jsonLd(await eventJsonLd(locale))}
-          />
+          <RouteTransition>
+            <SiteNav />
+            <main>{children}</main>
+            <SiteFooter />
+            <LiveControls />
+          </RouteTransition>
         </NextIntlClientProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(event)} />
       </body>
     </html>
   );

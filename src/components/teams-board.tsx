@@ -29,15 +29,15 @@ export function TeamsBoard() {
   const rows = findClubs(query, country, sort, lang);
 
   return (
-    <section className="container-edge mx-auto py-16 md:py-24">
+    <section className="container-edge mx-auto py-10 md:py-14">
       {/* counter */}
-      <div className="grid gap-6 border-b border-[var(--color-line-strong)] pb-10 md:grid-cols-12 md:items-end">
+      <div className="grid gap-6 border-b border-[var(--color-line-strong)] pb-6 md:grid-cols-12 md:items-end">
         <div className="md:col-span-7">
           <div className="mt-3 flex items-baseline gap-3">
-            <span className="font-mono text-7xl tabular-nums leading-none">
+            <span className="font-mono text-6xl tabular-nums leading-none">
               {rows.length}
             </span>
-            <span className="font-mono text-3xl text-[var(--color-ink)]/55 tabular-nums">{t("of")} {ANNOUNCED_CLUBS.length}</span>
+            <span className="font-mono text-3xl text-ink/75 tabular-nums">{t("of")} {ANNOUNCED_CLUBS.length}</span>
           </div>
         </div>
         <div className="md:col-span-5">
@@ -47,7 +47,7 @@ export function TeamsBoard() {
               style={{ transform: `scaleX(${rows.length / ANNOUNCED_CLUBS.length})` }}
             />
           </div>
-          <Link href="/schedule" className="mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-[11px] uppercase tracking-[0.18em] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
+          <Link href="/schedule" className="mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-sm font-medium uppercase tracking-wider hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
             {common("viewSchedule")} <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -56,7 +56,7 @@ export function TeamsBoard() {
       {/* filters */}
       <div className="mt-10 grid gap-3 md:grid-cols-12">
         <div className="md:col-span-5 relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-ink)]/40" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/65" />
           <input
             ref={search}
             type="search"
@@ -64,7 +64,7 @@ export function TeamsBoard() {
             placeholder={t("search")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] h-12 pl-10 pr-12 text-base sm:text-sm focus:border-[var(--color-ink)] outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] h-12 pl-10 pr-12 text-base placeholder:text-ink/70 focus:border-ink [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button type="button" aria-label={w.clearSearch} onClick={() => { setQuery(""); search.current?.focus(); }}
@@ -102,19 +102,18 @@ export function TeamsBoard() {
       {/* Every column count divides 36, so the full list ends on a full row. A filtered row sits in the middle. */}
       <div className="mt-10 flex flex-wrap justify-center gap-3 [--cols:2] sm:[--cols:3] lg:[--cols:4] xl:[--cols:6] min-[125rem]:[--cols:9]">
         {rows.length === 0 ? (
-          <div className="w-full py-16 text-center text-[var(--color-ink)]/55">{t("empty")}</div>
+          <div className="w-full py-16 text-center text-ink/75">{t("empty")}</div>
         ) : (
           rows.map((tm) => (
             <article
               key={tm.name}
-              className="group flex w-[calc((100%-(var(--cols)-1)*0.75rem)/var(--cols)-0.01px)] flex-col items-center rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-5 text-center motion-safe:transition-transform motion-safe:hover:-translate-y-1.5 md:py-6"
+              className="flex w-[calc((100%-(var(--cols)-1)*0.75rem)/var(--cols)-0.01px)] flex-col items-center rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-5 text-center md:py-6"
             >
               <div className="relative h-20 w-full md:h-28">
-                <Image src={tm.crest} alt="" fill sizes="180px" className="object-contain" />
+                <Image src={tm.crest} alt="" width={112} height={112} className="absolute inset-0 size-full object-contain" />
               </div>
               <h3 className="mt-5 font-display text-balance text-xl leading-tight tracking-tight md:text-2xl"><Name>{tm.name}</Name></h3>
-              <div className="mt-2 text-sm text-[var(--color-ink)]/65">{tm.country[lang]}</div>
-              <span className="mt-4 block h-px w-12 scale-x-0 bg-[var(--color-accent)] motion-safe:transition-transform duration-500 group-hover:scale-x-100" />
+              <div className="mt-2 text-sm text-ink/75">{tm.country[lang]}</div>
             </article>
           ))
         )}

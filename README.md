@@ -6,12 +6,12 @@ Website for Sarajevo Winter 2027 (21 - 24 January 2027, Sarajevo). Facts live in
 
 - Next.js 16 App Router · React 19 · TypeScript (strict)
 - Tailwind CSS v4 with custom design tokens
-- next-intl (default `en` at `/`, `bs` at `/bs`, with localized pathnames)
-- Framer Motion + GSAP (ScrollTrigger) + Lenis for animation
-- React Hook Form + Zod for forms
+- next-intl (default `en` at `/`, `bs` at `/bs`, `tr` at `/tr`, with localized pathnames)
+- CSS transitions, native scrolling and reduced-motion support
+- Zod for API validation
 - **Prisma 6 + Supabase Postgres** for persistence
 - **Resend** for transactional email (contact + registration)
-- Embla Carousel for venue galleries
+- Embla Carousel for venue and hotel galleries
 - `/admin` dashboard protected with HTTP Basic auth
 
 ## Routes
@@ -25,9 +25,13 @@ Canonical English paths (Bosnian mirror in parentheses):
 - `/teams` - Confirmed teams board (`/bs/ekipe`)
 - `/family` - Family package (`/bs/family`)
 - `/sponsors` - Sponsorship tiers (`/bs/sponzori`)
-- `/media` - Gallery, video, accreditation (`/bs/medija`)
-- `/register` - 4-step club registration (`/bs/prijava`)
-- `/contact` - Contact form + general emails (`/bs/kontakt`)
+- `/stay` - Hotels and the team package (`/bs/smjestaj`)
+- `/live` - Live scores demo (`/bs/uzivo`)
+- `/results` - Group standings, statistics and match details (`/bs/rezultati`)
+- `/register` - Application status and organiser contacts (`/bs/prijava`)
+- `/contact` - WhatsApp, phone, email and social links (`/bs/kontakt`)
+
+Public enquiries go directly to the organiser. The admin dashboard and the existing contact and registration APIs remain available.
 
 ## Local development
 
@@ -50,10 +54,10 @@ Open http://localhost:3000. Admin lives at http://localhost:3000/admin.
 
 Tables managed by Prisma:
 
-- `Registration` - clubs submitting through `/register`
-- `ContactMessage` - inquiries from `/contact`
-- `FamilyBooking` - parent-package requests from `/family`
-- `PressAccreditation` - media applications from `/media`
+- `Registration` - club registrations
+- `ContactMessage` - contact messages
+- `FamilyBooking` - family package requests
+- `PressAccreditation` - media applications
 
 When `DATABASE_URL` is unset, the API routes still validate and return ok - they just don't persist. The admin dashboard falls back to sample rows so the UI is browsable on a fresh checkout.
 
@@ -78,19 +82,21 @@ npm run start
 
 ## Localization
 
-Strings live in `messages/en.json` and `messages/bs.json`. See `messages/README.md` for conventions. Add a new key to both files in the same change. The language switcher in the navbar persists the user's choice in a `NEXT_LOCALE` cookie.
+Strings live in `messages/en.json`, `messages/bs.json` and `messages/tr.json`. See `messages/README.md` for conventions. Add a new key to all three files in the same change. The language switcher in the navbar persists the user's choice in a `NEXT_LOCALE` cookie.
 
 ## Assets
 
-- `/public/hero.mp4` - compressed hero loop (sourced from Pexels, 1920px wide, ~2 MB).
-- `/public/hero-poster.jpg` - first-frame poster.
-- `/public/logo.png` - primary brand mark (square, transparent).
+- `/public/hero-v2.mp4` and `/public/hero-mobile-v2.mp4` - desktop and mobile hero loops.
+- `/public/hero-poster.webp` and `/public/hero-poster-mobile.webp` - first-frame posters.
+- `/public/brand/*.webp` - transparent tournament and organizer logos.
 - `/src/app/icon.png` - favicon (Next 16 metadata convention).
 - `/src/app/apple-icon.png` - apple touch icon.
 
+Run `npm run images:optimize` after adding or replacing a source image in `public/`. The script reads original JPEG, PNG and standalone WebP files. It writes WebP copies, smaller sizes in `public/responsive/`, inline previews in `src/lib/image-previews.json` and cache versions in `src/lib/image-variants.json`. Keep these outputs together. The image loader selects a prepared file at request time. The PNG app icons and JPEG social previews remain available for clients that need them.
+
 ## Environment
 
-- `RESEND_API_KEY` - required for the contact and registration forms to actually send mail. When unset, the API routes accept submissions and return ok with `sent: false` (no mail leaves the box).
+- `RESEND_API_KEY` - used by the contact and registration APIs to send mail. When unset, the API routes accept submissions and return ok with `sent: false` (no mail leaves the box).
 - `NEXT_PUBLIC_SITE_URL` - overrides the canonical site URL in metadata.
 
 ## Deploy to Vercel

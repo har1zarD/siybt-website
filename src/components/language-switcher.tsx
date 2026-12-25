@@ -1,36 +1,84 @@
 "use client";
 
-import { useTransition } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
-import { useParams } from "next/navigation";
-import { cn } from "@/lib/utils";
+import { useLayoutEffect, useOptimistic, useTransition } from "react";
+import { useTranslations } from "next-intl";
+import { useParams, useRouter } from "next/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
+import { useLang, type Lang } from "@/i18n/lang";
+import { cn, shouldSaveData } from "@/lib/utils";
 import GB from "country-flag-icons/react/3x2/GB";
 import BA from "country-flag-icons/react/3x2/BA";
 import TR from "country-flag-icons/react/3x2/TR";
 
 const LOCALES = [
-  { code: "en", label: "EN", Flag: GB },
-  { code: "bs", label: "BS", Flag: BA },
-  { code: "tr", label: "TR", Flag: TR },
+  { code: "en", name: "English", Flag: GB },
+  { code: "bs", name: "Bosanski", Flag: BA },
+  { code: "tr", name: "Türkçe", Flag: TR },
 ] as const;
+
+const sections = () => [...document.querySelectorAll<HTMLElement>("main > section, main > div, body > footer")]
+  .filter((section) => section.getClientRects().length);
+
+function capturePosition(url: string) {
+  if (window.scrollY < 64) return;
+  const parts = sections();
+  const index = parts.findIndex((part) => part.getBoundingClientRect().bottom > window.innerHeight * 0.45);
+  const section = parts[index];
+  if (!section) return;
+  const rail = section.querySelector(".category-slides");
+  return { url, index, top: section.getBoundingClientRect().top, left: rail?.scrollLeft };
+}
+
+let position: ReturnType<typeof capturePosition>;
 
 export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   const t = useTranslations("languageSwitcher");
-  const locale = useLocale();
+  const locale = useLang();
   const pathname = usePathname();
   const router = useRouter();
-  const params = useParams();
+  const { id } = useParams<{ id: string }>();
   const [pending, start] = useTransition();
+  const [selected, select] = useOptimistic(locale);
 
-  const switchTo = (next: string) => {
-    if (next === locale) return;
+  useLayoutEffect(() => {
+    const saved = position;
+    if (!saved) return;
+    if (saved.url !== location.pathname + location.search) {
+      position = undefined;
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      if (position !== saved) return;
+      position = undefined;
+      const section = sections()[saved.index];
+      if (!section) return;
+      const offset = section.getBoundingClientRect().top - saved.top;
+      if (Math.abs(offset) > 1) window.scrollBy({ top: offset, behavior: "instant" });
+      const rail = section.querySelector(".category-slides");
+      if (rail && saved.left !== undefined) rail.scrollLeft = saved.left;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [locale, pathname, id]);
+
+  const destination = (next: Lang) => {
+    const href = pathname === "/live/match/[id]" || pathname === "/live/team/[id]"
+      ? { pathname, params: { id } }
+      : pathname;
+    return getPathname({ locale: next, href }) + location.search;
+  };
+
+  const prepare = (next: Lang) => {
+    if (next !== selected && !shouldSaveData()) router.prefetch(destination(next));
+  };
+
+  const switchTo = (next: Lang) => {
+    if (next === selected) return;
+    const url = destination(next);
+    position = capturePosition(url);
+    document.cookie = `NEXT_LOCALE=${next}; Path=/; SameSite=Lax`;
     start(() => {
-      router.replace(
-        // @ts-expect-error pathnames typing
-        { pathname, params },
-        { locale: next as (typeof LOCALES)[number]["code"] }
-      );
+      select(next);
+      router.replace(url + location.hash, { scroll: false });
     });
   };
 
@@ -38,43 +86,41 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
     <div
       role="group"
       aria-label={t("label")}
+      aria-busy={pending}
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full border p-[2px] text-[10px] font-mono uppercase tracking-[0.18em] backdrop-blur-md",
-        tone === "snow"
-          ? "border-white/25 bg-white/5 text-[var(--color-snow)]"
-          : "border-[var(--color-line-strong)] bg-[var(--color-snow)]/60 text-[var(--color-ink)]"
+        "relative inline-grid shrink-0 grid-cols-3 rounded-full border p-0.5 font-mono text-xs font-medium uppercase",
+        tone === "snow" ? "border-white/35 bg-ink/50 text-snow" : "border-line-strong bg-snow/70 text-ink"
       )}
     >
-      {LOCALES.map(({ code, label, Flag }) => {
-        const active = locale === code;
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc((100%-4px)/3)] rounded-full shadow-sm transition-transform duration-300 ease-out-expo",
+          tone === "snow" ? "bg-snow" : "bg-ink"
+        )}
+        style={{ transform: `translateX(${LOCALES.findIndex((item) => item.code === selected) * 100}%)` }}
+      />
+      {LOCALES.map(({ code, name, Flag }) => {
+        const active = selected === code;
         return (
           <button
+            type="button"
             key={code}
+            onPointerEnter={() => prepare(code)}
+            onFocus={() => prepare(code)}
             onClick={() => switchTo(code)}
-            disabled={pending}
             aria-pressed={active}
-            aria-label={label}
+            aria-label={name}
             lang={code}
             className={cn(
-              "group relative inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-all sm:px-2.5",
-              active
-                ? tone === "snow"
-                  ? "bg-[var(--color-snow)] text-[var(--color-ink)] shadow-[0_2px_10px_-3px_rgba(0,0,0,0.35)]"
-                  : "bg-[var(--color-ink)] text-[var(--color-snow)] shadow-[0_2px_10px_-3px_rgba(0,0,0,0.35)]"
-                : "opacity-70 hover:opacity-100"
+              "relative inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full uppercase transition-colors duration-200 sm:w-16 lg:max-[1440px]:w-10",
+              active ? (tone === "snow" ? "text-ink" : "text-snow") : (tone === "snow" ? "hover:text-accent" : "hover:text-ochre")
             )}
           >
-            <span
-              className={cn(
-                "relative inline-block h-4 w-4 overflow-hidden rounded-full ring-1 transition-all",
-                active ? "ring-black/15" : "ring-white/30 group-hover:ring-white/60",
-                tone === "ink" && !active && "ring-black/20 group-hover:ring-black/40"
-              )}
-              aria-hidden
-            >
+            <span aria-hidden className="relative block size-4 overflow-hidden rounded-full ring-1 ring-current/25">
               <Flag className="absolute left-1/2 top-1/2 h-full w-auto min-w-[150%] -translate-x-1/2 -translate-y-1/2" />
             </span>
-            <span className={cn("lg:max-xl:hidden", active ? "max-[359px]:hidden" : "max-sm:hidden")}>{label}</span>
+            <span className="hidden sm:inline lg:max-[1440px]:hidden">{code}</span>
           </button>
         );
       })}

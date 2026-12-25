@@ -23,8 +23,7 @@
     "viewAll": "View all venues",
     "learnMore": "Learn more",
     "viewSchedule": "View schedule",
-    "becomePartner": "Become a partner",
-    "bookFamily": "Family enquiry"
+    "becomePartner": "Become a partner"
   },
   "countdown": {
     "days": "DAYS",
@@ -68,12 +67,12 @@
         "body": "Four FIBA courts at Hotel Hills and five more courts across Sarajevo."
       },
       "stream": {
-        "title": "Live stream",
-        "body": "Watch from home and follow the scores online."
+        "title": "Live scores",
+        "body": "Follow the score and play-by-play."
       },
       "tv": {
         "title": "Statistics",
-        "body": "Follow each game online."
+        "body": "Group standings and top scorers."
       },
       "hotel": {
         "title": "Hotels",
@@ -90,9 +89,8 @@
     }
   },
   "categories": {
-    "eyebrow": "Boys & girls",
     "title": "16 categories. One tournament.",
-    "drag": "Drag · Scroll"
+    "birthYear": "Birth year"
   },
   "venuesSection": {
     "eyebrow": "{courts} courts. One city.",
@@ -132,7 +130,7 @@
     "countdownLabel": "Tournament starts in",
     "categoriesEyebrow": "Categories",
     "categoriesTitle": "16 categories on the floor.",
-    "categoriesLead": "Boys and girls compete in separate divisions from U11 to U18. Each birth year from 2016 to 2009 has its own category.",
+    "categoriesLead": "Boys and girls compete from U11 to U18. Each category shows the players’ year of birth.",
     "games": "Games",
     "gamesTitle": "On the court.",
     "minimum": "Minimum games per team",
@@ -256,24 +254,7 @@
         "title": "City tour",
         "body": "Ask the organiser to include an optional Sarajevo tour."
       }
-    },
-    "book": {
-      "eyebrow": "Enquiries",
-      "title": "Request an offer.",
-      "body": "Tell us when you plan to arrive and how many people are coming. The organiser will confirm availability and pricing.",
-      "fields": {
-        "fullName": "Full name",
-        "email": "Email",
-        "phone": "Phone",
-        "club": "Child's club",
-        "arrival": "Arrival date",
-        "departure": "Departure date",
-        "adults": "Adults",
-        "children": "Children"
-      },
-      "submit": "Send enquiry"
-    },
-    "cta": "Talk to us"
+    }
   },
   "sponsors": {
     "title": "Sponsors",
@@ -330,64 +311,7 @@
   },
   "register": {
     "title": "Applications closed",
-    "lead": "Club applications for Sarajevo Winter are closed. For questions about your team, contact the organiser on WhatsApp or by email.",
-    "steps": [
-      "Club",
-      "Categories",
-      "Accommodation",
-      "Confirm"
-    ],
-    "stepHints": [
-      "Basic club details and the contact person we'll work with.",
-      "Pick the categories your club is entering.",
-      "Choose the hotel for your team.",
-      "Review the summary before sending."
-    ],
-    "fieldGroups": {
-      "club": "Club",
-      "contact": "Contact person"
-    },
-    "required": "This field is required",
-    "invalidEmail": "Enter a valid email",
-    "edit": "Edit",
-    "selectAll": "Select all",
-    "clear": "Clear",
-    "fields": {
-      "clubName": "Club name",
-      "city": "City",
-      "country": "Country",
-      "contact": "Contact person",
-      "email": "Email",
-      "phone": "Phone",
-      "categories": "Selected categories",
-      "needsAccommodation": "We need accommodation",
-      "rooms": "Rooms",
-      "nights": "Nights",
-      "notes": "Notes (optional)"
-    },
-    "next": "Continue",
-    "back": "Back",
-    "submit": "Send registration",
-    "sending": "Sending…",
-    "success": "Registration received.",
-    "successEyebrow": "Submission received",
-    "successTitle": "Thanks - your registration is in.",
-    "successBody": "The organiser will review your request and contact you.",
-    "successSummary": "Summary",
-    "backHome": "Back to home",
-    "seeStay": "See accommodation",
-    "error": "Something went wrong. Please try again.",
-    "confirm": {
-      "eyebrow": "Confirm and submit"
-    },
-    "stay": {
-      "pickHotel": "Choose your accommodation",
-      "details": "Details",
-      "hotel": "Hotel",
-      "selected": "Selected"
-    },
-    "openTitle": "Register a club",
-    "openLead": "Enter your club details in four steps."
+    "lead": "Club applications for Sarajevo Winter are closed. For questions about your team, contact the organiser on WhatsApp or by email."
   },
   "contact": {
     "title": "Contact",
@@ -400,17 +324,7 @@
     },
     "addressLabel": "Office",
     "hoursLabel": "Hours",
-    "socialLabel": "Social",
-    "form": {
-      "name": "Your name",
-      "email": "Your email",
-      "subject": "Subject",
-      "message": "Message",
-      "submit": "Send message",
-      "success": "Thank you. Your message was received.",
-      "error": "Unable to send. Please use WhatsApp or email.",
-      "invalid": "Please check this field."
-    }
+    "socialLabel": "Social"
   },
   "footer": {
     "title": "Sarajevo\nWinter 2027.",
@@ -429,17 +343,6 @@
   "galleryHome": {
     "eyebrow": "From the floor",
     "title": "Frames from the floor.",
-    "subtitle": "Team talks, close calls and celebrations from youth basketball tournaments.",
-    "creditPhotography": "Photography",
-    "creditCamera": "Team talks",
-    "creditVenue": "Venue stills",
-    "creditAction": "Action shots",
-    "creditCrowd": "Crowd",
-    "creditAward": "Trophy room"
-  },
-  "newsletter": {
-    "title": "Tournament newsletter",
-    "submit": "Request newsletter",
-    "success": "Newsletter request received."
+    "subtitle": "Team talks, close calls and celebrations from youth basketball tournaments."
   }
 }

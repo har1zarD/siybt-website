@@ -35,12 +35,15 @@ const pairs = {
   fri: [[0, 1], [2, 3], [4, 0], [1, 2], [3, 4]],
   sat: [[0, 2], [4, 1], [3, 0], [2, 4], [1, 3]],
 };
+const groupGames = new Map<string, Game[]>();
 for (const [i, { code }] of CATEGORIES.entries()) {
+  const games: Game[] = [];
+  groupGames.set(code, games);
   const group = TEAMS.filter((team) => team.category === code);
   for (const day of ["fri", "sat"] as const) {
     const court = Math.floor(i / 2) + (day === "fri" ? 0 : 1);
     pairs[day].forEach(([a, b], j) => {
-      book(day, 8 * 60 + (2 * j + i % 2) * 75, court, "group", group[a], group[b]);
+      games.push(book(day, 8 * 60 + (2 * j + i % 2) * 75, court, "group", group[a], group[b]));
     });
   }
 }
@@ -58,8 +61,7 @@ export function standings(category: string, snapshot?: Snapshot) {
   const table = new Map(TEAMS.filter((t) => t.category === category).map((team) => [
     team.id, { team, played: 0, wins: 0, losses: 0, scored: 0, allowed: 0, diff: 0 },
   ]));
-  for (const game of GAMES) {
-    if (game.stage !== "group" || game.category !== category) continue;
+  for (const game of groupGames.get(category) ?? []) {
     if (snapshot && snapshot.games[game.id].status !== "final") continue;
     const score: Score = snapshot ? snapshot.games[game.id].score : finalScore(game);
     [game.home, game.away].forEach((team, side) => {
@@ -92,7 +94,7 @@ export const gameById = new Map(GAMES.map((g) => [g.id, g]));
 export function teamKnown(game: Game, side: Side, snapshot: Snapshot) {
   if (game.stage === "group") return true;
   if (game.from) return snapshot.games[game.from[side]].status === "final";
-  return GAMES.every((g) => g.category !== game.category || g.stage !== "group" || snapshot.games[g.id].status === "final");
+  return groupGames.get(game.category)!.every((g) => snapshot.games[g.id].status === "final");
 }
 
 export function topScorers(snapshot: Snapshot, category: string) {
