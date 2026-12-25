@@ -68,10 +68,15 @@ When `DATABASE_URL` is unset, the API routes still validate and return ok - they
 Pages:
 
 - `/admin` - counts and recent activity
+- `/admin/instagram` - makes Instagram posts and stories as PNG files, in the browser, from HTML and CSS
 - `/admin/registrations` - full club registration list
 - `/admin/contact` - inbound contact messages
 - `/admin/family` - family package booking requests
 - `/admin/press` - press accreditation applications
+
+### Instagram photos
+
+Photos added on `/admin/instagram` go to the private Supabase Storage bucket `tournament-photos`, which is created on the first upload. They are reduced to 2560 px first; PNG files keep their transparency. This needs `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (server only, never public). Without them the page works with the site photos, and added photos stay until the page is closed. The templates open with the site's demo results and players, and those files have `example` in their name. Clear them and type in the real ones before posting.
 
 ## Build
 
@@ -98,6 +103,17 @@ Run `npm run images:optimize` after adding or replacing a source image in `publi
 
 - `RESEND_API_KEY` - used by the contact and registration APIs to send mail. When unset, the API routes accept submissions and return ok with `sent: false` (no mail leaves the box).
 - `NEXT_PUBLIC_SITE_URL` - overrides the canonical site URL in metadata.
+
+- `KV_REST_API_URL`, `KV_REST_API_TOKEN` - Upstash Redis for rate limiting (`UPSTASH_REDIS_REST_URL` / `_TOKEN` also work). When unset, each server instance counts in its own memory.
+
+## Rate limiting
+
+Rules live in `src/lib/rate-limit.ts` and are applied in `src/proxy.ts`, per IP address. Over the limit the answer is `429` with `Retry-After`.
+
+- `POST /api/*` - 5 submissions per 10 minutes, all forms together
+- `/admin` - 10 wrong passwords per 15 minutes
+
+Pages are not limited: a whole sports hall can share one IP address.
 
 ## Deploy to Vercel
 

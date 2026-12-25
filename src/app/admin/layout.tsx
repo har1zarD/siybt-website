@@ -11,6 +11,7 @@ export const metadata: Metadata = { title: "Sarajevo Winter - Admin", robots: { 
 
 const NAV = [
   ["/admin", "Overview"],
+  ["/admin/instagram", "Instagram"],
   ["/admin/registrations", "Registrations"],
   ["/admin/contact", "Contact"],
   ["/admin/family", "Family bookings"],
@@ -23,7 +24,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
       <body className="min-h-svh bg-[var(--color-paper)] text-[var(--color-ink)]">
         <header className="border-b border-[var(--color-line-strong)] bg-[var(--color-snow)]">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-4">
             <Link href="/admin" className="font-display text-xl tracking-tight">
               Sarajevo Winter <span className="text-[var(--color-accent)]">·</span> Admin
             </Link>

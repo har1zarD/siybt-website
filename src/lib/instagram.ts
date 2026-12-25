@@ -1,0 +1,218 @@
+import { ANNOUNCED_CLUBS } from "./data";
+import { COUNTRIES, EVENT } from "./facts";
+import variants from "./image-variants.json";
+import { createLeaders, type LeaderLine } from "./tournament/leaders";
+import { snapshotAt } from "./tournament/mock";
+import { GAMES, standings } from "./tournament/schedule";
+import type { Lang } from "@/i18n/lang";
+
+/** `shots` is how many photos each look uses; `data` marks posts filled with results or players. */
+export const KINDS = {
+  result: { label: "Result", looks: ["Photo", "Crests"], shots: [1, 0], data: true },
+  results: { label: "All results", looks: ["Rows"], shots: [1], data: true },
+  match: { label: "Match", looks: ["Two photos", "Crests"], shots: [2, 1], data: true },
+  schedule: { label: "Schedule", looks: ["Rows"], shots: [1], data: true },
+  five: { label: "Best five", looks: ["Court"], shots: [5], data: true },
+  mvp: { label: "MVP", looks: ["Panel", "Full photo"], shots: [1, 1], data: true },
+  leaders: { label: "Top performers", looks: ["Rows"], shots: [4], data: true },
+  standings: { label: "Standings", looks: ["Table"], shots: [1], data: true },
+  club: { label: "Club", looks: ["Photo", "Club colours"], shots: [1, 0], data: false },
+  clubs: { label: "All clubs", looks: ["Wall"], shots: [0], data: false },
+  country: { label: "Country", looks: ["Flag"], shots: [0], data: false },
+  photo: { label: "Photo", looks: ["Frame", "Four photos"], shots: [1, 4], data: false },
+  countdown: { label: "Countdown", looks: ["Photo"], shots: [1], data: false },
+  numbers: { label: "Numbers", looks: ["Photo"], shots: [1], data: false },
+} as const satisfies Record<string, { label: string; looks: readonly string[]; shots: readonly number[]; data: boolean }>;
+
+export const COLORS = { blue: "Blue", black: "Black and gold", ice: "Ice" } as const;
+export const FORMATS = {
+  post: { label: "Post 4:5", width: 1080, height: 1350 },
+  story: { label: "Story 9:16", width: 1080, height: 1920 },
+} as const;
+export const STAGES = ["group", "semifinal", "final"] as const;
+export const DAYS = ["thu", "fri", "sat", "sun"] as const;
+export const POSITIONS = ["C", "PF", "SF", "SG", "PG"] as const;
+export const STATS = ["pts", "reb", "ast", "val"] as const;
+export const MAX_ROWS = 6;
+
+export type Kind = keyof typeof KINDS;
+/** One photo with the part that stays in view, in percent, and how much it is enlarged. */
+export type Shot = { url: string; x: number; y: number; zoom: number };
+export type Row = { home: string; away: string; homeScore: string; awayScore: string; time: string; court: string };
+export type Player = { name: string; club: string } & Record<(typeof STATS)[number], string>;
+export type Line = { club: string; wins: string; losses: string; diff: string };
+export type Post = {
+  kind: Kind;
+  look: number;
+  color: keyof typeof COLORS;
+  format: keyof typeof FORMATS;
+  lang: Lang;
+  shots: Shot[];
+  club: string;
+  country: string;
+  category: string;
+  stage: (typeof STAGES)[number];
+  day: (typeof DAYS)[number];
+  title: string;
+  rows: Row[];
+  /** Best five from centre to point guard; one leader per statistic; the MVP alone. */
+  players: Record<"five" | "leaders" | "mvp", Player[]>;
+  table: Line[];
+  /** The results and players still come from the site's demo tournament. */
+  example: boolean;
+};
+
+export type Photo = { id: string; url: string };
+
+export const SITE_PHOTOS: Photo[] = Object.keys(variants)
+  .filter((path) => path.startsWith("/photos/"))
+  .map((path) => ({ id: path, url: path }));
+
+// Where the action is in the site photos, so an upright crop does not cut the player.
+const FOCUS: Record<string, [number, number]> = {
+  "action-wide-hills": [28, 50], "celebration-court": [48, 40], "coach-back": [60, 50], "court-hills-wide": [60, 50],
+  "flags-hills": [22, 50], "huddle-girls-red": [45, 60], "layup-crowd": [26, 40], "player-scoreboard-back": [32, 50],
+  "shot-in-air": [30, 50], "team-girls-blue": [72, 50], "tipoff-hills": [58, 40],
+};
+
+export function shotOf(url: string): Shot {
+  const [x, y] = FOCUS[url.replace(/^\/photos\/|\.webp$/g, "")] ?? [50, 50];
+  return { url, x, y, zoom: 1 };
+}
+
+const EMPTY_ROW: Row = { home: ANNOUNCED_CLUBS[0].name, away: ANNOUNCED_CLUBS[7].name, homeScore: "", awayScore: "", time: "", court: "" };
+const EMPTY_PLAYER: Player = { name: "", club: ANNOUNCED_CLUBS[0].name, pts: "", reb: "", ast: "", val: "" };
+
+export const emptyRow = () => ({ ...EMPTY_ROW });
+export const emptyData = () => ({
+  rows: [emptyRow()],
+  players: {
+    five: POSITIONS.map(() => ({ ...EMPTY_PLAYER })),
+    leaders: STATS.map(() => ({ ...EMPTY_PLAYER })),
+    mvp: [{ ...EMPTY_PLAYER }],
+  },
+  table: ANNOUNCED_CLUBS.slice(0, 5).map(({ name }) => ({ club: name, wins: "", losses: "", diff: "" })),
+  example: false,
+});
+
+/** Results, best five and table of one category from the site's tournament data, which is a demo for now. */
+function exampleData(category: string) {
+  const end = snapshotAt(Math.max(...GAMES.map((game) => game.end)));
+  const games = GAMES.filter((game) => game.category === category);
+  const played = new Map<string, number>();
+  for (const game of games) for (const team of [game.home, game.away]) played.set(team.id, (played.get(team.id) ?? 0) + 1);
+  const { five, mvp, points, rebounds, assists } = createLeaders(category)(end);
+  const player = (row: LeaderLine): Player => {
+    const average = (total: number) => `${Math.round(total / played.get(row.team.id)!)}`;
+    return {
+      name: row.player.name, club: row.team.name,
+      pts: average(row.points), reb: average(row.rebounds), ast: average(row.assists), val: average(row.index),
+    };
+  };
+  return {
+    rows: games.filter((game) => game.day === "fri").map((game): Row => {
+      const [home, away] = end.games[game.id].score;
+      return { home: game.home.name, away: game.away.name, homeScore: `${home}`, awayScore: `${away}`, time: game.time, court: game.venue };
+    }),
+    // The site lists the five from point guard to centre; the court on the poster starts with the centre.
+    players: {
+      five: [...five].reverse().map(player),
+      leaders: [points[0], rebounds[0], assists[0], mvp[0]].map(player),
+      mvp: [player(mvp[0])],
+    },
+    table: standings(category, end).map((row): Line => ({
+      club: row.team.name, wins: `${row.wins}`, losses: `${row.losses}`, diff: `${row.diff > 0 ? "+" : ""}${row.diff}`,
+    })),
+    example: true,
+  };
+}
+
+// The plain gallery shows each kind with photos that suit it.
+const PLAYERS = [["tipoff-close", 30, 62, 1.7], ["rebound", 84, 62, 1.9], ["layup-red", 53, 62, 2.5], ["player-scoreboard-back", 33, 80, 1.3], ["layup-crowd", 38, 52, 2.4]] as const;
+const FIRST_PHOTOS: Partial<Record<Kind, string>> = {
+  result: "layup-crowd", results: "stands-hills", match: "huddle-girls-red", schedule: "court-hills-wide", mvp: "player-scoreboard-back",
+  standings: "stands-hills", club: "huddle-white", photo: "layup-crowd", countdown: "arena-ksc-wide", numbers: "trophy-lift",
+};
+
+export function firstShots(kind: Kind): Shot[] {
+  const players = PLAYERS.map(([name, x, y, zoom]) => ({ url: `/photos/${name}.webp`, x, y, zoom }));
+  const first = FIRST_PHOTOS[kind];
+  if (!first) return players;
+  const others = ["huddle-white", "trophy-lift", "rebound", "layup-red", "flags-hills"].filter((name) => name !== first);
+  return [first, ...others].slice(0, players.length).map((name) => shotOf(`/photos/${name}.webp`));
+}
+
+export const FIRST_POST: Post = {
+  kind: "result", look: 0, color: "blue", format: "post", lang: "en",
+  shots: firstShots("result"),
+  club: "ŽKK Bar Basket", country: COUNTRIES[0].code, category: "U16M", stage: "group", day: "fri", title: "",
+  ...exampleData("U16M"),
+};
+
+/** Small seeded generator: the server and the browser draw the same posts. */
+function random(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffled<T>(list: readonly T[], next: () => number) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/** New photos, look and colour. Everything typed or chosen for the content stays. */
+export function restyle(post: Post, seed: number, photos: Photo[]): Post {
+  const next = random(seed);
+  const urls = shuffled(photos.map((photo) => photo.url), next);
+  return {
+    ...post,
+    look: Math.floor(next() * KINDS[post.kind].looks.length),
+    color: shuffled(Object.keys(COLORS) as Post["color"][], next)[0],
+    shots: post.shots.map((_, i) => shotOf(urls[i % urls.length])),
+  };
+}
+
+/** One post of every kind. Seed 0 is the plain set, every other seed a random one. */
+export function gallery(seed: number, base: Post, photos: Photo[]): Post[] {
+  const next = random(seed);
+  const club = seed ? shuffled(ANNOUNCED_CLUBS, next)[0].name : base.club;
+  const country = seed ? shuffled(COUNTRIES, next)[0].code : base.country;
+  return (Object.keys(KINDS) as Kind[]).map((kind, i) => {
+    const post = { ...base, kind, look: 0, club, country, title: "" };
+    if (seed) return restyle(post, seed * 31 + i, photos);
+    return { ...post, shots: firstShots(kind) };
+  });
+}
+
+export function problemWith(post: Post): string {
+  const { kind, rows, players } = post;
+  const used = kind === "result" || kind === "match" ? rows.slice(0, 1) : ["results", "schedule"].includes(kind) ? rows : [];
+  if (used.some((row) => row.home === row.away)) return "Choose two different clubs.";
+  if ((kind === "result" || kind === "results") && used.some((row) => !row.homeScore || !row.awayScore)) return "Enter every score to save the image.";
+  if ((kind === "match" || kind === "schedule") && used.some((row) => !row.time)) return "Enter the time to save the image.";
+  if ((kind === "five" || kind === "leaders" || kind === "mvp") && players[kind].some((player) => !player.name.trim())) return "Enter every player's name to save the image.";
+  if (kind === "standings" && post.table.some((line) => !line.wins || !line.losses)) return "Enter wins and losses to save the image.";
+  return "";
+}
+
+export function fileName(post: Post) {
+  const game = [post.rows[0]?.home, post.rows[0]?.away, post.category];
+  const parts: Partial<Record<Kind, string[]>> = {
+    club: [post.club], country: [post.country], result: game, match: game, mvp: [post.players.mvp[0].name],
+    results: [post.category], schedule: [post.category, post.day], five: [post.category], leaders: [post.category],
+    standings: [post.category], photo: [post.title],
+  };
+  const example = post.example && KINDS[post.kind].data ? ["example"] : [];
+  return [EVENT.name, post.kind, ...(parts[post.kind] ?? []), post.lang, post.format, ...example].join("-")
+    .toLowerCase().replaceAll("đ", "d").replaceAll("ı", "i").normalize("NFD").replace(/\p{Mark}/gu, "")
+    .replace(/[^a-z0-9]+/g, "-") + ".png";
+}
