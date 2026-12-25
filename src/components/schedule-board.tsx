@@ -98,7 +98,7 @@ export function ScheduleBoard() {
       </div>
 
       {/* filters */}
-      {day !== "thu" && <div className="mt-5 grid grid-cols-2 gap-3 sm:max-w-2xl print:hidden">
+      {day !== "thu" && <div className="mt-5 grid grid-cols-2 gap-3 print:hidden">
         <CategorySelect
           label={t("filterCategory")}
           labelClassName={filterLabel}

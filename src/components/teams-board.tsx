@@ -12,7 +12,6 @@ import { ArrowUpRight, Search, X } from "lucide-react";
 import { FLAGS } from "./flags";
 import { useCopy } from "./live/copy";
 import { Select } from "./select";
-import { NumberTicker } from "./number-ticker";
 import { Name } from "@/components/name";
 
 export function TeamsBoard() {
@@ -36,7 +35,7 @@ export function TeamsBoard() {
         <div className="md:col-span-7">
           <div className="mt-3 flex items-baseline gap-3">
             <span className="font-mono text-7xl tabular-nums leading-none">
-              <NumberTicker value={rows.length} />
+              {rows.length}
             </span>
             <span className="font-mono text-3xl text-[var(--color-ink)]/55 tabular-nums">{t("of")} {ANNOUNCED_CLUBS.length}</span>
           </div>
@@ -97,25 +96,25 @@ export function TeamsBoard() {
       </div>
 
       {selected && (
-        <p className="mt-10 max-w-3xl text-xl leading-relaxed text-[var(--color-ink)]/80">{selected.intro[lang]}</p>
+        <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-xl leading-relaxed text-[var(--color-ink)]/80">{selected.intro[lang]}</p>
       )}
 
-      {/* grid */}
-      <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      {/* Every column count divides 36, so the full list ends on a full row. A filtered row sits in the middle. */}
+      <div className="mt-10 flex flex-wrap justify-center gap-3 [--cols:2] sm:[--cols:3] lg:[--cols:4] xl:[--cols:6] min-[125rem]:[--cols:9]">
         {rows.length === 0 ? (
-          <div className="col-span-full py-16 text-center text-[var(--color-ink)]/55">{t("empty")}</div>
+          <div className="w-full py-16 text-center text-[var(--color-ink)]/55">{t("empty")}</div>
         ) : (
           rows.map((tm) => (
             <article
               key={tm.name}
-              className="group rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-4 motion-safe:transition-transform motion-safe:hover:-translate-y-1.5 md:p-6"
+              className="group flex w-[calc((100%-(var(--cols)-1)*0.75rem)/var(--cols)-0.01px)] flex-col items-center rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-5 text-center motion-safe:transition-transform motion-safe:hover:-translate-y-1.5 md:py-6"
             >
-              <div className="relative h-20 md:h-28">
-                <Image src={tm.crest} alt="" fill sizes="180px" className="object-contain object-left" />
+              <div className="relative h-20 w-full md:h-28">
+                <Image src={tm.crest} alt="" fill sizes="180px" className="object-contain" />
               </div>
-              <h3 className="mt-5 font-display text-xl leading-tight tracking-tight md:mt-6 md:text-3xl"><Name>{tm.name}</Name></h3>
+              <h3 className="mt-5 font-display text-balance text-xl leading-tight tracking-tight md:text-2xl"><Name>{tm.name}</Name></h3>
               <div className="mt-2 text-sm text-[var(--color-ink)]/65">{tm.country[lang]}</div>
-              <span className="mt-6 block h-px w-12 origin-left scale-x-0 bg-[var(--color-accent)] motion-safe:transition-transform duration-500 group-hover:scale-x-100" />
+              <span className="mt-4 block h-px w-12 scale-x-0 bg-[var(--color-accent)] motion-safe:transition-transform duration-500 group-hover:scale-x-100" />
             </article>
           ))
         )}

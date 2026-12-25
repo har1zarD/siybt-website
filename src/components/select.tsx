@@ -193,9 +193,9 @@ export function Select<T extends string>({
             onKeyDown={onKeyDown}
           >
             {groups.map((group) => (
-              <div key={group.from} role={group.name ? "group" : "presentation"} aria-label={group.name}>
+              <div key={group.from} role={group.name ? "group" : "presentation"} aria-label={group.name} className={group.tiles ? "@container" : undefined}>
                 {group.name && <div aria-hidden className="select-group">{group.name}</div>}
-                <div role="presentation" className={group.tiles ? "grid grid-cols-4 gap-1.5" : undefined}>
+                <div role="presentation" className={group.tiles ? "grid grid-cols-4 gap-1.5 @lg:grid-cols-8" : undefined}>
                   {group.items.map((option, k) => {
                     const i = group.from + k;
                     return (
