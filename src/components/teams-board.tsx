@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useWords } from "@/lib/words";
 import { useLang } from "@/i18n/lang";
 import Image from "next/image";
@@ -8,7 +8,10 @@ import { useTranslations } from "next-intl";
 import { ANNOUNCED_CLUBS, findClubs } from "@/lib/data";
 import { COUNTRIES } from "@/lib/facts";
 import { Link } from "@/i18n/navigation";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search, X } from "lucide-react";
+import { FLAGS } from "./flags";
+import { useCopy } from "./live/copy";
+import { Select } from "./select";
 import { NumberTicker } from "./number-ticker";
 import { Name } from "@/components/name";
 
@@ -18,6 +21,8 @@ export function TeamsBoard() {
   const common = useTranslations("common");
   const lang = useLang();
   const w = useWords();
+  const labels = useCopy();
+  const search = useRef<HTMLInputElement>(null);
   const [sort, setSort] = useState("announced");
   const [country, setCountry] = useState<string>("all");
 
@@ -51,26 +56,44 @@ export function TeamsBoard() {
 
       {/* filters */}
       <div className="mt-10 grid gap-3 md:grid-cols-12">
-        <label className="md:col-span-5 relative block">
+        <div className="md:col-span-5 relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-ink)]/40" />
           <input
+            ref={search}
             type="search"
             aria-label={t("search")}
             placeholder={t("search")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] py-3 pl-9 pr-4 text-sm focus:border-[var(--color-accent)] outline-none"
+            className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] h-12 pl-10 pr-12 text-base sm:text-sm focus:border-[var(--color-ink)] outline-none [&::-webkit-search-cancel-button]:hidden"
           />
-        </label>
-        <select aria-label={w.sortBy} value={sort} onChange={(e) => setSort(e.target.value)} className="md:col-span-3 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
-          <option value="announced">{w.byCountry}</option>
-          <option value="asc">{w.club} A–Z</option>
-          <option value="desc">{w.club} Z–A</option>
-        </select>
-        <select aria-label={t("filterCountry")} value={country} onChange={(e) => setCountry(e.target.value)} className="md:col-span-4 rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-3 py-3 text-sm">
-          <option value="all">{t("filterCountry")}</option>
-          {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c[lang]}</option>)}
-        </select>
+          {query && (
+            <button type="button" aria-label={w.clearSearch} onClick={() => { setQuery(""); search.current?.focus(); }}
+              className="absolute inset-y-0 right-0 grid w-12 place-items-center text-[var(--color-ink)]/60 hover:text-[var(--color-ink)]">
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+        <Select
+          label={w.sortBy} labelClassName="sr-only" closeLabel={labels.close} className="md:col-span-3"
+          value={sort} onChange={setSort}
+          options={[
+            { value: "announced", label: w.byCountry },
+            { value: "asc", label: `${w.club} A–Z` },
+            { value: "desc", label: `${w.club} Z–A` },
+          ]}
+        />
+        <Select
+          label={t("filterCountry")} labelClassName="sr-only" closeLabel={labels.close} className="md:col-span-4"
+          value={country} onChange={setCountry}
+          options={[
+            { value: "all", label: w.allCountries },
+            ...COUNTRIES.map((c) => {
+              const Flag = FLAGS[c.code];
+              return { value: c.code, label: c[lang], icon: <Flag aria-hidden className="w-6 shrink-0 rounded-[2px]" /> };
+            }),
+          ]}
+        />
       </div>
 
       {selected && (

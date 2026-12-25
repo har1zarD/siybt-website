@@ -62,7 +62,7 @@ export function SiteNav() {
           : "bg-gradient-to-b from-[rgba(0,0,0,0.45)] via-[rgba(0,0,0,0.18)] to-transparent"
       )}
     >
-      <div className={cn("container-edge mx-auto flex w-full items-center justify-between", scrolled ? "py-3" : "py-5")}>
+      <div className={cn("container-edge mx-auto flex w-full items-center justify-between lg:gap-5", scrolled ? "py-3" : "py-5")}>
         <Link href="/" className={cn("flex items-center gap-2 sm:gap-3 transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")} aria-label={EVENT.name}>
           <Image src={LOGOS.crest} alt="" width={40} height={40} loading="eager" className="h-9 w-9 object-contain" />
           <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-20"><Name>{EVENT.name}<span className="hidden sm:inline"> {EVENT.year}</span></Name></span>

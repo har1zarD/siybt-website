@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 import { ArrowLeft, ArrowRight, Check, Loader2, Star, AlertCircle, Pencil } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Name } from "@/components/name";
+import { useCopy } from "@/components/live/copy";
+import { Select } from "@/components/select";
 
 const schema = z.object({
   clubName: z.string().min(2),
@@ -210,7 +212,9 @@ export function RegisterWizard() {
                     <ArrowLeft className="h-3.5 w-3.5" /> {t("back")}
                   </button>
                   {step < steps.length - 1 ? (
+                    // The keys keep these two apart. As one reused element, the click on "next" also submitted the form.
                     <button
+                      key="next"
                       type="button"
                       onClick={goNext}
                       className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-7 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors"
@@ -219,6 +223,7 @@ export function RegisterWizard() {
                     </button>
                   ) : (
                     <button
+                      key="submit"
                       type="submit"
                       disabled={status === "sending"}
                       className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-7 py-3 text-[11px] uppercase tracking-[0.2em] text-[var(--color-snow)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
@@ -402,7 +407,9 @@ function StepAccommodation() {
   const t = useTranslations("register.fields");
   const tStay = useTranslations("register.stay");
   const { register, control, setValue } = useFormContext<FormData>();
+  const labels = useCopy();
   const choice = useWatch({ control, name: "hotelChoice" });
+  const nights = useWatch({ control, name: "nights" });
   const selectedHotel = HOTELS.find((h) => h.id === choice);
 
   return (
@@ -463,15 +470,14 @@ function StepAccommodation() {
         >
           <div className="grid gap-5 md:grid-cols-3">
             <Input name="rooms" type="number" label={t("rooms")} />
-            <label className="block">
-              <FieldLabel>{t("nights")}</FieldLabel>
-              <select
-                {...register("nights", { valueAsNumber: true })}
-                className="mt-2 block w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)]/40 px-4 py-3 text-[15px]"
-              >
-                {PACKAGE.nights.map((n) => <option key={n} value={n}>{n}</option>)}
-              </select>
-            </label>
+            <Select
+              label={t("nights")}
+              labelClassName="mb-2 block font-mono text-[10px] uppercase leading-6 tracking-[0.18em] text-[var(--color-ink)]/55"
+              closeLabel={labels.close}
+              value={String(nights)}
+              onChange={(n) => setValue("nights", Number(n) as FormData["nights"], { shouldDirty: true, shouldValidate: true })}
+              options={PACKAGE.nights.map((n) => ({ value: String(n), label: String(n) }))}
+            />
             <div className="rounded-[var(--radius-sm)] bg-[var(--color-snow)] p-4 border border-[var(--color-line-strong)]">
               <Link href="/contact" className="block font-mono text-sm underline underline-offset-4">
                 {PACKAGE.price[lang]}

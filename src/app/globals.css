@@ -64,7 +64,7 @@
 
   @media (pointer: fine) {
     /* A modal dialog sits above the custom cursor, so inside it the system cursor stays. */
-    body.has-cursor, body.has-cursor *:not(dialog, dialog *) { cursor: none !important; }
+    body.has-cursor, body.has-cursor *:not(dialog:modal, dialog:modal *) { cursor: none !important; }
   }
 
   h1, h2, h3, h4 {
@@ -218,19 +218,89 @@
 }
 
 @media (pointer: fine) {
-  body.has-cursor dialog { cursor: auto; }
-  body.has-cursor dialog button, body.has-cursor dialog a { cursor: pointer; }
+  body.has-cursor dialog:modal { cursor: auto; }
+  body.has-cursor dialog:modal :is(button, a, [role="option"]) { cursor: pointer; }
   body:has(dialog:modal) .custom-cursor { display: none; }
 }
 
-/* One chevron for every select, inset like the text. Unlayered so it also wins over px-* utilities. */
-select {
-  appearance: none;
-  padding-right: 2.75rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23050608' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 16px;
-  text-overflow: ellipsis;
-  cursor: pointer;
+/* Dropdowns (src/components/select.tsx): a panel next to the button, or a sheet from the bottom edge on phones. */
+@layer components {
+  .select {
+    --select-bg: var(--color-snow);
+    --select-fg: var(--color-ink);
+    --select-line: var(--color-line-strong);
+    --select-hover: var(--color-paper);
+    --select-on-bg: var(--color-ink);
+    --select-on-fg: var(--color-snow);
+  }
+  .select[data-tone="dark"] {
+    --select-bg: var(--color-ink-soft);
+    --select-fg: var(--color-snow);
+    --select-line: rgba(255, 255, 255, 0.3);
+    --select-hover: rgba(255, 255, 255, 0.12);
+    --select-on-bg: var(--color-accent);
+    --select-on-fg: var(--color-ink);
+  }
+
+  .select-trigger {
+    display: flex; align-items: center; gap: 0.75rem;
+    width: 100%; min-height: 3rem; padding: 0.625rem 1rem;
+    border: 1px solid var(--select-line); border-radius: var(--radius-sm);
+    background: var(--select-bg); color: var(--select-fg);
+    font-size: 0.875rem; line-height: 1.25rem; text-align: left;
+    cursor: pointer; transition: border-color 0.2s;
+  }
+  .select-trigger:hover, .select-trigger[aria-expanded="true"] { border-color: var(--select-fg); }
+  .select-trigger:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .select-chevron { width: 1rem; height: 1rem; flex-shrink: 0; transition: transform 0.25s var(--ease-out-expo); }
+  .select-trigger[aria-expanded="true"] .select-chevron { transform: rotate(180deg); }
+
+  .select-panel {
+    position: absolute; inset: calc(100% + 6px) auto auto 0; z-index: 30;
+    flex-direction: column; overflow: hidden;
+    width: max-content; min-width: max(100%, 13rem); max-width: min(26rem, calc(100vw - 2rem));
+    max-height: var(--room, 60svh); margin: 0; padding: 0;
+    border: 1px solid var(--select-line); border-radius: var(--radius-md);
+    background: var(--select-bg); color: var(--select-fg); box-shadow: var(--shadow-lift);
+    opacity: 0; transform: translateY(-6px);
+    transition: opacity 0.16s ease-out, transform 0.22s var(--ease-out-expo), display 0.22s allow-discrete, overlay 0.22s allow-discrete;
+  }
+  .select-panel:has(.select-tile) { min-width: max(100%, 20rem); }
+  .select-panel[data-up] { inset: auto auto calc(100% + 6px) 0; transform: translateY(6px); }
+  .select-panel[data-end] { left: auto; right: 0; }
+  .select-panel[open] { display: flex; opacity: 1; transform: none; }
+  @starting-style {
+    .select-panel[open] { opacity: 0; transform: translateY(-6px); }
+  }
+
+  .select-head { display: none; }
+  .select-list { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem; outline: none; scrollbar-width: thin; }
+  .select-group { padding: 0.75rem 0.25rem 0.5rem; font-size: 0.8125rem; line-height: 1.25rem; opacity: 0.7; }
+
+  .select-row, .select-tile { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; border-radius: var(--radius-sm); }
+  .select-row { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; line-height: 1.25rem; }
+  .select-tile { display: grid; place-items: center; min-height: 2.75rem; border: 1px solid var(--select-line); font-family: var(--font-display), Impact, sans-serif; font-size: 1.125rem; line-height: 1; }
+  .select-row[data-active], .select-tile[data-active] { background: var(--select-hover); }
+  .select-tile[data-active] { border-color: var(--select-fg); }
+  .select-row[aria-selected="true"], .select-tile[aria-selected="true"] { background: var(--select-on-bg); color: var(--select-on-fg); border-color: var(--select-on-bg); }
+  .select-list:focus-visible [data-active] { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+
+  .select-panel[data-sheet] {
+    position: fixed; inset: auto 0 0; width: 100%; min-width: 0; max-width: none; max-height: 85dvh;
+    border-width: 1px 0 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    opacity: 1; transform: translateY(100%);
+    transition: transform 0.32s var(--ease-out-expo), display 0.32s allow-discrete, overlay 0.32s allow-discrete;
+  }
+  .select-panel[data-sheet][open] { transform: none; }
+  .select-panel[data-sheet]::backdrop { background: rgba(5, 6, 8, 0); transition: background 0.32s, display 0.32s allow-discrete, overlay 0.32s allow-discrete; }
+  .select-panel[data-sheet][open]::backdrop { background: rgba(5, 6, 8, 0.6); }
+  @starting-style {
+    .select-panel[data-sheet][open] { opacity: 1; transform: translateY(100%); }
+    .select-panel[data-sheet][open]::backdrop { background: rgba(5, 6, 8, 0); }
+  }
+  .select-panel[data-sheet] .select-head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: 0.75rem 1.25rem 0.5rem; }
+  .select-panel[data-sheet] .select-list { padding: 0 1.25rem 1.25rem; }
+  .select-panel[data-sheet] .select-row { min-height: 3rem; font-size: 1rem; }
+  .select-panel[data-sheet] .select-tile { min-height: 3.25rem; }
 }

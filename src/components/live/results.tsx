@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useLang } from "@/i18n/lang";
 import { CATEGORIES } from "@/lib/facts";
 import { GAMES, leadersFor, standings } from "@/lib/tournament/schedule";
 import { useFeed } from "@/lib/tournament/store";
+import { CategorySelect } from "@/components/category-select";
 import { useCopy } from "./copy";
 import { Fixture, TeamLink } from "./score";
 import { PlayerTable } from "./stats";
@@ -54,20 +54,14 @@ function Leaders({ category }: { category: string }) {
 
 export function Results() {
   const t = useCopy();
-  const lang = useLang();
   const [category, setCategory] = useState(CATEGORIES[0].code);
   const fixtures = GAMES.filter((game) => game.category === category);
   const groups = fixtures.filter((game) => game.stage === "group");
   const knockout = fixtures.filter((game) => game.stage !== "group");
   return (
     <div className="container-edge mx-auto py-12 md:py-16">
-      <label className="mb-10 block max-w-md">
-        <span className="text-eyebrow text-ink/55">{t.category}</span>
-        <select value={category} onChange={(e) => setCategory(e.target.value)}
-          className="mt-2 block w-full rounded-input border border-line-strong bg-snow px-4 py-3 text-sm focus:border-accent">
-          {CATEGORIES.map((c) => <option key={c.code} value={c.code}>{c.code} · {c.name[lang]}</option>)}
-        </select>
-      </label>
+      <CategorySelect label={t.category} labelClassName="mb-2 block text-eyebrow text-ink/55"
+        value={category} onChange={setCategory} className="mb-10 max-w-md" />
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-12">
           <GroupTable category={category} />

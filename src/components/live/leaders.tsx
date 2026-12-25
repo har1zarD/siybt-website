@@ -1,11 +1,10 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
-import { useLang } from "@/i18n/lang";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { CATEGORIES } from "@/lib/facts";
 import { createLeaders, type LeaderLine } from "@/lib/tournament/leaders";
 import { useFeed } from "@/lib/tournament/store";
+import { CategorySelect } from "@/components/category-select";
 import { useCopy } from "./copy";
 import { TeamCrest } from "./crest";
 import { Name } from "@/components/name";
@@ -99,8 +98,6 @@ function BestFive({ rows }: { rows: LeaderLine[] }) {
 
 export function LeadersBoard() {
   const t = useCopy();
-  const lang = useLang();
-  const id = useId();
   const [category, setCategory] = useState("all");
   const select = useMemo(() => (category === "all" ? everyone : createLeaders(category)), [category]);
   const leaders = useFeed(select);
@@ -112,12 +109,8 @@ export function LeadersBoard() {
             <h2 className="font-display text-4xl uppercase leading-tight md:text-5xl">{t.leadersTitle}</h2>
             <p className="mt-1 text-sm text-snow/70">{t.demo}. {t.indexNote}</p>
           </div>
-          <label htmlFor={id} className="sr-only">{t.category}</label>
-          <select id={id} value={category} onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-input border border-white/30 bg-ink px-4 py-3 text-sm sm:w-64">
-            <option value="all">{t.allCategories}</option>
-            {CATEGORIES.map((c) => <option key={c.code} value={c.code}>{c.name[lang]}</option>)}
-          </select>
+          <CategorySelect tone="dark" label={t.category} labelClassName="sr-only" all={t.allCategories}
+            value={category} onChange={setCategory} className="w-full sm:w-80" />
         </div>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5"><BestFive rows={leaders.five} /></div>

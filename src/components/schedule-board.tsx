@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useLang } from "@/i18n/lang";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CATEGORIES, COURTS, EVENT } from "@/lib/facts";
@@ -10,9 +9,12 @@ import type { Game } from "@/lib/tournament/types";
 import { useFeed } from "@/lib/tournament/store";
 import { matchHref, useCopy } from "./live/copy";
 import { Score, SideName, sides, sidesAway, sidesHome, sidesScore } from "./live/score";
+import { CategorySelect } from "./category-select";
+import { Select } from "./select";
 import { cn } from "@/lib/utils";
 import { Download } from "lucide-react";
 
+const filterLabel = "mb-1.5 block text-sm text-[var(--color-ink)]/70";
 const DAYS = ["thu", "fri", "sat", "sun"] as const;
 
 function LiveBanner() {
@@ -42,7 +44,6 @@ function LiveBanner() {
 
 export function ScheduleBoard() {
   const t = useTranslations("schedule");
-  const lang = useLang();
   const labels = useCopy();
   const [day, setDay] = useState<(typeof DAYS)[number]>("fri");
   const [cat, setCat] = useState<string>("all");
@@ -97,18 +98,22 @@ export function ScheduleBoard() {
       </div>
 
       {/* filters */}
-      {day !== "thu" && <div className="mt-5 grid grid-cols-2 gap-3 print:hidden">
-        <FilterSelect
+      {day !== "thu" && <div className="mt-5 grid grid-cols-2 gap-3 sm:max-w-2xl print:hidden">
+        <CategorySelect
           label={t("filterCategory")}
+          labelClassName={filterLabel}
           value={categories.some((c) => c.code === cat) ? cat : "all"}
           onChange={setCat}
-          options={[{ v: "all", l: t("all") }, ...categories.map((c) => ({ v: c.code, l: `${c.code} - ${c.name[lang]}` }))]}
+          categories={categories}
+          all={t("all")}
         />
-        <FilterSelect
+        <Select
           label={t("filterVenue")}
+          labelClassName={filterLabel}
+          closeLabel={labels.close}
           value={court}
           onChange={setVenue}
-          options={[{ v: "all", l: t("all") }, ...courts.map((v) => ({ v, l: v }))]}
+          options={[{ value: "all", label: t("all") }, ...courts.map((v) => ({ value: v, label: v }))]}
         />
       </div>}
 
@@ -157,24 +162,5 @@ function ScheduleRow({ game }: { game: Game }) {
         </span></span>
       </Link>
     </li>
-  );
-}
-
-function FilterSelect({
-  label, value, onChange, options,
-}: { label: string; value: string; onChange: (v: string) => void; options: Array<{ v: string; l: string }> }) {
-  return (
-    <label className="block">
-      <span className="text-sm text-[var(--color-ink)]/70">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="mt-1.5 block w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] px-4 py-3 text-sm focus:border-[var(--color-accent)] outline-none"
-      >
-        {options.map((o) => (
-          <option key={o.v} value={o.v}>{o.l}</option>
-        ))}
-      </select>
-    </label>
   );
 }

@@ -31,7 +31,7 @@ export function CustomCursor() {
       if (!t) return;
       let next: Mode = "idle";
       if (t.closest("input, textarea, [contenteditable='true']")) next = "text";
-      else if (t.closest("a, button, [role='button'], [data-cursor='hover'], label, select, summary")) next = "hover";
+      else if (t.closest("a, button, [role='button'], [data-cursor='hover'], label, [role='option'], summary")) next = "hover";
       if (modeRef.current !== next) {
         modeRef.current = next;
         setMode(next);

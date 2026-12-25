@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { Plus, X, Loader2, Check } from "lucide-react";
 import { CATEGORIES } from "@/lib/utils";
+import { Select } from "@/components/select";
 import { createRegistration } from "@/app/admin/registrations/actions";
 
 const HOTELS = [
@@ -10,6 +11,9 @@ const HOTELS = [
   { id: "hollywood", label: "Hotel Hollywood" },
   { id: "none", label: "Self-arranged" },
 ] as const;
+
+const STATUSES = ["confirmed", "pending", "rejected"] as const;
+const selectLabel = "mb-2 block text-eyebrow text-[var(--color-ink)]/55";
 
 export function AddRegistrationForm() {
   const [open, setOpen] = useState(false);
@@ -110,18 +114,9 @@ export function AddRegistrationForm() {
       </div>
 
       <div className="mt-5 grid gap-3 md:grid-cols-3">
-        <div>
-          <div className="text-eyebrow text-[var(--color-ink)]/55 mb-2">Hotel</div>
-          <select
-            value={form.hotelChoice}
-            onChange={(e) => update("hotelChoice", e.target.value as typeof form.hotelChoice)}
-            className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-3 py-2 text-sm"
-          >
-            {HOTELS.map((h) => (
-              <option key={h.id} value={h.id}>{h.label}</option>
-            ))}
-          </select>
-        </div>
+        <Select label="Hotel" labelClassName={selectLabel} closeLabel="Close"
+          value={form.hotelChoice} onChange={(v) => update("hotelChoice", v)}
+          options={HOTELS.map((h) => ({ value: h.id, label: h.label }))} />
         {form.hotelChoice !== "none" && (
           <>
             <Input label="Rooms" type="number" value={String(form.rooms)} onChange={(v) => update("rooms", Number(v) || 0)} />
@@ -131,18 +126,9 @@ export function AddRegistrationForm() {
       </div>
 
       <div className="mt-5 grid gap-3 md:grid-cols-3">
-        <div>
-          <div className="text-eyebrow text-[var(--color-ink)]/55 mb-2">Status</div>
-          <select
-            value={form.status}
-            onChange={(e) => update("status", e.target.value as typeof form.status)}
-            className="w-full rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-3 py-2 text-sm"
-          >
-            <option value="confirmed">confirmed</option>
-            <option value="pending">pending</option>
-            <option value="rejected">rejected</option>
-          </select>
-        </div>
+        <Select label="Status" labelClassName={selectLabel} closeLabel="Close"
+          value={form.status} onChange={(v) => update("status", v)}
+          options={STATUSES.map((status) => ({ value: status, label: status }))} />
         <div className="md:col-span-2">
           <div className="text-eyebrow text-[var(--color-ink)]/55 mb-2">Notes</div>
           <textarea

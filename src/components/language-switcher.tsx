@@ -74,7 +74,7 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
             >
               <Flag className="absolute left-1/2 top-1/2 h-full w-auto min-w-[150%] -translate-x-1/2 -translate-y-1/2" />
             </span>
-            <span className={cn(!active && "max-sm:hidden")}>{label}</span>
+            <span className={cn("lg:max-xl:hidden", active ? "max-[359px]:hidden" : "max-sm:hidden")}>{label}</span>
           </button>
         );
       })}
