@@ -17,6 +17,7 @@ const NAV = [
   { href: "/teams" as const, key: "teams" },
   { href: "/family" as const, key: "family" },
   { href: "/sponsors" as const, key: "sponsors" },
+  { href: "/gallery" as const, key: "gallery" },
   { href: "/contact" as const, key: "contact" },
 ];
 

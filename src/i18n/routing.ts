@@ -20,6 +20,7 @@ export const routing = defineRouting({
     "/stay": { en: "/stay", bs: "/smjestaj", tr: "/konaklama" },
     "/family": { en: "/family", bs: "/family", tr: "/aileler" },
     "/sponsors": { en: "/sponsors", bs: "/sponzori", tr: "/sponsorlar" },
+    "/gallery": { en: "/gallery", bs: "/galerija", tr: "/galeri" },
     "/register": { en: "/register", bs: "/prijava", tr: "/kayit" },
     "/contact": { en: "/contact", bs: "/kontakt", tr: "/iletisim" },
   },

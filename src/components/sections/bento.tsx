@@ -20,7 +20,7 @@ const cells = [
     layout: "lg:col-span-5", sizes: "(min-width: 1920px) 726px, (min-width: 1024px) 38vw, (min-width: 640px) 45vw, 91vw",
   },
   {
-    key: "sponsors", href: "/sponsors", icon: Handshake, image: "/photos/flags-hills.webp",
+    key: "sponsors", href: "/sponsors", icon: Handshake, image: "/photos/trophy-lift.webp",
     layout: "lg:col-span-7", sizes: "(min-width: 1920px) 1022px, (min-width: 1024px) 53vw, (min-width: 640px) 45vw, 91vw",
   },
 ] as const;

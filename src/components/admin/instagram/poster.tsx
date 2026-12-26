@@ -231,7 +231,7 @@ function Rows({ post, scores }: { post: Post; scores: boolean }) {
             <Crest name={row.home} size={crest} edge={false} />
             <Fit max={name} lines={2}><ClubName name={row.home} /></Fit>
             <div>
-              <div className={css.wide} style={{ fontSize: !scores ? 56 : row.homeScore.length + row.awayScore.length > 4 ? 40 : 50, color: "#0a49a6", whiteSpace: "nowrap" }}>
+              <div className={css.wide} style={{ fontSize: !scores ? 56 : row.homeScore.length + row.awayScore.length > 4 ? 40 : 50, color: "#004aad", whiteSpace: "nowrap" }}>
                 {scores ? <>
                   <span style={{ opacity: lost(row, 0) ? 0.6 : 1 }}>{row.homeScore || "–"}</span><span style={{ color: "#07182b" }}>:</span><span style={{ opacity: lost(row, 1) ? 0.6 : 1 }}>{row.awayScore || "–"}</span>
                 </> : row.time || "–"}

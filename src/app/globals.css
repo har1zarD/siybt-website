@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0e2a44;
-  --color-primary-deep: #07182b;
-  --color-accent: #f4b41c;
-  --color-accent-glow: #ffd24d;
-  --color-ochre: #805000;
-  --color-ink: #050608;
-  --color-ink-soft: #0d1015;
-  --color-paper: #f3efe8;
-  --color-paper-warm: #e8e2d6;
+  --color-primary: #004aad;
+  --color-primary-deep: #002a66;
+  --color-accent: #ffde59;
+  --color-accent-glow: #ffe98f;
+  --color-ochre: #004aad;
+  --color-ink: #001638;
+  --color-ink-soft: #00204d;
+  --color-paper: #f4f7fc;
+  --color-paper-warm: #e4ecf8;
   --color-snow: #ffffff;
   --color-court: #c68e4a;
   --color-court-dark: #6b4a25;
   --color-cold: #2a4a72;
   --color-frost: #cfd8e6;
-  --color-line: rgba(5, 6, 8, 0.08);
-  --color-line-strong: rgba(5, 6, 8, 0.18);
+  --color-line: rgba(0, 22, 56, 0.08);
+  --color-line-strong: rgba(0, 22, 56, 0.18);
 
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
@@ -29,8 +29,8 @@
   --radius-xl: 10px;
   --radius-pill: 4px;
 
-  --shadow-card: 0 1px 0 rgba(5,6,8,0.06), 0 14px 30px -18px rgba(5,6,8,0.22);
-  --shadow-lift: 0 4px 0 rgba(5,6,8,0.04), 0 30px 60px -28px rgba(5,6,8,0.36);
+  --shadow-card: 0 1px 0 rgba(0,22,56,0.06), 0 14px 30px -18px rgba(0,22,56,0.22);
+  --shadow-lift: 0 4px 0 rgba(0,22,56,0.04), 0 30px 60px -28px rgba(0,22,56,0.36);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-cinema: cubic-bezier(0.65, 0, 0.05, 1);
@@ -193,7 +193,7 @@
       height: 30px;
       border: 1.5px solid var(--color-accent);
       border-radius: 50%;
-      box-shadow: 0 0 0 1px rgb(5 6 8 / 0.22);
+      box-shadow: 0 0 0 1px rgb(0 22 56 / 0.22);
       scale: 0.65;
       opacity: 0;
       transition: scale 180ms var(--ease-out-expo), opacity 110ms;
@@ -438,11 +438,11 @@
     transition: transform 0.32s var(--ease-out-expo), display 0.32s allow-discrete, overlay 0.32s allow-discrete;
   }
   .select-panel[data-sheet][open] { transform: none; }
-  .select-panel[data-sheet]::backdrop { background: rgba(5, 6, 8, 0); transition: background 0.32s, display 0.32s allow-discrete, overlay 0.32s allow-discrete; }
-  .select-panel[data-sheet][open]::backdrop { background: rgba(5, 6, 8, 0.6); }
+  .select-panel[data-sheet]::backdrop { background: rgba(0, 22, 56, 0); transition: background 0.32s, display 0.32s allow-discrete, overlay 0.32s allow-discrete; }
+  .select-panel[data-sheet][open]::backdrop { background: rgba(0, 22, 56, 0.6); }
   @starting-style {
     .select-panel[data-sheet][open] { opacity: 1; transform: translateY(100%); }
-    .select-panel[data-sheet][open]::backdrop { background: rgba(5, 6, 8, 0); }
+    .select-panel[data-sheet][open]::backdrop { background: rgba(0, 22, 56, 0); }
   }
   .select-panel[data-sheet] .select-head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding: 0.75rem 1.25rem 0.5rem; }
   .select-panel[data-sheet] .select-list { padding: 0 1.25rem 1.25rem; }

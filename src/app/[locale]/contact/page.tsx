@@ -15,7 +15,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <PageHero eyebrow={nav("contact")} title={t("title")} lead={t("lead")} variant="contact" index={8} />
+      <PageHero eyebrow={nav("contact")} title={t("title")} lead={t("lead")} variant="contact" index={9} />
       <OrganiserContact />
     </>
   );

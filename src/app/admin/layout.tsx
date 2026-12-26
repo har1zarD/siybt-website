@@ -26,7 +26,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <header className="border-b border-[var(--color-line-strong)] bg-[var(--color-snow)]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-4">
             <Link href="/admin" className="font-display text-xl tracking-tight">
-              Sarajevo Winter <span className="text-[var(--color-accent)]">·</span> Admin
+              Sarajevo Winter <span className="text-[var(--color-ochre)]">·</span> Admin
             </Link>
             <nav className="flex flex-wrap gap-1 text-xs">
               {NAV.map(([h, l]) => (

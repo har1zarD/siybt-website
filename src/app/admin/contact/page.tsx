@@ -11,7 +11,7 @@ export default async function ContactPage() {
     { key: "name", label: "From", render: (m) => <><div className="font-medium">{m.name}</div><div className="text-xs text-[var(--color-ink)]/55">{m.email}</div></> },
     { key: "subject", label: "Subject", render: (m) => <span className="font-medium">{m.subject}</span> },
     { key: "message", label: "Message", render: (m) => <span className="line-clamp-4 max-w-[460px] text-xs leading-relaxed">{m.message}</span> },
-    { key: "read", label: "Status", render: (m) => m.read ? "Read" : <span className="text-[var(--color-accent)]">New</span> },
+    { key: "read", label: "Status", render: (m) => m.read ? "Read" : <span className="text-[var(--color-ochre)]">New</span> },
   ];
   return (
     <>

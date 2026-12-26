@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f4b41c",
+  themeColor: "#004aad",
 };
 
 export default async function LocaleLayout({
@@ -52,12 +52,12 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const [messages, event] = await Promise.all([getMessages(), eventJsonLd(locale)]);
-  const { nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage } = messages;
+  const { nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage, gallery } = messages;
 
   return (
     <html lang={locale} className={`${sans.variable} ${display.variable} ${mono.variable}`}>
       <body className="public-site min-h-svh bg-[var(--color-paper)] text-[var(--color-ink)]">
-        <NextIntlClientProvider locale={locale} messages={{ nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage }}>
+        <NextIntlClientProvider locale={locale} messages={{ nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage, gallery }}>
           <CustomCursor />
           <ScrollProgress />
           <RouteTransition>

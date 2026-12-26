@@ -10,6 +10,7 @@
     "teams": "Takımlar",
     "family": "Aileler",
     "sponsors": "Sponsorlar",
+    "gallery": "Galeri",
     "contact": "İletişim",
     "register": "Başvurular",
     "menu": "Menü",
@@ -177,7 +178,8 @@
     "lead": "Eski Fenerbahçe oyuncusu Hasan İbrahimoğlu, yıllardır altyapı takımlarını Saraybosna'ya getiriyor. Bugüne kadar turnuvalarında 100'den fazla kulüpten 5.000'i aşkın sporcu forma giydi.",
     "sebilj": "Başçarşı'daki Sebil Çeşmesi önünde bir takım",
     "cathedral": "Saraybosna Katedrali önünde bir takım",
-    "tour": "Maç aralarında takımlar şehri geziyor."
+    "tour": "Maç aralarında takımlar şehri geziyor.",
+    "trophies": "Ocak 2026 turnuvasının kupaları"
   },
   "teams": {
     "title": "Takımlar",
@@ -343,6 +345,18 @@
   "galleryHome": {
     "eyebrow": "Parkeden",
     "title": "Parkeden anlar.",
-    "subtitle": "Altyapı turnuvalarından maç öncesi konuşmalar, her top için mücadele ve galibiyet sevinci."
+    "subtitle": "Altyapı turnuvalarından maç öncesi konuşmalar, her top için mücadele ve galibiyet sevinci.",
+    "all": "Tüm fotoğraflar"
+  },
+  "gallery": {
+    "title": "Galeri.",
+    "lead": "Maçlar, takımlar ve kutlamalar. Tam boyutta görmek için bir fotoğraf seçin.",
+    "open": "Fotoğrafı aç",
+    "close": "Kapat",
+    "previous": "Önceki fotoğraf",
+    "next": "Sonraki fotoğraf",
+    "videoEyebrow": "Video",
+    "videoTitle": "Oyunculardan dinleyin.",
+    "videoLead": "Eylül 2025 turnuvasından iki kısa video. Oyuncuların sözleri İngilizce altyazılıdır."
   }
 }

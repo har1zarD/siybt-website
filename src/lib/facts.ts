@@ -37,7 +37,7 @@ export const EVENT = {
   mainVenue: "Hills Sports Center, Hotel Hills",
   registrationOpen: false,
   teams: 80,
-  athletes: 900,
+  athletes: 1000,
   clubs: 36,
   countries: 14,
   courts: 9,
@@ -356,7 +356,7 @@ export const HOTELS: readonly Hotel[] = [
   },
 ];
 
-// Earlier events by the same organiser: his posters and the 2025 press report.
+// Earlier events by the same organiser: his posters, the 2025 press report, and his own list and photos.
 export const EDITIONS = [
   {
     name: "Sarajevo Spring",
@@ -365,6 +365,33 @@ export const EDITIONS = [
       en: "24 teams from 15 clubs and 7 countries played 48 games in 4 halls.",
       bs: "24 ekipe iz 15 klubova i 7 zemalja odigrale su 48 utakmica u 4 dvorane.",
       tr: "7 ülkeden 15 kulübün 24 takımı 4 salonda 48 maç oynadı.",
+    },
+  },
+  {
+    name: "Sarajevo Winter",
+    date: { en: "16–18 January 2026", bs: "16–18. januara 2026.", tr: "16–18 Ocak 2026" },
+    note: {
+      en: "The finals and the award ceremony were held at Hotel Hills, under the flags of eight countries.",
+      bs: "Finala i dodjela nagrada održani su u hotelu Hills, pod zastavama osam zemalja.",
+      tr: "Finaller ve ödül töreni, sekiz ülkenin bayrakları altında Hotel Hills'te yapıldı.",
+    },
+  },
+  {
+    name: "Sarajevo Pre-Season",
+    date: { en: "5–7 September 2025", bs: "5–7. septembra 2025.", tr: "5–7 Eylül 2025" },
+    note: {
+      en: "Krka, Feniks and a team from Podgorica were among those who warmed up for the season at Hotel Hills.",
+      bs: "Za sezonu su se u hotelu Hills zagrijavali, između ostalih, Krka, Feniks i ekipa iz Podgorice.",
+      tr: "Krka, Feniks ve Podgorica'dan bir takım, Hotel Hills'te sezona hazırlananlar arasındaydı.",
+    },
+  },
+  {
+    name: "Sarajevo Spring",
+    date: { en: "4–6 April 2025", bs: "4–6. aprila 2025.", tr: "4–6 Nisan 2025" },
+    note: {
+      en: "Boys and girls played, with teams from Sarajevo and Podgorica among them.",
+      bs: "Igrali su i dječaci i djevojčice, među njima ekipe iz Sarajeva i Podgorice.",
+      tr: "Erkek ve kız takımları oynadı; aralarında Saraybosna ve Podgorica'dan takımlar vardı.",
     },
   },
   {

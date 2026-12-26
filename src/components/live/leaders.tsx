@@ -70,7 +70,7 @@ function BestFive({ rows }: { rows: LeaderLine[] }) {
       <h3 className="font-display text-2xl">{t.five}</h3>
       <div className="relative mt-3 w-full overflow-hidden rounded-card @min-[26rem]:aspect-[15/14] @min-[26rem]:min-h-[29rem] @min-[26rem]:bg-[#b97a3c]">
         <svg aria-hidden viewBox="0 0 15 14" className="absolute inset-0 hidden size-full @min-[26rem]:block" fill="none" stroke="#fff" strokeOpacity=".75" strokeWidth=".06">
-          <rect x="5.05" width="4.9" height="5.8" fill="#0e2a44" fillOpacity=".55" />
+          <rect x="5.05" width="4.9" height="5.8" fill="#004aad" fillOpacity=".55" />
           <circle cx="7.5" cy="5.8" r="1.8" />
           <path d="M.9 0V2.99A6.75 6.75 0 0 0 14.1 2.99V0M6.6 1.2H8.4M5.7 14a1.8 1.8 0 0 1 3.6 0" />
           <circle cx="7.5" cy="1.575" r=".225" />

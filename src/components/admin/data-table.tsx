@@ -65,7 +65,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   return (
     <div className="mb-8 flex items-end justify-between gap-4 border-b border-[var(--color-line-strong)] pb-6">
       <div>
-        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-accent)]">Admin</div>
+        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ochre)]">Admin</div>
         <h1 className="mt-2 font-display text-4xl tracking-tight">{title}</h1>
         {subtitle ? <p className="mt-2 text-sm text-[var(--color-ink)]/65">{subtitle}</p> : null}
       </div>

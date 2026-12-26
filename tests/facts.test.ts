@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { POST } from "../src/app/api/register/route";
 import { ANNOUNCED_CLUBS, findClubs } from "../src/lib/data";
+import { GALLERY } from "../src/lib/gallery";
 import {
   CATEGORIES, CLUBS, COUNTRIES, COURTS, EVENT, HOTELS, LOGOS, PACKAGE, TOURNAMENT_START, VENUES,
 } from "../src/lib/facts";
@@ -77,4 +78,9 @@ test("the package offers two hotels and all local hotel, hall and brand images e
   assert.deepEqual(PACKAGE.nights, [2, 3, 4]);
   const files = [...HOTELS.flatMap((h) => h.images.map((photo) => photo.src)), ...VENUES.flatMap((v) => v.photos ?? []), ...Object.values(LOGOS)];
   for (const path of files) assert.ok(existsSync(`public${path}`), path);
+});
+
+test("the gallery has every photo once", () => {
+  const files = readdirSync("public/photos").filter((file) => file.endsWith(".webp")).map((file) => `/photos/${file}`);
+  assert.deepEqual(GALLERY.map((shot) => shot.src).sort(), files.sort());
 });

@@ -10,6 +10,7 @@
     "teams": "Ekipe",
     "family": "Porodica",
     "sponsors": "Sponzori",
+    "gallery": "Galerija",
     "contact": "Kontakt",
     "register": "Prijave",
     "menu": "Meni",
@@ -177,7 +178,8 @@
     "lead": "Hasan Ibrahimoglu, nekadašnji igrač Fenerbahçea, dovodi mlade ekipe u Sarajevo godinama. Do sada je na njegovim turnirima igralo više od 5.000 sportista iz preko 100 klubova.",
     "sebilj": "Ekipa ispred Sebilja na Baščaršiji",
     "cathedral": "Ekipa ispred sarajevske katedrale",
-    "tour": "Između utakmica ekipe obilaze grad."
+    "tour": "Između utakmica ekipe obilaze grad.",
+    "trophies": "Pehari turnira iz januara 2026."
   },
   "teams": {
     "title": "Ekipe",
@@ -343,6 +345,18 @@
   "galleryHome": {
     "eyebrow": "Sa parketa",
     "title": "Trenuci s parketa.",
-    "subtitle": "Dogovori pred utakmicu, borba za svaku loptu i slavlje na omladinskim turnirima."
+    "subtitle": "Dogovori pred utakmicu, borba za svaku loptu i slavlje na omladinskim turnirima.",
+    "all": "Sve fotografije"
+  },
+  "gallery": {
+    "title": "Galerija.",
+    "lead": "Utakmice, ekipe i slavlja. Odaberite fotografiju da je vidite u punoj veličini.",
+    "open": "Otvori fotografiju",
+    "close": "Zatvori",
+    "previous": "Prethodna fotografija",
+    "next": "Sljedeća fotografija",
+    "videoEyebrow": "Video",
+    "videoTitle": "Poslušajte igrače.",
+    "videoLead": "Dva kratka snimka s turnira u septembru 2025. Izjave igrača imaju engleski titl."
   }
 }

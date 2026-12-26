@@ -11,7 +11,7 @@
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 0 0 5px rgba(244, 180, 28, 0.18), 0 4px 14px rgba(0,0,0,0.35);
+  box-shadow: 0 0 0 5px rgba(255, 222, 89, 0.18), 0 4px 14px rgba(0,0,0,0.35);
 }
 .winter-pin .pin-num { line-height: 1; }
 /* Keep the edge of each marker on its actual map point. Leaflet owns transform. */

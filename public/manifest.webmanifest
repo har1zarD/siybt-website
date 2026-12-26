@@ -4,8 +4,8 @@
   "description": "Sarajevo Winter 2027 · 7th International Basketball Tournament",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3efe8",
-  "theme_color": "#f4b41c",
+  "background_color": "#f4f7fc",
+  "theme_color": "#004aad",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

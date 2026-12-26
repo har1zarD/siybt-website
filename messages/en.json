@@ -10,6 +10,7 @@
     "teams": "Teams",
     "family": "Family",
     "sponsors": "Sponsors",
+    "gallery": "Gallery",
     "contact": "Contact",
     "register": "Applications",
     "menu": "Menu",
@@ -177,7 +178,8 @@
     "lead": "Hasan Ibrahimoglu, a former Fenerbahçe player, has been bringing youth teams to Sarajevo for years. More than 5,000 athletes from over 100 clubs have played at his tournaments.",
     "sebilj": "A team at the Sebilj fountain in Baščaršija",
     "cathedral": "A team in front of Sarajevo Cathedral",
-    "tour": "Between games, teams explore the city."
+    "tour": "Between games, teams explore the city.",
+    "trophies": "Trophies of the January 2026 tournament"
   },
   "teams": {
     "title": "Teams",
@@ -343,6 +345,18 @@
   "galleryHome": {
     "eyebrow": "From the floor",
     "title": "Frames from the floor.",
-    "subtitle": "Team talks, close calls and celebrations from youth basketball tournaments."
+    "subtitle": "Team talks, close calls and celebrations from youth basketball tournaments.",
+    "all": "All photos"
+  },
+  "gallery": {
+    "title": "Gallery.",
+    "lead": "Games, teams and celebrations. Select a photo to see it in full size.",
+    "open": "Open photo",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "videoEyebrow": "Video",
+    "videoTitle": "Hear it from the players.",
+    "videoLead": "Two short videos from the September 2025 tournament. The players' words have English subtitles."
   }
 }
