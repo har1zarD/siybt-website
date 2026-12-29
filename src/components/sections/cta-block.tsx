@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Radio } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useLang } from "@/i18n/lang";
 import { Link } from "@/i18n/navigation";
@@ -11,7 +11,7 @@ const daily = DAYS.map((day) => {
   return { day, count: times.length, first: times[0], last: times.at(-1) };
 });
 
-const action = "press-button max-sm:min-h-11 max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm";
+const action = "press-button sm:px-3 sm:text-base xl:px-5 xl:text-[1.0625rem]";
 
 export function CtaBlock() {
   const lang = useLang();
@@ -23,23 +23,23 @@ export function CtaBlock() {
   return (
     <section className="overflow-clip border-b-4 border-accent bg-ink text-snow">
       <div className="mx-auto grid max-w-[120rem] [--edge:clamp(1rem,4.5vw,5rem)] lg:grid-cols-[61%_1fr]">
-        <div className="relative z-10 flex min-h-[clamp(16rem,62vw,20rem)] items-center sm:min-h-[clamp(20rem,40vw,25rem)] lg:min-h-[clamp(25rem,32vw,30rem)]">
-          <div className="py-5 pl-(--edge)">
+        <div className="relative z-10 grid items-center max-sm:grid-rows-[minmax(clamp(16rem,62vw,20rem),auto)_auto] sm:min-h-[clamp(20rem,40vw,25rem)] sm:content-center sm:gap-7 sm:py-5 lg:min-h-[clamp(25rem,32vw,30rem)]">
+          <div className="pl-(--edge) max-sm:py-5">
             <p className="text-eyebrow flex items-center gap-3 text-accent max-sm:text-[clamp(0.625rem,3vw,0.75rem)] max-sm:tracking-[0.06em]">
               <span aria-hidden className="hidden h-px w-6 bg-accent sm:block" />{EVENT.date[lang]}
             </p>
-            <h2 className="mt-3 text-[7.75vw] leading-[1.1] sm:mt-5 sm:text-[7vw] lg:text-[min(4.55vw,5.46rem)]">
+            <h2 className="mt-3 text-[7.25vw] leading-[1.1] sm:mt-5 sm:text-[7vw] lg:text-[min(4.55vw,5.46rem)]">
               {t("title")}{" "}
               <span className="block text-accent">{t("highlight")}</span>
             </h2>
-            <div className="mt-4 flex w-[30vw] max-w-32 flex-col gap-2 sm:mt-7 sm:w-auto sm:max-w-none sm:flex-row sm:gap-3">
-              <Link href="/schedule" className={action}>
-                {nav("schedule")}<ArrowRight aria-hidden />
-              </Link>
-              <Link href="/live" data-tone="light" className={action}>
-                {nav("live")}<Radio aria-hidden />
-              </Link>
-            </div>
+          </div>
+          <div className="flex flex-wrap gap-2.5 px-(--edge) max-sm:py-4 sm:gap-3">
+            <Link href="/live" className={action} data-tone="live" data-shine>
+              <span aria-hidden className="live-dot" />{nav("live")}
+            </Link>
+            <Link href="/schedule" className={action} data-shine>
+              {nav("schedule")}<ArrowRight aria-hidden />
+            </Link>
           </div>
           <ClosingSlideshow label={gallery("eyebrow")} photo={t("photo")} pause={t("pause")} play={t("play")} />
         </div>

@@ -9,10 +9,11 @@ import { POSTERS } from "@/lib/hero-images";
 import previews from "@/lib/image-previews.json";
 import { Countdown } from "@/components/countdown";
 import { MotionProvider } from "@/components/motion-provider";
+import { Name } from "@/components/name";
 
 const poster = {
   desktop: getImageProps({ src: POSTERS.desktop, alt: "", width: 1600, height: 900, sizes: "100vw" }).props.srcSet,
-  mobile: getImageProps({ src: POSTERS.mobile, alt: "", width: 720, height: 1280, sizes: "100vw", loading: "eager", fetchPriority: "high" }).props,
+  mobile: getImageProps({ src: POSTERS.mobile, alt: "", width: 720, height: 1280, sizes: "max(100vw, 56.25lvh)", loading: "eager", fetchPriority: "high" }).props,
 };
 
 export function Hero() {
@@ -39,29 +40,29 @@ export function Hero() {
       </MotionProvider>
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/65 to-ink/25" />
 
-      <div className="container-edge mx-auto flex min-h-svh flex-col justify-between gap-10 pt-28 pb-8 md:pt-32 md:pb-10">
+      <div className="container-edge mx-auto flex min-h-lvh flex-col justify-between gap-4 pt-[clamp(5.5rem,14svh,7rem)] pb-[calc(100lvh_-_100svh_+_clamp(1rem,4svh,2rem))] md:min-h-svh md:gap-10 md:pt-32 md:pb-10">
         <div className="flex items-center justify-between gap-3 text-eyebrow text-snow/90">
-          <span className="flex items-center gap-3 text-accent">
+          <span className="flex items-center gap-2 text-accent max-md:text-[clamp(0.6875rem,3.25vw,0.75rem)] md:gap-3">
             <span aria-hidden className="size-2 shrink-0 bg-accent" />
-            {EVENT.date[lang]} · Sarajevo
+            <span>{EVENT.date[lang]} · <Name>Sarajevo</Name></span>
           </span>
           <span className="hidden md:inline">N 43°51′ · E 18°25′</span>
         </div>
 
-        <div className="flex flex-col gap-7 md:gap-9">
+        <div className="flex flex-col gap-[clamp(1rem,3svh,1.75rem)] md:gap-9">
           <h1 className="animate-rise">
-            <span lang="en" className="block text-[min(13.2vw,76px)] md:text-[clamp(64px,min(9.6vw,19svh),172px)]">{EVENT.name}</span>{" "}
+            <span className="block text-[min(13.2vw,76px)] md:text-[clamp(64px,min(9.6vw,19svh),172px)]"><Name>{EVENT.name}</Name></span>{" "}
             <span className="mt-2 block text-[min(6.8vw,40px)] leading-tight text-balance text-accent md:text-[clamp(32px,min(4.7vw,9.3svh),84px)]">{EVENT.title[lang]}</span>
           </h1>
 
-          <div className="grid items-center gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-            <p className="max-w-md text-base leading-relaxed md:text-lg">{t("subheadline", { teams: EVENT.teams, countries: EVENT.countries, categories: CATEGORIES.length })}</p>
+          <div className="grid items-center gap-[inherit] sm:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-10">
+            <p className="max-w-md text-base leading-snug md:text-lg md:leading-relaxed">{t("subheadline", { teams: EVENT.teams, countries: EVENT.countries, categories: CATEGORIES.length })}</p>
             <Countdown />
-            <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-1 lg:justify-end">
-              <Link href="/live" className="press-button max-sm:w-full">
-                {t("ctaPrimary")}<ArrowRight aria-hidden />
+            <div className="flex flex-wrap gap-2.5 sm:col-span-2 sm:gap-3 lg:col-span-1 lg:justify-end">
+              <Link href="/live" className="press-button" data-tone="live" data-shine>
+                <span aria-hidden className="live-dot" />{t("ctaPrimary")}
               </Link>
-              <Link href="/schedule" className="press-button max-sm:w-full" data-tone="light">
+              <Link href="/schedule" className="press-button" data-shine>
                 {t("ctaGhost")}<ArrowRight aria-hidden />
               </Link>
             </div>

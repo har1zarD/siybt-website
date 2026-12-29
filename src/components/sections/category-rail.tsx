@@ -1,92 +1,90 @@
 "use client";
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { preparePhoto, shouldSaveData } from "@/lib/utils";
 
-type Props = {
-  eyebrow: string;
-  title: string;
-  previous: string;
-  next: string;
-  children: ReactNode;
-};
+type Props = { eyebrow: string; title: string; children: ReactNode };
 
-export function CategoryRail({ eyebrow, title, previous, next, children }: Props) {
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+function photoOffset(position: number, step: number, travel: number) {
+  const index = Math.floor(position);
+  const start = Math.min(travel, index * step);
+  const t = clamp((position - index - 0.08) / 0.84);
+  return start + Math.min(step, travel - start) * t * t * (3 - 2 * t);
+}
+
+export function CategoryRail({ eyebrow, title, children }: Props) {
   const section = useRef<HTMLElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const slides = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const progress = useRef<HTMLDivElement>(null);
-  const back = useRef<HTMLButtonElement>(null);
-  const forward = useRef<HTMLButtonElement>(null);
 
   useLayoutEffect(() => {
     const root = section.current!;
+    const bounds = viewport.current!;
     const panel = stage.current!;
+    const scroller = slides.current!;
     const list = track.current!;
     const bar = progress.current!;
-    const prev = back.current!;
-    const next = forward.current!;
-    const desktop = matchMedia("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const desktop = matchMedia("(min-width: 64rem)");
+    const steps = list.children.length - 1;
     let width = 0;
     let travel = 0;
+    let step = 0;
     let distance = 0;
     let top = 0;
     let frame = 0;
 
-    const updateControls = () => {
-      const left = list.scrollLeft;
-      const atStart = left < 1;
-      const atEnd = left >= travel - 1;
-      if (prev.disabled !== atStart) prev.disabled = atStart;
-      if (next.disabled !== atEnd) next.disabled = atEnd;
-      const ratio = travel ? (width + Math.min(travel, Math.max(0, left))) / (width + travel) : 1;
-      bar.style.transform = `scaleX(${ratio})`;
-    };
     const sync = () => {
       frame = 0;
-      if (!distance) return;
-      const ratio = (top - root.getBoundingClientRect().top) / distance;
-      list.scrollLeft = Math.min(1, Math.max(0, ratio)) * travel;
+      let left;
+      if (distance) {
+        const ratio = clamp((top - root.getBoundingClientRect().top) / distance);
+        left = desktop.matches ? ratio * travel : photoOffset(ratio * steps, step, travel);
+        list.style.transform = `translate3d(${-left}px, 0, 0)`;
+      } else {
+        left = Math.min(travel, Math.max(0, scroller.scrollLeft));
+      }
+      bar.style.transform = `scaleX(${travel ? (width + left) / (width + travel) : 1})`;
     };
     const scroll = () => {
-      if (!frame && distance) frame = requestAnimationFrame(sync);
+      if (!frame) frame = requestAnimationFrame(sync);
     };
     const measure = () => {
-      width = list.clientWidth;
+      const height = bounds.offsetHeight;
+      const header = bounds.offsetTop;
+      const space = height - panel.offsetHeight;
+      width = scroller.clientWidth;
       travel = Math.max(0, list.scrollWidth - width);
-      const space = window.innerHeight - panel.offsetHeight;
-      top = Math.round((space + 68) / 2);
-      distance = desktop.matches && space >= 68 ? Math.min(travel, window.innerHeight * 1.7) : 0;
+      step = steps > 0 ? list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left : 0;
+      top = Math.round((space + header) / 2);
+      distance = 0;
+      if (motion.matches && travel && step && space >= header) {
+        distance = desktop.matches ? Math.min(travel, height * 1.7) : height * 0.22 * steps;
+      }
       root.toggleAttribute("data-pinned", distance > 0);
       root.style.setProperty("--rail-distance", distance + "px");
       root.style.setProperty("--rail-top", top + "px");
-      sync();
-      updateControls();
+      scroller.tabIndex = distance ? -1 : 0;
+      if (!distance) list.style.removeProperty("transform");
+      scroll();
     };
-    const step = (direction: number) => {
-      if (!travel || list.children.length < 2) return;
-      const amount = list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left;
-      const left = Math.max(0, Math.min(travel, list.scrollLeft + direction * amount));
-      if (distance) {
-        const start = window.scrollY + root.getBoundingClientRect().top - top;
-        window.scrollTo({ top: start + distance * left / travel, behavior: "smooth" });
-      } else {
-        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        list.scrollTo({ left, behavior: reduced ? "instant" : "smooth" });
-      }
-    };
-    const goBack = () => step(-1);
-    const goForward = () => step(1);
+
+    // Measure the stage independently of Safari's toolbar resize events.
     const resize = new ResizeObserver(measure);
     resize.observe(panel);
+    if (!matchMedia("(pointer: coarse)").matches) resize.observe(bounds);
     const photos = shouldSaveData() ? null : new IntersectionObserver((entries, observer) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting || !(target instanceof HTMLImageElement)) continue;
         observer.unobserve(target);
         preparePhoto(target);
       }
-    }, { root: list, rootMargin: "0px 80%" });
+    }, { root: scroller, rootMargin: "0px 90%" });
     const visibility = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         if (photos) list.querySelectorAll("img[loading=lazy]").forEach((image) => photos.observe(image));
@@ -99,42 +97,30 @@ export function CategoryRail({ eyebrow, title, previous, next, children }: Props
     }, { rootMargin: "600px 0px" });
     visibility.observe(root);
     measure();
-    window.addEventListener("resize", measure);
-    desktop.addEventListener("change", measure);
-    list.addEventListener("scroll", updateControls, { passive: true });
-    prev.addEventListener("click", goBack);
-    next.addEventListener("click", goForward);
+    motion.addEventListener("change", measure);
+    scroller.addEventListener("scroll", scroll, { passive: true });
     return () => {
       resize.disconnect();
       photos?.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scroll);
-      window.removeEventListener("resize", measure);
-      desktop.removeEventListener("change", measure);
-      list.removeEventListener("scroll", updateControls);
-      prev.removeEventListener("click", goBack);
-      next.removeEventListener("click", goForward);
+      motion.removeEventListener("change", measure);
+      scroller.removeEventListener("scroll", scroll);
     };
   }, []);
 
   return (
-    <section ref={section} className="category-rail bg-ink text-snow">
+    <section ref={section} className="category-rail relative bg-ink text-snow">
+      <div ref={viewport} aria-hidden className="invisible absolute top-[4.25rem] h-svh" />
       <div ref={stage} className="category-stage container-edge mx-auto">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-eyebrow-soft text-accent">{eyebrow}</p>
-            <h2 className="text-big">{title}</h2>
-          </div>
-          <div className="flex gap-2">
-            <button type="button" ref={back} aria-label={previous} className="category-button"><ArrowLeft aria-hidden size={20} /></button>
-            <button type="button" ref={forward} aria-label={next} className="category-button"><ArrowRight aria-hidden size={20} /></button>
-          </div>
+        <p className="text-eyebrow-soft text-accent">{eyebrow}</p>
+        <h2 className="text-big">{title}</h2>
+        <div ref={slides} role="region" aria-label={title} tabIndex={0}
+          className="category-slides snap-row mt-4 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent lg:mt-5">
+          <ul ref={track} className="flex gap-3 md:gap-4">{children}</ul>
         </div>
-        <ul ref={track} aria-label={title} className="category-slides flex gap-3 md:gap-4">
-          {children}
-        </ul>
-        <div aria-hidden className="mt-5 h-0.5 overflow-hidden rounded-full bg-white/20">
+        <div aria-hidden className="mt-4 h-0.5 overflow-hidden rounded-full bg-white/20 lg:mt-5">
           <div ref={progress} className="h-full origin-left bg-accent" />
         </div>
       </div>

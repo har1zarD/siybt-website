@@ -26,12 +26,12 @@ function photoSizes(photo: string) {
   const rail = "(min(100vw, 120rem) - 2 * clamp(1rem, 4.5vw, 5rem))";
   const cover = (width: number, height: string) =>
     `max(${rail} * ${width} - 2px, (${height} - 2px) * ${ratio})`;
-  const mobile = "clamp(20rem, 52svh, 29rem)";
+  const mobile = "clamp(16rem, min(54svh, 100svh - 17rem), 29rem)";
   return [
     `(min-width: 64rem) and (max-height: 46rem) ${cover(0.45, "clamp(17rem, 56svh, 100svh - 17rem)")}`,
     `(min-width: 64rem) ${cover(0.45, "clamp(18rem, min(56svh, 100svh - 20rem), 38rem)")}`,
     `(min-width: 40rem) ${cover(0.65, mobile)}`,
-    cover(0.94, mobile),
+    cover(0.88, mobile),
   ].join(", ");
 }
 
@@ -62,12 +62,7 @@ export function Categories({ tournament = false }: { tournament?: boolean }) {
 
   if (!tournament) {
     return (
-      <CategoryRail
-        eyebrow={guide("categoriesEyebrow")}
-        title={t("title")}
-        previous={words.previousPhoto}
-        next={words.nextPhoto}
-      >
+      <CategoryRail eyebrow={guide("categoriesEyebrow")} title={t("title")}>
         {groups.flatMap(({ gender, label, photos }) => {
           const ages = CATEGORIES.filter((c) => c.gender === gender);
           const perPhoto = Math.ceil(ages.length / photos.length);
