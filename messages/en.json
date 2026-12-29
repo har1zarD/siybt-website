@@ -452,6 +452,12 @@
     "next": "Next photo",
     "videoEyebrow": "Video",
     "videoTitle": "Hear it from the players.",
-    "videoLead": "Two short videos from the September 2025 tournament. The players' words have English subtitles."
+    "videoLead": "Two short videos from the September 2025 tournament. The players' words have English subtitles.",
+    "play": "Play",
+    "pause": "Pause",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "seek": "Seek",
+    "fullscreen": "Full screen"
   }
 }

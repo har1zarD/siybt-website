@@ -452,6 +452,12 @@
     "next": "Sljedeća fotografija",
     "videoEyebrow": "Video",
     "videoTitle": "Poslušajte igrače.",
-    "videoLead": "Dva kratka snimka s turnira u septembru 2025. Izjave igrača imaju engleski titl."
+    "videoLead": "Dva kratka snimka s turnira u septembru 2025. Izjave igrača imaju engleski titl.",
+    "play": "Pokreni",
+    "pause": "Pauziraj",
+    "mute": "Isključi zvuk",
+    "unmute": "Uključi zvuk",
+    "seek": "Premotaj",
+    "fullscreen": "Cijeli ekran"
   }
 }

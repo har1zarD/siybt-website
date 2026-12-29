@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { PhotoWall } from "@/components/photo-wall";
+import { ReelPlayer } from "@/components/reel-player";
 import { langOf } from "@/i18n/lang";
 import { REELS } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/seo";
@@ -29,9 +30,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
           <div className="grid grid-cols-2 gap-3 md:col-span-7 md:gap-6">
             {REELS.map((reel) => (
               <figure key={reel.name}>
-                <video controls playsInline preload="none" poster={`/reels/${reel.name}.webp`} aria-label={reel[lang]} className="aspect-9/16 w-full rounded-card bg-black object-cover">
-                  <source src={`/reels/${reel.name}.mp4`} type="video/mp4" />
-                </video>
+                <ReelPlayer name={reel.name} label={reel[lang]} seconds={reel.seconds} />
                 <figcaption className="mt-3 font-display text-lg leading-tight md:text-2xl">{reel[lang]}</figcaption>
               </figure>
             ))}

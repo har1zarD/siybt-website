@@ -103,7 +103,7 @@ export const HOME_SHOTS = [
 ].map((name) => GALLERY.find((shot) => shot.src === `/photos/${name}.webp`)!);
 
 /** Short videos of the September 2025 tournament, files in public/reels. */
-export const REELS: (Text & { name: string })[] = [
-  { name: "players", en: "Players about the tournament", bs: "Igrači o turniru", tr: "Oyuncular turnuvayı anlatıyor" },
-  { name: "games", en: "From the games", bs: "S utakmica", tr: "Maçlardan" },
+export const REELS: (Text & { name: string; seconds: number })[] = [
+  { name: "players", seconds: 24.6, en: "Players about the tournament", bs: "Igrači o turniru", tr: "Oyuncular turnuvayı anlatıyor" },
+  { name: "games", seconds: 44.5, en: "From the games", bs: "S utakmica", tr: "Maçlardan" },
 ];

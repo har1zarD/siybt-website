@@ -452,6 +452,12 @@
     "next": "Sonraki fotoğraf",
     "videoEyebrow": "Video",
     "videoTitle": "Oyunculardan dinleyin.",
-    "videoLead": "Eylül 2025 turnuvasından iki kısa video. Oyuncuların sözleri İngilizce altyazılıdır."
+    "videoLead": "Eylül 2025 turnuvasından iki kısa video. Oyuncuların sözleri İngilizce altyazılıdır.",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "mute": "Sesi kapat",
+    "unmute": "Sesi aç",
+    "seek": "İleri veya geri sar",
+    "fullscreen": "Tam ekran"
   }
 }

@@ -11,7 +11,7 @@ const daily = DAYS.map((day) => {
   return { day, count: times.length, first: times[0], last: times.at(-1) };
 });
 
-const action = "group flex min-h-11 items-center justify-between gap-3 border-b border-white/40 text-sm font-semibold transition-colors hover:border-accent hover:text-accent sm:text-base xl:gap-6 xl:text-lg";
+const action = "press-button max-sm:min-h-11 max-sm:gap-1.5 max-sm:px-2 max-sm:text-sm";
 
 export function CtaBlock() {
   const lang = useLang();
@@ -32,12 +32,12 @@ export function CtaBlock() {
               {t("title")}{" "}
               <span className="block text-accent">{t("highlight")}</span>
             </h2>
-            <div className="mt-4 flex w-[30vw] max-w-32 flex-col sm:mt-7 sm:w-auto sm:max-w-none sm:flex-row sm:gap-6 xl:gap-9">
+            <div className="mt-4 flex w-[30vw] max-w-32 flex-col gap-2 sm:mt-7 sm:w-auto sm:max-w-none sm:flex-row sm:gap-3">
               <Link href="/schedule" className={action}>
-                {nav("schedule")}<ArrowRight aria-hidden className="size-4 text-accent transition-transform motion-safe:group-hover:translate-x-1 sm:size-5" />
+                {nav("schedule")}<ArrowRight aria-hidden />
               </Link>
-              <Link href="/live" className={action}>
-                {nav("live")}<Radio aria-hidden className="size-4 text-accent sm:size-5" />
+              <Link href="/live" data-tone="light" className={action}>
+                {nav("live")}<Radio aria-hidden />
               </Link>
             </div>
           </div>

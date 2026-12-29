@@ -8,7 +8,7 @@ import { shouldSaveData } from "@/lib/utils";
 const shots = [
   { name: "tipoff-hills", position: "53% 8%", ratio: 1.5 },
   { name: "player-scoreboard-back", position: "29% 25%", ratio: 1.5 },
-  { name: "opening-hills", position: "49% 85%", ratio: 4 / 3 },
+  { name: "spring25-dribble", position: "42% 50%", ratio: 1.5 },
   { name: "celebration-court", position: "59% 0%", ratio: 1.5 },
 ];
 
