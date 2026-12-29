@@ -1,6 +1,9 @@
-# SITE_ADDRESS is ":80" until the domain points here, then the domain; Caddy gets the certificate itself.
+# SITE_ADDRESS is ":80" until the domain points here, then "domain, www.domain"; Caddy gets the certificates itself.
 {$SITE_ADDRESS} {
 	encode zstd gzip
+
+	@www header_regexp host Host ^www\.(.+)$
+	redir @www https://{re.host.1}{uri} permanent
 
 	# The admin password must never travel unencrypted.
 	@adminOverHttp {
