@@ -38,7 +38,7 @@ export function HotelsSection() {
             ))}
           </ul>
           <p className="mt-4 leading-relaxed text-ink/80">{PACKAGE.terms[lang]}</p>
-          <Link href="/contact" className="mt-5 inline-flex min-h-12 items-center gap-3 rounded-input bg-accent px-5 font-semibold transition-colors hover:bg-accent-glow">
+          <Link href="/contact" className="phone-full mt-5 inline-flex min-h-12 items-center gap-3 rounded-input bg-accent px-5 font-semibold transition-colors hover:bg-accent-glow">
             {PACKAGE.price[lang]} <ArrowUpRight aria-hidden size={18} />
           </Link>
         </div>
@@ -86,13 +86,13 @@ function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
             <MapPin aria-hidden className="size-4 shrink-0" /> <Name>{hotel.address}</Name>
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 text-sm font-semibold">
+        <div className="flex w-full flex-wrap gap-2 text-sm font-semibold sm:w-auto">
           <a href={hotel.url} target="_blank" rel="noreferrer noopener"
-            className="inline-flex min-h-11 items-center gap-2 rounded-input bg-ink px-4 text-snow transition-colors hover:bg-accent hover:text-ink">
+            className="phone-full inline-flex min-h-11 items-center gap-2 rounded-input bg-ink px-4 text-snow transition-colors hover:bg-accent hover:text-ink">
             {t("visit")} <ExternalLink aria-hidden size={16} />
           </a>
           <a href={directions} target="_blank" rel="noreferrer noopener"
-            className="inline-flex min-h-11 items-center gap-2 rounded-input border border-line-strong px-4 transition-colors hover:bg-ink hover:text-snow">
+            className="phone-full inline-flex min-h-11 items-center gap-2 rounded-input border border-line-strong px-4 transition-colors hover:bg-ink hover:text-snow">
             <Navigation aria-hidden size={16} /> {t("directions")}
           </a>
         </div>

@@ -47,7 +47,7 @@ export function TeamsBoard() {
               style={{ transform: `scaleX(${rows.length / ANNOUNCED_CLUBS.length})` }}
             />
           </div>
-          <Link href="/schedule" className="mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-sm font-medium uppercase tracking-wider hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
+          <Link href="/schedule" className="phone-full mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-sm font-medium uppercase tracking-wider hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
             {common("viewSchedule")} <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>

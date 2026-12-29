@@ -26,7 +26,7 @@ export function OrganiserContact() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3" role="group" aria-label={t("socialLabel")}>
           {[["Instagram", CONTACT.instagram], ["Facebook", CONTACT.facebook]].map(([name, url]) => (
-            <a key={name} href={url} className="inline-flex min-h-11 items-center gap-2 rounded-input border border-line-strong px-4 text-sm font-medium transition-colors hover:bg-ink hover:text-snow">
+            <a key={name} href={url} className="phone-full inline-flex min-h-11 items-center gap-2 rounded-input border border-line-strong px-4 text-sm font-medium transition-colors hover:bg-ink hover:text-snow">
               {name} <ArrowUpRight aria-hidden className="size-4" />
             </a>
           ))}

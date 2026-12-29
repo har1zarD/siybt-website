@@ -60,10 +60,10 @@ export default async function SponsorsPage({ params }: { params: Promise<{ local
           <h2 className="mt-2 text-big text-[var(--color-ink)]">{t("ctaTitle")}</h2>
         </div>
         <div className="md:col-span-5 flex flex-wrap gap-3">
-          <a href={CONTACT.whatsappUrl} className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-sm font-semibold uppercase tracking-wider hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
+          <a href={CONTACT.whatsappUrl} className="phone-full inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-sm font-semibold uppercase tracking-wider hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
             <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
           </a>
-          <Link href="/contact" className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
+          <Link href="/contact" className="phone-full inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
             {t("becomePartner")}
           </Link>
         </div>

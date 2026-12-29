@@ -75,7 +75,7 @@ export function ClubsWall() {
           })}
         </ul>
 
-        <Link href="/teams" className="mt-8 inline-flex rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-7 py-4 text-[var(--color-snow)] transition-colors hover:bg-[var(--color-primary)]">
+        <Link href="/teams" className="phone-full mt-8 inline-flex rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-7 py-4 text-[var(--color-snow)] transition-colors hover:bg-[var(--color-primary)]">
           {t("more")}
         </Link>
       </div>

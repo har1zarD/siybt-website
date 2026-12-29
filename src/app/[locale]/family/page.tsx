@@ -67,7 +67,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
               </article>
             ))}
           </div>
-          <Link href="/contact" className="group mt-7 inline-flex min-h-12 items-center gap-4 rounded-input bg-ink px-6 text-base font-semibold text-snow transition-colors hover:bg-accent hover:text-ink">
+          <Link href="/contact" className="phone-full group mt-7 inline-flex min-h-12 items-center gap-4 rounded-input bg-ink px-6 text-base font-semibold text-snow transition-colors hover:bg-accent hover:text-ink">
             {nav("contact")} <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>

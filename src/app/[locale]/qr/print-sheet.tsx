@@ -98,7 +98,7 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
           <div className="mt-5 flex flex-wrap gap-2">
             <button
               type="button" onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-input bg-accent px-5 py-3 text-xs font-medium uppercase tracking-widest text-ink hover:bg-accent-glow"
+              className="phone-full inline-flex items-center gap-2 rounded-input bg-accent px-5 py-3 text-xs font-medium uppercase tracking-widest text-ink hover:bg-accent-glow"
             >
               <Printer aria-hidden size={16} />{labels.print}
             </button>
@@ -106,7 +106,7 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
               <button
                 key={format} type="button" disabled={saving} onClick={() => save(format)}
                 aria-label={`${labels.download} ${format.toUpperCase()}`}
-                className="inline-flex items-center gap-2 rounded-input border border-snow/30 px-4 py-3 text-xs uppercase tracking-widest hover:bg-snow hover:text-ink disabled:opacity-60"
+                className="phone-full inline-flex items-center gap-2 rounded-input border border-snow/30 px-4 py-3 text-xs uppercase tracking-widest hover:bg-snow hover:text-ink disabled:opacity-60"
               >
                 <Download aria-hidden size={16} />{format}
               </button>

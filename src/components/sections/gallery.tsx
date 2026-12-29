@@ -47,7 +47,7 @@ export function Gallery() {
           </Link>
         ))}
       </GalleryBoard>
-      <Link href="/gallery" className="group mt-6 inline-flex min-h-12 items-center gap-4 rounded-input bg-ink px-7 py-4 text-sm font-semibold tracking-wider text-snow uppercase transition-colors hover:bg-primary md:mt-9">
+      <Link href="/gallery" className="phone-full group mt-6 inline-flex min-h-12 items-center gap-4 rounded-input bg-ink px-7 py-4 text-sm font-semibold tracking-wider text-snow uppercase transition-colors hover:bg-primary md:mt-9">
         {t("all")}
         <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </Link>

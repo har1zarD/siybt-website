@@ -81,6 +81,14 @@
   .font-mono { font-family: var(--font-mono), ui-monospace, monospace; font-feature-settings: "tnum"; }
 }
 
+/* Action buttons fill the row on phones; from 40rem they fit their label. */
+@utility phone-full {
+  @media (width < 40rem) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 @layer utilities {
   .text-mega, .text-giant, .text-big {
     line-height: 1.25;

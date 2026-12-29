@@ -27,7 +27,7 @@ export default async function VenuesPage({ params }: { params: Promise<{ locale:
           </div>
           <Link
             href="/stay"
-            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-6 py-3.5 text-sm font-medium uppercase tracking-wider text-[var(--color-snow)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors self-start md:self-auto"
+            className="phone-full inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-6 py-3.5 text-sm font-medium uppercase tracking-wider text-[var(--color-snow)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors self-start md:self-auto"
           >
             {t("stayTeaserCta")} →
           </Link>
