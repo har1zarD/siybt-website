@@ -41,10 +41,10 @@ async function encode(name, file) {
   const poster = name.startsWith("hero-poster");
   const photo = /^(photos|venues|hotels|highlights)\//.test(name);
   const tournament = name.startsWith("photos/");
-  const maxWidth = tournament ? meta.width : brand ? 512 : photo ? 1600 : 1920;
+  const maxWidth = tournament ? meta.width : name === "brand/sarajevo-winter-crest.webp" ? 1024 : brand ? 512 : photo ? 1600 : 1920;
   const full = club ? Math.max(meta.width, meta.height) : Math.min(meta.width, maxWidth);
   const steps = club ? [48, 96, 112, 192, 224]
-    : brand ? [48, 96, 128, 256]
+    : brand ? [48, 96, 128, 256, 512]
     : poster ? deviceSizes
     : photo ? [320, ...deviceSizes] : [];
   const widths = [...steps.filter((w) => w < full * 0.94), full];
