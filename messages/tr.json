@@ -293,7 +293,7 @@
       "four": "Her grupta herkes birbiriyle oynar. Pazar günü her grubun ilk iki takımı o grubun finalini, üçüncü ve dördüncü takımları üçüncülük maçını oynar.",
       "three": "Grupta herkes birbiriyle oynar. Cumartesi yarı finallerinde bir grubun birincisi diğer grubun ikincisiyle karşılaşır. Pazar günü final ve üçüncülük maçı vardır; grup üçüncüleri beşincilik için iki maç yapar.",
       "ab": "Grupta herkes birbiriyle oynar. Pazar günü iki grubun aynı sıradaki takımları karşılaşır: birinciler şampiyonluk, ikinciler üçüncülük, üçüncüler beşincilik, dördüncüler yedincilik için oynar.",
-      "cd": "Grupta herkes birbiriyle oynar, cumartesi günü de diğer gruptan bir takımla bir çapraz maç yapılır. Pazar günü aynı sıradaki takımlar karşılaşır: birinciler şampiyonluk, ikinciler üçüncülük, üçüncüler beşincilik için oynar. Sıralamada yalnızca grup maçları sayılır.",
+      "cd": "Grupta herkes birbiriyle oynar. Cumartesi yarı finallerinde bir grubun birincisi diğer grubun ikincisiyle karşılaşır. Pazar günü kazananlar finali, kaybedenler üçüncülük maçını oynar. Grup üçüncüleri beşincilik için iki maç yapar; iki maçın toplam skoru belirleyici olur.",
       "girls": "Dört takım, herkes birbiriyle oynar. Her takımın rakibi şimdiden belli olan dördüncü bir maçı da vardır. Sıralamayı puan tablosu belirler, final oynanmaz."
     },
     "guideTitle": "Program nasıl okunur",
