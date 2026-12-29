@@ -21,7 +21,7 @@ export default async function AdminHome() {
     { key: "createdAt", label: "When", render: (m) => <span className="font-mono text-xs">{fmtDate(m.createdAt)}</span> },
     { key: "name", label: "From", render: (m) => <><div className="font-medium">{m.name}</div><div className="text-xs text-[var(--color-ink)]/55">{m.email}</div></> },
     { key: "subject", label: "Subject" },
-    { key: "read", label: "Status", render: (m) => m.read ? "Read" : <span className="text-[var(--color-accent)]">New</span> },
+    { key: "read", label: "Status", render: (m) => m.read ? "Read" : <span className="text-[var(--color-ochre)]">New</span> },
   ];
 
   return (
@@ -37,7 +37,7 @@ export default async function AdminHome() {
       <section className="mt-12">
         <div className="mb-4 flex items-end justify-between">
           <h2 className="font-display text-2xl tracking-tight">Recent registrations</h2>
-          <Link href="/admin/registrations" className="text-xs uppercase tracking-[0.18em] text-[var(--color-accent)] hover:underline">View all →</Link>
+          <Link href="/admin/registrations" className="text-xs uppercase tracking-[0.18em] text-[var(--color-ochre)] hover:underline">View all →</Link>
         </div>
         <DataTable rows={data.recent.registrations} columns={regCols} empty="No registrations yet." />
       </section>
@@ -45,7 +45,7 @@ export default async function AdminHome() {
       <section className="mt-12">
         <div className="mb-4 flex items-end justify-between">
           <h2 className="font-display text-2xl tracking-tight">Recent contact messages</h2>
-          <Link href="/admin/contact" className="text-xs uppercase tracking-[0.18em] text-[var(--color-accent)] hover:underline">View all →</Link>
+          <Link href="/admin/contact" className="text-xs uppercase tracking-[0.18em] text-[var(--color-ochre)] hover:underline">View all →</Link>
         </div>
         <DataTable rows={data.recent.contact} columns={msgCols} empty="No messages yet." />
       </section>

@@ -14,6 +14,7 @@ export const HERO_IMAGES = {
   family: "/photos/stands-hills.webp",
   stay: "/hotels/hills-exterior.webp",
   sponsors: "/photos/trophy-lift.webp",
+  gallery: "/photos/ceremony-ksc.webp",
   register: "/photos/team-girls-blue.webp",
   contact: "/photos/coach-back.webp",
   live: "/photos/rebound.webp",

@@ -29,7 +29,7 @@ const cells = [
     layout: "lg:col-span-5", sizes: photoSizes(5, 14),
   },
   {
-    key: "sponsors", href: "/sponsors", icon: Handshake, image: "/photos/flags-hills.webp",
+    key: "sponsors", href: "/sponsors", icon: Handshake, image: "/photos/trophy-lift.webp",
     layout: "lg:col-span-7", sizes: photoSizes(7, 14),
   },
 ] as const;

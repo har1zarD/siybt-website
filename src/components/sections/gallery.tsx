@@ -1,25 +1,16 @@
 import { Photo } from "@/components/photo";
 import { useLang } from "@/i18n/lang";
 import { useTranslations } from "next-intl";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { HOME_SHOTS } from "@/lib/gallery";
 import { GalleryBoard } from "./gallery-board";
-
-const SHOTS = [
-  ["layup-crowd", "Drive to the basket", "Prodor do koša", "Potaya penetre", "38% 50%"],
-  ["tipoff-close", "Tip-off", "Podbacivanje", "Hava atışı"],
-  ["rebound", "Rebound", "Skok", "Ribaund"],
-  ["coach-back", "Time-out", "Minuta odmora", "Mola"],
-  ["layup-red", "Layup", "Polaganje", "Turnike", "43% 50%"],
-  ["huddle-girls-red", "Team talk", "Dogovor ekipe", "Takım toplantısı"],
-  ["trophy-lift", "Trophy lift", "Podizanje pehara", "Kupa töreni"],
-  ["celebration-red", "Celebration", "Slavlje", "Kutlama"],
-].map(([photo, en, bs, tr, position]) => ({ src: `/photos/${photo}.webp`, en, bs, tr, position }));
 
 const columns = [0.26, 0.23, 0.24, 0.27];
 const crops = [6 / 5, 9 / 10, 1, 6 / 5, 21 / 20, 1, 16 / 15, 5 / 4];
 
 function photoSizes(index: number) {
-  const ratio = index === 1 || index === 2 ? 1 : 3 / 2;
-  const scale = 0.93 * Math.max(1, ratio / crops[index]);
+  const scale = 0.93 * Math.max(1, 3 / 2 / crops[index]);
   const board = "min(100vw, 120rem) - 2 * clamp(1rem, 4.5vw, 5rem)";
   const gap = "clamp(0.375rem, 0.7vw, 0.875rem)";
   return `(min-width: 48rem) calc((${board} - 3 * ${gap}) * ${(columns[index % 4] * scale).toFixed(6)}), calc((${board} - ${gap}) * ${(scale / 2).toFixed(6)})`;
@@ -39,13 +30,13 @@ export function Gallery() {
       </div>
 
       <GalleryBoard>
-        {SHOTS.map((shot, i) => (
-          <div key={shot.src} className="gallery-slot">
+        {HOME_SHOTS.map((shot, i) => (
+          <Link key={shot.src} href="/gallery" className="gallery-slot">
             <div className="gallery-drop">
               <figure className="gallery-print">
                 <div className="gallery-photo relative overflow-hidden">
                   <Photo src={shot.src} alt="" fill loading="lazy" draggable={false}
-                    sizes={photoSizes(i)} style={{ objectPosition: shot.position }} />
+                    sizes={photoSizes(i)} />
                 </div>
                 <figcaption className="flex items-center justify-between gap-1 font-display leading-tight">
                   {shot[lang]}
@@ -53,9 +44,13 @@ export function Gallery() {
                 </figcaption>
               </figure>
             </div>
-          </div>
+          </Link>
         ))}
       </GalleryBoard>
+      <Link href="/gallery" className="group mt-6 inline-flex min-h-12 items-center gap-4 rounded-input bg-ink px-7 py-4 text-sm font-semibold tracking-wider text-snow uppercase transition-colors hover:bg-primary md:mt-9">
+        {t("all")}
+        <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </Link>
     </section>
   );
 }

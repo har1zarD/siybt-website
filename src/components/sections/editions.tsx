@@ -17,7 +17,7 @@ export async function Editions() {
           <p className="mt-6 max-w-xl leading-relaxed text-[var(--color-ink)]/70">{t("lead")}</p>
           <ol className="mt-10 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)]">
             {EDITIONS.map((edition) => (
-              <li key={edition.name} className="grid gap-x-8 gap-y-2 py-6 lg:grid-cols-[10rem_1fr]">
+              <li key={edition.date.en} className="grid gap-x-8 gap-y-2 py-6 lg:grid-cols-[10rem_1fr]">
                 <span className="text-ink/75">{edition.date[lang]}</span>
                 <div>
                   <h3 className="font-display text-2xl leading-tight md:text-3xl"><Name>{edition.name}</Name></h3>
@@ -28,6 +28,14 @@ export async function Editions() {
           </ol>
         </div>
         <figure className="md:col-span-5">
+          <Photo
+            src="/photos/winter26-trophies.webp"
+            alt={t("trophies")}
+            width={1920}
+            height={1280}
+            sizes="(min-width: 1920px) 720px, (min-width: 768px) 39vw, 92vw"
+            className="mb-3 h-auto w-full rounded-[var(--radius-md)]"
+          />
           <div className="grid grid-cols-2 items-start gap-3">
             {(["cathedral", "sebilj"] as const).map((name, i) => (
               <Photo

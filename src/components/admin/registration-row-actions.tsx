@@ -28,7 +28,7 @@ export function RegistrationRowActions({ id, status }: { id: string; status: str
           onClick={() => set("confirmed")}
           disabled={pending}
           title="Accept"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 hover:text-[var(--color-accent)] transition-colors disabled:opacity-40"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-line-strong)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 hover:text-[var(--color-ochre)] transition-colors disabled:opacity-40"
         >
           <Check className="h-3.5 w-3.5" />
         </button>
@@ -68,7 +68,7 @@ export function RegistrationRowActions({ id, status }: { id: string; status: str
 export function StatusPill({ status }: { status: string }) {
   const map: Record<string, string> = {
     pending: "border-[var(--color-line-strong)] text-[var(--color-ink)]/70 bg-[var(--color-paper)]",
-    confirmed: "border-[var(--color-accent)] text-[var(--color-accent)] bg-[var(--color-accent)]/10",
+    confirmed: "border-[var(--color-accent)] text-[var(--color-ochre)] bg-[var(--color-accent)]/10",
     rejected: "border-[var(--color-ink)] text-[var(--color-ink)] bg-[var(--color-ink)]/5",
   };
   const cls = map[status] ?? map.pending;

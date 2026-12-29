@@ -20,6 +20,7 @@ export function SiteFooter() {
     ["/teams", "teams"],
     ["/family", "family"],
     ["/sponsors", "sponsors"],
+    ["/gallery", "gallery"],
     ["/contact", "contact"],
     ["/live", "live"],
     ["/results", "results"],

@@ -12,3 +12,6 @@ export function supabaseAdmin() {
   if (!url || !service) return null;
   return createClient(url, service, { auth: { persistSession: false } });
 }
+
+/** Private bucket with the tournament photos. Read only through short-lived signed addresses. */
+export const PHOTO_BUCKET = "tournament-photos";

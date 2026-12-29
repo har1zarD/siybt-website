@@ -18,12 +18,15 @@ export function ClubsWall() {
 
   return (
     <section className="relative overflow-hidden bg-[#e6eef6] text-[var(--color-ink)]">
-      <div className="relative isolate bg-primary-deep">
-        <Image src="/highlights/vijecnica-snow.webp" alt="" fill sizes="100vw" className="-z-20 object-cover object-[75%_45%]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ink/90 via-ink/60 to-ink/25" />
-        <div className="container-edge mx-auto flex min-h-[clamp(16rem,31vw,31rem)] flex-col justify-center py-12">
+      <div className="relative isolate bg-ink">
+        {/* On wide screens the photo starts beside the title, so every flag stays in view. */}
+        <div aria-hidden className="absolute inset-0 -z-10 md:left-[44%]">
+          <Image src="/photos/flags-hills.webp" alt="" fill sizes="(min-width: 768px) 56vw, 130vw" className="object-cover object-[15%_50%] md:object-[40%_55%]" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/45 to-transparent md:bg-linear-to-r md:from-ink md:via-transparent md:via-12%" />
+        </div>
+        <div className="container-edge mx-auto flex min-h-84 flex-col md:min-h-[clamp(18rem,34vw,38rem)] justify-end py-8 md:justify-center md:py-12">
           <div className="text-eyebrow-soft text-accent">{t("eyebrow")}</div>
-          <h2 className="text-giant text-snow md:max-w-[48vw]">{t("title")}</h2>
+          <h2 className="text-giant text-snow md:max-w-[44vw]">{t("title")}</h2>
         </div>
       </div>
 

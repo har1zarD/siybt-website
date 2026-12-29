@@ -15,7 +15,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
 
   return (
     <>
-      <PageHero eyebrow={nav("register")} title={t("title")} lead={t("lead")} variant="register" index={9} />
+      <PageHero eyebrow={nav("register")} title={t("title")} lead={t("lead")} variant="register" index={10} />
       <OrganiserContact />
     </>
   );
