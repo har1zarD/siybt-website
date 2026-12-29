@@ -1,6 +1,6 @@
 import { Photo } from "@/components/photo";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Building2, ChartColumn, Handshake, Heart, Hotel, Radio } from "lucide-react";
+import { ArrowUpRight, Building2, ChartColumn, /* Handshake, Heart, */ Hotel, Radio } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -24,14 +24,15 @@ const cells = [
   },
   { key: "tv", href: "/results", icon: ChartColumn, layout: "lg:col-span-3" },
   { key: "hotel", href: "/stay", icon: Hotel, layout: "lg:col-span-2" },
-  {
-    key: "family", href: "/family", icon: Heart, image: "/photos/stands-hills.webp",
-    layout: "lg:col-span-5", sizes: photoSizes(5, 14),
-  },
-  {
-    key: "sponsors", href: "/sponsors", icon: Handshake, image: "/photos/trophy-lift.webp",
-    layout: "lg:col-span-7", sizes: photoSizes(7, 14),
-  },
+  // Hidden for now:
+  // {
+  //   key: "family", href: "/family", icon: Heart, image: "/photos/stands-hills.webp",
+  //   layout: "lg:col-span-5", sizes: photoSizes(5, 14),
+  // },
+  // {
+  //   key: "sponsors", href: "/sponsors", icon: Handshake, image: "/photos/trophy-lift.webp",
+  //   layout: "lg:col-span-7", sizes: photoSizes(7, 14),
+  // },
 ] as const;
 
 export function Bento() {
@@ -54,7 +55,7 @@ export function Bento() {
                 hasPhoto
                   ? "col-span-2 min-h-44 border-ink bg-ink text-snow sm:col-span-1"
                   : "min-h-40 border-line-strong bg-snow text-ink hover:border-ink/50",
-                (key === "family" || key === "sponsors") && "lg:min-h-56",
+                // (key === "family" || key === "sponsors") && "lg:min-h-56",
                 layout
               )}
             >

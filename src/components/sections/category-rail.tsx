@@ -5,6 +5,9 @@ import { preparePhoto, shouldSaveData } from "@/lib/utils";
 
 type Props = { eyebrow: string; title: string; children: ReactNode };
 
+/** Lower viewports have no room for the heading and a photo, so the row stays an ordinary scroller. */
+const MIN_HEIGHT = 500;
+
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 function photoOffset(position: number, step: number, travel: number) {
@@ -36,14 +39,13 @@ export function CategoryRail({ eyebrow, title, children }: Props) {
     let travel = 0;
     let step = 0;
     let distance = 0;
-    let top = 0;
     let frame = 0;
 
     const sync = () => {
       frame = 0;
       let left;
       if (distance) {
-        const ratio = clamp((top - root.getBoundingClientRect().top) / distance);
+        const ratio = clamp((bounds.offsetTop - root.getBoundingClientRect().top) / distance);
         left = desktop.matches ? ratio * travel : photoOffset(ratio * steps, step, travel);
         list.style.transform = `translate3d(${-left}px, 0, 0)`;
       } else {
@@ -56,19 +58,15 @@ export function CategoryRail({ eyebrow, title, children }: Props) {
     };
     const measure = () => {
       const height = bounds.offsetHeight;
-      const header = bounds.offsetTop;
-      const space = height - panel.offsetHeight;
       width = scroller.clientWidth;
       travel = Math.max(0, list.scrollWidth - width);
       step = steps > 0 ? list.children[1].getBoundingClientRect().left - list.children[0].getBoundingClientRect().left : 0;
-      top = Math.round((space + header) / 2);
       distance = 0;
-      if (motion.matches && travel && step && space >= header) {
-        distance = desktop.matches ? Math.min(travel, height * 1.7) : height * 0.22 * steps;
+      if (motion.matches && travel && step && height >= MIN_HEIGHT) {
+        distance = desktop.matches ? Math.min(travel, height * 1.7) : height * 0.2 * steps;
       }
       root.toggleAttribute("data-pinned", distance > 0);
       root.style.setProperty("--rail-distance", distance + "px");
-      root.style.setProperty("--rail-top", top + "px");
       scroller.tabIndex = distance ? -1 : 0;
       if (!distance) list.style.removeProperty("transform");
       scroll();

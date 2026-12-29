@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useNow } from "@/lib/tournament/now";
 import { LIVE, RESULTS, scoreOf } from "@/lib/tournament/results";
@@ -9,6 +9,7 @@ import { GAMES, isTeam } from "@/lib/tournament/schedule";
 import type { Game } from "@/lib/tournament/types";
 import { Name } from "@/components/name";
 import { useCategoryLabel, useSideText } from "../schedule/parts";
+import { useAutoplay } from "./autoplay";
 import { matchHref, useCopy } from "./copy";
 import { TeamCrest } from "./crest";
 
@@ -55,6 +56,7 @@ export function LiveStrip() {
   const finished = GAMES.filter((game) => game.end <= now && RESULTS[game.id]).reverse();
   const games = [...current, ...next].slice(0, 9);
   if (games.length < 4) games.push(...finished.slice(0, 4 - games.length));
+  const row = useAutoplay(games.length);
   if (!games.length) return null;
   const live = current.length > 0;
   const playing = live || next.length > 0;
@@ -69,11 +71,19 @@ export function LiveStrip() {
             </span>
             {next.length > 0 && <span className="text-accent">{schedule(`days.${next[0].day}.title`)} · {next[0].time}</span>}
           </h2>
-          <Link href={playing ? "/live" : "/results"} className="press-button shrink-0 max-sm:gap-1.5 max-sm:px-2.5" data-tone="light" data-size="sm">
-            {playing ? t.live : t.results}<ArrowRight aria-hidden />
-          </Link>
+          <div className="flex shrink-0 gap-2">
+            {row.overflows && (
+              <button type="button" onClick={row.toggle} aria-label={row.paused ? t.play : t.pause}
+                className="press-button w-11 px-0! motion-reduce:hidden" data-tone="light" data-size="sm">
+                {row.paused ? <Play aria-hidden fill="currentColor" /> : <Pause aria-hidden fill="currentColor" />}
+              </button>
+            )}
+            <Link href={playing ? "/live" : "/results"} className="press-button max-sm:px-3 max-sm:[&>svg]:hidden" data-tone="light" data-size="sm">
+              {playing ? t.live : t.results}<ArrowRight aria-hidden />
+            </Link>
+          </div>
         </div>
-        <ul className="snap-row mt-3 flex [--edge:clamp(1rem,4.5vw,5rem)] max-xl:-mx-(--edge) max-xl:scroll-px-(--edge) max-xl:px-(--edge) md:mt-5">
+        <ul ref={row.ref} className="snap-row mt-3 flex [--edge:clamp(1rem,4.5vw,5rem)] max-xl:-mx-(--edge) max-xl:scroll-px-(--edge) max-xl:px-(--edge) md:mt-5">
           {games.map((game) => <StripGame key={game.id} game={game} live={current.includes(game)} />)}
         </ul>
       </div>

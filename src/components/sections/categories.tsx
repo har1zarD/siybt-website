@@ -26,12 +26,11 @@ function photoSizes(photo: string) {
   const rail = "(min(100vw, 120rem) - 2 * clamp(1rem, 4.5vw, 5rem))";
   const cover = (width: number, height: string) =>
     `max(${rail} * ${width} - 2px, (${height} - 2px) * ${ratio})`;
-  const mobile = "clamp(16rem, min(54svh, 100svh - 17rem), 29rem)";
+  const height = "max(18rem, 100svh - 13rem)";
   return [
-    `(min-width: 64rem) and (max-height: 46rem) ${cover(0.45, "clamp(17rem, 56svh, 100svh - 17rem)")}`,
-    `(min-width: 64rem) ${cover(0.45, "clamp(18rem, min(56svh, 100svh - 20rem), 38rem)")}`,
-    `(min-width: 40rem) ${cover(0.65, mobile)}`,
-    cover(0.88, mobile),
+    `(min-width: 64rem) ${cover(0.45, height)}`,
+    `(min-width: 40rem) ${cover(0.65, height)}`,
+    cover(0.88, height),
   ].join(", ");
 }
 

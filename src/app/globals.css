@@ -286,9 +286,15 @@
   }
   .category-rail[data-pinned] .category-stage {
     position: sticky;
-    top: var(--rail-top);
+    top: 4.25rem;
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - 4.25rem);
   }
-  .category-rail[data-pinned] .category-slides { overflow: clip; scroll-snap-type: none; }
+  /* The pinned photos take all the height the heading leaves. */
+  .category-rail[data-pinned] .category-slides { flex: 1; min-height: 0; overflow: clip; scroll-snap-type: none; }
+  .category-rail[data-pinned] .category-slides > ul { height: 100%; }
+  .category-rail[data-pinned] .category-photo { min-height: 0; }
   .category-photo { width: 88%; min-height: clamp(16rem, min(54svh, 100svh - 17rem), 29rem); }
   @media (min-width: 40rem) {
     .category-stage { padding-block: 2rem; }

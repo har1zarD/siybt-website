@@ -18,8 +18,9 @@ export function SiteFooter() {
     ["/venues", "venues"],
     ["/stay", "stay"],
     ["/teams", "teams"],
-    ["/family", "family"],
-    ["/sponsors", "sponsors"],
+    // Hidden for now:
+    // ["/family", "family"],
+    // ["/sponsors", "sponsors"],
     ["/gallery", "gallery"],
     ["/contact", "contact"],
     ["/live", "live"],
