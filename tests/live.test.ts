@@ -19,7 +19,7 @@ test("the schedule has 158 numbered games for 79 teams of 37 clubs", () => {
 
 test("each day has the organiser's number of games, in Sarajevo time", () => {
   const count = (day: string) => GAMES.filter((game) => game.day === day).length;
-  assert.deepEqual(["thu", "fri", "sat", "sun"].map(count), [16, 46, 60, 36]);
+  assert.deepEqual(["thu", "fri", "sat", "sun"].map(count), [16, 46, 62, 34]);
   assert.equal(new Date(findGame("1")!.start).toISOString(), "2027-01-21T15:00:00.000Z");
 });
 
@@ -36,10 +36,8 @@ test("a team has at least three hours between the starts of its known games", ()
   }
 });
 
-test("everyone meets everyone in a group, except three pairs in 2015-B", () => {
-  const skipped = Object.values(DRAWS).flatMap(({ groups }) => groups.flatMap(skippedPairs));
-  assert.deepEqual(skipped.map((pair) => pair.map((team) => team.club.slug)), [["irmak", "cubi"], ["probasket", "triglav"], ["feniks", "pezinok"]]);
-  assert.ok(skipped.flat().every((team) => team.group === "2015-B"));
+test("everyone meets everyone in a group", () => {
+  assert.deepEqual(Object.values(DRAWS).flatMap(({ groups }) => groups.flatMap(skippedPairs)), []);
 });
 
 test("every side is a team of the game's groups or a place in them", () => {

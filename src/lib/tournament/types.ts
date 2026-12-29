@@ -1,7 +1,7 @@
 import type { EVENT } from "../facts";
 
 export type Day = keyof typeof EVENT.days;
-export type Format = "five" | "six" | "four" | "three" | "ab" | "cd" | "girls";
+export type Format = "five" | "four" | "three" | "ab" | "cd" | "girls";
 /** x4: fourth game with known opponents, cr: crossover, sf: semifinals, f: final, p: game for that place. */
 export type Stage = "group" | "x4" | "cr" | "sf1" | "sf2" | "f" | "p3" | "p5" | "p51" | "p52" | "p7";
 export type Club = { slug: string; name: string; /** Path of the club crest. */ crest: string };

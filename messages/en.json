@@ -289,12 +289,11 @@
     },
     "formats": {
       "five": "Five teams, everyone plays everyone. The team at the top of the table is the champion.",
-      "six": "Six teams with four games each, so three pairs do not meet. The table decides the ranking.",
       "four": "Everyone plays everyone in each group. On Sunday the top two teams of each group play that group’s final, and the third and fourth play for 3rd place.",
       "three": "Everyone plays everyone in the group. Saturday’s semifinals pair the winner of one group with the runner-up of the other. Sunday has the final and the 3rd place game, and the third-placed teams play two games for 5th place.",
       "ab": "Everyone plays everyone in the group. On Sunday teams with the same rank in the two groups meet: first for the title, second for 3rd place, third for 5th and fourth for 7th.",
       "cd": "Everyone plays everyone in the group. Saturday’s semifinals pair the winner of one group with the runner-up of the other. On Sunday the winners play the final and the losers play for 3rd place. The third-placed teams play two games for 5th place, decided by the total score of both.",
-      "girls": "Four teams, everyone plays everyone. Each team also has a fourth game against an opponent that is already set. The table decides the ranking, with no final."
+      "girls": "Four teams, everyone plays everyone. On Saturday evening the top two in the group play the final, and the third and fourth play for 3rd place."
     },
     "guideTitle": "How to read the schedule",
     "guide": [
