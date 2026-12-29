@@ -1,0 +1,10 @@
+.git
+.github
+.next
+.env*
+.DS_Store
+.playwright-mcp
+.vercel
+deploy
+node_modules
+tests
