@@ -3,13 +3,15 @@ import { langOf, type Lang } from "@/i18n/lang";
 import { routing, type AppPathname } from "@/i18n/routing";
 import { CLUBS, CONTACT, COUNTRIES, EVENT, LOGOS, VENUES } from "@/lib/facts";
 import { siteOrigin } from "@/lib/site-url";
+import { RESULTS } from "@/lib/tournament/results";
+import { GAMES } from "@/lib/tournament/schedule";
 
 export type StaticRoute = Exclude<AppPathname, `${string}[${string}`>;
 
-// Fixtures and scores are still fictional. Set to false once real ones are published.
-export const DEMO_DATA = true;
-const DEMO_ROUTES: readonly StaticRoute[] = ["/live", "/results", "/schedule"];
-export const isIndexable = (route: StaticRoute) => route !== "/qr" && !(DEMO_DATA && DEMO_ROUTES.includes(route));
+// Live and results have nothing to find until the first score is in.
+const HAS_RESULTS = Object.keys(RESULTS).length > 0;
+const RESULT_ROUTES: readonly StaticRoute[] = ["/live", "/results"];
+export const isIndexable = (route: StaticRoute) => route !== "/qr" && (HAS_RESULTS || !RESULT_ROUTES.includes(route));
 
 export { langOf, type Lang };
 
@@ -19,18 +21,18 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
   "/": {
     en: {
       title: `${name} ${year} | ${EVENT.title.en}`,
-      description: `${name}, the ${EVENT.title.en}, brings ${teams}+ youth teams from ${countries} countries to Sarajevo on ${date.en}. U11 to U18, boys and girls.`,
+      description: `${name}, the ${EVENT.title.en}, brings ${teams} youth teams from ${countries} countries to Sarajevo on ${date.en}. Boys U11 to U18, girls U14 and U15.`,
     },
     bs: {
       title: `${name} ${year} | ${EVENT.title.bs}`,
-      description: `${name}, ${EVENT.title.bs}, okuplja ${teams}+ omladinskih ekipa iz ${countries} zemalja u Sarajevu, ${date.bs} U11 do U18, dječaci i djevojčice.`,
+      description: `${name}, ${EVENT.title.bs}, okuplja ${teams} omladinskih ekipa iz ${countries} zemalja u Sarajevu, ${date.bs} Dječaci U11 do U18, djevojčice U14 i U15.`,
     },
-    tr: { title: `${name} ${year} | ${EVENT.title.tr}`, description: `${name}, ${EVENT.title.tr}, ${date.tr} tarihlerinde ${countries} ülkeden ${teams}+ altyapı takımını Saraybosna'da buluşturuyor. U11–U18, erkekler ve kızlar.` },
+    tr: { title: `${name} ${year} | ${EVENT.title.tr}`, description: `${name}, ${EVENT.title.tr}, ${date.tr} tarihlerinde ${countries} ülkeden ${teams} altyapı takımını Saraybosna'da buluşturuyor. Erkekler U11–U18, kızlar U14 ve U15.` },
   },
   "/tournament": {
-    en: { title: "Tournament guide: categories, format and rules", description: `Categories U11 to U18 for boys and girls, at least ${minGames} games per team and FIBA rules. Everything clubs need to know about ${name}, ${date.en}.` },
-    bs: { title: "Vodič kroz turnir: kategorije, format i pravila", description: `Kategorije U11 do U18 za dječake i djevojčice, najmanje ${minGames} utakmice po ekipi i FIBA pravila. Sve za klubove: ${name}, ${date.bs}` },
-    tr: { title: "Turnuva rehberi: kategoriler, format ve kurallar", description: `Erkekler ve kızlar için U11–U18 kategorileri, takım başına en az ${minGames} maç ve FIBA kuralları. Kulüpler için her şey: ${name}, ${date.tr}.` },
+    en: { title: "Tournament guide: categories, format and rules", description: `Boys U11 to U18, girls U14 and U15, at least ${minGames} games per team and FIBA rules. Everything clubs need to know about ${name}, ${date.en}.` },
+    bs: { title: "Vodič kroz turnir: kategorije, format i pravila", description: `Dječaci U11 do U18, djevojčice U14 i U15, najmanje ${minGames} utakmice po ekipi i FIBA pravila. Sve za klubove: ${name}, ${date.bs}` },
+    tr: { title: "Turnuva rehberi: kategoriler, format ve kurallar", description: `Erkekler U11–U18, kızlar U14 ve U15, takım başına en az ${minGames} maç ve FIBA kuralları. Kulüpler için her şey: ${name}, ${date.tr}.` },
   },
   "/teams": {
     en: { title: `Clubs from ${countries} countries`, description: `See the ${clubs} basketball clubs announced for ${name} in Sarajevo, ${date.en}, listed by country.` },
@@ -38,24 +40,24 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
     tr: { title: `${countries} ülkeden kulüpler`, description: `${name} için açıklanan ${clubs} basketbol kulübünü ülkelere göre inceleyin. Saraybosna, ${date.tr}.` },
   },
   "/schedule": {
-    en: { title: "Game schedule", description: `Game schedule for ${name} by day, category and hall, ${date.en} in Sarajevo.` },
-    bs: { title: "Raspored utakmica", description: `Raspored utakmica turnira ${name} po danima, kategorijama i dvoranama. Sarajevo, ${date.bs}` },
-    tr: { title: "Maç programı", description: `${name} maç programı: gün, kategori ve salona göre. Saraybosna, ${date.tr}.` },
+    en: { title: "Game schedule", description: `All ${GAMES.length} games of ${name} with times and courts, by category, day and club. ${date.en}, Sarajevo.` },
+    bs: { title: "Raspored utakmica", description: `Svih ${GAMES.length} utakmica turnira ${name} s terminima i terenima, po kategorijama, danima i klubovima. Sarajevo, ${date.bs}` },
+    tr: { title: "Maç programı", description: `${name} turnuvasının ${GAMES.length} maçının tamamı: saatler ve sahalar, kategoriye, güne ve kulübe göre. Saraybosna, ${date.tr}.` },
   },
   "/live": {
-    en: { title: "Live scores", description: `Live scores, statistics and play by play from ${name} in Sarajevo.` },
-    bs: { title: "Rezultati uživo", description: `Rezultati uživo, statistika i tok utakmica s turnira ${name} u Sarajevu.` },
-    tr: { title: "Canlı skorlar", description: `Saraybosna'daki ${name} turnuvasından canlı skorlar, istatistikler ve maç akışı.` },
+    en: { title: "Live: games on court now", description: `See which ${name} games are on court now and which come next, on all ${courts} courts in Sarajevo.` },
+    bs: { title: "Uživo: utakmice na terenu", description: `Pogledajte koje se utakmice turnira ${name} trenutno igraju i koje slijede, na svih ${courts} terena u Sarajevu.` },
+    tr: { title: "Canlı: şu an sahadaki maçlar", description: `Saraybosna'daki ${courts} sahada şu an oynanan ve sıradaki ${name} maçlarını görün.` },
   },
   "/results": {
-    en: { title: "Results, standings and top scorers", description: `Final scores, group standings, knockout games and top scorers of ${name} ${year}.` },
-    bs: { title: "Rezultati, poredak i najbolji strijelci", description: `Konačni rezultati, poredak u grupama, eliminacije i najbolji strijelci turnira ${name} ${year}.` },
-    tr: { title: "Sonuçlar, puan durumu ve sayı kralları", description: `${name} ${year}: maç sonuçları, grup puan durumları, eleme maçları ve en skorer oyuncular.` },
+    en: { title: "Results and group standings", description: `Final scores, group standings and placement games of ${name} ${year}.` },
+    bs: { title: "Rezultati i poredak u grupama", description: `Konačni rezultati, poredak u grupama i utakmice za plasman na turniru ${name} ${year}.` },
+    tr: { title: "Sonuçlar ve grup puan durumu", description: `${name} ${year}: maç sonuçları, grup puan durumları ve sıralama maçları.` },
   },
   "/venues": {
-    en: { title: "Basketball halls in Sarajevo", description: `${name} is played on ${courts} courts in Sarajevo, with four at Hotel Hills. Find each hall on the map and get directions.` },
-    bs: { title: "Dvorane u Sarajevu", description: `${name} se igra na ${courts} terena u Sarajevu, od kojih su četiri u Hotelu Hills. Pronađite svaku dvoranu na mapi i upute za dolazak.` },
-    tr: { title: "Saraybosna'daki basketbol salonları", description: `${name}, dördü Hotel Hills'te olmak üzere Saraybosna'da ${courts} sahada oynanıyor. Her salonu haritada bulun ve yol tarifi alın.` },
+    en: { title: "Basketball halls in Sarajevo", description: `${name} is played on ${courts} courts in Sarajevo, with three at Hotel Hills. Find each hall on the map and get directions.` },
+    bs: { title: "Dvorane u Sarajevu", description: `${name} se igra na ${courts} terena u Sarajevu, od kojih su tri u Hotelu Hills. Pronađite svaku dvoranu na mapi i upute za dolazak.` },
+    tr: { title: "Saraybosna'daki basketbol salonları", description: `${name}, üçü Hotel Hills'te olmak üzere Saraybosna'da ${courts} sahada oynanıyor. Her salonu haritada bulun ve yol tarifi alın.` },
   },
   "/stay": {
     en: { title: "Team hotels and full board", description: `Stay at Hotel Hills (5 stars) or Hotel Hollywood (4 stars) during ${name}. Full board, airport transfers and pools included. Price on request.` },
@@ -68,9 +70,9 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
     tr: { title: "Veliler için aile paketi", description: `Çocuğunuzu Saraybosna'da ${name} turnuvasında izleyin, ${date.tr}. Aileler için konaklama, maçlar ve şehir turu hakkında bilgi alın.` },
   },
   "/sponsors": {
-    en: { title: "Become a partner", description: `Support ${teams}+ youth basketball teams and ${athletes}+ athletes in Sarajevo. See how your company can partner with ${name}.` },
-    bs: { title: "Postanite partner turnira", description: `Podržite ${teams}+ omladinskih ekipa i ${athletes}+ sportista u Sarajevu. Pogledajte kako vaša firma može postati partner turnira ${name}.` },
-    tr: { title: "Turnuvanın partneri olun", description: `Saraybosna'da ${teams}+ altyapı takımına ve ${athletes}+ sporcuya destek olun. Şirketiniz ${name} partneri nasıl olur, inceleyin.` },
+    en: { title: "Become a partner", description: `Support ${teams} youth basketball teams and ${athletes}+ athletes in Sarajevo. See how your company can partner with ${name}.` },
+    bs: { title: "Postanite partner turnira", description: `Podržite ${teams} omladinskih ekipa i ${athletes}+ sportista u Sarajevu. Pogledajte kako vaša firma može postati partner turnira ${name}.` },
+    tr: { title: "Turnuvanın partneri olun", description: `Saraybosna'da ${teams} altyapı takımına ve ${athletes}+ sporcuya destek olun. Şirketiniz ${name} partneri nasıl olur, inceleyin.` },
   },
   "/register": {
     en: { title: "Club applications are closed", description: `Applications for ${name}, ${date.en}, are closed. Contact BT Organization by WhatsApp or email with questions about participation.` },
@@ -83,9 +85,9 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
     tr: { title: "Organizatörle iletişim", description: `Saraybosna'daki ${name} turnuvasının organizatörü BT Organization ile iletişime geçin: WhatsApp ${CONTACT.whatsapp}, ${CONTACT.email}.` },
   },
   "/qr": {
-    en: { title: "Printable QR poster", description: `Print the QR code that opens ${name} live scores and schedule.` },
-    bs: { title: "QR plakat za štampu", description: `Odštampajte QR kod koji otvara rezultate i raspored turnira ${name}.` },
-    tr: { title: "Yazdırılabilir QR afişi", description: `${name} canlı skorlarını ve programını açan QR kodunu yazdırın.` },
+    en: { title: "Printable QR poster", description: `Print the QR code that opens the ${name} live page and schedule.` },
+    bs: { title: "QR plakat za štampu", description: `Odštampajte QR kod koji otvara utakmice uživo i raspored turnira ${name}.` },
+    tr: { title: "Yazdırılabilir QR afişi", description: `${name} canlı maçlarını ve programını açan QR kodunu yazdırın.` },
   },
 };
 

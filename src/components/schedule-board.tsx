@@ -1,43 +1,104 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import { CATEGORIES, COURTS, EVENT } from "@/lib/facts";
-import { GAMES } from "@/lib/tournament/schedule";
-import type { Game } from "@/lib/tournament/types";
-import { useFeed } from "@/lib/tournament/store";
-import { matchHref, useCopy } from "./live/copy";
-import { MatchArrow, Score, SideName, sides, sidesAway, sidesHome, sidesScore } from "./live/score";
+import { ArrowLeft, CalendarDays, LayoutGrid, Printer, Search, Shield, X } from "lucide-react";
+import { CATEGORIES, EVENT } from "@/lib/facts";
+import { CLUBS_PLAYING, DAYS, teamsOf } from "@/lib/tournament/schedule";
+import type { Club, Day } from "@/lib/tournament/types";
+import { useLang } from "@/i18n/lang";
+import { useWords } from "@/lib/words";
 import { CategorySelect } from "./category-select";
+import { useCopy } from "./live/copy";
 import { Select } from "./select";
-import { cn } from "@/lib/utils";
-import { Download } from "lucide-react";
+import { TabStrip } from "./schedule/tab-strip";
+import { CategoryView } from "./schedule/category-view";
+import { ClubGrid, ClubView } from "./schedule/club-view";
+import { DayView } from "./schedule/day-view";
+import { useCategoryLabel } from "./schedule/parts";
 
-const filterLabel = "mb-1.5 block text-sm text-[var(--color-ink)]/70";
-const DAYS = ["thu", "fri", "sat", "sun"] as const;
+type View = { kind: "category"; code: string } | { kind: "day"; day: Day } | { kind: "club"; club: Club | null };
 
-function LiveBanner() {
-  const t = useCopy();
-  const liveMatch = useFeed((s) => s.live[0]);
+// Each view has its own address, the same in every language: #u12-a, #dan-22, #klubovi, #klub-bosna.
+const categoryHash = (code: string) => "#" + code.toLowerCase();
+const dayHash = (day: Day) => "#dan-" + EVENT.days[day];
+const clubsHash = "#klubovi";
+const clubHash = (slug: string) => "#klub-" + slug;
+
+const VIEWS = [
+  { kind: "category", icon: LayoutGrid, hash: categoryHash(CATEGORIES[0].code) },
+  { kind: "day", icon: CalendarDays, hash: dayHash("thu") },
+  { kind: "club", icon: Shield, hash: clubsHash },
+] as const;
+
+function parse(hash: string): View {
+  const day = DAYS.find((item) => dayHash(item) === hash);
+  if (day) return { kind: "day", day };
+  const club = CLUBS_PLAYING.find(({ slug }) => clubHash(slug) === hash);
+  if (club || hash === clubsHash) return { kind: "club", club: club ?? null };
+  const category = CATEGORIES.find(({ code }) => categoryHash(code) === hash) ?? CATEGORIES[0];
+  return { kind: "category", code: category.code };
+}
+
+const changed = "schedule:view";
+function subscribe(listener: () => void) {
+  window.addEventListener("hashchange", listener);
+  window.addEventListener(changed, listener);
+  return () => {
+    window.removeEventListener("hashchange", listener);
+    window.removeEventListener(changed, listener);
+  };
+}
+
+function BrowseTabs({ view, open }: { view: Exclude<View, { kind: "club" }>; open: (hash: string) => void }) {
+  const t = useTranslations("schedule");
+  const words = useWords();
+  const lang = useLang();
+  const tab = "min-h-11 min-w-11 rounded-input px-3 text-primary transition hover:bg-paper-warm active:scale-95 aria-pressed:bg-primary aria-pressed:text-snow aria-pressed:shadow-[inset_0_-3px_var(--color-accent)] focus-visible:-outline-offset-4 focus-visible:outline-primary aria-pressed:focus-visible:outline-accent";
   return (
-    <div className="mb-10 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[var(--radius-md)] bg-[var(--color-ink)] px-5 py-4 text-[var(--color-snow)] md:px-7 md:py-5 print:hidden">
-      <Link href="/live" className="leading-tight">
-        <span className="flex items-center gap-2 font-medium">
-          <span className="h-2 w-2 rounded-full bg-[var(--color-accent)] animate-pulse-dot" /> {t.live}
-        </span>
-        <span className="mt-1 block text-sm text-snow/85">
-          {t.demo}{liveMatch && <>, {liveMatch.venue}, {liveMatch.category}</>}
-        </span>
-      </Link>
-      <Link href="/results" className="ml-auto text-sm text-[var(--color-snow)]/75 underline decoration-[var(--color-snow)]/30 underline-offset-4 hover:decoration-[var(--color-accent)] md:order-last">{t.results}</Link>
-      {liveMatch && (
-        <div className="@container basis-full min-w-0 md:basis-0 md:grow"><Link href={matchHref(liveMatch)} className={sides + " gap-3 border-t border-white/15 pt-4 font-display text-lg leading-tight md:gap-5 md:border-0 md:pt-0 md:text-2xl"}>
-          <span className={"text-right " + sidesHome}><SideName game={liveMatch} side={0} reverse /></span>
-          <span className={"text-3xl text-[var(--color-accent)] md:text-4xl " + sidesScore}><Score game={liveMatch} /></span>
-          <span className={sidesAway}><SideName game={liveMatch} side={1} /></span>
-        </Link></div>
-      )}
+    <TabStrip active={view.kind === "day" ? view.day : view.code} label={t(`views.${view.kind}`)}>
+      {view.kind === "day" ? DAYS.map((day) => (
+        <button key={day} type="button" aria-pressed={day === view.day} onClick={() => open(dayHash(day))} className={`${tab} font-semibold`}>
+          {t(`days.${day}.tab`)}
+        </button>
+      )) : (["M", "F"] as const).map((gender) => {
+        const title = gender === "M" ? words.boys : words.girls;
+        return (
+          <div key={gender} role="group" aria-label={title} className="flex items-center gap-1 last:ml-3 last:border-l last:border-line-strong last:pl-4">
+            <span aria-hidden className="text-eyebrow mr-1 text-ink/70">{title}</span>
+            {CATEGORIES.filter((c) => c.gender === gender).map(({ code, label, name }) => (
+              <button key={code} type="button" aria-label={name[lang]} aria-pressed={code === view.code} onClick={() => open(categoryHash(code))}
+                className={`${tab} font-display text-xl font-normal`}>{label}</button>
+            ))}
+          </div>
+        );
+      })}
+    </TabStrip>
+  );
+}
+
+function ClubSearch({ query, onQuery, category, onCategory }: {
+  query: string; onQuery: (value: string) => void; category: string; onCategory: (value: string) => void;
+}) {
+  const t = useTranslations("schedule");
+  const words = useWords();
+  const search = useRef<HTMLInputElement>(null);
+  return (
+    <div className="flex items-center gap-2 py-1.5 sm:gap-3">
+      <div className="relative min-w-0 flex-1 sm:max-w-md">
+        <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink/70" />
+        <input ref={search} type="search" aria-label={t("searchClub")} placeholder={t("searchClub")}
+          value={query} onChange={(e) => onQuery(e.target.value)}
+          className="h-12 w-full rounded-input border border-primary/55 bg-snow pl-9 pr-1 text-base not-placeholder-shown:pr-11 placeholder:text-sm placeholder:text-ink/70 hover:border-ink focus:border-ink [&::-webkit-search-cancel-button]:hidden" />
+        {query && (
+          <button type="button" aria-label={words.clearSearch} onClick={() => { onQuery(""); search.current?.focus(); }}
+            className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-input hover:bg-paper active:bg-accent">
+            <X aria-hidden className="size-4" />
+          </button>
+        )}
+      </div>
+      <CategorySelect label={t("filterCategory")} labelClassName="sr-only" all={t("allCategories")}
+        value={category} onChange={onCategory} className="w-[48%] max-w-60" />
     </div>
   );
 }
@@ -45,125 +106,76 @@ function LiveBanner() {
 export function ScheduleBoard() {
   const t = useTranslations("schedule");
   const labels = useCopy();
-  const [day, setDay] = useState<(typeof DAYS)[number]>("fri");
-  const [cat, setCat] = useState<string>("all");
-  const [venue, setVenue] = useState<string>("all");
+  const categoryLabel = useCategoryLabel();
+  const view = parse(useSyncExternalStore(subscribe, () => window.location.hash, () => ""));
+  const board = useRef<HTMLElement>(null);
+  const [query, setQuery] = useState("");
+  const [clubCategory, setClubCategory] = useState("all");
+  // What is shown of one club. It starts over with every club.
+  const [team, setTeam] = useState("all");
+  const [clubDay, setClubDay] = useState<Day | "all">("all");
 
-  // Offer only choices that have games, so a filter never leads to an empty list.
-  const { categories, courts, court, slots } = useMemo(() => {
-    const ofDay = GAMES.filter((m) => m.day === day);
-    const categories = CATEGORIES.filter((c) => ofDay.some((m) => m.category === c.code));
-    const category = categories.some((c) => c.code === cat) ? cat : "all";
-    const inCategory = ofDay.filter((m) => category === "all" || m.category === category);
-    const courts = COURTS.filter((name) => inCategory.some((m) => m.venue === name));
-    const court = courts.some((name) => name === venue) ? venue : "all";
-    const slots = new Map<string, Game[]>();
-    for (const game of inCategory) {
-      if (court !== "all" && game.venue !== court) continue;
-      const slot = slots.get(game.time);
-      if (slot) slot.push(game);
-      else slots.set(game.time, [game]);
-    }
-    return { categories, courts, court, slots: [...slots] };
-  }, [day, cat, venue]);
+  const resetClub = () => {
+    setTeam("all");
+    setClubDay("all");
+  };
 
+  const open = (hash: string) => {
+    resetClub();
+    window.history.replaceState(null, "", hash);
+    window.dispatchEvent(new Event(changed));
+    if (board.current!.getBoundingClientRect().top < 64) board.current!.scrollIntoView();
+  };
+
+  const teams = view.kind === "club" && view.club ? teamsOf(view.club) : [];
   return (
-    <section className="container-edge mx-auto py-10 md:py-14">
-      <LiveBanner />
-
-      {/* day tabs */}
-      <div className="flex items-end justify-between gap-6 border-b border-[var(--color-line-strong)] pb-4">
-        <div className="grid flex-1 grid-cols-4 gap-1 md:flex md:flex-none">
-          {DAYS.map((d) => (
-            <button
-              key={d}
-              onClick={() => setDay(d)}
-              aria-pressed={day === d}
-              className={cn(
-                "rounded-[var(--radius-sm)] px-2 py-3 text-center transition-colors md:px-5",
-                day === d
-                  ? "bg-[var(--color-ink)] text-[var(--color-snow)]"
-                  : "text-ink/80 hover:bg-snow hover:text-ink"
-              )}
-            >
-              <div className="font-display text-xl leading-tight md:text-2xl">{labels.days[d]}</div>
-              <div className="mt-1 text-sm tabular-nums">{EVENT.days[d]}.01.</div>
+    <section ref={board} className="-scroll-mt-4 [--schedule-top:11rem]">
+      <div className="sticky top-16 z-30 bg-snow shadow-card print:hidden">
+        <div className="bg-ink text-snow">
+          <div className="container-edge mx-auto flex h-14 items-center justify-between gap-2">
+            <div role="group" aria-label={t("browse")} className="flex min-w-0 items-center gap-1 max-sm:flex-1">
+              {VIEWS.map(({ kind, icon: Icon, hash }) => (
+                <button key={kind} type="button" aria-pressed={view.kind === kind} onClick={() => { if (view.kind !== kind) open(hash); }}
+                  className="inline-flex min-h-11 flex-auto items-center justify-center gap-2 rounded-input px-1.5 text-sm font-semibold transition hover:bg-snow/15 active:scale-95 aria-pressed:bg-accent aria-pressed:text-ink sm:px-5 sm:text-base">
+                  <Icon aria-hidden className="size-4 max-[28rem]:hidden" />{t(`views.${kind}`)}
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={() => window.print()} aria-label={t("download")} title={t("download")}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-input border border-snow/50 text-sm font-semibold transition hover:bg-snow hover:text-ink active:scale-95 active:bg-accent sm:px-4">
+              <Printer aria-hidden className="size-4" /><span className="max-sm:hidden">{t("download")}</span>
             </button>
-          ))}
+          </div>
         </div>
-        <button
-          onClick={() => window.print()}
-          className="hidden items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-4 py-2.5 text-sm transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] md:inline-flex print:hidden"
-        >
-          <Download className="h-4 w-4" /> {t("download")}
-        </button>
+        <div className="container-edge mx-auto">
+          {view.kind !== "club" ? <BrowseTabs view={view} open={open} />
+            : !view.club ? <ClubSearch query={query} onQuery={setQuery} category={clubCategory} onCategory={setClubCategory} />
+            : (
+              <div className="flex items-center gap-2 py-1.5 sm:gap-3">
+                <button type="button" onClick={() => open(clubsHash)} aria-label={t("allClubs")}
+                  className="inline-flex min-h-12 min-w-11 shrink-0 items-center justify-center gap-2 rounded-input bg-primary text-sm font-semibold text-snow transition hover:bg-ink active:scale-95 sm:px-4">
+                  <ArrowLeft aria-hidden className="size-4" /><span className="max-sm:hidden">{t("allClubs")}</span>
+                </button>
+                {teams.length > 1 && (
+                  <Select label={t("filterCategory")} labelClassName="sr-only" closeLabel={labels.close}
+                    value={team} onChange={setTeam} className="min-w-0 flex-1 sm:max-w-56"
+                    options={[{ value: "all", label: t("allCategories") }, ...teams.map((item) => ({ value: item.id, label: categoryLabel(item.category) }))]} />
+                )}
+                <Select<Day | "all"> label={t("filterDay")} labelClassName="sr-only" closeLabel={labels.close}
+                  value={clubDay} onChange={setClubDay} className="min-w-0 flex-1 sm:max-w-56"
+                  options={[{ value: "all", label: t("allDays") }, ...DAYS.map((day) => ({ value: day, label: t(`days.${day}.tab`) }))]} />
+              </div>
+            )}
+        </div>
       </div>
 
-      {/* filters */}
-      {day !== "thu" && <div className="mt-5 grid grid-cols-2 gap-3 print:hidden">
-        <CategorySelect
-          label={t("filterCategory")}
-          labelClassName={filterLabel}
-          value={categories.some((c) => c.code === cat) ? cat : "all"}
-          onChange={setCat}
-          categories={categories}
-          all={t("all")}
-        />
-        <Select
-          label={t("filterVenue")}
-          labelClassName={filterLabel}
-          closeLabel={labels.close}
-          value={court}
-          onChange={setVenue}
-          options={[{ value: "all", label: t("all") }, ...courts.map((v) => ({ value: v, label: v }))]}
-        />
-      </div>}
-
-      {/* matches, grouped by tip-off time */}
-      {day === "thu" ? (
-        <p className="mt-8 border-y border-[var(--color-line-strong)] py-6 font-display text-2xl tracking-tight">{labels.arrivals}</p>
-      ) : slots.length === 0 ? (
-        <p className="mt-8 border-y border-[var(--color-line-strong)] py-12 text-center text-[var(--color-ink)]/60">{t("empty")}</p>
-      ) : (
-        <div className="mt-8 border-t border-[var(--color-line-strong)]">
-          {slots.map(([time, games]) => (
-            <section key={time} className="border-b border-[var(--color-line-strong)] py-3 md:grid md:grid-cols-[6rem_minmax(0,1fr)] md:py-4">
-              <h3 className="px-3 pb-1 pt-2 text-2xl tabular-nums md:pt-3 md:text-3xl">{time}</h3>
-              <ul className="divide-y divide-[var(--color-line)]">
-                {games.map((game) => <ScheduleRow key={game.id} game={game} />)}
-              </ul>
-            </section>
-          ))}
-        </div>
-      )}
+      <div className="container-edge mx-auto py-6 md:py-8 lg:pb-14 print:p-0">
+        {view.kind === "category" ? <CategoryView code={view.code} />
+          : view.kind === "day" ? <DayView key={view.day} day={view.day} />
+          : view.club ? <ClubView club={view.club} team={team} day={clubDay} onReset={resetClub} />
+          : <ClubGrid query={query} category={clubCategory} onOpen={(slug) => open(clubHash(slug))}
+              onReset={() => { setQuery(""); setClubCategory("all"); }} />}
+      </div>
     </section>
-  );
-}
-
-function ScheduleRow({ game }: { game: Game }) {
-  const t = useCopy();
-  const status = useFeed((s) => s.games[game.id].status);
-  return (
-    <li className="break-inside-avoid">
-      <Link href={matchHref(game)} prefetch={false}
-        className={cn(
-          "match-link grid grid-cols-2 items-center gap-x-3 gap-y-2 py-3 md:grid-cols-[3rem_minmax(0,1fr)_8rem] print:py-1",
-          status === "live" && "bg-[var(--color-accent)]/12",
-        )}>
-        <span className="font-mono text-sm font-semibold text-ink/80">{game.category}</span>
-        <span className="text-right text-sm text-ink/80 md:order-last">
-          {status === "live" && <span className="mr-2 inline-flex items-center gap-1.5 font-medium text-[var(--color-ink)]"><span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />{t.live}</span>}
-          {game.venue}
-        </span>
-        <span className="@container col-span-2 min-w-0 md:col-span-1"><span className={sides + " gap-x-3 gap-y-2 font-display text-lg leading-tight @min-lg:text-xl @min-3xl:text-2xl"}>
-          <span className={"text-right " + sidesHome}><SideName game={game} side={0} reverse /></span>
-          <span className={sidesScore + " match-score"}>
-            {status === "upcoming" ? <span className="text-ink/65">–</span> : <Score game={game} />}
-          </span>
-          <span className={sidesAway}><SideName game={game} side={1} /></span>
-        </span></span>
-        <MatchArrow />
-      </Link>
-    </li>
   );
 }

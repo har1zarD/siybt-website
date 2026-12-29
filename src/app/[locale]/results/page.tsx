@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { copy } from "@/components/live/copy";
-import { LiveHeading } from "@/components/live/score";
+import { LiveHeading } from "@/components/live/heading";
 import { Results } from "@/components/live/results";
 
 type Props = { params: Promise<{ locale: string }> };

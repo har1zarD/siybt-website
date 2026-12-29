@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   images: {
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
-    deviceSizes: [420, 640, 828, 1080, 1280, 1600, 1920],
+    deviceSizes: [420, 640, 828, 1080, 1280, 1600, 2048],
     imageSizes: [48, 96, 112, 128, 192, 224, 256, 320],
   },
   headers: async () => [

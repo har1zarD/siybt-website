@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "{date} · {teams}+ teams from {clubs} clubs in {countries} countries. Follow youth basketball in Sarajevo with live scores, fixtures and results."
+    "description": "{date} · {teams} teams from {clubs} clubs in {countries} countries. Follow youth basketball in Sarajevo with the full schedule and group standings."
   },
   "nav": {
     "tournament": "Tournament",
@@ -13,12 +13,11 @@
     "contact": "Contact",
     "register": "Applications",
     "menu": "Menu",
-    "live": "Live scores",
+    "live": "Live",
     "results": "Results",
     "qr": "QR poster"
   },
   "common": {
-    "price": "Price on request",
     "scroll": "Scroll",
     "viewAll": "View all venues",
     "learnMore": "Learn more",
@@ -33,21 +32,21 @@
   },
   "hero": {
     "tagline": "WHERE BALKAN BASKETBALL MEETS THE WORLD.",
-    "subheadline": "{teams}+ teams, {categories} categories and {countries} countries. Three days of competition in Sarajevo.",
-    "ctaPrimary": "Live scores",
+    "subheadline": "{teams} teams, {categories} categories and {countries} countries. Four days of competition in Sarajevo.",
+    "ctaPrimary": "Live",
     "ctaGhost": "View the schedule"
   },
   "marquee": {
     "boys": "Boys",
     "girls": "Girls",
     "courts": "{n} courts",
-    "teams": "{n}+ teams",
+    "teams": "{n} teams",
     "countries": "{n} countries"
   },
   "about": {
     "eyebrow": "About the tournament",
     "title": "Continental scale. Sarajevo precision.",
-    "p1": "Sarajevo Winter brings young basketball players from across Europe to Sarajevo. Teams arrive on Thursday and play from Friday through Sunday.",
+    "p1": "Sarajevo Winter brings young basketball players from across Europe to Sarajevo. Teams arrive on Thursday, the first games tip off that afternoon, and play runs through Sunday.",
     "p2": "Between games, players get to know the city, meet their opponents off the court and cheer on their teammates.",
     "p3": "Hills Sports Center at Hotel Hills is the main venue. Families can follow the action in the stands, on the live stream or through online statistics."
   },
@@ -64,15 +63,15 @@
     "items": {
       "venues": {
         "title": "Tournament courts",
-        "body": "Four FIBA courts at Hotel Hills and five more courts across Sarajevo."
+        "body": "Three FIBA courts at Hotel Hills and six more courts across Sarajevo."
       },
       "stream": {
-        "title": "Live scores",
-        "body": "Follow the score and play-by-play."
+        "title": "Live",
+        "body": "See who is on court and what comes next."
       },
       "tv": {
-        "title": "Statistics",
-        "body": "Group standings and top scorers."
+        "title": "Results",
+        "body": "Group standings and placement games."
       },
       "hotel": {
         "title": "Hotels",
@@ -89,7 +88,7 @@
     }
   },
   "categories": {
-    "title": "16 categories. One tournament.",
+    "title": "13 categories. One tournament.",
     "birthYear": "Birth year"
   },
   "venuesSection": {
@@ -100,37 +99,54 @@
   "clubsWall": {
     "eyebrow": "Clubs",
     "title": "From Stockholm to Izmir.",
-    "subtitle": "36 clubs from 14 countries are coming to Sarajevo. Choose a country to see who is on the way.",
+    "subtitle": "{clubs} clubs from {countries} countries are coming to Sarajevo. Choose a country to see who is on the way.",
     "all": "All clubs",
     "more": "All teams"
   },
   "sponsorsSection": {
     "eyebrow": "Partners",
     "title": "Partner with Sarajevo Winter.",
-    "pitch": "From courtside signs to the live stream, find a way to support young players that fits your organisation.",
+    "pitch": "Choose a package and put your logo alongside young basketball players, in the hall and online.",
+    "steps": [
+      "Choose a package.",
+      "Contact the organiser by WhatsApp or email.",
+      "Agree the price and the details."
+    ],
     "benefits": [
-      "Gold partner",
-      "Silver partner",
-      "Bronze partner",
-      "Live stream",
-      "Social media",
-      "Courtside signage",
-      "Tournament materials"
-    ]
+      "Presence in the hall",
+      "Logo on the website",
+      "Social media posts",
+      "Logo on tournament materials",
+      "Logo on the live stream"
+    ],
+    "levels": {
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze"
+    },
+    "tableLabel": "What each partner package includes",
+    "ask": "Price on request",
+    "choose": "Choose",
+    "email": "Send an email",
+    "message": "Hello, we would like to become a partner of Sarajevo Winter 2027.",
+    "tierMessage": "Hello, we are interested in the {tier} for Sarajevo Winter 2027."
   },
   "ctaBlock": {
-    "eyebrow": "Applications closed",
-    "title": "Follow every game.",
-    "body": "Check the schedule, follow scores by quarter and see who led the scoring.",
-    "cta": "Live scores"
+    "title": "Follow",
+    "highlight": "every game.",
+    "byDay": "Daily schedule",
+    "tipoffs": "Tip-off times",
+    "photo": "Photo",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow"
   },
   "tournament": {
     "title": "Tournament",
-    "lead": "Four days in Sarajevo. Teams arrive on Thursday, play on Friday and Saturday, and compete for medals on Sunday.",
+    "lead": "Four days in Sarajevo. Games begin on Thursday at 16:00, and Sunday brings the finals.",
     "countdownLabel": "Tournament starts in",
     "categoriesEyebrow": "Categories",
-    "categoriesTitle": "16 categories on the floor.",
-    "categoriesLead": "Boys and girls compete from U11 to U18. Each category shows the players’ year of birth.",
+    "categoriesTitle": "13 categories on the floor.",
+    "categoriesLead": "Boys compete from U11 to U18 and girls in U14 and U15. Each category shows the players’ year of birth.",
     "games": "Games",
     "gamesTitle": "On the court.",
     "minimum": "Minimum games per team",
@@ -138,11 +154,11 @@
     "courts": "Courts",
     "format": "Format",
     "formatTitle": "Group stage to finals.",
-    "formatBody": "Thursday brings team arrivals, accreditation and the opening ceremony. Games run on Friday and Saturday. After Sunday’s finals, the closing ceremony celebrates the teams and the MVP with trophies and medals.",
+    "formatBody": "Thursday brings team arrivals, accreditation, the opening ceremony and the first games from 16:00. Group games run on Friday and Saturday, with semifinals on Saturday evening. After Sunday’s finals, the closing ceremony celebrates the teams and the MVP with trophies and medals.",
     "formatDays": {
       "thu": {
         "day": "Thursday",
-        "label": "Arrivals & opening"
+        "label": "Opening & first games"
       },
       "fri": {
         "day": "Friday",
@@ -150,7 +166,7 @@
       },
       "sat": {
         "day": "Saturday",
-        "label": "Group games"
+        "label": "Groups & semifinals"
       },
       "sun": {
         "day": "Sunday",
@@ -181,7 +197,7 @@
   },
   "teams": {
     "title": "Teams",
-    "lead": "{teams}+ teams from {clubs} clubs across {countries} countries. Browse the announced clubs below.",
+    "lead": "{teams} teams from {clubs} clubs across {countries} countries. Browse the announced clubs below.",
     "confirmed": "Announced club",
     "of": "of",
     "search": "Search clubs or countries",
@@ -192,14 +208,98 @@
   },
   "schedule": {
     "title": "Schedule",
-    "lead": "Browse the demo schedule by day, category and court. Live games are highlighted.",
-    "live": "Live now",
+    "lead": "Every game of the tournament, by category, day and club.",
     "tip": "All times are local Sarajevo time.",
+    "download": "Print / PDF",
+    "live": "Live",
+    "counters": {
+      "teams": "teams",
+      "clubs": "clubs",
+      "games": "games",
+      "courts": "courts"
+    },
+    "browse": "Browse the schedule",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right",
+    "views": {
+      "category": "Categories",
+      "day": "Days",
+      "club": "Clubs"
+    },
+    "searchClub": "Search clubs",
+    "allClubs": "All clubs",
+    "clubCount": "{n, plural, one {# club} other {# clubs}}",
+    "noClubs": "No club matches your search.",
+    "allCategories": "All categories",
+    "allCourts": "All courts",
+    "allDays": "All days",
     "filterCategory": "Category",
-    "filterVenue": "Court",
-    "all": "All",
-    "empty": "No games match these filters.",
-    "download": "Print / PDF"
+    "filterCourt": "Court",
+    "filterDay": "Day",
+    "reset": "Clear filters",
+    "gameCount": "{n, plural, one {# game} other {# games}}",
+    "noGames": "No games for this selection.",
+    "days": {
+      "thu": {
+        "tab": "Thursday 21",
+        "title": "Thursday, 21 January"
+      },
+      "fri": {
+        "tab": "Friday 22",
+        "title": "Friday, 22 January"
+      },
+      "sat": {
+        "tab": "Saturday 23",
+        "title": "Saturday, 23 January"
+      },
+      "sun": {
+        "tab": "Sunday 24",
+        "title": "Sunday, 24 January"
+      }
+    },
+    "and": "and",
+    "girls": "girls",
+    "group": "Group {group}",
+    "number": "no. {n}",
+    "team": "Team",
+    "start": "Start",
+    "noGame": "don’t meet",
+    "meetings": "Games between teams in group {group}",
+    "byCourt": "Schedule by court",
+    "dayLead": "{n} games on {courts} courts, from {time}.",
+    "placementNote": "Placement games are shown for the whole group until the standings are known.",
+    "skipped": "Pairs that do not meet: {pairs}",
+    "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} in {group}",
+    "winner": "Winner of semifinal {n}",
+    "loser": "Loser of semifinal {n}",
+    "stages": {
+      "group": "Group stage",
+      "x4": "4th game",
+      "cr": "Crossover",
+      "sf1": "Semifinal 1",
+      "sf2": "Semifinal 2",
+      "f": "Final",
+      "p3": "3rd place game",
+      "p5": "5th place game",
+      "p51": "5th place, game 1",
+      "p52": "5th place, game 2",
+      "p7": "7th place game"
+    },
+    "formats": {
+      "five": "Five teams, everyone plays everyone. The team at the top of the table is the champion.",
+      "six": "Six teams with four games each, so three pairs do not meet. The table decides the ranking.",
+      "four": "Everyone plays everyone in each group. On Sunday the top two teams of each group play that group’s final, and the third and fourth play for 3rd place.",
+      "three": "Everyone plays everyone in the group. Saturday’s semifinals pair the winner of one group with the runner-up of the other. Sunday has the final and the 3rd place game, and the third-placed teams play two games for 5th place.",
+      "ab": "Everyone plays everyone in the group. On Sunday teams with the same rank in the two groups meet: first for the title, second for 3rd place, third for 5th and fourth for 7th.",
+      "cd": "Everyone plays everyone in the group, then one crossover game on Saturday against a team from the other group. On Sunday teams with the same rank meet: first for the title, second for 3rd place and third for 5th. Only group games count for the ranking.",
+      "girls": "Four teams, everyone plays everyone. Each team also has a fourth game against an opponent that is already set. The table decides the ranking, with no final."
+    },
+    "guideTitle": "How to read the schedule",
+    "guide": [
+      "Each team plays four games. A 90-minute slot covers the game and the changeover. A team has at least three hours between two games on the same day.",
+      "“1st in 2010-A” means the team that wins group 2010-A. Team names are filled in when the group is finished.",
+      "“Live” means the game is streamed. Games at Hills 3, Goran Čengić and Skenderija 1 are streamed."
+    ]
   },
   "venuesPage": {
     "title": "Venues",
@@ -270,11 +370,6 @@
       "silver": "Tournament partner",
       "bronze": "Court partner"
     },
-    "tierBodies": {
-      "gold": "Feature your logo on tournament materials, the website and the live stream. The package also includes a presence in the hall and dedicated social posts.",
-      "silver": "Your logo appears on the website and tournament materials. Reach supporters in the hall and through social posts.",
-      "bronze": "Show your logo courtside and on the tournament website."
-    },
     "channels": [
       "In the hall",
       "Website",
@@ -328,7 +423,7 @@
   },
   "footer": {
     "title": "Sarajevo\nWinter 2027.",
-    "lead": "Youth basketball in Sarajevo. {teams}+ teams, {clubs} clubs and {countries} countries. Three days of games, from Friday to Sunday.",
+    "lead": "Youth basketball in Sarajevo. {teams} teams, {clubs} clubs and {countries} countries. Four days of games, from Thursday to Sunday.",
     "navHeading": "Navigate",
     "contactHeading": "Contact",
     "followHeading": "Follow",

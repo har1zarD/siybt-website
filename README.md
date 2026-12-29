@@ -1,6 +1,6 @@
 # Sarajevo Winter 2027 - 7th International Basketball Tournament
 
-Website for Sarajevo Winter 2027 (21 - 24 January 2027, Sarajevo). Facts live in `src/lib/facts.ts`, search metadata in `src/lib/seo.ts`.
+Website for Sarajevo Winter 2027 (21 - 24 January 2027, Sarajevo). Facts live in `src/lib/facts.ts`, search metadata in `src/lib/seo.ts`, the game schedule in `src/lib/tournament/fixtures.json` and final scores in `src/lib/tournament/results.ts`.
 
 ## Stack
 
@@ -20,14 +20,14 @@ Canonical English paths (Bosnian mirror in parentheses):
 
 - `/` - Homepage (`/bs`)
 - `/tournament` - Tournament details (`/bs/turnir`)
-- `/schedule` - Match schedule (`/bs/raspored`)
+- `/schedule` - All games by category, day and club (`/bs/raspored`)
 - `/venues` - Six venues with map (`/bs/dvorane`)
 - `/teams` - Confirmed teams board (`/bs/ekipe`)
 - `/family` - Family package (`/bs/family`)
 - `/sponsors` - Sponsorship tiers (`/bs/sponzori`)
 - `/stay` - Hotels and the team package (`/bs/smjestaj`)
-- `/live` - Live scores demo (`/bs/uzivo`)
-- `/results` - Group standings, statistics and match details (`/bs/rezultati`)
+- `/live` - Games on court now and next (`/bs/uzivo`)
+- `/results` - Group standings and placement games (`/bs/rezultati`)
 - `/register` - Application status and organiser contacts (`/bs/prijava`)
 - `/contact` - WhatsApp, phone, email and social links (`/bs/kontakt`)
 

@@ -12,7 +12,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { EVENT } from "@/lib/facts";
 import { eventJsonLd, jsonLd, pageMetadata } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
-import { LiveControls } from "@/components/live/controls";
 import { routing } from "@/i18n/routing";
 
 const sans = Inter_Tight({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
@@ -64,7 +63,6 @@ export default async function LocaleLayout({
             <SiteNav />
             <main>{children}</main>
             <SiteFooter />
-            <LiveControls />
           </RouteTransition>
         </NextIntlClientProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(event)} />

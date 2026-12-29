@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "{date} · {teams}+ ekipa iz {clubs} klubova i {countries} zemalja. Pratite omladinsku košarku u Sarajevu uz raspored i rezultate uživo."
+    "description": "{date} · {teams} ekipa iz {clubs} klubova i {countries} zemalja. Pratite omladinsku košarku u Sarajevu uz raspored i tabele grupa."
   },
   "nav": {
     "tournament": "Turnir",
@@ -18,7 +18,6 @@
     "qr": "QR plakat"
   },
   "common": {
-    "price": "Cijena na upit",
     "scroll": "Skrolaj",
     "viewAll": "Pogledaj sve dvorane",
     "learnMore": "Saznaj više",
@@ -33,7 +32,7 @@
   },
   "hero": {
     "tagline": "GDJE SE BALKANSKA KOŠARKA SUSREĆE SA SVIJETOM.",
-    "subheadline": "{teams}+ ekipa, {categories} kategorija i {countries} zemalja. Tri dana takmičenja u Sarajevu.",
+    "subheadline": "{teams} ekipa, {categories} kategorija i {countries} zemalja. Četiri dana takmičenja u Sarajevu.",
     "ctaPrimary": "Uživo",
     "ctaGhost": "Pogledaj raspored"
   },
@@ -41,13 +40,13 @@
     "boys": "Dječaci",
     "girls": "Djevojčice",
     "courts": "{n} terena",
-    "teams": "{n}+ ekipa",
+    "teams": "{n} ekipa",
     "countries": "{n} zemalja"
   },
   "about": {
     "eyebrow": "O turniru",
     "title": "Evropska košarka. Sarajevski doček.",
-    "p1": "Sarajevo Winter okuplja mlade košarkaše i košarkašice iz cijele Evrope. Ekipe stižu u četvrtak, a utakmice se igraju od petka do nedjelje.",
+    "p1": "Sarajevo Winter okuplja mlade košarkaše i košarkašice iz cijele Evrope. Ekipe stižu u četvrtak, kad se igraju i prve utakmice, a turnir traje do nedjelje.",
     "p2": "Između utakmica mladi upoznaju grad, druže se s protivnicima van terena i navijaju za svoje saigrače.",
     "p3": "Glavna dvorana je Hills Sports Center u sklopu hotela Hills. Porodice mogu pratiti utakmice s tribina, putem prijenosa uživo ili online statistike."
   },
@@ -64,15 +63,15 @@
     "items": {
       "venues": {
         "title": "Tereni u Sarajevu",
-        "body": "Četiri FIBA terena u hotelu Hills i još pet terena širom Sarajeva."
+        "body": "Tri FIBA terena u hotelu Hills i još šest terena širom Sarajeva."
       },
       "stream": {
-        "title": "Rezultati uživo",
-        "body": "Pratite rezultat i tok utakmice."
+        "title": "Uživo",
+        "body": "Pogledajte ko je na terenu i šta slijedi."
       },
       "tv": {
-        "title": "Statistika",
-        "body": "Tabele grupa i najbolji strijelci."
+        "title": "Rezultati",
+        "body": "Tabele grupa i utakmice za plasman."
       },
       "hotel": {
         "title": "Hoteli",
@@ -89,7 +88,7 @@
     }
   },
   "categories": {
-    "title": "16 kategorija. Jedan turnir.",
+    "title": "13 kategorija. Jedan turnir.",
     "birthYear": "Godište"
   },
   "venuesSection": {
@@ -100,37 +99,54 @@
   "clubsWall": {
     "eyebrow": "Klubovi",
     "title": "Od Stockholma do Izmira.",
-    "subtitle": "36 klubova iz 14 zemalja dolazi u Sarajevo. Odaberite zemlju i pogledajte ko stiže.",
+    "subtitle": "{clubs} klubova iz {countries} zemalja dolazi u Sarajevo. Odaberite zemlju i pogledajte ko stiže.",
     "all": "Svi klubovi",
     "more": "Sve ekipe"
   },
   "sponsorsSection": {
     "eyebrow": "Partneri",
     "title": "Podržite Sarajevo Winter.",
-    "pitch": "Od oznaka uz teren do prijenosa uživo, odaberite kako želite podržati mlade košarkaše i košarkašice.",
+    "pitch": "Izaberite paket i vaš logo će biti uz mlade košarkaše i košarkašice, u dvorani i na internetu.",
+    "steps": [
+      "Izaberite paket.",
+      "Javite se organizatoru na WhatsApp ili email.",
+      "Dogovorite cijenu i detalje."
+    ],
     "benefits": [
-      "Zlatni partner",
-      "Srebrni partner",
-      "Bronzani partner",
-      "Prijenos uživo",
-      "Društvene mreže",
-      "Oznake uz teren",
-      "Materijali turnira"
-    ]
+      "Prisustvo u dvorani",
+      "Logo na web stranici",
+      "Objave na društvenim mrežama",
+      "Logo na materijalima turnira",
+      "Logo u prijenosu uživo"
+    ],
+    "levels": {
+      "gold": "Zlatni",
+      "silver": "Srebrni",
+      "bronze": "Bronzani"
+    },
+    "tableLabel": "Šta uključuje svaki partnerski paket",
+    "ask": "Cijena na upit",
+    "choose": "Izaberi",
+    "email": "Pošaljite email",
+    "message": "Zdravo, želimo postati partner turnira Sarajevo Winter 2027.",
+    "tierMessage": "Zdravo, zanima nas {tier} za turnir Sarajevo Winter 2027."
   },
   "ctaBlock": {
-    "eyebrow": "Prijave su zatvorene",
-    "title": "Pratite svaku utakmicu.",
-    "body": "Pogledajte raspored, pratite rezultate po četvrtinama i saznajte ko je postigao najviše poena.",
-    "cta": "Uživo"
+    "title": "Pratite svaku",
+    "highlight": "utakmicu.",
+    "byDay": "Raspored po danima",
+    "tipoffs": "Počeci utakmica",
+    "photo": "Fotografija",
+    "pause": "Pauziraj prikaz fotografija",
+    "play": "Pokreni prikaz fotografija"
   },
   "tournament": {
     "title": "Turnir",
-    "lead": "Četiri dana u Sarajevu. Ekipe stižu u četvrtak, igraju u petak i subotu, a u nedjelju se bore za medalje.",
+    "lead": "Četiri dana u Sarajevu. Utakmice počinju u četvrtak u 16:00, a u nedjelju se igraju finala.",
     "countdownLabel": "Do početka turnira",
     "categoriesEyebrow": "Kategorije",
-    "categoriesTitle": "16 kategorija na parketu.",
-    "categoriesLead": "Uzrast od U11 do U18 za dječake i djevojčice. Ispod oznake kategorije je godina rođenja.",
+    "categoriesTitle": "13 kategorija na parketu.",
+    "categoriesLead": "Dječaci igraju u uzrastima od U11 do U18, a djevojčice u U14 i U15. Ispod oznake kategorije je godina rođenja.",
     "games": "Utakmice",
     "gamesTitle": "Na terenu.",
     "minimum": "Najmanje utakmica po ekipi",
@@ -138,11 +154,11 @@
     "courts": "Tereni",
     "format": "Format",
     "formatTitle": "Od grupa do finala.",
-    "formatBody": "U četvrtak su na programu dolazak ekipa, akreditacija i svečano otvaranje. Utakmice se igraju u petak i subotu. Nakon nedjeljnih finala slijede zatvaranje, dodjela pehara i medalja te proglašenje MVP-a.",
+    "formatBody": "U četvrtak su na programu dolazak ekipa, akreditacija, svečano otvaranje i prve utakmice od 16:00. U petak i subotu igraju se grupe, a u subotu uveče i prva polufinala. Nakon nedjeljnih finala slijede zatvaranje, dodjela pehara i medalja te proglašenje MVP-a.",
     "formatDays": {
       "thu": {
         "day": "Četvrtak",
-        "label": "Dolazak i otvaranje"
+        "label": "Otvaranje i prve utakmice"
       },
       "fri": {
         "day": "Petak",
@@ -150,7 +166,7 @@
       },
       "sat": {
         "day": "Subota",
-        "label": "Grupna faza"
+        "label": "Grupe i polufinala"
       },
       "sun": {
         "day": "Nedjelja",
@@ -181,7 +197,7 @@
   },
   "teams": {
     "title": "Ekipe",
-    "lead": "Više od {teams} ekipa iz {clubs} klubova i {countries} zemalja. U nastavku su najavljeni klubovi.",
+    "lead": "{teams} ekipa iz {clubs} klubova i {countries} zemalja. U nastavku su najavljeni klubovi.",
     "confirmed": "Najavljeni klub",
     "of": "od",
     "search": "Pretraži klubove ili zemlje",
@@ -192,14 +208,98 @@
   },
   "schedule": {
     "title": "Raspored",
-    "lead": "Pretražite probni raspored po danu, kategoriji i terenu. Utakmice koje su u toku posebno su označene.",
-    "live": "Uživo",
+    "lead": "Sve utakmice turnira po kategorijama, danima i klubovima.",
     "tip": "Svi termini su po lokalnom vremenu u Sarajevu.",
+    "download": "Štampa / PDF",
+    "live": "Uživo",
+    "counters": {
+      "teams": "ekipa",
+      "clubs": "klubova",
+      "games": "utakmica",
+      "courts": "terena"
+    },
+    "browse": "Pregled rasporeda",
+    "scrollLeft": "Pomjeri ulijevo",
+    "scrollRight": "Pomjeri udesno",
+    "views": {
+      "category": "Kategorije",
+      "day": "Dani",
+      "club": "Klubovi"
+    },
+    "searchClub": "Pretraži klubove",
+    "allClubs": "Svi klubovi",
+    "clubCount": "{n, plural, one {# klub} few {# kluba} other {# klubova}}",
+    "noClubs": "Nema kluba koji odgovara pretrazi.",
+    "allCategories": "Sve kategorije",
+    "allCourts": "Svi tereni",
+    "allDays": "Svi dani",
     "filterCategory": "Kategorija",
-    "filterVenue": "Teren",
-    "all": "Sve",
-    "empty": "Nema utakmica za odabrane kriterije.",
-    "download": "Štampa / PDF"
+    "filterCourt": "Teren",
+    "filterDay": "Dan",
+    "reset": "Poništi filtere",
+    "gameCount": "{n, plural, one {# utakmica} few {# utakmice} other {# utakmica}}",
+    "noGames": "Nema utakmica za ovaj izbor.",
+    "days": {
+      "thu": {
+        "tab": "Četvrtak 21.",
+        "title": "Četvrtak, 21. januar"
+      },
+      "fri": {
+        "tab": "Petak 22.",
+        "title": "Petak, 22. januar"
+      },
+      "sat": {
+        "tab": "Subota 23.",
+        "title": "Subota, 23. januar"
+      },
+      "sun": {
+        "tab": "Nedjelja 24.",
+        "title": "Nedjelja, 24. januar"
+      }
+    },
+    "and": "i",
+    "girls": "djevojčice",
+    "group": "Grupa {group}",
+    "number": "br. {n}",
+    "team": "Ekipa",
+    "start": "Početak",
+    "noGame": "ne igraju",
+    "meetings": "Međusobne utakmice grupe {group}",
+    "byCourt": "Raspored po terenima",
+    "dayLead": "{n} utakmica na {courts} terena, od {time}.",
+    "placementNote": "Utakmice za plasman prikazane su za cijelu grupu dok se ne zna poredak.",
+    "skipped": "Parovi koji se ne susreću: {pairs}",
+    "rank": "{rank}. {group}",
+    "winner": "Pobjednik polufinala {n}",
+    "loser": "Poraženi iz polufinala {n}",
+    "stages": {
+      "group": "Grupna faza",
+      "x4": "4. utakmica",
+      "cr": "Ukrštanje",
+      "sf1": "Polufinale 1",
+      "sf2": "Polufinale 2",
+      "f": "Finale",
+      "p3": "Za 3. mjesto",
+      "p5": "Za 5. mjesto",
+      "p51": "Za 5. mjesto, 1. utakmica",
+      "p52": "Za 5. mjesto, 2. utakmica",
+      "p7": "Za 7. mjesto"
+    },
+    "formats": {
+      "five": "Pet ekipa, svako sa svakim. Prvak je prva ekipa na tabeli.",
+      "six": "Šest ekipa, svaka igra četiri utakmice, pa se tri para ne susreću. Poredak se računa po tabeli.",
+      "four": "U svakoj grupi igra svako sa svakim. U nedjelju prve dvije ekipe svake grupe igraju finale te grupe, a treća i četvrta za 3. mjesto.",
+      "three": "Svako sa svakim u grupi, pa u subotu polufinala: prvi jedne grupe protiv drugog iz druge. U nedjelju su finale i utakmica za 3. mjesto, a trećeplasirane ekipe igraju dvije utakmice za 5. mjesto.",
+      "ab": "Svako sa svakim u grupi. U nedjelju igraju ekipe s istim plasmanom iz dvije grupe: prvi za titulu, drugi za 3, treći za 5. i četvrti za 7. mjesto.",
+      "cd": "Svako sa svakim u grupi, pa u subotu po jedna ukrštena utakmica s ekipom iz druge grupe. U nedjelju igraju ekipe s istim plasmanom: prvi za titulu, drugi za 3. i treći za 5. mjesto. Plasman se računa samo po utakmicama u grupi.",
+      "girls": "Četiri ekipe, svako sa svakim. Svaka ekipa ima i četvrtu utakmicu protiv već poznatog protivnika. Poredak se računa po tabeli, bez finala."
+    },
+    "guideTitle": "Kako čitati raspored",
+    "guide": [
+      "Svaka ekipa igra četiri utakmice. Termin od 90 minuta uključuje utakmicu i izmjenu ekipa. Između dvije utakmice iste ekipe u istom danu su najmanje tri sata.",
+      "„1. 2010-A“ znači prvoplasirana ekipa grupe 2010-A. Imena ekipa upisuju se kad se grupa završi.",
+      "Oznaka „Uživo“: utakmica ima prijenos. Prenose se utakmice iz dvorana Hills 3, Goran Čengić i Skenderija 1."
+    ]
   },
   "venuesPage": {
     "title": "Dvorane",
@@ -270,11 +370,6 @@
       "silver": "Partner turnira",
       "bronze": "Partner terena"
     },
-    "tierBodies": {
-      "gold": "Vaš logo na materijalima turnira, web stranici i u prijenosu uživo. Paket uključuje i prisustvo u dvorani te posebne objave na društvenim mrežama.",
-      "silver": "Vaš logo na web stranici i materijalima turnira, uz prisustvo u dvorani i objave na društvenim mrežama.",
-      "bronze": "Istaknite svoj logo uz teren i na web stranici turnira."
-    },
     "channels": [
       "U dvorani",
       "Web stranica",
@@ -328,7 +423,7 @@
   },
   "footer": {
     "title": "Sarajevo\nWinter 2027.",
-    "lead": "Omladinska košarka u Sarajevu. {teams}+ ekipa, {clubs} klubova i {countries} zemalja. Tri dana utakmica, od petka do nedjelje.",
+    "lead": "Omladinska košarka u Sarajevu. {teams} ekipa, {clubs} klubova i {countries} zemalja. Četiri dana utakmica, od četvrtka do nedjelje.",
     "navHeading": "Navigacija",
     "contactHeading": "Kontakt",
     "followHeading": "Pratite",

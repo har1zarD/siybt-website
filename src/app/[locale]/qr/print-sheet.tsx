@@ -146,8 +146,6 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
           <text x="210" y="498" fontSize={Math.min(14, 580 / url.length)} fontWeight="600">{url}</text>
           <path d="M28 519H392" stroke="var(--color-ink)" strokeWidth=".7" />
           <image href={LOGOS.bt} x="28" y="526" width="46" height="46" />
-          <circle cx="381" cy="548" r="5" fill="var(--color-accent)" />
-          <text x="367" y="552" fontSize="10" textAnchor="end" letterSpacing="1.7">{labels.demo.toUpperCase()}</text>
         </svg>
       </div>
     </section>

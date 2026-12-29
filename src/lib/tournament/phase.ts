@@ -1,8 +1,10 @@
 import { EVENT } from "../facts";
+import type { Day } from "./types";
 
-export const start = Date.parse(EVENT.start);
-export const end = Date.parse(EVENT.endExclusive);
+/** A slot covers the game and the changeover. */
+export const SLOT_MINUTES = 90;
 
-export function isLiveDate(now: number) {
-  return now >= start && now < end;
+export function tipoff(day: Day, time: string) {
+  const [hours, minutes] = time.split(":").map(Number);
+  return Date.parse(EVENT.start) + ((EVENT.days[day] - EVENT.days.thu) * 1440 + hours * 60 + minutes) * 60_000;
 }

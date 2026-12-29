@@ -8,10 +8,10 @@ export function Stats() {
   const t = useTranslations("stats");
   const locale = useLang();
   const items = [
-    { k: "teams", n: EVENT.teams, plus: true },
-    { k: "clubs", n: EVENT.clubs, plus: false },
-    { k: "countries", n: EVENT.countries, plus: false },
-    { k: "venues", n: EVENT.courts, plus: false },
+    { k: "teams", n: EVENT.teams },
+    { k: "clubs", n: EVENT.clubs },
+    { k: "countries", n: EVENT.countries },
+    { k: "venues", n: EVENT.courts },
   ] as const;
 
   return (
@@ -22,7 +22,7 @@ export function Stats() {
           src="/photos/layup-red.webp"
           alt=""
           fill
-          sizes="(max-width: 767px) 100vw, 64vw"
+          sizes="(min-width: 48rem) max(64vw, (17.3125rem + 20.786vw + max(2.8875rem, 5.25vw)) * 1.5), max(100vw, (32.69rem + 17.34vw) * 1.5)"
           style={{ objectPosition: "56% 30%" }}
         />
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-[var(--color-ink)] to-transparent md:block" />
@@ -39,10 +39,10 @@ export function Stats() {
         </p>
 
         <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/25 pt-6 md:grid-cols-4">
-          {items.map(({ k, n, plus }) => (
+          {items.map(({ k, n }) => (
             <p key={k} className="flex flex-wrap items-baseline gap-x-3">
               <span className="font-display text-[clamp(2.75rem,5vw,5rem)] leading-[1.05]">
-                {n}{plus && "+"}
+                {n}
               </span>
               <span className="text-lg text-[var(--color-snow)]/80 md:text-xl">{t(k).toLocaleLowerCase(locale)}</span>
             </p>

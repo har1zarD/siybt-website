@@ -1,12 +1,12 @@
 import { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
+import { ArrowRight } from "lucide-react";
 import { useLang } from "@/i18n/lang";
 import { Link } from "@/i18n/navigation";
 import { EVENT, CATEGORIES } from "@/lib/facts";
 import { POSTERS } from "@/lib/hero-images";
 import previews from "@/lib/image-previews.json";
-import { LiveHero } from "@/components/live/hero";
 import { Countdown } from "@/components/countdown";
 import { MotionProvider } from "@/components/motion-provider";
 
@@ -15,7 +15,7 @@ const poster = {
   mobile: getImageProps({ src: POSTERS.mobile, alt: "", width: 720, height: 1280, sizes: "100vw", loading: "eager", fetchPriority: "high" }).props,
 };
 
-export function Hero({ initialLive }: { initialLive: boolean }) {
+export function Hero() {
   const t = useTranslations("hero");
   const lang = useLang();
 
@@ -56,13 +56,13 @@ export function Hero({ initialLive }: { initialLive: boolean }) {
 
           <div className="grid items-center gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
             <p className="max-w-md text-base leading-relaxed md:text-lg">{t("subheadline", { teams: EVENT.teams, countries: EVENT.countries, categories: CATEGORIES.length })}</p>
-            <LiveHero initialLive={initialLive}><Countdown /></LiveHero>
+            <Countdown />
             <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-1 lg:justify-end">
-              <Link href="/live" className="inline-flex min-h-12 items-center rounded-input bg-accent px-6 text-sm font-semibold tracking-wider text-ink uppercase transition-colors hover:bg-accent-glow">
-                {t("ctaPrimary")}
+              <Link href="/live" className="press-button max-sm:w-full">
+                {t("ctaPrimary")}<ArrowRight aria-hidden />
               </Link>
-              <Link href="/schedule" className="inline-flex min-h-12 items-center rounded-input border border-white/60 bg-ink/35 px-5 text-sm font-semibold tracking-wider uppercase transition-colors hover:bg-snow hover:text-ink">
-                {t("ctaGhost")}
+              <Link href="/schedule" className="press-button max-sm:w-full" data-tone="light">
+                {t("ctaGhost")}<ArrowRight aria-hidden />
               </Link>
             </div>
           </div>

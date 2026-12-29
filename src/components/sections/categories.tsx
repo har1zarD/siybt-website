@@ -16,22 +16,35 @@ const groups = [
   {
     gender: "F", label: "girls",
     photos: [
-      ["huddle-girls-red", "50% 40%"], ["ceremony-ksc", "50% 45%"],
-      ["team-girls-blue", "50% 35%"], ["flags-hills", "50% 50%"],
+      ["huddle-girls-red", "50% 40%"], ["team-girls-blue", "50% 35%"],
     ],
   },
 ] as const;
+
+function photoSizes(photo: string) {
+  const ratio = photo === "tipoff-close" ? 1 : 1.5;
+  const rail = "(min(100vw, 120rem) - 2 * clamp(1rem, 4.5vw, 5rem))";
+  const cover = (width: number, height: string) =>
+    `max(${rail} * ${width} - 2px, (${height} - 2px) * ${ratio})`;
+  const mobile = "clamp(20rem, 52svh, 29rem)";
+  return [
+    `(min-width: 64rem) and (max-height: 46rem) ${cover(0.45, "clamp(17rem, 56svh, 100svh - 17rem)")}`,
+    `(min-width: 64rem) ${cover(0.45, "clamp(18rem, min(56svh, 100svh - 20rem), 38rem)")}`,
+    `(min-width: 40rem) ${cover(0.65, mobile)}`,
+    cover(0.94, mobile),
+  ].join(", ");
+}
 
 function AgeList({ items, dark = false }: { items: typeof CATEGORIES; dark?: boolean }) {
   const t = useTranslations("categories");
   const lang = useLang();
   return (
-    <ul className={dark ? "grid grid-cols-2 divide-x divide-white/25" : "grid grid-cols-4 gap-px bg-line sm:grid-cols-8"}>
+    <ul className={dark ? "flex divide-x divide-white/25" : "flex flex-wrap gap-px bg-line"}>
       {items.map((category) => (
-        <li key={category.code} className={`flex items-center justify-center ${dark ? "gap-3" : "flex-col gap-1 bg-snow py-3.5 md:py-5"}`}>
+        <li key={category.code} className={`flex flex-1 items-center justify-center ${dark ? "gap-x-3 max-sm:flex-col" : "basis-[22%] flex-col gap-1 bg-snow py-3.5 sm:basis-[15%] md:py-5 xl:basis-0"}`}>
           <span className="sr-only">{category.name[lang]}</span>
           <span aria-hidden className={`font-display leading-tight ${dark ? "text-[clamp(1.125rem,1.55vw,1.625rem)]" : "text-[clamp(1.375rem,2.3vw,2.5rem)]"}`}>
-            U{category.age}<span className={`ml-0.5 text-[0.72em] ${dark ? "text-accent" : "text-ochre"}`}>{category.gender}</span>
+            {category.label}
           </span>
           <span className={`font-mono text-xs tabular-nums sm:text-sm ${dark ? "text-snow/90" : "text-ink/75"}`}>
             <span className="sr-only">{t("birthYear")} </span>{category.year}
@@ -57,16 +70,16 @@ export function Categories({ tournament = false }: { tournament?: boolean }) {
       >
         {groups.flatMap(({ gender, label, photos }) => {
           const ages = CATEGORIES.filter((c) => c.gender === gender);
-          const perPhoto = ages.length / photos.length;
+          const perPhoto = Math.ceil(ages.length / photos.length);
           return photos.map(([photo, position], i) => {
             const items = ages.slice(i * perPhoto, (i + 1) * perPhoto);
             return (
               <li key={photo} className="category-photo relative isolate flex shrink-0 snap-start flex-col justify-end overflow-hidden rounded-card border border-white/20 bg-ink-soft">
-                <Photo src={`/photos/${photo}.webp`} alt="" fill sizes="(min-width: 1920px) 792px, (min-width: 1024px) 41vw, (min-width: 640px) 60vw, 86vw" draggable={false}
+                <Photo src={`/photos/${photo}.webp`} alt="" fill sizes={photoSizes(photo)} draggable={false}
                   className="-z-20" style={{ objectPosition: position }} />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink from-5% via-ink/55 via-42% to-transparent" />
                 <h3 className="px-4 pb-3 text-[clamp(1.5rem,2.25vw,2.5rem)] leading-tight md:px-6">
-                  {words[label]} <span className="whitespace-nowrap text-accent">U{items[0].age}–U{items[items.length - 1].age}</span>
+                  {words[label]} <span className="whitespace-nowrap text-accent">U{items[0].age}{items.at(-1)!.age > items[0].age && `–U${items.at(-1)!.age}`}</span>
                 </h3>
                 <div className="border-t border-white/25 bg-ink/75 py-3.5 md:py-4">
                   <AgeList items={items} dark />

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { FLAGS } from "@/components/flags";
 import { Link } from "@/i18n/navigation";
 import { ANNOUNCED_CLUBS } from "@/lib/data";
-import { COUNTRIES } from "@/lib/facts";
+import { COUNTRIES, EVENT } from "@/lib/facts";
 
 export function ClubsWall() {
   const t = useTranslations("clubsWall");
@@ -50,7 +50,7 @@ export function ClubsWall() {
 
         <div aria-live="polite" className="mt-4 min-h-36 sm:min-h-32">
           <h3 className="font-display text-3xl leading-tight md:text-4xl">{country ? country[lang] : t("all")}</h3>
-          <p className="mt-2 max-w-3xl text-base leading-relaxed md:text-lg text-[var(--color-ink)]/80">{country ? country.intro[lang] : t("subtitle")}</p>
+          <p className="mt-2 max-w-3xl text-base leading-relaxed md:text-lg text-[var(--color-ink)]/80">{country ? country.intro[lang] : t("subtitle", { clubs: EVENT.clubs, countries: EVENT.countries })}</p>
         </div>
 
         <ul className="mt-6 grid grid-cols-4 gap-3 sm:grid-cols-6 md:grid-cols-9 md:gap-5">

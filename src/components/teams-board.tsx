@@ -99,7 +99,7 @@ export function TeamsBoard() {
         <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-xl leading-relaxed text-[var(--color-ink)]/80">{selected.intro[lang]}</p>
       )}
 
-      {/* Every column count divides 36, so the full list ends on a full row. A filtered row sits in the middle. */}
+      {/* A last row that is not full sits in the middle. */}
       <div className="mt-10 flex flex-wrap justify-center gap-3 [--cols:2] sm:[--cols:3] lg:[--cols:4] xl:[--cols:6] min-[125rem]:[--cols:9]">
         {rows.length === 0 ? (
           <div className="w-full py-16 text-center text-ink/75">{t("empty")}</div>

@@ -1,73 +1,37 @@
-import type { CATEGORIES } from "../facts";
+import type { EVENT } from "../facts";
 
-export type Category = (typeof CATEGORIES)[number]["code"];
-export type Player = { id: string; number: number; name: string; position: string };
-export type Team = {
-  id: string;
-  name: string;
-  code: string;
-  category: Category;
-  /** Path of the club crest. */
-  crest: string;
-  players: Player[];
+export type Day = keyof typeof EVENT.days;
+export type Format = "five" | "six" | "four" | "three" | "ab" | "cd" | "girls";
+/** x4: fourth game with known opponents, cr: crossover, sf: semifinals, f: final, p: game for that place. */
+export type Stage = "group" | "x4" | "cr" | "sf1" | "sf2" | "f" | "p3" | "p5" | "p51" | "p52" | "p7";
+export type Club = { slug: string; name: string; /** Path of the club crest. */ crest: string };
+export type Team = { id: string; club: Club; category: string; group: string };
+/** A side that is known only once a group or a semifinal has finished. */
+export type Place = { rank: number; group: string } | { semifinal: number; won: boolean };
+export type Side = Team | Place;
+export type Score = readonly [number, number];
+export type LiveScore = { quarter: number; score: Score };
+export type Shots = { made: number; attempted: number };
+/** The columns of the box score, in order. */
+export const STAT_KEYS = ["points", "two", "three", "free", "rebounds", "assists", "steals", "turnovers", "fouls"] as const;
+export type StatKey = (typeof STAT_KEYS)[number];
+export type StatLine = { [K in StatKey]?: K extends "two" | "three" | "free" ? Shots : number };
+export type PlayerLine = StatLine & { number: number; name?: string };
+export type MatchStats = {
+  /** Points in each quarter, then in each overtime. */
+  quarters: readonly Score[];
+  players: readonly [readonly PlayerLine[], readonly PlayerLine[]];
 };
 export type Game = {
-  id: string;
-  day: "fri" | "sat" | "sun";
+  /** The game number in the organiser's schedule. */
+  id: number;
+  day: Day;
   time: string;
   start: number;
   end: number;
-  category: Category;
-  venue: string;
-  stage: "group" | "semifinal" | "final";
-  home: Team;
-  away: Team;
-  from?: [string, string];
-  minutes: number;
-};
-
-export type Side = 0 | 1;
-export type Score = [number, number];
-export type Play = {
-  id: number;
-  quarter: number;
-  clock: string;
-  side: Side;
-  player: Player;
-  assist?: Player;
-  rebound?: Player;
-  reboundSide?: Side;
-  value: 1 | 2 | 3;
-  made: boolean;
-  points: number;
-  score: Score;
-  // Metres on a 15 × 14 m half court, from left sideline and baseline.
-  x: number;
-  y: number;
-  elapsed: number;
-};
-export type PlayerStats = {
-  team: Team;
-  side: Side;
-  player: Player;
-  points: number;
-  rebounds: number;
-  assists: number;
-  made: number;
-  attempted: number;
-};
-export type GameState = {
-  status: "upcoming" | "live" | "final";
-  quarter: number;
-  clock: string;
-  score: Score;
-  quarters: Score[];
-  events: Play[];
-  box: PlayerStats[];
-  leaders: PlayerStats[];
-};
-export type Snapshot = {
-  now: number;
-  games: Record<string, GameState>;
-  live: Game[];
+  court: string;
+  category: string;
+  groups: readonly string[];
+  stage: Stage;
+  sides: readonly [Side, Side];
 };

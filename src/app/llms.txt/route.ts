@@ -1,4 +1,4 @@
-import { CLUBS, CONTACT, COUNTRIES, EVENT, HOTELS, PACKAGE, VENUES } from "@/lib/facts";
+import { CATEGORIES, CLUBS, CONTACT, COUNTRIES, EVENT, HOTELS, PACKAGE, VENUES } from "@/lib/facts";
 import { routing } from "@/i18n/routing";
 import { isIndexable, localPath, pageCopy, STATIC_ROUTES } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
@@ -15,8 +15,8 @@ export async function GET() {
 ${list([
   `Dates: ${EVENT.date.en}`,
   `Main venue: ${EVENT.mainVenue}, Ilidža, Sarajevo`,
-  `Size: ${EVENT.teams}+ teams, ${EVENT.clubs} clubs, ${EVENT.countries} countries, ${EVENT.athletes}+ athletes, ${EVENT.courts} courts`,
-  "Categories: U11 to U18, boys and girls, one category per birth year (2016 to 2009)",
+  `Size: ${EVENT.teams} teams, ${EVENT.clubs} clubs, ${EVENT.countries} countries, ${EVENT.athletes}+ athletes, ${EVENT.courts} courts`,
+  `Categories (${CATEGORIES.length}): ${CATEGORIES.map((c) => `${c.name.en} (born ${c.year})`).join(", ")}`,
   `Format: at least ${EVENT.minGames} games per team, ${EVENT.quarters} x ${EVENT.quarterMinutes} minutes, ${EVENT.rules} rules`,
   `Referees: ${EVENT.referees.en}`,
   `Coverage: ${EVENT.coverage.en}`,
@@ -25,7 +25,7 @@ ${list([
 ])}
 
 ## Halls
-${list(VENUES.map((venue) => `${venue.name}: ${venue.courts} ${venue.courts === 1 ? "court" : "courts"}${venue.primary ? " (main venue)" : ""}, ${venue.address} (${venue.lat}, ${venue.lng})`))}
+${list(VENUES.map((venue) => `${venue.name}: ${venue.courts.length} ${venue.courts.length === 1 ? "court" : "courts"}${venue.primary ? " (main venue)" : ""}, ${venue.address} (${venue.lat}, ${venue.lng})`))}
 
 ## Accommodation
 ${list([...HOTELS.map((hotel) => `${hotel.name}, ${hotel.stars} stars, ${hotel.address}`), ...PACKAGE.includes.en, PACKAGE.price.en])}

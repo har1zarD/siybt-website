@@ -7,10 +7,10 @@ import {
   CATEGORIES, CLUBS, COUNTRIES, COURTS, EVENT, HOTELS, LOGOS, PACKAGE, TOURNAMENT_START, VENUES,
 } from "../src/lib/facts";
 
-test("36 distinct announced clubs from 14 countries, each with its own crest", () => {
+test("37 distinct announced clubs from 14 countries, each with its own crest", () => {
   const clubs = new Set(ANNOUNCED_CLUBS.map((club) => club.name));
   const countries = new Set(ANNOUNCED_CLUBS.map((club) => club.country.code));
-  assert.equal(clubs.size, 36);
+  assert.equal(clubs.size, 37);
   assert.equal(ANNOUNCED_CLUBS.length, clubs.size);
   assert.equal(countries.size, 14);
   assert.equal(COUNTRIES.length, countries.size);
@@ -18,11 +18,12 @@ test("36 distinct announced clubs from 14 countries, each with its own crest", (
   assert.equal(EVENT.countries, countries.size);
   assert.ok(CLUBS.BA.includes("KK Bosna BH Telecom"));
   assert.ok(CLUBS.BA.includes("KK Lokomotiva Mostar"));
+  assert.ok(CLUBS.SK.includes("BK Pezinok"));
   assert.ok(CLUBS.LT.includes("VKM Basketball"));
   assert.ok(CLUBS.HR.includes("KK Vrijednosnice Osijek"));
   assert.ok(CLUBS.RS.includes("KK Budućnost Novi Sad"));
   assert.ok(ANNOUNCED_CLUBS.every((club) => !("category" in club)));
-  assert.equal(new Set(ANNOUNCED_CLUBS.map((club) => club.crest)).size, 36);
+  assert.equal(new Set(ANNOUNCED_CLUBS.map((club) => club.crest)).size, 37);
   assert.ok(ANNOUNCED_CLUBS.every((club) => existsSync(`public${club.crest}`)));
 });
 
@@ -51,21 +52,20 @@ test("closed registration rejects a request before parsing it", async () => {
   assert.deepEqual(await response.json(), { ok: false, error: "closed" });
 });
 
-test("every birth year from 2016 through 2009 has both a boys’ and a girls’ division", () => {
-  assert.equal(CATEGORIES.length, 16);
-  for (const gender of ["M", "F"]) {
-    for (let age = 11; age <= 18; age++) {
-      const category = CATEGORIES.find((entry) => entry.code === `U${age}${gender}`);
-      assert.equal(category?.year, 2027 - age);
-    }
-  }
+test("thirteen categories: boys U11 to U18, some in two draws, and girls U14 and U15", () => {
+  assert.equal(CATEGORIES.length, 13);
+  assert.equal(new Set(CATEGORIES.map((c) => c.code)).size, 13);
+  const ages = (gender: string) => [...new Set(CATEGORIES.filter((c) => c.gender === gender).map((c) => c.age))];
+  assert.deepEqual(ages("M"), [11, 12, 13, 14, 15, 16, 17, 18]);
+  assert.deepEqual(ages("F"), [14, 15]);
+  assert.ok(CATEGORIES.every((c) => c.year === 2027 - c.age));
 });
 
 test("nine courts at six locations, each with an address, a photo and a point in Sarajevo", () => {
   assert.equal(new Set(COURTS).size, 9);
   assert.equal(COURTS.length, EVENT.courts);
   assert.equal(VENUES.length, 6);
-  assert.equal(VENUES.find((v) => v.primary)?.courts, 4);
+  assert.equal(VENUES.find((v) => v.primary)?.courts.length, 3);
   for (const { address, photos, lat, lng } of VENUES) {
     assert.ok(address && photos.length);
     assert.ok(lat > 43.8 && lat < 43.88 && lng > 18.28 && lng < 18.45);

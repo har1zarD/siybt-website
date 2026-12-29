@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, extname, join } from "node:path";
 import sharp from "sharp";
 
-const deviceSizes = [420, 640, 828, 1080, 1280, 1600, 1920];
+const deviceSizes = [420, 640, 828, 1080, 1280, 1600, 2048];
 const files = (await readdir("public", { recursive: true }))
   .map((file) => file.replaceAll("\\", "/"))
   .filter((file) => !file.startsWith("responsive/") && /\.(jpe?g|png|webp)$/i.test(file))
@@ -20,6 +20,18 @@ let originalBytes = 0;
 let webpBytes = 0;
 let additionalSizes = 0;
 
+async function tournamentPhoto(image, downscaled) {
+  if (downscaled) image.sharpen({ sigma: 0.65, m1: 0.3, m2: 0.6, x1: 3, y2: 6, y3: 6 });
+  const { data, info } = await image.removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  // Scale RGB together, tapering to zero lift at both black and peak white.
+  for (let i = 0; i < data.length; i += 3) {
+    const peak = Math.max(data[i], data[i + 1], data[i + 2]) / 255;
+    const gain = 1 + 0.24 * (1 - peak) ** 2;
+    for (let j = i; j < i + 3; j++) data[j] = Math.round(data[j] * gain);
+  }
+  return sharp(data, { raw: info });
+}
+
 async function encode(name, file) {
   const data = await readFile(join("public", file));
   const input = sharp(data).rotate();
@@ -28,7 +40,8 @@ async function encode(name, file) {
   const brand = name.startsWith("brand/");
   const poster = name.startsWith("hero-poster");
   const photo = /^(photos|venues|hotels|highlights)\//.test(name);
-  const maxWidth = brand ? 512 : photo && !name.startsWith("photos/") ? 1600 : 1920;
+  const tournament = name.startsWith("photos/");
+  const maxWidth = tournament ? meta.width : brand ? 512 : photo ? 1600 : 1920;
   const full = club ? Math.max(meta.width, meta.height) : Math.min(meta.width, maxWidth);
   const steps = club ? [48, 96, 112, 192, 224]
     : brand ? [48, 96, 128, 256]
@@ -37,7 +50,7 @@ async function encode(name, file) {
   const widths = [...steps.filter((w) => w < full * 0.94), full];
   const hash = createHash("sha256");
   const graphic = club || brand || /^(icon-|logo|og\/)/.test(name);
-  const quality = graphic ? 86 : poster ? 74 : 78;
+  const quality = graphic || tournament ? 86 : poster ? 74 : 78;
   const sizes = [];
   if (photo || poster) {
     const tiny = await input.clone().resize(16, 16, { fit: "inside" }).webp({ quality: 35 }).toBuffer();
@@ -48,11 +61,11 @@ async function encode(name, file) {
     const original = width === full;
     const output = original ? join("public", name) : join("public/responsive", String(width), name);
     const keep = original && file === name;
-    const buffer = keep ? data : await input.clone()
-      .resize({ width, height: club ? width : undefined, fit: "inside", withoutEnlargement: true })
-      .webp({ quality, effort: 5, smartSubsample: true })
-      .toBuffer();
+    let buffer = data;
     if (!keep) {
+      let image = input.clone().resize({ width, height: club ? width : undefined, fit: "inside", withoutEnlargement: true });
+      if (tournament) image = await tournamentPhoto(image, width < meta.width);
+      buffer = await image.webp({ quality, effort: 5, smartSubsample: true }).toBuffer();
       await mkdir(dirname(output), { recursive: true });
       await writeFile(output, buffer);
     }

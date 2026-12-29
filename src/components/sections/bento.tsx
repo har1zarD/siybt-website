@@ -4,24 +4,33 @@ import { ArrowUpRight, Building2, ChartColumn, Handshake, Heart, Hotel, Radio } 
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
+function photoSizes(columns: number, height: number) {
+  const grid = "(min(100vw, 120rem) - 2 * clamp(1rem, 4.5vw, 5rem))";
+  return [
+    `(min-width: 64rem) max((${grid} + 0.75rem) * ${columns} / 12 - 0.75rem, ${height * 1.5}rem)`,
+    "(min-width: 40rem) max(45.5vw - 0.375rem, 19.125rem)",
+    "max(91vw, 16.5rem)",
+  ].join(", ");
+}
+
 const cells = [
   {
     key: "venues", href: "/venues", icon: Building2, image: "/photos/court-hills-wide.webp",
-    layout: "lg:col-span-7 lg:row-span-2", sizes: "(min-width: 1920px) 1022px, (min-width: 1024px) 53vw, (min-width: 640px) 45vw, 91vw",
+    layout: "lg:col-span-7 lg:row-span-2", sizes: photoSizes(7, 23.5),
   },
   {
     key: "stream", href: "/live", icon: Radio, image: "/photos/action-wide-hills.webp",
-    layout: "lg:col-span-5", sizes: "(min-width: 1920px) 726px, (min-width: 1024px) 38vw, (min-width: 640px) 45vw, 91vw",
+    layout: "lg:col-span-5", sizes: photoSizes(5, 11.5),
   },
   { key: "tv", href: "/results", icon: ChartColumn, layout: "lg:col-span-3" },
   { key: "hotel", href: "/stay", icon: Hotel, layout: "lg:col-span-2" },
   {
     key: "family", href: "/family", icon: Heart, image: "/photos/stands-hills.webp",
-    layout: "lg:col-span-5", sizes: "(min-width: 1920px) 726px, (min-width: 1024px) 38vw, (min-width: 640px) 45vw, 91vw",
+    layout: "lg:col-span-5", sizes: photoSizes(5, 14),
   },
   {
     key: "sponsors", href: "/sponsors", icon: Handshake, image: "/photos/flags-hills.webp",
-    layout: "lg:col-span-7", sizes: "(min-width: 1920px) 1022px, (min-width: 1024px) 53vw, (min-width: 640px) 45vw, 91vw",
+    layout: "lg:col-span-7", sizes: photoSizes(7, 14),
   },
 ] as const;
 

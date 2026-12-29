@@ -2,10 +2,10 @@ import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Marquee } from "@/components/marquee";
+import { SponsorsStrip } from "@/components/sections/sponsors-strip";
 import { Link } from "@/i18n/navigation";
 import { CONTACT } from "@/lib/facts";
-import { MessageCircle, Trophy, Eye, Tv, HeartHandshake, Check, Minus } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { MessageCircle, Trophy, Eye, Tv, HeartHandshake } from "lucide-react";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageMetadata("/sponsors", (await params).locale);
@@ -18,13 +18,6 @@ export default async function SponsorsPage({ params }: { params: Promise<{ local
   const nav = await getTranslations("nav");
 
   const channels = t.raw("channels") as string[];
-  // Each package includes the first `count` channels; every package lists all of them in the same order.
-  const tiers = [
-    { k: "gold", count: channels.length },
-    { k: "silver", count: 4 },
-    { k: "bronze", count: 2 },
-  ];
-  const common = await getTranslations("common");
 
   const benefits = [
     { k: "reach", icon: Eye },
@@ -37,37 +30,7 @@ export default async function SponsorsPage({ params }: { params: Promise<{ local
     <>
       <PageHero eyebrow={nav("sponsors")} title={t("title")} lead={t("lead")} variant="sponsors" index={7} />
 
-      <section className="container-edge mx-auto py-12 md:py-20 space-y-12 md:space-y-16">
-        {tiers.map(({ k, count }) => (
-          <article key={k} className="grid gap-8 border-t border-[var(--color-line-strong)] pt-10 md:grid-cols-12 md:gap-x-12">
-            <div className="md:col-span-5">
-              <div className="text-eyebrow-soft text-ochre">{t(`tiers.${k}`)}</div>
-              <h3 className="mt-2 text-big text-[var(--color-ink)]">{t(`tierTitles.${k}`)}</h3>
-              <div className="mt-6 font-mono text-xl">{common("price")}</div>
-            </div>
-            <div className="flex flex-col justify-between gap-8 md:col-span-7">
-              <p className="max-w-[58ch] text-lg leading-relaxed text-[var(--color-ink)]/70">{t(`tierBodies.${k}`)}</p>
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-5 md:max-lg:grid-cols-3">
-                {channels.map((channel, i) => {
-                  const included = i < count;
-                  const Mark = included ? Check : Minus;
-                  return (
-                    <li key={channel} className={cn(
-                      "flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-2 py-3 text-center text-sm font-medium leading-snug wrap-anywhere max-sm:last:col-span-2",
-                      included
-                        ? "border-[var(--color-line-strong)] bg-[var(--color-snow)] text-[var(--color-ink)]"
-                        : "border-dashed border-[var(--color-line-strong)] text-ink/70",
-                    )}>
-                      <Mark aria-hidden className="size-4" />
-                      <span>{channel}<span className="sr-only">: {t(included ? "included" : "notIncluded")}</span></span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </article>
-        ))}
-      </section>
+      <SponsorsStrip />
 
       {/* why sponsor */}
       <section className="bg-[var(--color-ink)] text-[var(--color-snow)] py-12 md:py-20">

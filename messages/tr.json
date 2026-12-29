@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "{date} · {clubs} kulüp ve {countries} ülkeden {teams}+ takım. Saraybosna'daki altyapı basketbolunu canlı skorlar, fikstür ve sonuçlarla takip edin."
+    "description": "{date} · {clubs} kulüp ve {countries} ülkeden {teams} takım. Saraybosna'daki altyapı basketbolunu maç programı ve grup puan durumlarıyla takip edin."
   },
   "nav": {
     "tournament": "Turnuva",
@@ -18,7 +18,6 @@
     "qr": "QR afişi"
   },
   "common": {
-    "price": "Fiyat talep üzerine",
     "scroll": "Kaydır",
     "viewAll": "Tüm salonları gör",
     "learnMore": "Daha fazlası",
@@ -33,7 +32,7 @@
   },
   "hero": {
     "tagline": "BALKAN BASKETBOLUNUN DÜNYAYLA BULUŞTUĞU YER.",
-    "subheadline": "{teams}+ takım, {categories} kategori ve {countries} ülke. Saraybosna'da üç gün süren mücadele.",
+    "subheadline": "{teams} takım, {categories} kategori ve {countries} ülke. Saraybosna'da dört gün süren mücadele.",
     "ctaPrimary": "Canlı",
     "ctaGhost": "Programı gör"
   },
@@ -41,13 +40,13 @@
     "boys": "Erkekler",
     "girls": "Kızlar",
     "courts": "{n} saha",
-    "teams": "{n}+ takım",
+    "teams": "{n} takım",
     "countries": "{n} ülke"
   },
   "about": {
     "eyebrow": "Turnuva hakkında",
     "title": "Avrupa basketbolu. Saraybosna ev sahipliği.",
-    "p1": "Sarajevo Winter, Avrupa'nın dört bir yanından genç basketbolcuları Saraybosna'da buluşturuyor. Takımlar perşembe günü geliyor, maçlar cumadan pazara kadar oynanıyor.",
+    "p1": "Sarajevo Winter, Avrupa'nın dört bir yanından genç basketbolcuları Saraybosna'da buluşturuyor. Takımlar perşembe günü geliyor, ilk maçlar aynı gün öğleden sonra başlıyor ve turnuva pazara kadar sürüyor.",
     "p2": "Maç aralarında gençler şehri keşfediyor, rakipleriyle saha dışında kaynaşıyor ve takım arkadaşlarını destekliyor.",
     "p3": "Ana salon, Hotel Hills bünyesindeki Hills Sports Center. Aileler maçları tribünden, canlı yayından veya online istatistiklerden takip edebilir."
   },
@@ -64,15 +63,15 @@
     "items": {
       "venues": {
         "title": "Saraybosna sahaları",
-        "body": "Hotel Hills'te dört FIBA sahası, Saraybosna genelinde beş saha daha."
+        "body": "Hotel Hills'te üç FIBA sahası, Saraybosna genelinde altı saha daha."
       },
       "stream": {
-        "title": "Canlı skorlar",
-        "body": "Skorları ve maç akışını takip edin."
+        "title": "Canlı",
+        "body": "Kimin sahada olduğunu ve sıradaki maçları görün."
       },
       "tv": {
-        "title": "İstatistik",
-        "body": "Grup sıralaması ve en skorer oyuncular."
+        "title": "Sonuçlar",
+        "body": "Grup puan durumları ve sıralama maçları."
       },
       "hotel": {
         "title": "Oteller",
@@ -89,7 +88,7 @@
     }
   },
   "categories": {
-    "title": "16 kategori. Tek turnuva.",
+    "title": "13 kategori. Tek turnuva.",
     "birthYear": "Doğum yılı"
   },
   "venuesSection": {
@@ -100,37 +99,54 @@
   "clubsWall": {
     "eyebrow": "Kulüpler",
     "title": "Stockholm'den İzmir'e.",
-    "subtitle": "14 ülkeden 36 kulüp Saraybosna'ya geliyor. Bir ülke seçin, kimlerin geldiğini görün.",
+    "subtitle": "{countries} ülkeden {clubs} kulüp Saraybosna'ya geliyor. Bir ülke seçin, kimlerin geldiğini görün.",
     "all": "Tüm kulüpler",
     "more": "Tüm takımlar"
   },
   "sponsorsSection": {
     "eyebrow": "Sponsorlar",
     "title": "Turnuvaya destek olun.",
-    "pitch": "Saha kenarı panolarından canlı yayına, genç basketbolculara nasıl destek olacağınızı siz seçin.",
+    "pitch": "Bir paket seçin; logonuz salonda ve internette genç basketbolcuların yanında yer alsın.",
+    "steps": [
+      "Bir paket seçin.",
+      "Organizatöre WhatsApp veya e-posta ile ulaşın.",
+      "Fiyatı ve ayrıntıları birlikte belirleyin."
+    ],
     "benefits": [
-      "Altın sponsor",
-      "Gümüş sponsor",
-      "Bronz sponsor",
-      "Canlı yayın",
-      "Sosyal medya",
-      "Saha kenarı panoları",
-      "Turnuva materyalleri"
-    ]
+      "Salonda görünürlük",
+      "Web sitesinde logo",
+      "Sosyal medya paylaşımları",
+      "Turnuva materyallerinde logo",
+      "Canlı yayında logo"
+    ],
+    "levels": {
+      "gold": "Altın",
+      "silver": "Gümüş",
+      "bronze": "Bronz"
+    },
+    "tableLabel": "Her sponsorluk paketinin içeriği",
+    "ask": "Fiyat talep üzerine",
+    "choose": "Seç",
+    "email": "E-posta gönderin",
+    "message": "Merhaba, Sarajevo Winter 2027 turnuvasına sponsor olmak istiyoruz.",
+    "tierMessage": "Merhaba, Sarajevo Winter 2027 için {tier} hakkında bilgi almak istiyoruz."
   },
   "ctaBlock": {
-    "eyebrow": "Başvurular kapandı",
-    "title": "Her maçı takip edin.",
-    "body": "Programa göz atın, skorları çeyrek çeyrek takip edin ve en çok sayıyı kimin attığını görün.",
-    "cta": "Canlı"
+    "title": "Her maçı",
+    "highlight": "takip edin.",
+    "byDay": "Günlük program",
+    "tipoffs": "Maç saatleri",
+    "photo": "Fotoğraf",
+    "pause": "Slayt gösterisini duraklat",
+    "play": "Slayt gösterisini başlat"
   },
   "tournament": {
     "title": "Turnuva",
-    "lead": "Saraybosna'da dört gün. Takımlar perşembe günü geliyor, cuma ve cumartesi sahaya çıkıyor, pazar günü madalya için mücadele ediyor.",
+    "lead": "Saraybosna'da dört gün. Maçlar perşembe günü 16:00'da başlıyor, finaller pazar günü oynanıyor.",
     "countdownLabel": "Turnuvaya kalan süre",
     "categoriesEyebrow": "Kategoriler",
-    "categoriesTitle": "Parkede 16 kategori.",
-    "categoriesLead": "Erkekler ve kızlar U11’den U18’e kadar yarışır. Her kategorinin altında doğum yılı yer alır.",
+    "categoriesTitle": "Parkede 13 kategori.",
+    "categoriesLead": "Erkekler U11'den U18'e kadar, kızlar U14 ve U15'te yarışır. Her kategorinin altında doğum yılı yer alır.",
     "games": "Maçlar",
     "gamesTitle": "Sahada.",
     "minimum": "Takım başına en az maç",
@@ -138,11 +154,11 @@
     "courts": "Sahalar",
     "format": "Format",
     "formatTitle": "Gruplardan finale.",
-    "formatBody": "Perşembe günü takımlar geliyor, akreditasyon ve açılış töreni yapılıyor. Maçlar cuma ve cumartesi oynanıyor. Pazar günkü finallerin ardından kapanış töreninde kupalar ve madalyalar veriliyor, MVP açıklanıyor.",
+    "formatBody": "Perşembe günü takımlar geliyor, akreditasyon ve açılış töreni yapılıyor, ilk maçlar 16:00'da başlıyor. Cuma ve cumartesi grup maçları, cumartesi akşamı yarı finaller oynanıyor. Pazar günkü finallerin ardından kapanış töreninde kupalar ve madalyalar veriliyor, MVP açıklanıyor.",
     "formatDays": {
       "thu": {
         "day": "Perşembe",
-        "label": "Geliş ve açılış"
+        "label": "Açılış ve ilk maçlar"
       },
       "fri": {
         "day": "Cuma",
@@ -150,7 +166,7 @@
       },
       "sat": {
         "day": "Cumartesi",
-        "label": "Grup maçları"
+        "label": "Gruplar ve yarı finaller"
       },
       "sun": {
         "day": "Pazar",
@@ -181,7 +197,7 @@
   },
   "teams": {
     "title": "Takımlar",
-    "lead": "{countries} ülkeden, {clubs} kulüpten {teams}+ takım. Açıklanan kulüpler aşağıda.",
+    "lead": "{countries} ülkeden, {clubs} kulüpten {teams} takım. Açıklanan kulüpler aşağıda.",
     "confirmed": "Açıklanan kulüp",
     "of": "/",
     "search": "Kulüp veya ülke ara",
@@ -192,14 +208,98 @@
   },
   "schedule": {
     "title": "Program",
-    "lead": "Örnek programı güne, kategoriye ve sahaya göre inceleyin. Devam eden maçlar ayrıca işaretlenir.",
-    "live": "Canlı",
+    "lead": "Turnuvanın tüm maçları: kategoriye, güne ve kulübe göre.",
     "tip": "Tüm saatler Saraybosna saatiyledir.",
+    "download": "Yazdır / PDF",
+    "live": "Canlı",
+    "counters": {
+      "teams": "takım",
+      "clubs": "kulüp",
+      "games": "maç",
+      "courts": "saha"
+    },
+    "browse": "Programa göz atın",
+    "scrollLeft": "Sola kaydır",
+    "scrollRight": "Sağa kaydır",
+    "views": {
+      "category": "Kategoriler",
+      "day": "Günler",
+      "club": "Kulüpler"
+    },
+    "searchClub": "Kulüp ara",
+    "allClubs": "Tüm kulüpler",
+    "clubCount": "{n} kulüp",
+    "noClubs": "Aramanıza uyan kulüp yok.",
+    "allCategories": "Tüm kategoriler",
+    "allCourts": "Tüm sahalar",
+    "allDays": "Tüm günler",
     "filterCategory": "Kategori",
-    "filterVenue": "Saha",
-    "all": "Tümü",
-    "empty": "Bu filtrelere uygun maç yok.",
-    "download": "Yazdır / PDF"
+    "filterCourt": "Saha",
+    "filterDay": "Gün",
+    "reset": "Filtreleri temizle",
+    "gameCount": "{n} maç",
+    "noGames": "Bu seçim için maç yok.",
+    "days": {
+      "thu": {
+        "tab": "Perşembe 21",
+        "title": "21 Ocak Perşembe"
+      },
+      "fri": {
+        "tab": "Cuma 22",
+        "title": "22 Ocak Cuma"
+      },
+      "sat": {
+        "tab": "Cumartesi 23",
+        "title": "23 Ocak Cumartesi"
+      },
+      "sun": {
+        "tab": "Pazar 24",
+        "title": "24 Ocak Pazar"
+      }
+    },
+    "and": "ve",
+    "girls": "Kızlar",
+    "group": "{group} grubu",
+    "number": "no. {n}",
+    "team": "Takım",
+    "start": "Saat",
+    "noGame": "maç yok",
+    "meetings": "{group} grubundaki maçlar",
+    "byCourt": "Sahalara göre program",
+    "dayLead": "{courts} sahada {n} maç, ilk maç {time}.",
+    "placementNote": "Sıralama belli olana kadar sıralama maçları grubun tamamı için gösterilir.",
+    "skipped": "Oynanmayan eşleşmeler: {pairs}",
+    "rank": "{group} {rank}.",
+    "winner": "{n}. yarı final galibi",
+    "loser": "{n}. yarı final mağlubu",
+    "stages": {
+      "group": "Grup aşaması",
+      "x4": "4. maç",
+      "cr": "Çapraz maç",
+      "sf1": "1. yarı final",
+      "sf2": "2. yarı final",
+      "f": "Final",
+      "p3": "Üçüncülük maçı",
+      "p5": "Beşincilik maçı",
+      "p51": "Beşincilik, 1. maç",
+      "p52": "Beşincilik, 2. maç",
+      "p7": "Yedincilik maçı"
+    },
+    "formats": {
+      "five": "Beş takım, herkes birbiriyle oynar. Puan tablosunun birincisi şampiyon olur.",
+      "six": "Altı takım var ve her takım dört maç oynar; bu yüzden üç eşleşme oynanmaz. Sıralamayı puan tablosu belirler.",
+      "four": "Her grupta herkes birbiriyle oynar. Pazar günü her grubun ilk iki takımı o grubun finalini, üçüncü ve dördüncü takımları üçüncülük maçını oynar.",
+      "three": "Grupta herkes birbiriyle oynar. Cumartesi yarı finallerinde bir grubun birincisi diğer grubun ikincisiyle karşılaşır. Pazar günü final ve üçüncülük maçı vardır; grup üçüncüleri beşincilik için iki maç yapar.",
+      "ab": "Grupta herkes birbiriyle oynar. Pazar günü iki grubun aynı sıradaki takımları karşılaşır: birinciler şampiyonluk, ikinciler üçüncülük, üçüncüler beşincilik, dördüncüler yedincilik için oynar.",
+      "cd": "Grupta herkes birbiriyle oynar, cumartesi günü de diğer gruptan bir takımla bir çapraz maç yapılır. Pazar günü aynı sıradaki takımlar karşılaşır: birinciler şampiyonluk, ikinciler üçüncülük, üçüncüler beşincilik için oynar. Sıralamada yalnızca grup maçları sayılır.",
+      "girls": "Dört takım, herkes birbiriyle oynar. Her takımın rakibi şimdiden belli olan dördüncü bir maçı da vardır. Sıralamayı puan tablosu belirler, final oynanmaz."
+    },
+    "guideTitle": "Program nasıl okunur",
+    "guide": [
+      "Her takım dört maç oynar. 90 dakikalık süreye maç ve takım değişimi dahildir. Aynı gün iki maçı olan takımın maçları arasında en az üç saat vardır.",
+      "“2010-A 1.” ifadesi 2010-A grubunun birincisi demektir. Takım adları grup tamamlanınca yazılır.",
+      "“Canlı” işareti maçın canlı yayınlandığını gösterir. Hills 3, Goran Čengić ve Skenderija 1 maçları yayınlanır."
+    ]
   },
   "venuesPage": {
     "title": "Salonlar",
@@ -270,11 +370,6 @@
       "silver": "Turnuva sponsoru",
       "bronze": "Saha sponsoru"
     },
-    "tierBodies": {
-      "gold": "Logonuz turnuva materyallerinde, web sitesinde ve canlı yayında yer alır. Pakete salonda görünürlük ve özel sosyal medya paylaşımları da dahildir.",
-      "silver": "Logonuz web sitesinde ve turnuva materyallerinde yer alır. Salonda görünürlük ve sosyal medya paylaşımlarıyla taraftarlara ulaşırsınız.",
-      "bronze": "Logonuzu saha kenarında ve turnuvanın web sitesinde gösterin."
-    },
     "channels": [
       "Salonda",
       "Web sitesi",
@@ -328,7 +423,7 @@
   },
   "footer": {
     "title": "Sarajevo\nWinter 2027.",
-    "lead": "Saraybosna'da altyapı basketbolu. {teams}+ takım, {clubs} kulüp ve {countries} ülke. Cumadan pazara üç gün maç.",
+    "lead": "Saraybosna'da altyapı basketbolu. {teams} takım, {clubs} kulüp ve {countries} ülke. Perşembeden pazara dört gün maç.",
     "navHeading": "Sayfalar",
     "contactHeading": "İletişim",
     "followHeading": "Takip edin",

@@ -6,7 +6,7 @@ export const ANNOUNCED_CLUBS = COUNTRIES.flatMap((country) =>
   CLUBS[country.code].map((name) => ({ name, country, crest: `/clubs/${CRESTS[name]}.webp` }))
 );
 
-function normalize(value: string) {
+export function normalize(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{Mark}/gu, "").replaceAll("đ", "d").trim();
 }
 

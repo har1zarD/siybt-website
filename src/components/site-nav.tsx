@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { ArrowRight } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { EVENT, LOGOS } from "@/lib/facts";
 import { cn } from "@/lib/utils";
@@ -103,9 +104,11 @@ export function SiteNav() {
           <Link
             href="/live"
             onClick={() => closeIfCurrent("/live")}
-            className="hidden min-h-11 items-center gap-2 rounded-input bg-accent px-5 text-sm font-semibold tracking-wider text-ink uppercase transition-colors hover:bg-accent-glow md:inline-flex"
+            className="press-button max-md:hidden"
+            data-size="sm"
+            data-tone="live"
           >
-            {t("live")}
+            <span aria-hidden className="live-dot" />{t("live")}
           </Link>
           <button
             onClick={() => setMenuPath(open ? null : pathname)}
@@ -131,8 +134,8 @@ export function SiteNav() {
               </Link>
             ))}
             <span className="h-5 shrink-0" />
-            <Link href="/live" onClick={() => closeIfCurrent("/live")} className="mt-auto inline-flex md:hidden shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-5 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]">
-              {t("live")}
+            <Link href="/live" onClick={() => closeIfCurrent("/live")} data-tone="live" className="press-button mt-auto mb-2 shrink-0 md:hidden">
+              <span aria-hidden className="live-dot" />{t("live")}<ArrowRight aria-hidden />
             </Link>
           </nav>
         </div>

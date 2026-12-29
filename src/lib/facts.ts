@@ -1,6 +1,6 @@
 import type { Text } from "@/i18n/lang";
 
-// Public information from the organiser. Keep fictional fixtures and players separate.
+// Public information from the organiser. The schedule is in ./tournament.
 export const CONTACT = {
   name: "Hasan Ibrahimoglu",
   organization: "BT Organization",
@@ -36,9 +36,9 @@ export const EVENT = {
   days: { thu: 21, fri: 22, sat: 23, sun: 24 },
   mainVenue: "Hills Sports Center, Hotel Hills",
   registrationOpen: false,
-  teams: 80,
+  teams: 79,
   athletes: 900,
-  clubs: 36,
+  clubs: 37,
   countries: 14,
   courts: 9,
   minGames: 4,
@@ -60,22 +60,28 @@ export const EVENT = {
 
 export const TOURNAMENT_START = new Date(EVENT.start);
 
-export const CATEGORIES = (["M", "F"] as const).flatMap((gender) =>
-  Array.from({ length: 8 }, (_, i) => {
-    const age = 11 + i;
-    return {
-      code: `U${age}${gender}`,
-      year: EVENT.year - age,
-      age,
-      gender,
-      name: {
-        en: `${gender === "M" ? "Boys" : "Girls"} U${age}`,
-        bs: `${gender === "M" ? "Dječaci" : "Djevojčice"} U${age}`,
-        tr: `${gender === "M" ? "Erkekler" : "Kızlar"} U${age}`,
-      },
-    };
-  })
-);
+// Age groups with many teams play as two separate draws, A and B.
+const division = (gender: "M" | "F", age: number, draw = "") => {
+  const label = `U${age}${draw && `-${draw}`}`;
+  return {
+    code: gender === "F" ? `${label}F` : label,
+    label,
+    year: EVENT.year - age,
+    age,
+    gender,
+    name: {
+      en: `${gender === "M" ? "Boys" : "Girls"} ${label}`,
+      bs: `${gender === "M" ? "Dječaci" : "Djevojčice"} ${label}`,
+      tr: `${gender === "M" ? "Erkekler" : "Kızlar"} ${label}`,
+    },
+  };
+};
+
+export const CATEGORIES = [
+  division("M", 11), division("M", 12, "A"), division("M", 12, "B"), division("M", 13, "A"), division("M", 13, "B"),
+  division("M", 14), division("M", 15, "A"), division("M", 15, "B"), division("M", 16), division("M", 17), division("M", 18),
+  division("F", 14), division("F", 15),
+];
 
 // Introductions are shortened from the organiser's own country posts (Lithuania and North Macedonia written to match).
 export const COUNTRIES = [
@@ -179,7 +185,7 @@ export const CLUBS: Record<(typeof COUNTRIES)[number]["code"], readonly string[]
   LT: ["VKM Basketball"],
   MK: ["BC Feniks 2010"],
   BG: ["BC Spartak Pleven"],
-  SK: ["RIM Basket Košice", "Basketbal Malacky"],
+  SK: ["RIM Basket Košice", "Basketbal Malacky", "BK Pezinok"],
 };
 
 // Club crests from the organiser's welcome posters, files in public/clubs.
@@ -220,11 +226,14 @@ export const CRESTS: Record<string, string> = {
   "BC Spartak Pleven": "spartak",
   "RIM Basket Košice": "rim",
   "Basketbal Malacky": "malacky",
+  "BK Pezinok": "pezinok",
 };
 
 export type Venue = {
+  id: string;
   name: string;
-  courts: number;
+  /** Court names as they appear in the schedule. */
+  courts: readonly string[];
   primary?: boolean;
   address: string;
   lat: number;
@@ -237,28 +246,28 @@ export type Venue = {
 // Addresses and photos come from each hall's own website, map points from OpenStreetMap (24 December 2026).
 export const VENUES: readonly Venue[] = [
   {
-    name: "Hotel Hills", courts: 4, primary: true, address: "Butmirska cesta 18, Ilidža", lat: 43.82681, lng: 18.31317,
+    id: "hills", name: "Hotel Hills", courts: ["Hills 2", "Hills 3", "Hills 4"], primary: true, address: "Butmirska cesta 18, Ilidža", lat: 43.82681, lng: 18.31317,
     photos: ["/photos/court-hills-wide.webp", "/venues/hills1-b.webp", "/photos/opening-hills.webp"],
   },
   {
-    name: "Malak", courts: 1, address: "Hrasnička cesta bb, Ilidža", lat: 43.82325, lng: 18.30907,
+    id: "malak", name: "Malak", courts: ["Malak"], address: "Hrasnička cesta bb, Ilidža", lat: 43.82325, lng: 18.30907,
     photos: ["/venues/malak-1.webp", "/venues/malak-2.webp"],
   },
   {
-    name: "Skenderija 2", courts: 1, address: "Terezije bb, Sarajevo", lat: 43.85436, lng: 18.41436,
-    photos: ["/venues/skenderija.webp"], caption: { en: "Skenderija Centre", bs: "Centar Skenderija", tr: "Skenderija Merkezi" },
+    id: "richmond", name: "Richmond College", courts: ["Richmond College"], address: "Francuske revolucije bb, Ilidža", lat: 43.81888, lng: 18.31117,
+    photos: ["/venues/richmond-hall.webp", "/venues/richmond.webp"],
   },
   {
-    name: "Goran Čengić", courts: 1, address: "Bulevar Ivice Osima 23, Grbavica", lat: 43.84738, lng: 18.38886,
+    id: "goran-cengic", name: "Goran Čengić", courts: ["Goran Čengić"], address: "Bulevar Ivice Osima 23, Grbavica", lat: 43.84738, lng: 18.38886,
     photos: ["/venues/goran-cengic.webp"],
   },
   {
-    name: "Ivan Pavao II", courts: 1, address: "Gatačka 18, Sarajevo", lat: 43.84528, lng: 18.36278,
-    photos: ["/venues/ivan-pavao.webp"],
+    id: "skenderija", name: "Skenderija", courts: ["Skenderija 1", "Skenderija 2"], address: "Terezije bb, Sarajevo", lat: 43.85436, lng: 18.41436,
+    photos: ["/venues/skenderija.webp"], caption: { en: "Skenderija Centre", bs: "Centar Skenderija", tr: "Skenderija Merkezi" },
   },
   {
-    name: "Richmond Park", courts: 1, address: "Francuske revolucije bb, Ilidža", lat: 43.81888, lng: 18.31117,
-    photos: ["/venues/richmond-hall.webp", "/venues/richmond.webp"],
+    id: "ivan-pavao", name: "Ivan Pavao II", courts: ["Ivan Pavao II"], address: "Gatačka 18, Sarajevo", lat: 43.84528, lng: 18.36278,
+    photos: ["/venues/ivan-pavao.webp"],
   },
 ];
 
@@ -266,12 +275,13 @@ export const VENUE_SUMMARY = {
   courts: EVENT.courts,
   locations: VENUES.length,
   mainVenue: EVENT.mainVenue,
-  mainCourts: VENUES.find((v) => v.primary)!.courts,
+  mainCourts: VENUES.find((v) => v.primary)!.courts.length,
 };
 
-export const COURTS = VENUES.flatMap(({ name, courts }) =>
-  Array.from({ length: courts }, (_, i) => courts > 1 ? `${name} ${i + 1}` : name)
-);
+export const COURTS = VENUES.flatMap((venue) => venue.courts);
+
+/** Games on these courts are streamed. */
+export const STREAMED = ["Hills 3", "Goran Čengić", "Skenderija 1"];
 
 export const PACKAGE = {
   price: { en: "Price on request", bs: "Cijena na upit", tr: "Fiyat için iletişime geçin" },

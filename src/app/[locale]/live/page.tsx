@@ -1,9 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { copy } from "@/components/live/copy";
-import { LiveHeading } from "@/components/live/score";
+import { LiveHeading } from "@/components/live/heading";
 import { LiveBoard } from "@/components/live/board";
-import { LeadersBoard, LeaderStrip } from "@/components/live/leaders";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -16,9 +15,8 @@ export default async function LivePage({ params }: Props) {
   setRequestLocale(locale);
   return (
     <>
-      <LiveHeading title={copy(locale).scores} page="scores"><LeaderStrip /></LiveHeading>
+      <LiveHeading title={copy(locale).live} page="live" />
       <LiveBoard />
-      <LeadersBoard />
     </>
   );
 }

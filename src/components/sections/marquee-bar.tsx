@@ -5,7 +5,7 @@ import { Marquee } from "@/components/marquee";
 export function MarqueeBar() {
   const t = useTranslations("marquee");
   const items = [
-    ...CATEGORIES.filter(c => c.gender === "M").map(c => `U${c.age}`),
+    ...CATEGORIES.filter(c => c.gender === "M").map(c => c.label),
     t("boys"), t("girls"), t("courts", { n: EVENT.courts }),
     t("teams", { n: EVENT.teams }), t("countries", { n: EVENT.countries }), `Sarajevo ${EVENT.year}`,
   ];

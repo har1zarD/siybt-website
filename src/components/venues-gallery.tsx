@@ -4,6 +4,7 @@ import { useWords } from "@/lib/words";
 import { MapPin, Navigation } from "lucide-react";
 import { Photo } from "@/components/photo";
 import { EVENT, VENUES, type Venue } from "@/lib/facts";
+import { MainVenueBadge } from "./main-venue-badge";
 import { PhotoCarousel } from "./photo-carousel";
 import { directionsTo } from "@/lib/utils";
 import { Name } from "@/components/name";
@@ -43,20 +44,20 @@ function VenueRow({ index, venue }: { index: number; venue: Venue }) {
   const actionClass = "mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium uppercase tracking-wider text-[var(--color-snow)] hover:bg-transparent hover:text-[var(--color-ink)] transition-colors";
 
   return (
-    <article className="grid items-center gap-5 md:grid-cols-12 md:gap-8">
+    <article id={venue.id} className="grid items-center gap-5 md:grid-cols-12 md:gap-8">
       <div className="min-w-0 md:col-span-7">
         <VenueMedia index={index} venue={venue} />
       </div>
 
       <div className="md:col-span-5 md:pl-6">
         {venue.primary ? (
-          <span className="mb-3 inline-block rounded-[2px] bg-[var(--color-accent)] px-2 py-1 text-xs font-medium uppercase tracking-wider text-[var(--color-ink)] align-middle">{t("primary")}</span>
+          <div className="mb-4"><MainVenueBadge /></div>
         ) : null}
         <h3 className="text-[clamp(1.875rem,3vw,3.5rem)] leading-tight"><Name>{venue.name}</Name></h3>
         <dl className="mt-5 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)] text-sm">
           <Row k={<span className="inline-flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {t("address")}</span>} v={<Name>{venue.address}</Name>} />
           <Row k={w.coordinates} v={`${venue.lat}, ${venue.lng}`} />
-          <Row k={w.courts} v={venue.primary ? `${venue.courts} FIBA` : venue.courts} />
+          <Row k={w.courts} v={venue.primary ? `${venue.courts.length} FIBA` : venue.courts.length} />
           <Row k={w.gameLength} v={`${EVENT.quarters} × ${EVENT.quarterMinutes} min`} />
         </dl>
         <a href={directionsTo(venue)} target="_blank" rel="noreferrer noopener" className={actionClass}>
