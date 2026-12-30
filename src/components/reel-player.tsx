@@ -4,12 +4,20 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { LoaderCircle, Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { PlayOrb } from "./play-orb";
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 const control = "grid size-11 shrink-0 place-items-center rounded-input transition-colors hover:text-accent focus-visible:-outline-offset-4";
 
-export function ReelPlayer({ name, label, seconds }: { name: string; label: string; seconds: number }) {
+/** Flat, like every other button on the site. */
+function PlayMark({ className }: { className?: string }) {
+  return (
+    <span aria-hidden className={cn("grid size-14 place-items-center rounded-full bg-accent text-ink", className)}>
+      <Play fill="currentColor" className="ml-0.5 size-6" />
+    </span>
+  );
+}
+
+export function ReelPlayer({ name, label, seconds, className }: { name: string; label: string; seconds: number; className?: string }) {
   const t = useTranslations("gallery");
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -53,9 +61,9 @@ export function ReelPlayer({ name, label, seconds }: { name: string; label: stri
   const shown = !playing || awake > 0;
 
   return (
-    <div ref={box} onPointerMove={playing ? wake : undefined} className={cn("group @container relative aspect-9/16 w-full overflow-hidden rounded-card bg-ink text-snow", playing && !shown && "cursor-none")}>
+    <div ref={box} onPointerMove={playing ? wake : undefined} className={cn("group @container relative aspect-9/16 w-full overflow-hidden rounded-card bg-ink text-snow", playing && !shown && "cursor-none", className)}>
       <video ref={video} data-reel controls={!enhanced} playsInline preload="none" poster={`/reels/${name}.webp`} aria-label={label}
-        className="size-full object-cover in-[:fullscreen]:object-contain"
+        className="absolute inset-0 size-full object-cover in-[:fullscreen]:object-contain"
         onClick={enhanced ? () => { wake(); toggle(); } : undefined}
         onPlay={() => setPlaying(true)} onPause={() => { setPlaying(false); setWaiting(false); }}
         onWaiting={() => setWaiting(true)} onPlaying={() => setWaiting(false)}
@@ -66,17 +74,20 @@ export function ReelPlayer({ name, label, seconds }: { name: string; label: stri
       </video>
 
       {enhanced && !started && (
-        <button type="button" onClick={toggle} aria-label={`${t("play")}: ${label}`} className="absolute inset-0 grid place-items-center bg-ink/20 transition-colors hover:bg-ink/5 focus-visible:-outline-offset-4">
-          <PlayOrb className="size-[clamp(3.25rem,36cqw,6rem)] transition-transform duration-300 ease-out-expo motion-safe:group-active:scale-95 motion-safe:group-hover:scale-110" />
-          <span className="absolute bottom-3 left-3 rounded-input bg-ink/80 px-2 py-1 text-sm font-semibold tabular-nums">{clock(seconds)}</span>
+        <button type="button" onClick={toggle} aria-label={`${t("play")}: ${label}`} className="absolute inset-0 flex flex-col items-start justify-end gap-3 bg-linear-to-t from-ink/90 via-ink/15 via-45% to-transparent p-4 text-left focus-visible:-outline-offset-4 @min-[16rem]:p-5">
+          <PlayMark className="transition-transform duration-300 ease-out-expo motion-safe:group-active:scale-95 motion-safe:group-hover:scale-110" />
+          <span>
+            <span className="block text-base leading-tight font-semibold text-balance @min-[16rem]:text-lg">{label}</span>
+            <span className="mt-1 block text-sm tabular-nums text-snow/85">{clock(seconds)}</span>
+          </span>
         </button>
       )}
 
       {started && waiting && <LoaderCircle aria-hidden className="pointer-events-none absolute inset-0 m-auto size-12 motion-safe:animate-spin" />}
-      {started && !playing && !waiting && <PlayOrb className="pointer-events-none absolute inset-0 m-auto size-[clamp(3rem,30cqw,5rem)]" />}
+      {started && !playing && !waiting && <PlayMark className="pointer-events-none absolute inset-0 m-auto" />}
 
       {started && (
-        <div className={cn("absolute inset-x-0 bottom-0 bg-ink/80 pb-1 transition-opacity duration-300 has-focus-visible:opacity-100 @min-[9rem]:px-1 @min-[16rem]:px-3", !shown && "pointer-events-none opacity-0")}>
+        <div className={cn("absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent pt-8 pb-1 transition-opacity duration-300 has-focus-visible:opacity-100 @min-[9rem]:px-1 @min-[16rem]:px-3", !shown && "pointer-events-none opacity-0")}>
           <input type="range" min={0} max={seconds} step={0.1} value={Math.min(time, seconds)} aria-label={t("seek")} aria-valuetext={`${clock(time)} / ${clock(seconds)}`}
             onChange={(event) => { video.current!.currentTime = Number(event.target.value); setTime(Number(event.target.value)); }}
             className="reel-range h-11 focus-visible:-outline-offset-4" style={{ "--done": `${(Math.min(time, seconds) / seconds) * 100}%` } as CSSProperties} />

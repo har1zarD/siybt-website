@@ -1,7 +1,7 @@
 import type { Post } from "../blog";
 
 export const tournaments: Post = {
-  id: "tournaments", published: "2026-12-30", image: "/photos/winter26-champions.webp", width: 1920, height: 1280,
+  id: "tournaments", published: "2026-12-30", image: "/photos/winter26-confetti.webp", width: 1920, height: 1280,
   en: {
     slug: "youth-basketball-tournaments-sarajevo",
     title: "Youth basketball tournaments in Sarajevo: dates, clubs and results",

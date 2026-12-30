@@ -1,7 +1,7 @@
 import type { Post } from "../blog";
 
 export const parents: Post = {
-  id: "parents", published: "2026-12-30", image: "/photos/winter26-slovakia.webp", width: 1920, height: 1280,
+  id: "parents", published: "2026-12-30", image: "/photos/stands-hills.webp", width: 2048, height: 1365,
   en: {
     slug: "parents-guide-youth-basketball-tournament-sarajevo",
     title: "A parent's guide to a youth basketball tournament in Sarajevo",

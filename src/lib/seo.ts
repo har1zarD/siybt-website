@@ -183,11 +183,14 @@ export const detailUrls = (route: DetailRoute, id: string | number, origin: stri
   "x-default": origin + detailPath(route, id, routing.defaultLocale),
 });
 
+/** Chat apps remember a link picture by its address: raise this when public/og changes. */
+const SHARE_VERSION = 2;
+
 async function detailMetadata(route: DetailRoute, id: string | number, lang: Lang, title: string, description: string, index = true): Promise<Metadata> {
   const origin = await siteOrigin();
   const languages = detailUrls(route, id, origin);
   const full = `${title} | ${brand}`;
-  const image = { url: `${origin}/og/${lang}.jpg`, width: 1200, height: 630, alt: title };
+  const image = { url: `${origin}/og/${lang}.jpg?v=${SHARE_VERSION}`, width: 1200, height: 630, alt: title };
   return {
     title: { absolute: full },
     description,
@@ -234,7 +237,7 @@ export async function pageMetadata(route: StaticRoute, locale: string): Promise<
   const { title, description } = PAGES[route][lang];
   const fullTitle = `${title} | ${brand}`;
   const url = origin + localPath(route, lang);
-  const image = { url: `${origin}/og/${lang}.jpg`, width: 1200, height: 630, alt: PAGES["/"][lang].title };
+  const image = { url: `${origin}/og/${lang}.jpg?v=${SHARE_VERSION}`, width: 1200, height: 630, alt: PAGES["/"][lang].title };
   return {
     title: { absolute: fullTitle },
     description,
@@ -261,7 +264,7 @@ export async function siteJsonLd() {
       description: PAGES["/"].en.description,
       url: origin,
       logo: { "@type": "ImageObject", url: `${origin}/icon-512.png`, width: 512, height: 512 },
-      image: `${origin}/og/en.jpg`,
+      image: `${origin}/og/en.jpg?v=${SHARE_VERSION}`,
       sport: "Basketball",
       foundingLocation: { "@type": "City", name: "Sarajevo" },
       areaServed: { "@type": "City", name: "Sarajevo" },
@@ -362,7 +365,7 @@ export async function eventNode(locale: string): Promise<Node> {
     alternateName: Object.values(EVENT.title),
     description: PAGES["/tournament"][lang].description,
     url: origin + localPath("/tournament", lang),
-    image: [`${origin}/og/${lang}.jpg`, `${origin}/photos/winter26-layup.jpg`],
+    image: [`${origin}/og/${lang}.jpg?v=${SHARE_VERSION}`, `${origin}/photos/winter26-layup.jpg`],
     startDate: `${EVENT.start.slice(0, 10)}T16:00:00+01:00`,
     endDate: EVENT.endDate,
     eventStatus: "https://schema.org/EventScheduled",

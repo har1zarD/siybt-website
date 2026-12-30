@@ -11,28 +11,32 @@ import { AlbumCover, MediaCounts } from "./album-details";
 import { ChapterNav } from "./chapter-nav";
 import { PhotoGrid } from "./photo-grid";
 
-function ChapterIntro({ chapter }: { chapter: Chapter }) {
+function ChapterHeading({ chapter }: { chapter: Chapter }) {
+  const lang = useLang();
+  return (
+    <div className={cn("grid gap-3", chapter.photos.length ? "lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-[4vw]" : "content-center lg:gap-6")}>
+      <div>
+        <p className="text-base leading-snug font-semibold text-primary md:text-lg">{chapter.date[lang]}</p>
+        <h2 className="mt-1 text-giant">{chapter.title[lang]}</h2>
+      </div>
+      <p className="max-w-xl leading-relaxed text-pretty text-ink/80 md:text-lg lg:pb-2">{chapter.story[lang]}</p>
+    </div>
+  );
+}
+
+/** The day's videos stand next to its first three photos, all in one height. */
+function ChapterStage({ chapter, start }: { chapter: Chapter; start: number }) {
   const lang = useLang();
   const { photos, reels } = chapter;
   return (
-    <div className={cn(
-      "grid gap-4 sm:gap-7",
-      reels.length === 1 && "grid-cols-[minmax(0,1fr)_clamp(9rem,42%,13rem)] items-center",
-      reels.length === 2 && "sm:grid-cols-2 sm:items-center",
-      photos.length ? "chapter-intro lg:flex lg:flex-col lg:items-start lg:gap-5 lg:self-start" : "mx-auto max-w-5xl sm:grid-cols-2"
-    )}>
-      <div>
-        <p className="text-base leading-snug font-semibold text-primary md:text-lg">{chapter.date[lang]}</p>
-        <h2 className="mt-1 text-big">{chapter.title[lang]}</h2>
-        <p className="mt-3 max-w-lg leading-relaxed text-pretty text-ink/80 md:max-lg:text-lg 2xl:text-lg">{chapter.story[lang]}</p>
-      </div>
-      {reels.length > 0 && (
-        <div className="flex w-full min-w-0 items-start gap-3">
-          {reels.map((reel) => (
-            <figure key={reel.name} className={cn("min-w-0 flex-1", photos.length ? "max-w-64 lg:max-w-[clamp(9rem,50svh_-_14rem,16rem)]" : "max-w-72")}>
-              <ReelPlayer name={reel.name} label={reel.label[lang]} seconds={reel.seconds} />
-              <figcaption className="mt-2 text-sm leading-snug font-semibold sm:text-base">{reel.label[lang]}</figcaption>
-            </figure>
+    <div className="chapter-stage" data-reels={reels.length} data-photos={photos.length > 0 || undefined}>
+      {reels.map((reel) => <ReelPlayer key={reel.name} name={reel.name} label={reel.label[lang]} seconds={reel.seconds} className="chapter-reel" />)}
+      {photos.length > 0 && (
+        <div className="chapter-trio">
+          {photos.slice(0, 3).map((_, i) => (
+            <WallPhoto key={i} index={start + i} className={i ? undefined : "chapter-lead"}
+              sizes={i ? "(min-width: 120rem) 460px, (min-width: 64rem) 25vw, (min-width: 40rem) 52vw, 45vw"
+                : "(min-width: 120rem) 940px, (min-width: 64rem) 50vw, 91vw"} />
           ))}
         </div>
       )}
@@ -43,7 +47,10 @@ function ChapterIntro({ chapter }: { chapter: Chapter }) {
 function ChapterPhotos({ chapter, start }: { chapter: Chapter; start: number }) {
   const lang = useLang();
   const { photos } = chapter;
-  if (chapter.id !== "evening") return <PhotoGrid photos={photos} start={start} />;
+  if (chapter.id !== "evening") {
+    const shown = chapter.reels.length ? 3 : 0;
+    return photos.length > shown && <PhotoGrid full photos={photos.slice(shown)} start={start + shown} />;
+  }
 
   const games = photos.flatMap((photo, i) => photo.caption[lang] === photos[i - 1]?.caption[lang] ? [] : [i]);
   return (
@@ -51,7 +58,7 @@ function ChapterPhotos({ chapter, start }: { chapter: Chapter; start: number }) 
       {games.map((offset, i) => (
         <div key={offset}>
           <h3 className="mb-3 text-xl text-balance md:text-2xl"><Name>{photos[offset].caption[lang]}</Name></h3>
-          <PhotoGrid photos={photos.slice(offset, games[i + 1])} start={start + offset} />
+          <PhotoGrid full photos={photos.slice(offset, games[i + 1])} start={start + offset} />
         </div>
       ))}
     </div>
@@ -91,13 +98,18 @@ export function AlbumView({ album }: { album: TournamentAlbum }) {
         <div>
           <ChapterNav chapters={album.chapters.map(({ id, title }) => ({ id, title: title[lang] }))} />
           <div className="container-edge mx-auto divide-y divide-line-strong">
-            {album.chapters.map((chapter) => (
-              <section key={chapter.id} id={chapter.id}
-                className={cn("scroll-mt-11 py-8 md:py-12 xl:py-16", chapter.photos.length > 0 && "gallery-chapter")}>
-                <ChapterIntro chapter={chapter} />
-                {chapter.photos.length > 0 && <ChapterPhotos chapter={chapter} start={photos.indexOf(chapter.photos[0])} />}
-              </section>
-            ))}
+            {album.chapters.map((chapter) => {
+              const start = chapter.photos.length ? photos.indexOf(chapter.photos[0]) : 0;
+              return (
+                <section key={chapter.id} id={chapter.id} className={cn("scroll-mt-11 py-10 md:py-16 xl:py-20", !chapter.photos.length && "md:grid md:grid-cols-[1fr_auto] md:gap-[4vw]")}>
+                  <ChapterHeading chapter={chapter} />
+                  <div className={cn("mt-6 grid gap-[clamp(0.5rem,1.1vw,1.25rem)] md:mt-10", !chapter.photos.length && "chapter-videos md:mt-0")}>
+                    {chapter.reels.length > 0 && <ChapterStage chapter={chapter} start={start} />}
+                    {chapter.photos.length > 0 && <ChapterPhotos chapter={chapter} start={start} />}
+                  </div>
+                </section>
+              );
+            })}
           </div>
         </div>
       </PhotoWall>
