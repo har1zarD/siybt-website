@@ -50,7 +50,7 @@ export function CtaBlock() {
             <span>{t("tipoffs")}</span>
           </div>
           {daily.map(({ day, count, first, last }) => (
-            <Link key={day} href={{ pathname: "/schedule", hash: `#dan-${EVENT.days[day]}` }}
+            <Link key={day} href={{ pathname: "/schedule", query: { view: `dan-${EVENT.days[day]}` } }}
               className="group relative flex min-h-16 flex-1 items-center gap-2 border-b border-ink/35 py-2 focus-visible:outline-ink sm:min-h-18 sm:gap-3 xl:gap-5">
               <span className="mr-auto">
                 <span className="block font-display text-lg leading-tight sm:text-[clamp(1.25rem,1.8vw,2rem)]">{schedule(`days.${day}.title`)}</span>

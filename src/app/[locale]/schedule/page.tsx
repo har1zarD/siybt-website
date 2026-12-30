@@ -3,17 +3,20 @@ import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { ScheduleBoard } from "@/components/schedule-board";
-import { COURTS } from "@/lib/facts";
 import { CLUBS_PLAYING, GAMES, TEAMS } from "@/lib/tournament/schedule";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageMetadata("/schedule", (await params).locale);
 }
 
-const counters = { teams: TEAMS.length, clubs: CLUBS_PLAYING.length, games: GAMES.length, courts: COURTS.length };
+const counters = { teams: TEAMS.length, clubs: CLUBS_PLAYING.length, games: GAMES.length, courts: new Set(GAMES.map((game) => game.court)).size };
 
-export default async function SchedulePage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function SchedulePage({ params, searchParams }: {
+  params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
+  // The address says which view is open. Reading it here has the server draw that view, so a reload does not start from all days.
+  await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("schedule");
   const nav = await getTranslations("nav");

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight, Trophy } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -107,11 +106,11 @@ function DayGames({ games, courts, category, court }: {
   );
 }
 
-export function DayView({ day }: { day: Day | "all" }) {
+export function DayView({ day, category, court, onChoose, onReset }: {
+  day: Day | "all"; category: string; court: string; onChoose: (key: "category" | "court") => (value: string) => void; onReset: () => void;
+}) {
   const t = useTranslations("schedule");
   const labels = useCopy();
-  const [category, setCategory] = useState("all");
-  const [court, setCourt] = useState("all");
   const all = GAMES.filter((game) => day === "all" || game.day === day);
   const inCategory = (game: Game) => category === "all" || game.category === category;
   const onCourt = (game: Game) => court === "all" || game.court === court;
@@ -132,11 +131,11 @@ export function DayView({ day }: { day: Day | "all" }) {
         <div className="relative mt-5 flex flex-wrap items-end has-[dialog[open]]:z-40 gap-3 border-t border-line-strong pt-4 print:hidden">
           <CategorySelect label={t("filterCategory")} labelClassName={filterLabel} all={t("allCategories")}
             codes={new Set(all.filter(onCourt).map((game) => game.category))}
-            value={category} onChange={setCategory} className="min-w-0 flex-1 basis-36 sm:max-w-64" />
+            value={category} onChange={onChoose("category")} className="min-w-0 flex-1 basis-36 sm:max-w-64" />
           <Select label={t("filterCourt")} labelClassName={filterLabel} closeLabel={labels.close}
-            value={court} onChange={setCourt} className="min-w-0 flex-1 basis-36 sm:max-w-64"
+            value={court} onChange={onChoose("court")} className="min-w-0 flex-1 basis-36 sm:max-w-64"
             options={[{ value: "all", label: t("allCourts") }, ...courtsIn(all.filter(inCategory)).map((name) => ({ value: name, label: STREAMED.includes(name) ? `${name} · ${t("live")}` : name }))]} />
-          {filtered && <FilterReset count={t("gameCount", { n: games.length })} onReset={() => { setCategory("all"); setCourt("all"); }} />}
+          {filtered && <FilterReset count={t("gameCount", { n: games.length })} onReset={onReset} />}
         </div>
 
         {games.length === 0 ? <EmptyState>{t("noGames")}</EmptyState> : day !== "all" ? (
