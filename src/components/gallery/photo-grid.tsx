@@ -24,7 +24,7 @@ export function PhotoGrid({ photos, start = 0 }: { photos: Frame[]; start?: numb
           const wide = spread ? (full ? 2 / 3 : 1 / 3) : ratio(photo) / total;
           const phone = !triple ? wide : full ? 1 : ratio(photo) / (total - ratio(row[lead]));
           return (
-            <WallPhoto key={j} index={start + i + j} sizes={sizes(wide, phone)}
+            <WallPhoto key={j} index={start + i + j} sizes={sizes(spread && photos.length === 3 ? phone : wide, phone)}
               className={spread ? (full ? "photo-lead" : "") : full ? "basis-full sm:basis-0" : "basis-0"}
               style={spread ? undefined : { flexGrow: ratio(photo) }} />
           );

@@ -68,7 +68,8 @@ const CAPTIONS: Record<string, Text> = {
 };
 
 const reel = (name: string, seconds: number, label: Text): AlbumReel => ({ name, seconds, label });
-const day = (n: number) => text(`Day ${n}`, `Dan ${n}`, `${n}. gün`);
+// Non-breaking spaces keep the number next to the word in the narrow day menu.
+const day = (n: number) => text(`Day\u00a0${n}`, `Dan\u00a0${n}`, `${n}.\u00a0gün`);
 const AWARDS = text("Award ceremony", "Dodjela nagrada", "Ödül töreni");
 const reelOf = (n: number) => text(`Day ${n} in motion`, `Dan ${n} u pokretu`, `${n}. günden görüntüler`);
 
@@ -93,7 +94,7 @@ const DRAFTS: Record<AlbumSlug, Draft> = {
           "The fullest day: games on several courts, also away from Hotel Hills. Fans from Slovakia brought a flag and a drum.",
           "Najpuniji dan: igralo se na više terena, i van hotela Hills. Navijači iz Slovačke donijeli su zastavu i bubanj.",
           "En dolu gün: maçlar Hotel Hills dışında da, birkaç sahada oynandı. Slovakya'dan gelen taraftarlar bayrak ve davul getirdi.") },
-      { id: "evening", title: text("Day 2, evening", "Dan 2, večer", "2. gün, akşam"), date: text("Saturday, 17 January", "Subota, 17. januar", "17 Ocak Cumartesi"),
+      { id: "evening", title: text("Day\u00a02, evening", "Dan\u00a02, večer", "2.\u00a0gün, akşam"), date: text("Saturday, 17 January", "Subota, 17. januar", "17 Ocak Cumartesi"),
         story: text(
           "Six evening games, team by team: RIM Basket Košice, Troti, İstanbul, Limaspor, Avcılar, Ilirija and Budućnost Novi Sad.",
           "Šest večernjih utakmica, ekipa po ekipa: RIM Basket Košice, Troti, İstanbul, Limaspor, Avcılar, Ilirija i Budućnost Novi Sad.",

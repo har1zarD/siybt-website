@@ -19,17 +19,17 @@ function ChapterIntro({ chapter }: { chapter: Chapter }) {
       "grid gap-4 sm:gap-7",
       reels.length === 1 && "grid-cols-[minmax(0,1fr)_clamp(9rem,42%,13rem)] items-center",
       reels.length === 2 && "sm:grid-cols-2 sm:items-center",
-      photos.length ? "chapter-intro lg:flex lg:flex-col lg:items-start lg:self-start" : "mx-auto max-w-5xl sm:grid-cols-2"
+      photos.length ? "chapter-intro lg:flex lg:flex-col lg:items-start lg:gap-5 lg:self-start" : "mx-auto max-w-5xl sm:grid-cols-2"
     )}>
       <div>
         <p className="text-base leading-snug font-semibold text-primary md:text-lg">{chapter.date[lang]}</p>
         <h2 className="mt-1 text-big">{chapter.title[lang]}</h2>
-        <p className="mt-3 max-w-lg leading-relaxed text-pretty text-ink/80 md:text-lg">{chapter.story[lang]}</p>
+        <p className="mt-3 max-w-lg leading-relaxed text-pretty text-ink/80 md:max-lg:text-lg 2xl:text-lg">{chapter.story[lang]}</p>
       </div>
       {reels.length > 0 && (
         <div className="flex w-full min-w-0 items-start gap-3">
           {reels.map((reel) => (
-            <figure key={reel.name} className={cn("min-w-0 flex-1", photos.length ? "max-w-[clamp(9rem,26svh,16rem)]" : "max-w-72")}>
+            <figure key={reel.name} className={cn("min-w-0 flex-1", photos.length ? "max-w-64 lg:max-w-[clamp(9rem,50svh_-_14rem,16rem)]" : "max-w-72")}>
               <ReelPlayer name={reel.name} label={reel.label[lang]} seconds={reel.seconds} />
               <figcaption className="mt-2 text-sm leading-snug font-semibold sm:text-base">{reel.label[lang]}</figcaption>
             </figure>

@@ -748,6 +748,7 @@
   }
   .gallery-chapter {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
   @media (min-width: 64rem) {
@@ -755,9 +756,9 @@
       grid-template-columns: clamp(19rem, 26vw, 31rem) minmax(0, 1fr);
       gap: min(4vw, 5rem);
     }
-    .chapter-intro { position: sticky; top: 9.5rem; }
+    .chapter-intro { position: sticky; top: 9rem; }
   }
-  @media (max-height: 50rem) {
+  @media (max-height: 46rem) {
     .chapter-intro:has(video) { position: static; }
   }
   .gallery-chapter :is(button, input) { scroll-margin-top: 4rem; }
@@ -769,14 +770,14 @@
   }
   .photo-lead { grid-column: 1 / -1; }
   @media (min-width: 40rem) {
-    .photo-spread {
+    .photo-spread:not(:only-child) {
       /* Two stacked 3:2 frames and their gutter match the height of the lead. */
       --small: calc((100% - 2.5 * var(--gutter)) / 3);
       grid-template: auto auto / minmax(0, 1fr) var(--small);
       grid-auto-flow: column;
+      &:has(.photo-lead:last-child) { grid-template-columns: var(--small) minmax(0, 1fr); }
+      .photo-lead { grid-column: auto; grid-row: span 2; }
     }
-    .photo-spread:has(.photo-lead:last-child) { grid-template-columns: var(--small) minmax(0, 1fr); }
-    .photo-lead { grid-column: auto; grid-row: span 2; }
   }
 
   .photo-viewer {
