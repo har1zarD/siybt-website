@@ -746,6 +746,23 @@
     .gallery-slot { break-inside: avoid; }
     .gallery-print { box-shadow: none; print-color-adjust: exact; }
   }
+  .photo-spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  .photo-lead { grid-column: 1 / -1; }
+  @media (min-width: 40rem) {
+    .photo-spread {
+      /* Two stacked 3:2 frames and their gutter match the height of the lead. */
+      --small: calc((100% - 2.5 * var(--gutter)) / 3);
+      grid-template: auto auto / minmax(0, 1fr) var(--small);
+      grid-auto-flow: column;
+    }
+    .photo-spread:has(.photo-lead:last-child) { grid-template-columns: var(--small) minmax(0, 1fr); }
+    .photo-lead { grid-column: auto; grid-row: span 2; }
+  }
+
   .photo-viewer {
     display: grid;
     height: 100%;
