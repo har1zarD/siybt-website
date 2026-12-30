@@ -4,7 +4,7 @@ import { useLang } from "@/i18n/lang";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { HOTELS, PACKAGE, type Hotel } from "@/lib/facts";
-import { ArrowUpRight, Check, Star, ExternalLink, MapPin, Navigation } from "lucide-react";
+import { ArrowRight, Check, Star, ExternalLink, MapPin, Navigation } from "lucide-react";
 import { Name } from "@/components/name";
 import { PhotoCarousel } from "./photo-carousel";
 
@@ -38,8 +38,8 @@ export function HotelsSection() {
             ))}
           </ul>
           <p className="mt-4 leading-relaxed text-ink/80">{PACKAGE.terms[lang]}</p>
-          <Link href="/contact" className="phone-full mt-5 inline-flex min-h-12 items-center gap-3 rounded-input bg-accent px-5 font-semibold transition-colors hover:bg-accent-glow">
-            {PACKAGE.price[lang]} <ArrowUpRight aria-hidden size={18} />
+          <Link href="/contact" className="press-button phone-full mt-5">
+            {PACKAGE.price[lang]} <ArrowRight aria-hidden />
           </Link>
         </div>
         <div className="lg:col-span-2">

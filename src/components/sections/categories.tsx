@@ -30,7 +30,8 @@ function photoSizes(photo: string) {
   return [
     `(min-width: 64rem) ${cover(0.45, height)}`,
     `(min-width: 40rem) ${cover(0.65, height)}`,
-    cover(0.88, height),
+    // A third of the photo shows on a phone, so it can be a little smaller.
+    `calc(${cover(0.88, height)} * 0.65)`,
   ].join(", ");
 }
 

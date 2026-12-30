@@ -51,7 +51,7 @@ export default async function PostPage({ params }: Props) {
               </p>
             </div>
             <div className="relative aspect-3/2 overflow-hidden rounded-card">
-              <Photo src={post.image} alt="" fill preload sizes="(min-width: 120rem) 730px, (min-width: 64rem) 38vw, 91vw" />
+              <Photo src={post.image} alt="" fill loading="eager" fetchPriority="high" sizes="(min-width: 120rem) 730px, (min-width: 64rem) 38vw, 91vw" />
             </div>
           </div>
         </header>

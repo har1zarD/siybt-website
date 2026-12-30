@@ -41,7 +41,6 @@ function VenueMedia({ index, venue }: { index: number; venue: Venue }) {
 function VenueRow({ index, venue }: { index: number; venue: Venue }) {
   const t = useTranslations("venuesPage");
   const w = useWords();
-  const actionClass = "phone-full mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] bg-[var(--color-ink)] px-5 py-3 text-sm font-medium uppercase tracking-wider text-[var(--color-snow)] hover:bg-transparent hover:text-[var(--color-ink)] transition-colors";
 
   return (
     <article id={venue.id} className="grid items-center gap-5 md:grid-cols-12 md:gap-8">
@@ -60,8 +59,8 @@ function VenueRow({ index, venue }: { index: number; venue: Venue }) {
           <Row k={w.courts} v={venue.primary ? `${venue.courts.length} FIBA` : venue.courts.length} />
           <Row k={w.gameLength} v={`${EVENT.quarters} × ${EVENT.quarterMinutes} min`} />
         </dl>
-        <a href={directionsTo(venue)} target="_blank" rel="noreferrer noopener" className={actionClass}>
-          <Navigation className="h-3.5 w-3.5" /> {t("directions")}
+        <a href={directionsTo(venue)} target="_blank" rel="noreferrer noopener" className="press-button phone-full mt-6" data-tone="dark" data-size="sm">
+          <Navigation aria-hidden /> {t("directions")}
         </a>
       </div>
     </article>

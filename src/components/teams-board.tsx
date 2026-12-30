@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { ANNOUNCED_CLUBS, findClubs } from "@/lib/data";
 import { COUNTRIES } from "@/lib/facts";
 import { Link } from "@/i18n/navigation";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import { FLAGS } from "./flags";
 import { useCopy } from "./live/copy";
 import { Select } from "./select";
@@ -50,8 +50,8 @@ export function TeamsBoard() {
               style={{ transform: `scaleX(${rows.length / ANNOUNCED_CLUBS.length})` }}
             />
           </div>
-          <Link href="/schedule" className="phone-full mt-6 inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--color-ink)] px-5 py-3 text-sm font-medium uppercase tracking-wider hover:bg-[var(--color-ink)] hover:text-[var(--color-snow)] transition-colors">
-            {common("viewSchedule")} <ArrowUpRight className="h-3.5 w-3.5" />
+          <Link href="/schedule" className="press-button phone-full mt-6" data-tone="outline">
+            {common("viewSchedule")} <ArrowRight aria-hidden />
           </Link>
         </div>
       </div>

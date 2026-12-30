@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { CONTACT, EVENT } from "@/lib/facts";
+import { phoneSizes } from "@/lib/photo-sizes";
 import { HERO_IMAGES } from "@/lib/hero-images";
 import { useCopy } from "./copy";
 import { Name } from "@/components/name";
@@ -14,7 +15,7 @@ export function LiveHeading({ title, children, page }: {
   const t = useCopy();
   return (
     <section className="relative isolate overflow-hidden bg-ink text-snow">
-      <Image src={page === "results" ? HERO_IMAGES.results : HERO_IMAGES.live} alt="" fill preload sizes="100vw" className="-z-20 object-cover object-[50%_35%]" />
+      <Image src={page === "results" ? HERO_IMAGES.results : HERO_IMAGES.live} alt="" fill loading="eager" fetchPriority="high" sizes={phoneSizes("100vw")} className="-z-20 object-cover object-[50%_35%]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-ink/90 via-ink/70 to-ink/45" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-transparent to-ink/50" />
       <div className="container-edge mx-auto pb-7 pt-24 md:pb-8 md:pt-28">
@@ -27,10 +28,10 @@ export function LiveHeading({ title, children, page }: {
           <p className="max-w-sm text-base leading-relaxed text-snow/90">{t.localTime}</p>
         </div>
         {children}
-        <nav className="mt-6 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/25 pt-4 text-eyebrow md:gap-8">
+        <nav className="mt-6 -mb-3 flex flex-wrap gap-x-6 border-t border-white/25 pt-1.5 text-eyebrow md:gap-x-8">
           {([["/live", "live"], ["/results", "results"], ["/schedule", "schedule"]] as const).map(([path, key]) => (
             <Link key={key} href={path} aria-current={page === key ? "page" : undefined}
-              className="hover:text-accent aria-[current=page]:text-accent">{t[key]}</Link>
+              className="inline-flex min-h-11 items-center transition-colors hover:text-accent aria-[current=page]:text-accent">{t[key]}</Link>
           ))}
         </nav>
       </div>

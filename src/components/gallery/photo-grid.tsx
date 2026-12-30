@@ -4,7 +4,7 @@ type Frame = { width: number; height: number };
 const ratio = ({ width, height }: Frame) => width / height;
 
 function sizes(wide: number, phone: number) {
-  return `auto, (min-width: 120rem) ${Math.ceil(1188 * wide)}px, (min-width: 64rem) ${Math.ceil(61 * wide)}vw, (min-width: 40rem) ${Math.ceil(91 * wide)}vw, ${Math.ceil(91 * phone)}vw`;
+  return `(min-width: 120rem) ${Math.ceil(1188 * wide)}px, (min-width: 64rem) ${Math.ceil(61 * wide)}vw, (min-width: 40rem) ${Math.ceil(91 * wide)}vw, ${Math.ceil(91 * phone)}vw`;
 }
 
 export function PhotoGrid({ photos, start = 0 }: { photos: Frame[]; start?: number }) {

@@ -83,8 +83,8 @@ export function SiteNav() {
     >
       <div className={cn("container-edge mx-auto flex w-full items-center justify-between xl:gap-5", scrolled ? "py-2.5" : "py-4")}>
         <Link href="/" onClick={() => closeIfCurrent("/")} className={cn("flex items-center gap-2 sm:gap-3 transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")} aria-label={CONTACT.organization}>
-          <Image src={LOGOS.bt} alt="" width={48} height={48} loading="eager" className="size-11 object-contain" />
-          <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-28"><Name>{CONTACT.organization}</Name></span>
+          <Image src={LOGOS.bt} alt="" width={48} height={48} loading="eager" className="size-11 object-contain max-[22.4rem]:size-9" />
+          <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-min max-[22.4rem]:text-sm max-[22.4rem]:tracking-normal"><Name>{CONTACT.organization}</Name></span>
         </Link>
 
         <nav className={cn("hidden xl:flex items-center gap-5 2xl:gap-7 text-[0.9375rem] font-medium transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")}>
@@ -118,7 +118,7 @@ export function SiteNav() {
             aria-label={t("menu")}
             aria-expanded={open}
             className={cn(
-              "xl:hidden inline-flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border",
+              "xl:hidden inline-flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border",
               tone === "snow" ? "border-white/30 text-[var(--color-snow)]" : "border-[var(--color-line-strong)] text-[var(--color-ink)]"
             )}
           >

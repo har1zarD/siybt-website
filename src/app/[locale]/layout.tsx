@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import "../globals.css";
 import { CustomCursor } from "@/components/custom-cursor";
+import { PhotoLoader } from "@/components/photo-loader";
 import { RouteTransition } from "@/components/route-transition";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteNav } from "@/components/site-nav";
@@ -64,6 +65,7 @@ export default async function LocaleLayout({
           <WebMcp />
           <CustomCursor />
           <ScrollProgress />
+          <PhotoLoader />
           <RouteTransition>
             <SiteNav />
             <main>{children}</main>

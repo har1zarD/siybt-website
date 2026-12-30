@@ -3,7 +3,7 @@ import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Photo } from "@/components/photo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -68,8 +68,8 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
               </article>
             ))}
           </div>
-          <Link href="/contact" className="phone-full group mt-7 inline-flex min-h-12 items-center gap-4 rounded-input bg-ink px-6 text-base font-semibold text-snow transition-colors hover:bg-accent hover:text-ink">
-            {nav("contact")} <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <Link href="/contact" className="press-button phone-full mt-7" data-tone="dark">
+            {nav("contact")} <ArrowRight aria-hidden />
           </Link>
         </div>
       </section>

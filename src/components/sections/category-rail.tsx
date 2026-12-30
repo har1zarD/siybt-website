@@ -76,30 +76,22 @@ export function CategoryRail({ eyebrow, title, children }: Props) {
     const resize = new ResizeObserver(measure);
     resize.observe(panel);
     if (!matchMedia("(pointer: coarse)").matches) resize.observe(bounds);
-    const photos = shouldSaveData() ? null : new IntersectionObserver((entries, observer) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting || !(target instanceof HTMLImageElement)) continue;
-        observer.unobserve(target);
-        preparePhoto(target);
-      }
-    }, { root: scroller, rootMargin: "0px 90%" });
     const visibility = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        if (photos) list.querySelectorAll("img[loading=lazy]").forEach((image) => photos.observe(image));
+        // The row moves fast, so all its photos load before it arrives.
+        if (!shouldSaveData()) list.querySelectorAll("img").forEach(preparePhoto);
         window.addEventListener("scroll", scroll, { passive: true });
         scroll();
       } else {
-        photos?.disconnect();
         window.removeEventListener("scroll", scroll);
       }
-    }, { rootMargin: "600px 0px" });
+    }, { rootMargin: "200% 0px" });
     visibility.observe(root);
     measure();
     motion.addEventListener("change", measure);
     scroller.addEventListener("scroll", scroll, { passive: true });
     return () => {
       resize.disconnect();
-      photos?.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scroll);

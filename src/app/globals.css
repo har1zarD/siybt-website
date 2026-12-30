@@ -337,11 +337,15 @@
     transition: background-color 180ms, border-color 180ms, color 180ms, transform 180ms var(--ease-out-expo);
   }
   .press-button[data-tone="light"] { border-color: rgb(255 255 255 / 0.6); background: rgb(5 6 8 / 0.35); color: var(--color-snow); }
+  .press-button[data-tone="dark"] { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-snow); }
+  .press-button[data-tone="outline"] { border-color: var(--color-ink); background: transparent; }
   .press-button[data-size="sm"] { min-height: 2.75rem; padding-inline: 1.25rem; font-size: 0.9375rem; }
   .press-button > svg { flex: none; width: 1.125rem; height: 1.125rem; transition: transform 220ms var(--ease-out-expo); }
   @media (hover: hover) {
     .press-button:hover { border-color: var(--color-accent-glow); background: var(--color-accent-glow); }
     .press-button[data-tone="light"]:hover { border-color: var(--color-snow); background: var(--color-snow); color: var(--color-ink); }
+    .press-button[data-tone="dark"]:hover { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-ink); }
+    .press-button[data-tone="outline"]:hover { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-snow); }
     .press-button:hover > svg { transform: translateX(5px); }
   }
   .press-button[data-tone="live"] { border-color: var(--color-live); background: var(--color-live); color: var(--color-snow); }

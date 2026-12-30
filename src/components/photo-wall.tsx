@@ -5,6 +5,7 @@ import { preload } from "react-dom";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { phoneSizes } from "@/lib/photo-sizes";
 import { cn } from "@/lib/utils";
 
 type Picture = { src: string; width: number; height: number; preview: string; caption: string };
@@ -39,7 +40,7 @@ export function WallPhoto({ index, sizes, eager, className, style }: PhotoProps)
         event.preventDefault();
         open({ index, trigger: event.currentTarget });
       }}>
-      <Image src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} sizes={sizes}
+      <Image src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} sizes={phoneSizes(sizes)}
         placeholder="blur" blurDataURL={photo.preview} loading={eager ? "eager" : "lazy"} draggable={false}
         className="h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out-expo motion-safe:group-hover:scale-[1.025]" />
     </a>

@@ -1,7 +1,7 @@
 import { Photo } from "@/components/photo";
 import { useLang } from "@/i18n/lang";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { HOME_SHOTS } from "@/lib/gallery";
 import { GalleryBoard } from "./gallery-board";
@@ -47,9 +47,9 @@ export function Gallery() {
           </Link>
         ))}
       </GalleryBoard>
-      <Link href="/gallery" className="phone-full group mt-6 inline-flex min-h-12 items-center gap-4 rounded-input bg-ink px-7 py-4 text-sm font-semibold tracking-wider text-snow uppercase transition-colors hover:bg-primary md:mt-9">
+      <Link href="/gallery" className="press-button phone-full mt-6 md:mt-9" data-tone="dark">
         {t("all")}
-        <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowRight aria-hidden />
       </Link>
     </section>
   );

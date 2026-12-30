@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -28,9 +29,9 @@ export default async function VenuesPage({ params }: { params: Promise<{ locale:
           </div>
           <Link
             href="/stay"
-            className="phone-full inline-flex items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-ink)] px-6 py-3.5 text-sm font-medium uppercase tracking-wider text-[var(--color-snow)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)] transition-colors self-start md:self-auto"
+            className="press-button phone-full self-start md:self-auto" data-tone="dark"
           >
-            {t("stayTeaserCta")} →
+            {t("stayTeaserCta")} <ArrowRight aria-hidden />
           </Link>
         </div>
       </section>
