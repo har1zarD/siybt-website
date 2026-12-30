@@ -9,7 +9,7 @@ import { FORMATS, KINDS, STATS, type Player, type Post, type Row, type Shot } fr
 import { cn } from "@/lib/utils";
 import { posterFonts } from "./fonts";
 import css from "./poster.module.css";
-import { T, daysWord, headline, subtitle } from "./words";
+import { T, daysWord } from "./words";
 
 const HANDLE = CONTACT.instagram.split("/").filter(Boolean).at(-1);
 
@@ -62,7 +62,7 @@ function Picture({ shot }: { shot: Shot }) {
 
 function Beams() {
   return (
-    <div className={cn(css.layer, css.beams)}>
+    <div className={css.layer}>
       <div className={css.shard} style={{ right: -60, top: -420, transform: "rotate(38deg)" }} />
       <div className={css.shard} style={{ right: 260, top: -560, width: 90, transform: "rotate(38deg)" }} />
       <div className={css.shard} style={{ left: -120, bottom: -520, transform: "rotate(218deg)" }} />
@@ -149,7 +149,7 @@ function Result({ post }: { post: Post }) {
   if (post.look === 1) {
     return (
       <Frame backdrop={<Backdrop />}>
-        <Title sub={groupLine(post)}>{headline(post, 0)}</Title>
+        <Title sub={groupLine(post)}>{T.result[post.lang]}</Title>
         <div className={css.versus} style={{ alignItems: "start", marginTop: 20 }}>
           {[row.home, row.away].flatMap((name, i) => [
             i ? <div key="line" style={{ width: 8, height: 600, borderRadius: 8, background: "var(--accent)", transform: "skewX(-8deg)" }} /> : null,
@@ -166,7 +166,7 @@ function Result({ post }: { post: Post }) {
   return (
     <Frame backdrop={<Backdrop shot={post.shots[0]} />} end>
       <div className={css.glass} style={{ padding: "26px 30px 28px" }}>
-        <Fit max={36} lines={1} className={css.label}>{headline(post, 0)}</Fit>
+        <div className={css.label}>{T.result[post.lang]}</div>
         <div className={css.versus} style={{ gridTemplateColumns: "180px minmax(0, 1fr) 180px", gap: 16, marginTop: 14 }}>
           <Crest name={row.home} size={180} />
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 24 }}>
@@ -200,8 +200,7 @@ function Match({ post }: { post: Post }) {
   ) : <Backdrop shot={post.shots[0]} veil />;
   return (
     <Frame backdrop={backdrop} end={two}>
-      {!two && <Title sub={groupLine(post)}>{headline(post, 0)}</Title>}
-      {two && post.title.trim() && <Fit max={86} lines={1} className={cn(css.tall, css.shine)}>{post.title}</Fit>}
+      {!two && <Title sub={groupLine(post)}>{T.match[post.lang]}</Title>}
       <div className={css.versus} style={{ alignItems: "start", marginBottom: 26 }}>
         {[row.home, row.away].flatMap((name, i) => [
           i ? <div key="vs" className={css.script} style={{ fontSize: two ? 118 : 140, marginTop: size / 2 - 80 }}>vs</div> : null,
@@ -225,7 +224,7 @@ function Rows({ post, scores }: { post: Post; scores: boolean }) {
   const name = Math.min(50, tall * 0.26);
   return (
     <Frame backdrop={<Backdrop shot={post.shots[0]} veil />}>
-      <Title max={rows.length > 5 ? 116 : 146} sub={`${categoryName(post)}, ${dayInLine(post)}`}>{headline(post, 0)}</Title>
+      <Title max={rows.length > 5 ? 130 : 160} sub={`${categoryName(post)}, ${dayInLine(post)}`}>{T[scores ? "results" : "schedule"][post.lang]}</Title>
       <div style={{ width: "100%", display: "grid", gap: rows.length > 5 ? 16 : 22 }}>
         {rows.map((row, i) => (
           <div key={i} className={css.metal} style={{ display: "grid", gridTemplateColumns: `${crest}px minmax(0, 1fr) 236px minmax(0, 1fr) ${crest}px`, alignItems: "center", gap: 8, height: tall, padding: "0 14px" }}>
@@ -253,7 +252,7 @@ const SPOTS = [[178, 0], [492, 0], [0, 388], [670, 388], [335, 520]] as const;
 function Five({ post }: { post: Post }) {
   return (
     <Frame logo={false} backdrop={<Backdrop />}>
-      <Title max={124} sub={categoryName(post)}>{headline(post, 0)}</Title>
+      <Title max={124} sub={categoryName(post)}>{T.five[post.lang]}</Title>
       <div style={{ position: "relative", width: 960, height: 900, flex: "none" }}>
         <svg className={css.court} viewBox="0 0 960 900" aria-hidden>
           <path d="M20 10H940V880H20Z M340 10V360H620V10 M340 360a140 140 0 0 0 280 0 M90 10V190C90 660 870 660 870 190V10 M350 880a130 130 0 0 1 260 0" />
@@ -323,7 +322,7 @@ function Mvp({ post }: { post: Post }) {
 function Leaders({ post }: { post: Post }) {
   return (
     <Frame backdrop={<Backdrop />}>
-      <Title sub={categoryName(post)}>{headline(post, 0)}</Title>
+      <Title sub={categoryName(post)}>{T.leaders[post.lang]}</Title>
       <div style={{ width: "100%", display: "grid", gap: 18 }}>
         {STATS.map((key, i) => {
           const player = post.players.leaders[i];
@@ -350,7 +349,7 @@ function Leaders({ post }: { post: Post }) {
 function Standings({ post }: { post: Post }) {
   return (
     <Frame backdrop={<Backdrop shot={post.shots[0]} veil />}>
-      <Title sub={categoryName(post)}>{headline(post, 0)}</Title>
+      <Title sub={categoryName(post)}>{T.standings[post.lang]}</Title>
       <div className={cn(css.glass, css.table)}>
         <div className={css.line} style={{ height: 66, border: 0, fontSize: 30, fontWeight: 700 }}>
           <span /><span /><span /><span>{T.wins[post.lang]}</span><span>{T.losses[post.lang]}</span><span>+/−</span>
@@ -383,7 +382,7 @@ function Club({ post }: { post: Post }) {
   return (
     <Frame backdrop={backdrop} end={photo}>
       <Crest name={post.club} size={photo ? 330 : 400} style={{ marginBottom: photo ? 10 : 20 }} />
-      <Fit max={92} lines={1} className={css.script}>{headline(post, 0)}</Fit>
+      <div className={css.script} style={{ fontSize: 92 }}>{T.welcome[post.lang]}</div>
       <Fit max={photo ? 140 : 156} lines={2} className={cn(css.tall, css.shine)}><ClubName name={post.club} /></Fit>
       {country && <div className={css.facts} style={{ marginTop: 20, fontSize: 40 }}><span style={{ gap: 20 }}><div className={css.flag}><Flag code={country.code} /></div>{country[post.lang]}</span></div>}
     </Frame>
@@ -394,7 +393,7 @@ function Clubs({ post }: { post: Post }) {
   const size = post.format === "story" ? 136 : 122;
   return (
     <Frame logo={false} backdrop={<Backdrop />}>
-      <Title max={140} sub={`${EVENT.clubs} ${T.clubs[post.lang]}, ${EVENT.countries} ${T.countries[post.lang]}`}>{headline(post, 0)}</Title>
+      <Title max={140} sub={`${EVENT.clubs} ${T.clubs[post.lang]}, ${EVENT.countries} ${T.countries[post.lang]}`}>{T.clubsTitle[post.lang]}</Title>
       <div className={css.wall} style={{ rowGap: post.format === "story" ? 44 : 26 }}>
         {ANNOUNCED_CLUBS.map(({ name }) => <Crest key={name} name={name} size={size} />)}
       </div>
@@ -432,16 +431,6 @@ const PIECES = [
 ];
 
 function PhotoPost({ post }: { post: Post }) {
-  if (post.look === 2) {
-    return (
-      <Frame end backdrop={<>
-        <Picture shot={post.shots[0]} />
-        {(post.title.trim() || post.footer) && <div className={cn(css.layer, css.photoShade)} />}
-      </>}>
-        {post.title.trim() && <Fit max={142} lines={2} className={cn(css.tall, css.shine)}>{post.title}</Fit>}
-      </Frame>
-    );
-  }
   return (
     <Frame logo={false} backdrop={<><div className={cn(css.layer, css.glow)} /><div className={cn(css.layer, css.rays)} /></>}>
       <div className={css.framed}>
@@ -452,9 +441,9 @@ function PhotoPost({ post }: { post: Post }) {
         )}
       </div>
       <div style={{ position: "relative", width: "100%", marginTop: -104 }}>
-        {post.title.trim() ? <Fit max={150} lines={2} className={cn(css.tall, css.shine)}>{post.title}</Fit> : (
+        {post.title ? <Fit max={150} lines={2} className={cn(css.tall, css.shine)}>{post.title}</Fit> : (
           <>
-            <Fit max={190} lines={1} className={cn(css.tall, css.shine)}>{T.photo[post.lang]}</Fit>
+            <div className={cn(css.tall, css.shine)} style={{ fontSize: 190, lineHeight: 1.1 }}>{T.photo[post.lang]}</div>
             <div className={css.script} style={{ fontSize: 112, marginTop: -58 }}>{T.ofTheDay[post.lang]}</div>
           </>
         )}
@@ -494,98 +483,9 @@ function Numbers({ post }: { post: Post }) {
   );
 }
 
-function Announcement({ post }: { post: Post }) {
-  const split = post.look === 1;
-  const plain = post.look === 2;
-  const background = (
-    <>
-      <div className={cn(css.layer, css.glow)} />
-      {!plain && (split ? (
-        <div className={css.split}><div><Picture shot={post.shots[0]} /></div></div>
-      ) : (
-        <div className={css.layer}><Picture shot={post.shots[0]} /><div className={cn(css.layer, css.coverShade)} /></div>
-      ))}
-      {plain && <div className={cn(css.layer, css.arena)} />}
-      <Beams />
-    </>
-  );
-  return (
-    <div className={css.cover}>
-      <Frame end={!plain} backdrop={background}>
-        <div className={css.coverText}>
-          <div className={css.edition}><span className={css.stripes} /><Name>{EVENT.name} {EVENT.year}</Name></div>
-          <Fit max={plain ? 212 : split ? 128 : 174} lines={plain ? 3 : 2} className={cn(css.tall, css.headline)}>{headline(post, 0)}</Fit>
-          {subtitle(post) && <Fit className={css.deck} max={44} lines={2}>{subtitle(post)}</Fit>}
-        </div>
-      </Frame>
-    </div>
-  );
-}
-
-function Highlights({ post }: { post: Post }) {
-  return (
-    <Frame logo={false} backdrop={<><div className={cn(css.layer, css.glow)} /><Beams /></>}>
-      <div className={css.masthead}>
-        <div className={css.head}><img src={LOGOS.crest} alt="" /></div>
-        <div style={{ flex: 1, minWidth: 0, textAlign: "left" }}>
-          <Fit max={114} lines={1} className={cn(css.tall, css.headline)}>{headline(post, 0)}</Fit>
-          {subtitle(post) && <Fit max={36} lines={1} className={css.deck}>{subtitle(post)}</Fit>}
-        </div>
-        <span className={css.stripes} />
-      </div>
-      <div className={cn(css.mosaic, post.look === 1 && css.strip)}>
-        {post.shots.slice(0, 3).map((shot, i) => (
-          <div key={i}><Picture shot={shot} /><span>0{i + 1}</span></div>
-        ))}
-      </div>
-    </Frame>
-  );
-}
-
-function Quote({ post }: { post: Post }) {
-  return (
-    <div className={css.cover}>
-      <Frame end={post.look === 0} backdrop={<Backdrop shot={post.look === 0 ? post.shots[0] : undefined} />}>
-        <div className={css.coverText}>
-          <div className={css.quotation}>“</div>
-          <Fit max={post.look === 0 ? 115 : 142} lines={4} className={cn(css.tall, css.headline)}>{headline(post, 0)}</Fit>
-          {subtitle(post) && <Fit max={46} lines={1} className={css.byline}>{subtitle(post)}</Fit>}
-        </div>
-      </Frame>
-    </div>
-  );
-}
-
-function Champion({ post }: { post: Post }) {
-  const photo = post.look === 0;
-  return (
-    <Frame end={photo} backdrop={<Backdrop shot={photo ? post.shots[0] : undefined} />}>
-      {post.winner && <Crest name={post.winner} size={photo ? 252 : 396} />}
-      <div className={css.medal}><span />{categoryName(post)}<span /></div>
-      <Fit max={174} lines={1} className={cn(css.tall, css.shine, css.accent)}>{headline(post, 0)}</Fit>
-      {post.winner && <Fit max={92} lines={2}><ClubName name={post.winner} /></Fit>}
-    </Frame>
-  );
-}
-
-function Partner({ post }: { post: Post }) {
-  return (
-    <Frame backdrop={<Backdrop shot={post.look === 0 ? post.shots[1] : undefined} veil />}>
-      <Fit max={144} lines={1} className={cn(css.tall, css.shine)}>{headline(post, 0)}</Fit>
-      <div className={css.partner}><div><Picture shot={post.shots[0]} /></div></div>
-      {subtitle(post) && <Fit max={62} lines={2} className={cn(css.tall, css.accent)}>{subtitle(post)}</Fit>}
-    </Frame>
-  );
-}
-
 export function Poster({ post, daysLeft, ref }: { post: Post; daysLeft: number; ref?: Ref<HTMLDivElement> }) {
   const { width, height } = FORMATS[post.format];
   const content = {
-    announcement: () => <Announcement post={post} />,
-    recap: () => <Highlights post={post} />,
-    quote: () => <Quote post={post} />,
-    champion: () => <Champion post={post} />,
-    partner: () => <Partner post={post} />,
     result: () => <Result post={post} />,
     results: () => <Rows post={post} scores />,
     match: () => <Match post={post} />,
@@ -602,13 +502,9 @@ export function Poster({ post, daysLeft, ref }: { post: Post; daysLeft: number; 
     numbers: () => <Numbers post={post} />,
   } satisfies Record<keyof typeof KINDS, () => ReactNode>;
   return (
-    <div
-      ref={ref} lang={post.lang}
-      className={cn(css.poster, css[post.color], css[post.format], posterFonts, !post.effects && css.clean, post.mono && css.mono, !post.logo && css.noLogo)}
-      style={{ width, height, "--accent": post.accent || undefined } as CSSProperties}
-    >
+    <div ref={ref} lang={post.lang} className={cn(css.poster, css[post.color], css[post.format], posterFonts)} style={{ width, height }}>
       {content[post.kind]()}
-      {post.footer && <div style={{ position: "absolute", left: 0, right: 0, bottom: post.format === "story" ? 170 : 30 }}><Foot post={post} /></div>}
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: post.format === "story" ? 170 : 30 }}><Foot post={post} /></div>
     </div>
   );
 }
