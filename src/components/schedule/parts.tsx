@@ -151,26 +151,37 @@ export function GameRow({ game, category = false, court = true }: { game: Game; 
 type Ceremony = (typeof CEREMONIES)[number];
 const hours = ({ time, end }: Ceremony) => end ? `${time} – ${end}` : time;
 
-/** A ceremony in the grid of courts. */
+/** A ceremony in the grid of courts: built as a game is, and tinted as a final is. */
 export function CeremonyCell({ ceremony }: { ceremony: Ceremony }) {
   const t = useTranslations("schedule");
   return (
-    <div className="flex h-full flex-col gap-1.5 border-t-4 border-accent bg-primary px-2 py-3 text-snow [print-color-adjust:exact] xl:px-2.5 print:p-1">
-      <PartyPopper aria-hidden className="size-5 text-accent print:hidden" />
-      <span className="text-[0.9375rem] leading-tight font-bold wrap-anywhere print:text-[8pt]">{t(`ceremonies.${ceremony.name}`)}</span>
-      <span className="text-sm font-semibold whitespace-nowrap text-accent tabular-nums print:text-[8pt]">{hours(ceremony)}</span>
+    <div className="flex h-full flex-col gap-1.5 px-1.5 py-2.5 text-[0.8125rem] leading-tight wrap-anywhere xl:px-2.5 print:gap-0.5 print:p-1 print:text-[8pt]">
+      <span className="flex items-start justify-between gap-1 font-bold text-primary">
+        {t(`ceremonies.${ceremony.name}`)}
+        <PartyPopper aria-hidden className="size-3.5 shrink-0" />
+      </span>
+      <span className="mt-auto flex pt-1 text-xs print:pt-0 print:text-[7pt]">
+        <span className="rounded-sm bg-accent px-1.5 py-0.5 font-bold whitespace-nowrap text-ink tabular-nums">{hours(ceremony)}</span>
+      </span>
     </div>
   );
 }
 
-/** A ceremony in a list of games. */
+/** A ceremony in a list of games, in the columns of a game. */
 export function CeremonyRow({ ceremony }: { ceremony: Ceremony }) {
   const t = useTranslations("schedule");
   return (
-    <li className="flex break-inside-avoid flex-wrap items-center gap-x-4 gap-y-1.5 border-l-4 border-accent bg-primary px-4 py-4 text-snow [print-color-adjust:exact]">
-      <span className="font-display text-2xl leading-tight whitespace-nowrap text-accent tabular-nums">{hours(ceremony)}</span>
-      <b className="flex items-center gap-2 font-bold"><PartyPopper aria-hidden className="size-5 shrink-0 text-accent" />{t(`ceremonies.${ceremony.name}`)}</b>
-      <Name>{ceremony.court}</Name>
+    <li className="schedule-game break-inside-avoid">
+      <div className="schedule-ceremony grid items-center bg-accent/20 [print-color-adjust:exact]">
+        <span className="font-display text-2xl leading-tight text-primary tabular-nums print:text-lg schedule-time">{ceremony.time}</span>
+        <b className="leading-snug font-semibold wrap-anywhere schedule-sides">{t(`ceremonies.${ceremony.name}`)}</b>
+        <span className="min-w-0 text-sm font-medium wrap-anywhere schedule-court"><Name>{ceremony.court}</Name></span>
+        <span className="flex text-xs leading-snug schedule-stage">
+          <span className="inline-flex items-center gap-1 rounded-sm bg-accent px-2 py-1 font-bold whitespace-nowrap text-ink tabular-nums">
+            <PartyPopper aria-hidden className="size-3.5" />{hours(ceremony)}
+          </span>
+        </span>
+      </div>
     </li>
   );
 }

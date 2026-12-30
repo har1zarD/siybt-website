@@ -127,7 +127,7 @@ export function AllDays() {
                         const game = time && AT.get(`${day} ${time} ${court}`);
                         const ceremony = CEREMONIES.find((item) => item.day === day && item.time === time && item.court === court);
                         return (
-                          <td key={court} className={cn("h-px border-t border-l border-line-strong p-0 align-top", !game && "bg-paper/70", game && game.stage === "f" && "bg-accent/20")}>
+                          <td key={court} className={cn("h-px border-t border-l border-line-strong p-0 align-top", !game && !ceremony && "bg-paper/70", (ceremony || (game && game.stage === "f")) && "bg-accent/20")}>
                             {game && <GridGame game={game} crests />}
                             {ceremony && <CeremonyCell ceremony={ceremony} />}
                           </td>

@@ -70,7 +70,7 @@ export function CourtGrid({ games, courts }: { games: Game[]; courts: string[] }
                 const game = games.find((item) => item.time === time && item.court === name);
                 const ceremony = ceremonies.find((item) => item.time === time && item.court === name);
                 return (
-                  <td key={name} className={cn("h-px border-t border-l border-line-strong p-0 align-top", !game && "bg-paper/70", game?.stage === "f" && "bg-accent/20")}>
+                  <td key={name} className={cn("h-px border-t border-l border-line-strong p-0 align-top", !game && !ceremony && "bg-paper/70", (ceremony || game?.stage === "f") && "bg-accent/20")}>
                     {game && <GridGame game={game} />}
                     {ceremony && <CeremonyCell ceremony={ceremony} />}
                   </td>
