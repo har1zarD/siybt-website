@@ -1,8 +1,9 @@
 name: Deploy
 
+# master is production: every push to it goes live. main is for development.
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   deploy:
     # Does nothing until the server address is set in the repository variables.
-    if: vars.DEPLOY_HOST != '' && github.ref == 'refs/heads/main'
+    if: vars.DEPLOY_HOST != '' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
