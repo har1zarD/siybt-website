@@ -101,9 +101,3 @@ export const HOME_SHOTS = [
   "winter26-champions", "winter26-dunk", "spring25-girls", "winter26-bench",
   "winter26-block", "preseason25-huddle", "winter26-confetti", "preseason25-drive",
 ].map((name) => GALLERY.find((shot) => shot.src === `/photos/${name}.webp`)!);
-
-/** Short videos of the September 2025 tournament, files in public/reels. */
-export const REELS: (Text & { name: string; seconds: number })[] = [
-  { name: "players", seconds: 24.6, en: "Players about the tournament", bs: "Igrači o turniru", tr: "Oyuncular turnuvayı anlatıyor" },
-  { name: "games", seconds: 44.5, en: "From the games", bs: "S utakmica", tr: "Maçlardan" },
-];

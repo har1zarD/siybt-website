@@ -746,6 +746,22 @@
     .gallery-slot { break-inside: avoid; }
     .gallery-print { box-shadow: none; print-color-adjust: exact; }
   }
+  .gallery-chapter {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    .gallery-chapter {
+      grid-template-columns: clamp(19rem, 26vw, 31rem) minmax(0, 1fr);
+      gap: min(4vw, 5rem);
+    }
+    .chapter-intro { position: sticky; top: 9.5rem; }
+  }
+  @media (max-height: 50rem) {
+    .chapter-intro:has(video) { position: static; }
+  }
+  .gallery-chapter :is(button, input) { scroll-margin-top: 4rem; }
+
   .photo-spread {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

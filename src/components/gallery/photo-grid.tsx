@@ -33,5 +33,5 @@ export function PhotoGrid({ photos, start = 0 }: { photos: Frame[]; start?: numb
     );
     i += row.length;
   }
-  return <div className="grid min-w-0 gap-(--gutter) [--gutter:clamp(0.375rem,0.75vw,0.875rem)]">{rows}</div>;
+  return <div className="grid min-w-0 grid-cols-1 gap-(--gutter) self-start [--gutter:clamp(0.375rem,0.75vw,0.875rem)]">{rows}</div>;
 }
