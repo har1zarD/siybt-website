@@ -9,16 +9,9 @@ export const tournaments: Post = {
     body: `
 BT Organization runs international youth basketball tournaments in Sarajevo, Bosnia and Herzegovina. The next one is played from **21 to 24 January 2027**, with 79 teams from 37 clubs and 14 countries. It is our seventh.
 
-## The January 2027 tournament in numbers
+## The January 2027 tournament
 
-| What | How many |
-| --- | --- |
-| Teams | 79 |
-| Clubs | 37 |
-| Countries | 14 |
-| Categories | 13, boys U11 to U18 and girls U14 and U15 |
-| Games | 158 in four days |
-| Courts | 9 at six locations |
+There are 13 categories: boys from U11 to U18 and girls in U14 and U15. In four days they play 158 games on nine courts at six locations in the city.
 
 The main venue is Hills Sports Center at Hotel Hills in Ilidža. Club applications are closed, but the stands are not: see the [full schedule](/schedule) or find a team on the [clubs page](/teams).
 
@@ -53,16 +46,9 @@ If you would like to bring a team to a future tournament, [contact us](/contact)
     body: `
 BT Organization organizuje međunarodne omladinske košarkaške turnire u Sarajevu. Sljedeći se igra **od 21. do 24. januara 2027**, sa 79 ekipa iz 37 klubova i 14 zemalja. To je naš sedmi turnir.
 
-## Januar 2027. u brojkama
+## Turnir u januaru 2027.
 
-| Šta | Koliko |
-| --- | --- |
-| Ekipe | 79 |
-| Klubovi | 37 |
-| Zemlje | 14 |
-| Kategorije | 13, dječaci U11 do U18, djevojčice U14 i U15 |
-| Utakmice | 158 u četiri dana |
-| Tereni | 9 na šest lokacija |
+Kategorija je 13: dječaci od U11 do U18 i djevojčice u U14 i U15. Za četiri dana odigraju 158 utakmica na devet terena, na šest lokacija u gradu.
 
 Glavna dvorana je Hills Sports Center u hotelu Hills na Ilidži. Prijave klubova su zatvorene, ali tribine nisu: pogledajte [cijeli raspored](/schedule) ili pronađite ekipu na stranici [klubova](/teams).
 
@@ -97,16 +83,9 @@ Ako želite dovesti ekipu na neki od narednih turnira, [javite nam se](/contact)
     body: `
 BT Organization, Bosna-Hersek'in başkenti Saraybosna'da uluslararası altyapı basketbol turnuvaları düzenliyor. Sıradaki turnuva **21–24 Ocak 2027** tarihlerinde, 14 ülkeden 37 kulübün 79 takımıyla oynanacak. Bu bizim yedinci turnuvamız.
 
-## Rakamlarla Ocak 2027
+## Ocak 2027 turnuvası
 
-| Ne | Kaç |
-| --- | --- |
-| Takım | 79 |
-| Kulüp | 37 |
-| Ülke | 14 |
-| Kategori | 13: erkekler U11–U18, kızlar U14 ve U15 |
-| Maç | Dört günde 158 |
-| Saha | Altı yerde 9 |
+Toplam 13 kategori var: erkekler U11'den U18'e, kızlar U14 ve U15. Dört günde şehrin altı ayrı yerindeki dokuz sahada 158 maç oynanacak.
 
 Ana salon, Ilidža'daki Hotel Hills'in içinde bulunan Hills Sports Center. Kulüp başvuruları kapandı ama tribünler açık: [maç programının tamamına](/schedule) bakın veya [kulüpler sayfasında](/teams) bir takım bulun.
 

@@ -15,14 +15,6 @@ function renderer(lang: Lang) {
           : `<a href="${escape(href)}" rel="noopener">${text}</a>`;
       },
       table(token) {
-        // Two columns are a list of numbers, not a table.
-        if (token.header.length === 2) {
-          return `<dl class="post-numbers">${token.rows.map(([name, value]) => {
-            const [, before, number, after] = value.text.match(/^(.*?)(\d+)(.*)$/) ?? ["", value.text, "", ""];
-            const rest = (before + after).replace(/^[\s,:]+|\s+$/g, "");
-            return `<div><dt>${this.parser.parseInline(name.tokens)}</dt><dd>${number ? `<b>${number}</b> ` : ""}${escape(rest)}</dd></div>`;
-          }).join("")}</dl>`;
-        }
         const cells = (row: typeof token.header, tag: "th" | "td") => row.map((cell, i) => {
           const text = this.parser.parseInline(cell.tokens);
           return tag === "th" ? `<th scope="col">${text}</th>` : i ? `<td>${text}</td>` : `<th scope="row">${text}</th>`;

@@ -79,18 +79,20 @@ export function AlbumView({ album }: { album: TournamentAlbum }) {
   return (
     <>
       <PhotoWall photos={photos.map(({ caption, ...photo }) => ({ ...photo, caption: caption[lang] }))}>
-        <section className="bg-ink text-snow">
-          <div className="container-edge mx-auto grid gap-y-3 pt-20 pb-7 md:grid-cols-[2fr_3fr] md:items-center md:gap-x-[4vw] md:pt-28 md:pb-12">
-            <div className="md:self-end">{back}</div>
-            <WallPhoto index={photos.indexOf(album.cover)} eager sizes="(min-width: 120rem) 1010px, (min-width: 48rem) 53vw, 91vw"
-              className="md:col-start-2 md:row-span-2 md:row-start-1" />
-            <div className="mt-2 md:self-start">
-              <p className="font-display text-xl text-accent uppercase md:text-2xl xl:text-3xl">{album.date[lang]}</p>
-              <h1 className="mt-2 text-[clamp(2.375rem,10vw,4.75rem)] leading-[1.12] text-balance md:text-[min(6.25vw,7.5rem)]">
+        <section className="album-hero relative isolate flex flex-col overflow-hidden bg-ink text-snow">
+          <WallPhoto index={photos.indexOf(album.cover)} eager className="album-photo" sizes="(min-width: 48rem) 100vw, 125vw" />
+          <div aria-hidden className="album-shade" />
+          <div className="container-edge pointer-events-none mx-auto flex w-full flex-1 flex-col justify-between gap-8 pb-7 md:pt-20 md:pb-10 [&_a]:pointer-events-auto">
+            <div className="max-md:hidden">{back}</div>
+            <div className="relative max-md:-mt-14">
+              <p className="font-display text-xl text-accent uppercase md:text-3xl xl:text-4xl">{album.date[lang]}</p>
+              <h1 className="animate-rise mt-1 text-[clamp(2.75rem,14vw,5.5rem)] leading-[1.1] text-balance md:text-[min(9.4vw,11.5rem)]">
                 <Name>{album.name}</Name>
               </h1>
-              <p className="my-4 max-w-lg leading-relaxed text-pretty text-snow/85 lg:my-6 lg:text-lg">{album.story[lang]}</p>
-              <MediaCounts album={album} />
+              <div className="mt-4 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 md:mt-5">
+                <p className="max-w-2xl leading-relaxed text-pretty md:text-lg">{album.story[lang]}</p>
+                <MediaCounts album={album} />
+              </div>
             </div>
           </div>
         </section>

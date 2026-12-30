@@ -938,46 +938,37 @@
 /* Text of a post, rendered from Markdown (src/lib/markdown.ts). */
 @layer components {
   /* Heading and picture on the left, text on the right. */
-  .post-row { display: grid; gap: 1.5rem; }
-  @media (min-width: 64rem) { .post-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 6vw, 7rem); } }
-  .post-pair { display: grid; gap: 1.75rem; }
-  @media (min-width: 64rem) { .post-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(3rem, 5vw, 6rem); } }
-  .post-body { font-size: clamp(1.0625rem, 1.1vw, 1.25rem); line-height: 1.75; }
-  .post-body > :is(p, ul, ol) { max-width: 46rem; text-wrap: pretty; }
-  .post-body > * + * { margin-top: 1.5rem; }
-  .post-intro { font-size: clamp(1.25rem, 2vw, 2rem); line-height: 1.5; }
-  .post-body a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .post-body a:hover { text-decoration-thickness: 2px; }
-  .post-body li { position: relative; padding-left: 3rem; }
-  .post-body li + li { margin-top: 0.875rem; }
-  .post-body ol { counter-reset: step; }
-  .post-body li::before {
-    position: absolute;
-    top: 0.1em;
-    left: 0;
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-accent);
-    color: var(--color-ink);
-    line-height: 1;
+  .album-photo { border-radius: 0 !important; }
+  .album-photo img { width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 42%; }
+  .album-shade { position: absolute; inset: 0; pointer-events: none; }
+  @media (width < 48rem) {
+    .album-photo { aspect-ratio: 6 / 5; }
+    .album-shade { bottom: auto; aspect-ratio: 6 / 5; background: linear-gradient(to top, var(--color-ink), transparent 45%); }
   }
-  .post-body ul > li::before { content: "✓" / ""; font-size: 0.9375rem; font-weight: 700; }
-  .post-body ol > li::before { counter-increment: step; content: counter(step); font-family: var(--font-display), sans-serif; background: var(--color-primary); color: var(--color-snow); }
-  .post-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  @media (min-width: 48rem) { .post-numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
-  .post-numbers > div { display: flex; flex-direction: column; padding: clamp(1rem, 1.6vw, 1.75rem); border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-snow); }
-  .post-numbers dt { font-size: 1rem; font-weight: 600; line-height: 1.4; }
-  .post-numbers dd { font-size: 0.9375rem; line-height: 1.45; color: color-mix(in srgb, var(--color-ink) 75%, transparent); }
-  .post-numbers b { display: block; font-family: var(--font-display), sans-serif; font-size: clamp(2.25rem, 3.6vw, 4rem); font-weight: 400; line-height: 1.2; color: var(--color-primary); }
-  .post-table { overflow-x: auto; border: 1px solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-snow); }
-  .post-table table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.5; text-align: left; }
-  .post-table :is(th, td) { padding: 0.75rem 1rem; vertical-align: top; }
-  .post-table thead th { background: var(--color-ink); color: var(--color-snow); font-weight: 600; white-space: nowrap; }
-  .post-table tbody th { font-weight: 600; min-width: 7rem; }
+  @media (min-width: 48rem) {
+    .album-hero { min-height: clamp(34rem, calc(100svh - 3.5rem), 62rem); }
+    .album-photo { position: absolute; inset: 0 0 14%; z-index: -2; }
+    .album-shade { z-index: -1; background: linear-gradient(to top, var(--color-ink) 14%, color-mix(in srgb, var(--color-ink) 80%, transparent) 30%, transparent 58%, transparent 78%, color-mix(in srgb, var(--color-ink) 70%, transparent)); }
+  }
+
+  /* A blog post reads like a page of text: one column, sentence case, nothing around it. */
+  .post-title, .post-body h2 { font-family: var(--font-sans), system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; text-transform: none; text-wrap: balance; overflow-wrap: break-word; }
+  .post-body { font-size: 1.125rem; line-height: 1.75; }
+  .post-body > * + * { margin-top: 1.375rem; }
+  .post-body h2 { margin-top: 2.75rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); line-height: 1.3; scroll-margin-top: 6rem; }
+  .post-body h2 + * { margin-top: 0.875rem; }
+  .post-body a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+  .post-body a:hover { text-decoration-thickness: 2px; }
+  .post-body :is(ul, ol) { padding-left: 1.5rem; }
+  .post-body ul { list-style: disc; }
+  .post-body ol { list-style: decimal; }
+  .post-body li + li { margin-top: 0.5rem; }
+  .post-body li::marker { color: color-mix(in srgb, var(--color-ink) 65%, transparent); }
+  .post-body figure { margin-block: 2.25rem; }
+  .post-table { overflow-x: auto; }
+  .post-table table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; text-align: left; }
+  .post-table :is(th, td) { padding: 0.75rem 1rem 0.75rem 0; vertical-align: top; border-bottom: 1px solid var(--color-line-strong); }
+  .post-table thead th { font-weight: 600; white-space: nowrap; border-bottom: 2px solid var(--color-ink); }
+  .post-table tbody th { font-weight: 500; min-width: 7rem; }
   .post-table td { min-width: 5.5rem; }
-  @media (width < 40rem) { .post-table :is(th, td) { padding: 0.625rem 0.75rem; } }
-  .post-table tbody tr + tr { border-top: 1px solid var(--color-line-strong); }
 }
