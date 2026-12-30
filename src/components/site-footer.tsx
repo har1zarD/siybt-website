@@ -34,7 +34,7 @@ export function SiteFooter() {
         {/* columns */}
         <div className="grid gap-9 text-center sm:grid-cols-2 lg:grid-cols-12 lg:gap-6 lg:text-left xl:gap-10">
           <div className="sm:col-span-2 lg:col-span-4">
-            <div className="text-eyebrow text-snow/75 flex flex-col items-center gap-5 lg:flex-row lg:gap-3"><Image src={LOGOS.bt} width={96} height={96} className="size-20 lg:size-16" sizes="(min-width: 1024px) 64px, 80px" alt="" />{t("eyebrow")}</div>
+            <div className="text-eyebrow text-snow/75 flex flex-col items-center gap-5 lg:flex-row lg:gap-3"><Image src={LOGOS.bt} width={112} height={112} className="size-28 lg:size-20" sizes="(min-width: 1024px) 80px, 112px" alt="" />{t("eyebrow")}</div>
             <h2 className="mt-6 whitespace-nowrap font-display leading-tight text-[clamp(38px,11.4vw,60px)] lg:text-[clamp(34px,3.6vw,60px)] [hyphens:none]" lang="en">{t("title")}</h2>
             <p className="mx-auto mt-5 max-w-md text-balance text-base lg:mx-0 text-snow/85 leading-relaxed">{t("lead", { date: EVENT.date[lang] })}</p>
           </div>
