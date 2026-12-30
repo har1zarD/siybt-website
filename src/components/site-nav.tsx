@@ -85,9 +85,9 @@ export function SiteNav() {
       )}
     >
       <div className={cn("container-edge mx-auto flex w-full items-center justify-between xl:gap-5", scrolled ? "py-2.5" : "py-4")}>
-        <Link href="/" onClick={() => closeIfCurrent("/")} className={cn("flex items-center gap-2 sm:gap-3 transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")} aria-label={CONTACT.organization}>
-          <Image src={LOGOS.bt} alt="" width={48} height={48} loading="eager" className="size-11 object-contain max-[22.4rem]:size-9" />
-          <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-min max-[22.4rem]:text-sm max-[22.4rem]:tracking-normal"><Name>{CONTACT.organization}</Name></span>
+        <Link href="/" onClick={() => closeIfCurrent("/")} className={cn("flex shrink-0 items-center gap-2 sm:gap-3 transition-colors max-[22.4rem]:gap-1.5", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")} aria-label={CONTACT.organization}>
+          <Image src={LOGOS.bt} alt="" width={48} height={48} loading="eager" className="size-11 object-contain max-[22.4rem]:size-9 max-[21rem]:size-8" />
+          <span className="font-display text-base uppercase leading-tight whitespace-nowrap tracking-[0.06em] max-[24.3rem]:tracking-[0.02em] max-[22.4rem]:text-sm max-[22.4rem]:tracking-normal max-[21rem]:text-[0.8125rem]"><Name>{CONTACT.organization}</Name></span>
         </Link>
 
         <nav className={cn("hidden xl:flex items-center gap-5 2xl:gap-7 text-[0.9375rem] font-medium transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")}>
