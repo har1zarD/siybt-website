@@ -167,15 +167,15 @@
     "courts": "Sahalar",
     "format": "Format",
     "formatTitle": "Gruplardan finale.",
-    "formatBody": "Perşembe günü takımlar geliyor, akreditasyon ve açılış töreni yapılıyor, ilk maçlar 16:00'da başlıyor. Cuma ve cumartesi grup maçları, cumartesi akşamı yarı finaller oynanıyor. Pazar günkü finallerin ardından kapanış töreninde kupalar ve madalyalar veriliyor, MVP açıklanıyor.",
+    "formatBody": "Perşembe günü takımlar geliyor, akreditasyon yapılıyor, ilk maçlar 16:00'da başlıyor. Cuma ve cumartesi grup maçları, cumartesi günü yarı finaller oynanıyor. Açılış töreni cuma 22:00'de. Pazar günkü finallerin ardından kapanış töreninde kupalar ve madalyalar veriliyor, MVP açıklanıyor.",
     "formatDays": {
       "thu": {
         "day": "Perşembe",
-        "label": "Açılış ve ilk maçlar"
+        "label": "Varış ve ilk maçlar"
       },
       "fri": {
         "day": "Cuma",
-        "label": "Grup maçları"
+        "label": "Grup maçları ve açılış töreni"
       },
       "sat": {
         "day": "Cumartesi",

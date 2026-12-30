@@ -167,15 +167,15 @@
     "courts": "Tereni",
     "format": "Format",
     "formatTitle": "Od grupa do finala.",
-    "formatBody": "U četvrtak su na programu dolazak ekipa, akreditacija, svečano otvaranje i prve utakmice od 16:00. U petak i subotu igraju se grupe, a u subotu uveče i prva polufinala. Nakon nedjeljnih finala slijede zatvaranje, dodjela pehara i medalja te proglašenje MVP-a.",
+    "formatBody": "U četvrtak su na programu dolazak ekipa, akreditacija i prve utakmice od 16:00. U petak i subotu igraju se grupe, svečano otvaranje je u petak u 22:00, a u subotu polufinala. Nakon nedjeljnih finala slijede zatvaranje, dodjela pehara i medalja te proglašenje MVP-a.",
     "formatDays": {
       "thu": {
         "day": "Četvrtak",
-        "label": "Otvaranje i prve utakmice"
+        "label": "Dolazak i prve utakmice"
       },
       "fri": {
         "day": "Petak",
-        "label": "Grupna faza"
+        "label": "Grupe i svečano otvaranje"
       },
       "sat": {
         "day": "Subota",

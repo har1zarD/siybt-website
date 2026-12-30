@@ -41,7 +41,7 @@ The price depends on the number of people and nights, so it is given on request.
 
 ## First day
 
-The first games start on **Thursday at 16:00**. Before that come arrival, accreditation and the opening ceremony. Try to be at the hotel by midday, so that players can eat and stretch their legs after the trip.
+The first games start on **Thursday at 16:00**. Before that come arrival and accreditation. The opening ceremony is on Friday at 22:00 at Hills. Try to be at the hotel by midday, so that players can eat and stretch their legs after the trip.
 
 Do you have a question about your arrival? [Contact us](/contact) on WhatsApp.
 `,
@@ -85,7 +85,7 @@ Cijena zavisi od broja osoba i noćenja, pa je dajemo na upit. Fotografije hotel
 
 ## Prvi dan
 
-Prve utakmice počinju u **četvrtak u 16:00**. Prije toga su dolazak, akreditacija i svečano otvaranje. Pokušajte biti u hotelu do podneva, da igrači ručaju i razgibaju se poslije puta.
+Prve utakmice počinju u **četvrtak u 16:00**. Prije toga su dolazak i akreditacija. Svečano otvaranje je u petak u 22:00 u Hillsu. Pokušajte biti u hotelu do podneva, da igrači ručaju i razgibaju se poslije puta.
 
 Imate pitanje o dolasku? [Javite nam se](/contact) na WhatsApp.
 `,
@@ -129,7 +129,7 @@ Fiyat kişi ve gece sayısına bağlı olduğu için talep üzerine veriliyor. O
 
 ## İlk gün
 
-İlk maçlar **perşembe 16:00'da** başlıyor. Öncesinde varış, akreditasyon ve açılış töreni var. Oyuncuların yemek yiyip yol yorgunluğunu atması için öğlene kadar otelde olmaya çalışın.
+İlk maçlar **perşembe 16:00'da** başlıyor. Öncesinde varış ve akreditasyon var. Açılış töreni cuma 22:00'de Hills'te. Oyuncuların yemek yiyip yol yorgunluğunu atması için öğlene kadar otelde olmaya çalışın.
 
 Gelişinizle ilgili sorunuz mu var? WhatsApp'tan [bize ulaşın](/contact).
 `,

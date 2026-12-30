@@ -167,15 +167,15 @@
     "courts": "Courts",
     "format": "Format",
     "formatTitle": "Group stage to finals.",
-    "formatBody": "Thursday brings team arrivals, accreditation, the opening ceremony and the first games from 16:00. Group games run on Friday and Saturday, with semifinals on Saturday evening. After Sunday’s finals, the closing ceremony celebrates the teams and the MVP with trophies and medals.",
+    "formatBody": "Thursday brings team arrivals, accreditation and the first games from 16:00. Group games run on Friday and Saturday, with the opening ceremony on Friday at 22:00 and semifinals on Saturday. After Sunday’s finals, the closing ceremony celebrates the teams and the MVP with trophies and medals.",
     "formatDays": {
       "thu": {
         "day": "Thursday",
-        "label": "Opening & first games"
+        "label": "Arrival & first games"
       },
       "fri": {
         "day": "Friday",
-        "label": "Group games"
+        "label": "Group games & opening ceremony"
       },
       "sat": {
         "day": "Saturday",
