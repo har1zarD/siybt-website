@@ -26,7 +26,13 @@
     "viewAll": "View all venues",
     "learnMore": "Learn more",
     "viewSchedule": "View schedule",
-    "becomePartner": "Become a partner"
+    "becomePartner": "Become a partner",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The address has changed or was typed wrong. The games, clubs and halls are one tap away.",
+    "home": "Home page",
+    "errorTitle": "This page did not load",
+    "errorBody": "Check your connection and try again.",
+    "retry": "Try again"
   },
   "countdown": {
     "days": "DAYS",

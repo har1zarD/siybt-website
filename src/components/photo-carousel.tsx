@@ -7,7 +7,7 @@ import { useWords } from "@/lib/words";
 import { preparePhoto, shouldSaveData } from "@/lib/utils";
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
-const control = "grid size-11 place-items-center rounded-input bg-snow text-ink shadow-sm transition-colors hover:bg-accent active:bg-accent-glow";
+const control = "grid size-11 place-items-center rounded-input raise";
 
 export function PhotoCarousel({ delay, children, label }: { delay: number; children: ReactNode; label: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -69,10 +69,10 @@ export function PhotoCarousel({ delay, children, label }: { delay: number; child
         <div className="flex touch-pan-y touch-pinch-zoom">{children}</div>
       </div>
       <div className="absolute right-3 bottom-3 flex gap-2">
-        <button type="button" onClick={() => api?.scrollPrev()} aria-label={w.previousPhoto} className={control}>
+        <button type="button" onClick={() => api?.scrollPrev()} aria-label={w.previousPhoto} data-tone="outline" className={control}>
           <ChevronLeft aria-hidden size={19} />
         </button>
-        <button type="button" onClick={() => api?.scrollNext()} aria-label={w.nextPhoto} className={control}>
+        <button type="button" onClick={() => api?.scrollNext()} aria-label={w.nextPhoto} data-tone="outline" className={control}>
           <ChevronRight aria-hidden size={19} />
         </button>
       </div>

@@ -95,7 +95,7 @@ export function SiteNav() {
                 {t(n.key)}
                 <span aria-hidden className={cn(
                   "absolute bottom-0 left-0 h-0.5 w-full origin-left bg-accent transition-transform duration-200",
-                  active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100 group-data-pending:scale-x-100"
                 )} />
               </Link>
             );
@@ -117,10 +117,8 @@ export function SiteNav() {
             onClick={() => setMenuPath(open ? null : pathname)}
             aria-label={t("menu")}
             aria-expanded={open}
-            className={cn(
-              "xl:hidden inline-flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border",
-              tone === "snow" ? "border-white/30 text-[var(--color-snow)]" : "border-[var(--color-line-strong)] text-[var(--color-ink)]"
-            )}
+            data-tone={tone === "snow" ? "light" : "outline"}
+            className="raise xl:hidden inline-flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-input"
           >
             <span className={cn("h-px w-5 bg-current transition-transform", open && "translate-y-[3px] rotate-45")} />
             <span className={cn("h-px w-5 bg-current transition-transform", open && "-translate-y-[3px] -rotate-45")} />

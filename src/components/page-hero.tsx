@@ -1,30 +1,7 @@
 import { EVENT } from "@/lib/facts";
-import { HERO_IMAGES } from "@/lib/hero-images";
+import { HERO_IMAGES, heroSizes, type HeroVariant } from "@/lib/hero-images";
 import { Photo } from "@/components/photo";
 import type { ReactNode } from "react";
-
-export type HeroVariant = keyof typeof HERO_IMAGES;
-
-// Dark layers cover these photos, so phones do well with a smaller file.
-const phone = (size: string) => `calc(${size} * 0.7)`;
-
-function heroSizes(variant: HeroVariant) {
-  if (variant === "stay") return `(min-width: 48rem) 100vw, ${phone("100vw")}`;
-  const ratio = variant === "live" ? 1 : 1.5;
-  // Mobile padding, eyebrow and gaps, plus the wrapped heading and lead.
-  const content = (lines: number, titles = 1, extra = 0) =>
-    `(${12.625 + lines * 1.625 + extra}rem + max(2.5rem, 8.25vw) * ${titles * 1.25 + 0.08})`;
-  if (variant === "contact") {
-    const size = `max(100vw, ${content(2)} * 1.5)`;
-    return `(min-width: 48rem) ${size}, ${phone(size)}`;
-  }
-  if (variant === "register") return `(min-width: 32rem) max(100vw, ${content(3)} * 1.5), ${phone(`max(100vw, ${content(5, 2)} * 1.5)`)}`;
-  const height = variant === "schedule" ? content(2, 1, 3 + 5.0625)
-    : variant === "family" ? content(4, 2)
-    : variant === "sponsors" ? content(5)
-    : content(variant === "venues" ? 4 : 3);
-  return `(min-width: 48rem) max(100vw, clamp(20rem, 47svh, 34rem) * ${ratio}), ${phone(`max(100vw, ${height} * ${ratio}, clamp(20rem, 47svh, 34rem) * ${ratio})`)}`;
-}
 
 export function PageHero({
   eyebrow,

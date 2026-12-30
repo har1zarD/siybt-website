@@ -90,9 +90,8 @@ export function MusicSwitch() {
   }, []);
 
   return (
-    <button ref={ref} data-music type="button" onClick={toggle} aria-pressed={playing}
-      className={cn("-my-3 inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2.5 rounded-input border font-sans text-sm font-semibold tracking-normal normal-case transition-colors md:px-4",
-        playing ? "border-accent bg-accent text-ink" : "border-white/30 text-snow hover:border-accent hover:text-accent")}>
+    <button ref={ref} data-music type="button" onClick={toggle} aria-pressed={playing} data-tone={playing ? undefined : "light"}
+      className={cn("raise -my-3 inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-2.5 rounded-input font-sans text-sm font-semibold tracking-normal normal-case md:px-4", playing && "text-ink")}>
       {playing ? <Bars /> : <VolumeX aria-hidden className="size-5" />}
       <span className="max-md:sr-only">{t("music")}</span>
     </button>
@@ -115,7 +114,7 @@ export function MusicMute() {
   if (!started || heroVisible) return null;
   return (
     <button data-music type="button" onClick={toggle} aria-label={t(playing ? "musicOff" : "musicOn")} title={t(playing ? "musicOff" : "musicOn")}
-      className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 grid size-12 place-items-center rounded-input border border-white/30 bg-ink text-accent hover:bg-accent hover:text-ink print:hidden">
+      data-tone="dark" className="raise fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 grid size-12 place-items-center rounded-input text-accent! print:hidden">
       {playing ? <Bars /> : <VolumeX aria-hidden className="size-5" />}
     </button>
   );

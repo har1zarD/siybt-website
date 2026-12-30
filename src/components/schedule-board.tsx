@@ -60,11 +60,11 @@ function BrowseTabs({ view, open }: { view: Exclude<View, { kind: "club" }>; ope
   const t = useTranslations("schedule");
   const words = useWords();
   const lang = useLang();
-  const tab = "min-h-11 min-w-11 rounded-input px-3 text-primary transition hover:bg-paper-warm active:scale-95 aria-pressed:bg-primary aria-pressed:text-snow aria-pressed:shadow-[inset_0_-3px_var(--color-accent)] focus-visible:-outline-offset-4 focus-visible:outline-primary aria-pressed:focus-visible:outline-accent";
+  const tab = "raise-on min-h-11 min-w-11 rounded-input px-3 not-aria-pressed:text-primary transition not-aria-pressed:hover:bg-paper-warm active:scale-95 focus-visible:-outline-offset-4 focus-visible:outline-primary aria-pressed:focus-visible:outline-accent";
   return (
     <TabStrip active={view.kind === "day" ? view.day : view.code} label={t(`views.${view.kind}`)}>
       {view.kind === "day" ? DAY_TABS.map((day) => (
-        <button key={day} type="button" aria-pressed={day === view.day} onClick={() => open(dayName(day))} className={`${tab} font-semibold`}>
+        <button key={day} type="button" data-tone="blue" aria-pressed={day === view.day} onClick={() => open(dayName(day))} className={`${tab} font-semibold`}>
           {day === "all" ? t("allDays") : t(`days.${day}.tab`)}
         </button>
       )) : (["M", "F"] as const).map((gender) => {
@@ -73,7 +73,7 @@ function BrowseTabs({ view, open }: { view: Exclude<View, { kind: "club" }>; ope
           <div key={gender} role="group" aria-label={title} className="flex items-center gap-1 last:ml-3 last:border-l last:border-line-strong last:pl-4">
             <span aria-hidden className="text-eyebrow mr-1 text-ink/70">{title}</span>
             {CATEGORIES.filter((c) => c.gender === gender).map(({ code, label, name }) => (
-              <button key={code} type="button" aria-label={name[lang]} aria-pressed={code === view.code} onClick={() => open(categoryName(code))}
+              <button key={code} type="button" data-tone="blue" aria-label={name[lang]} aria-pressed={code === view.code} onClick={() => open(categoryName(code))}
                 className={`${tab} font-display text-xl font-normal`}>{label}</button>
             ))}
           </div>
@@ -156,13 +156,13 @@ export function ScheduleBoard() {
             <div role="group" aria-label={t("browse")} className="flex min-w-0 items-center gap-1 max-sm:flex-1">
               {VIEWS.map(({ kind, icon: Icon, name }) => (
                 <button key={kind} type="button" aria-pressed={view.kind === kind} onClick={() => { if (view.kind !== kind) open(name); }}
-                  className="inline-flex min-h-11 flex-auto items-center justify-center gap-2 rounded-input px-1.5 text-sm font-semibold transition hover:bg-snow/15 active:scale-95 aria-pressed:bg-accent aria-pressed:text-ink sm:px-5 sm:text-base">
+                  className="raise-on inline-flex min-h-11 flex-auto items-center justify-center gap-2 rounded-input px-1.5 text-sm font-semibold transition not-aria-pressed:hover:bg-snow/15 active:scale-95 aria-pressed:text-ink sm:px-5 sm:text-base">
                   <Icon aria-hidden className="size-4 max-[28rem]:hidden" />{t(`views.${kind}`)}
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => window.print()} aria-label={t("download")} title={t("download")}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-input border border-snow/50 text-sm font-semibold transition hover:bg-snow hover:text-ink active:scale-95 active:bg-accent sm:px-4">
+            <button type="button" onClick={() => window.print()} aria-label={t("download")} title={t("download")} data-tone="light"
+              className="raise inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-input text-sm font-semibold sm:px-4">
               <Printer aria-hidden className="size-4" /><span className="max-sm:hidden">{t("download")}</span>
             </button>
           </div>
@@ -172,8 +172,8 @@ export function ScheduleBoard() {
             : !view.club ? <ClubSearch query={query} onQuery={setQuery} category={category} onCategory={choose("category")} />
             : (
               <div className="flex items-center gap-2 py-1.5 sm:gap-3">
-                <button type="button" onClick={() => open(clubsName)} aria-label={t("allClubs")}
-                  className="inline-flex min-h-12 min-w-11 shrink-0 items-center justify-center gap-2 rounded-input bg-primary text-sm font-semibold text-snow transition hover:bg-ink active:scale-95 sm:px-4">
+                <button type="button" onClick={() => open(clubsName)} aria-label={t("allClubs")} data-tone="blue"
+                  className="raise inline-flex min-h-12 min-w-11 shrink-0 items-center justify-center gap-2 rounded-input text-sm font-semibold sm:px-4">
                   <ArrowLeft aria-hidden className="size-4" /><span className="max-sm:hidden">{t("allClubs")}</span>
                 </button>
                 {teams.length > 1 && (

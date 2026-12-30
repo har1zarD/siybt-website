@@ -2,7 +2,6 @@
 
 import { Fragment, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { useLinkStatus } from "next/link";
 import { ArrowUpRight, Info, LoaderCircle, PartyPopper, SearchX, Trophy, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { CATEGORIES, STREAMED } from "@/lib/facts";
@@ -62,10 +61,10 @@ export function StreamBadge({ court }: { court: string }) {
 }
 
 export function MatchArrow() {
-  const { pending } = useLinkStatus();
   return (
-    <span aria-hidden className="match-arrow" data-pending={pending || undefined}>
-      {pending ? <LoaderCircle className="size-4 motion-safe:animate-spin" /> : <ArrowUpRight className="size-5" />}
+    <span aria-hidden className="match-arrow">
+      <ArrowUpRight className="size-5" />
+      <LoaderCircle className="size-4" />
     </span>
   );
 }

@@ -26,7 +26,13 @@
     "viewAll": "Pogledaj sve dvorane",
     "learnMore": "Saznaj više",
     "viewSchedule": "Pogledaj raspored",
-    "becomePartner": "Postani partner"
+    "becomePartner": "Postani partner",
+    "notFoundTitle": "Stranica ne postoji",
+    "notFoundBody": "Adresa je promijenjena ili pogrešno upisana. Do utakmica, klubova i dvorana dolazite jednim klikom.",
+    "home": "Početna",
+    "errorTitle": "Stranica se nije učitala",
+    "errorBody": "Provjerite internet i pokušajte ponovo.",
+    "retry": "Pokušajte ponovo"
   },
   "countdown": {
     "days": "DANI",

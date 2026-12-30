@@ -88,11 +88,11 @@ function HotelCard({ hotel, index }: { hotel: Hotel; index: number }) {
         </div>
         <div className="flex w-full flex-wrap gap-2 text-sm font-semibold sm:w-auto">
           <a href={hotel.url} target="_blank" rel="noreferrer noopener"
-            className="phone-full inline-flex min-h-11 items-center gap-2 rounded-input bg-ink px-4 text-snow transition-colors hover:bg-accent hover:text-ink">
+            data-tone="dark" data-size="sm" className="press-button phone-full">
             {t("visit")} <ExternalLink aria-hidden size={16} />
           </a>
           <a href={directions} target="_blank" rel="noreferrer noopener"
-            className="phone-full inline-flex min-h-11 items-center gap-2 rounded-input border border-line-strong px-4 transition-colors hover:bg-ink hover:text-snow">
+            data-tone="outline" data-size="sm" className="press-button phone-full">
             <Navigation aria-hidden size={16} /> {t("directions")}
           </a>
         </div>

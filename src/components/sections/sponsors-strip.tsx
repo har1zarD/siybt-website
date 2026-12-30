@@ -32,7 +32,7 @@ export function SponsorsStrip() {
         </ol>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href={whatsapp(t("message"))} className="press-button"><MessageCircle aria-hidden />{page("becomePartner")}</a>
-          <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-13 items-center gap-2.5 rounded-input border border-ink px-6 font-semibold transition-colors hover:bg-ink hover:text-snow active:bg-ink active:text-snow"><Mail aria-hidden className="size-4.5" />{t("email")}</a>
+          <a href={`mailto:${CONTACT.email}`} data-tone="outline" className="press-button"><Mail aria-hidden className="size-4.5" />{t("email")}</a>
         </div>
         <p className="mt-4 text-sm text-ink/75"><Name>{CONTACT.name}</Name> · WhatsApp <span className="whitespace-nowrap tabular-nums">{CONTACT.whatsapp}</span></p>
       </div>

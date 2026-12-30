@@ -26,7 +26,13 @@
     "viewAll": "Tüm salonları gör",
     "learnMore": "Daha fazlası",
     "viewSchedule": "Programı gör",
-    "becomePartner": "Sponsor olun"
+    "becomePartner": "Sponsor olun",
+    "notFoundTitle": "Sayfa bulunamadı",
+    "notFoundBody": "Adres değişmiş veya yanlış yazılmış olabilir. Maçlara, kulüplere ve salonlara tek dokunuşla ulaşabilirsiniz.",
+    "home": "Ana sayfa",
+    "errorTitle": "Sayfa yüklenemedi",
+    "errorBody": "Bağlantınızı kontrol edip tekrar deneyin.",
+    "retry": "Tekrar dene"
   },
   "countdown": {
     "days": "GÜN",

@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useLang } from "@/i18n/lang";
 import { Link } from "@/i18n/navigation";
 import { CATEGORIES, CONTACT, COUNTRIES, EVENT } from "@/lib/facts";
-import { POSTERS } from "@/lib/hero-images";
+import { POSTERS, POSTER_SIZES } from "@/lib/hero-images";
 import previews from "@/lib/image-previews.json";
 import { Countdown } from "@/components/countdown";
 import { MotionProvider } from "@/components/motion-provider";
@@ -14,7 +14,7 @@ import { Name } from "@/components/name";
 
 const poster = {
   desktop: getImageProps({ src: POSTERS.desktop, alt: "", width: 1600, height: 900, sizes: "100vw" }).props.srcSet,
-  mobile: getImageProps({ src: POSTERS.mobile, alt: "", width: 720, height: 1280, sizes: "max(100vw, 56.25lvh)", loading: "eager", fetchPriority: "high" }).props,
+  mobile: getImageProps({ src: POSTERS.mobile, alt: "", width: 720, height: 1280, sizes: POSTER_SIZES, loading: "eager", fetchPriority: "high" }).props,
 };
 
 export function Hero() {
