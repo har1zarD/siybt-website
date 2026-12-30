@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import "../globals.css";
+import { MusicMute } from "@/components/music";
 import { CustomCursor } from "@/components/custom-cursor";
 import { PhotoLoader } from "@/components/photo-loader";
 import { RouteTransition } from "@/components/route-transition";
@@ -71,6 +72,7 @@ export default async function LocaleLayout({
             <main>{children}</main>
             <SiteFooter />
           </RouteTransition>
+          <MusicMute />
         </NextIntlClientProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(site)} />
       </body>

@@ -9,6 +9,7 @@ import { POSTERS } from "@/lib/hero-images";
 import previews from "@/lib/image-previews.json";
 import { Countdown } from "@/components/countdown";
 import { MotionProvider } from "@/components/motion-provider";
+import { MusicSwitch } from "@/components/music";
 import { Name } from "@/components/name";
 
 const poster = {
@@ -46,7 +47,10 @@ export function Hero() {
             <span aria-hidden className="size-2 shrink-0 bg-accent" />
             <span><Name>Sarajevo</Name> · {COUNTRIES[0][lang]}</span>
           </span>
-          <span className="hidden md:inline">N 43°51′ · E 18°25′</span>
+          <span className="flex items-center gap-6">
+            <span className="hidden md:inline">N 43°51′ · E 18°25′</span>
+            <MusicSwitch />
+          </span>
         </div>
 
         <div className="flex flex-col gap-[clamp(1rem,3svh,1.75rem)] md:gap-9">
