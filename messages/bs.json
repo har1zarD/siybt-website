@@ -16,7 +16,6 @@
     "menu": "Meni",
     "live": "Uživo",
     "results": "Rezultati",
-    "qr": "QR plakat",
     "blog": "Blog"
   },
   "common": {
@@ -437,7 +436,7 @@
   },
   "footer": {
     "eyebrow": "Košarkaški turniri",
-    "title": "BT\nOrganization.",
+    "title": "BT Organization.",
     "lead": "Međunarodna omladinska košarka u Sarajevu. Aktuelni turnir: {date}",
     "navHeading": "Navigacija",
     "contactHeading": "Kontakt",
@@ -488,7 +487,6 @@
     "minutes": "{n} min čitanja",
     "contents": "U ovom vodiču",
     "next": "Pogledajte kada se igra.",
-    "more": "Pročitajte i",
-    "homeTitle": "Prije dolaska u Sarajevo."
+    "more": "Pročitajte i"
   }
 }

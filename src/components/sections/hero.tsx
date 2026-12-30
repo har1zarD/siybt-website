@@ -40,7 +40,7 @@ export function Hero() {
       </MotionProvider>
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/65 to-ink/25" />
 
-      <div className="container-edge mx-auto flex min-h-lvh flex-col justify-between gap-4 pt-[clamp(5.5rem,14svh,7rem)] pb-[calc(100lvh_-_100svh_+_clamp(1rem,4svh,2rem))] md:min-h-svh md:gap-10 md:pt-32 md:pb-10">
+      <div className="container-edge mx-auto flex min-h-svh flex-col justify-between gap-4 pt-[clamp(5.5rem,14svh,7rem)] pb-[clamp(0.75rem,2.5svh,1.25rem)] md:gap-10 md:pt-32 md:pb-10">
         <div className="flex items-center justify-between gap-3 text-eyebrow text-snow/90">
           <span className="flex items-center gap-2 text-accent max-md:text-[clamp(0.6875rem,3.25vw,0.75rem)] md:gap-3">
             <span aria-hidden className="size-2 shrink-0 bg-accent" />

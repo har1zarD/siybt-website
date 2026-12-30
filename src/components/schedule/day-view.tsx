@@ -10,10 +10,11 @@ import { cn } from "@/lib/utils";
 import { CategorySelect } from "../category-select";
 import { matchHref, useCopy } from "../live/copy";
 import { Select } from "../select";
-import { EmptyState, FilterReset, GameRow, SideLabel, StreamBadge, useCategoryLabel } from "./parts";
+import { AllDays } from "./all-days";
+import { EmptyState, FilterReset, GameRow, GamesByDay, SideLabel, StreamBadge, useCategoryLabel } from "./parts";
 import { Name } from "@/components/name";
 
-function GridGame({ game }: { game: Game }) {
+export function GridGame({ game }: { game: Game }) {
   const t = useTranslations("schedule");
   const label = useCategoryLabel();
   const score = scoreOf(game.id);
@@ -42,7 +43,7 @@ function GridGame({ game }: { game: Game }) {
   );
 }
 
-function CourtGrid({ games, courts }: { games: Game[]; courts: string[] }) {
+export function CourtGrid({ games, courts }: { games: Game[]; courts: string[] }) {
   const t = useTranslations("schedule");
   const times = [...new Set(games.map((game) => game.time))].sort();
   return (
@@ -100,12 +101,12 @@ function DayGames({ games, courts, category, court }: {
   );
 }
 
-export function DayView({ day }: { day: Day }) {
+export function DayView({ day }: { day: Day | "all" }) {
   const t = useTranslations("schedule");
   const labels = useCopy();
   const [category, setCategory] = useState("all");
   const [court, setCourt] = useState("all");
-  const all = GAMES.filter((game) => game.day === day);
+  const all = GAMES.filter((game) => day === "all" || game.day === day);
   const inCategory = (game: Game) => category === "all" || game.category === category;
   const onCourt = (game: Game) => court === "all" || game.court === court;
   const games = all.filter((game) => inCategory(game) && onCourt(game));
@@ -116,8 +117,9 @@ export function DayView({ day }: { day: Day }) {
     <>
       <style media="print">{"@page { size: A4 landscape; margin: 8mm; }"}</style>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="text-[clamp(2rem,3.8vw,4rem)]">{t(`days.${day}.title`)}</h2>
-        {all.length > 0 && <p className="text-ink/80 md:text-lg">{t("dayLead", { n: all.length, courts: courtsIn(all).length, time: all[0].time })}</p>}
+        <h2 className="text-[clamp(2rem,3.8vw,4rem)]">{day === "all" ? t("allDays") : t(`days.${day}.title`)}</h2>
+        {all.length > 0 && <p className="text-ink/80 md:text-lg">{day === "all" ? `${t("gameCount", { n: all.length })} · ${courtsIn(all).length} ${t("counters.courts")}`
+          : t("dayLead", { n: all.length, courts: courtsIn(all).length, time: all[0].time })}</p>}
       </div>
 
       <div className="relative mt-5 flex flex-wrap items-end has-[dialog[open]]:z-40 gap-3 border-t border-line-strong pt-4 print:hidden">
@@ -130,9 +132,9 @@ export function DayView({ day }: { day: Day }) {
         {filtered && <FilterReset count={t("gameCount", { n: games.length })} onReset={() => { setCategory("all"); setCourt("all"); }} />}
       </div>
 
-      {games.length === 0 ? <EmptyState>{t("noGames")}</EmptyState> : (
+      {games.length === 0 ? <EmptyState>{t("noGames")}</EmptyState> : day !== "all" ? (
         <DayGames games={games} courts={courtsIn(games)} category={category} court={court} />
-      )}
+      ) : filtered ? <div className="mt-6"><GamesByDay games={games} category={category === "all"} /></div> : <AllDays />}
     </>
   );
 }

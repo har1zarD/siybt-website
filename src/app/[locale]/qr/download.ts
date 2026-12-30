@@ -15,8 +15,8 @@ async function standalone(source: SVGSVGElement) {
   const svg = source.cloneNode(true) as SVGSVGElement;
   svg.removeAttribute("class");
   const css = getComputedStyle(source);
-  const fonts = ["--font-display", "--font-mono"];
-  for (const key of [...fonts, "--color-ink", "--color-accent", "--color-snow"]) {
+  const fonts = ["--font-poster", "--font-poster-text"];
+  for (const key of [...fonts, "--color-ink", "--color-primary", "--color-accent", "--color-snow"]) {
     svg.style.setProperty(key, css.getPropertyValue(key));
   }
 

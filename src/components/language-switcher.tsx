@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useOptimistic, useTransition } from "react";
+import { useLayoutEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useParams, useRouter } from "next/navigation";
 import { getPathname, usePathname } from "@/i18n/navigation";
@@ -13,8 +13,9 @@ import TR from "country-flag-icons/react/3x2/TR";
 const LOCALES = [
   { code: "en", name: "English", Flag: GB },
   { code: "bs", name: "Bosanski", Flag: BA },
-  { code: "tr", name: "Türkçe", Flag: TR },
-] as const;
+  // The moon and star sit left of the middle of the flag; in a circle they belong in the middle.
+  { code: "tr", name: "Türkçe", Flag: TR, shift: "-41.9%" },
+] as const satisfies { code: Lang; name: string; Flag: typeof GB; shift?: string }[];
 
 const sections = () => [...document.querySelectorAll<HTMLElement>("main > section, main > div, body > footer")]
   .filter((section) => section.getClientRects().length);
@@ -31,6 +32,44 @@ function capturePosition(url: string) {
 
 let position: ReturnType<typeof capturePosition>;
 
+/** Another language is a new document for React: every photo, video and moving row starts again. */
+function captureMotion() {
+  const video = document.querySelector<HTMLVideoElement>("main video[data-playing]");
+  return { video: video?.currentTime, rows: movingRows().map((row) => row.currentTime) };
+}
+
+const movingRows = () => document.getAnimations().filter((item) => (item as CSSAnimation).animationName === "marquee-x");
+const remember = (lang: Lang) => { document.cookie = `NEXT_LOCALE=${lang}; Path=/; SameSite=Lax`; };
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+let swap: { motion: ReturnType<typeof captureMotion>; done: () => void } | undefined;
+
+/** Brings the new page to where the old one was, before anyone sees it. */
+async function settle({ motion, done }: NonNullable<typeof swap>) {
+  for (const item of document.getAnimations()) if ((item as CSSAnimation).animationName === "rise") item.finish();
+  movingRows().forEach((row, i) => { if (motion.rows[i] != null) row.currentTime = motion.rows[i]; });
+  const seen = [...document.images].filter((image) => {
+    const { top, bottom, width } = image.getBoundingClientRect();
+    return width && bottom > 0 && top < window.innerHeight;
+  });
+  const photos = seen.map((image) => {
+    image.loading = "eager";
+    return image.decode().catch(() => {});
+  });
+  const video = motion.video === undefined ? null : document.querySelector<HTMLVideoElement>("main video");
+  if (video) {
+    video.style.transition = "none";
+    video.currentTime = motion.video!;
+    photos.push(video.play().then(() => video.setAttribute("data-playing", "")).catch(() => {}));
+  }
+  await Promise.race([Promise.all(photos), wait(900)]);
+  // While the screen is held no scroll event comes, and the header would change its colour in plain sight.
+  window.dispatchEvent(new Event("scroll"));
+  await wait(30);
+  for (const item of document.getAnimations()) if (item instanceof CSSTransition) item.finish();
+  done();
+}
+
 export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   const t = useTranslations("languageSwitcher");
   const locale = useLang();
@@ -38,25 +77,31 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   const router = useRouter();
   const { id, album } = useParams<{ id: string; album: string }>();
   const [pending, start] = useTransition();
-  const [selected, select] = useOptimistic(locale);
+  const [target, setTarget] = useState<Lang | null>(null);
+  const selected = target ?? locale;
 
   useLayoutEffect(() => {
     const saved = position;
-    if (!saved) return;
-    if (saved.url !== location.pathname + location.search) {
+    const restore = () => {
+      if (!saved || position !== saved) return;
       position = undefined;
-      return;
-    }
-    const frame = requestAnimationFrame(() => {
-      if (position !== saved) return;
-      position = undefined;
+      if (saved.url !== location.pathname + location.search) return;
       const section = sections()[saved.index];
       if (!section) return;
       const offset = section.getBoundingClientRect().top - saved.top;
       if (Math.abs(offset) > 1) window.scrollBy({ top: offset, behavior: "instant" });
       const rail = section.querySelector(".category-slides");
       if (rail && saved.left !== undefined) rail.scrollLeft = saved.left;
-    });
+    };
+    const current = swap;
+    if (current) {
+      // The screen is held still here, so animation frames do not run.
+      swap = undefined;
+      setTimeout(() => { restore(); void settle(current); });
+      return;
+    }
+    if (!saved) return;
+    const frame = requestAnimationFrame(restore);
     return () => cancelAnimationFrame(frame);
   }, [locale, pathname, id, album]);
 
@@ -78,14 +123,30 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   };
 
   const switchTo = (next: Lang) => {
-    if (next === selected) return;
+    if (target || next === selected) return;
     const url = destination(next);
-    position = capturePosition(url);
-    document.cookie = `NEXT_LOCALE=${next}; Path=/; SameSite=Lax`;
-    start(() => {
-      select(next);
-      router.replace(url + location.hash, { scroll: false });
-    });
+    remember(next);
+    setTarget(next);
+    const replace = () => {
+      position = capturePosition(url);
+      start(() => router.replace(url + location.hash, { scroll: false }));
+    };
+    if (!document.startViewTransition) {
+      replace();
+      setTimeout(setTarget, 4000, null);
+      return;
+    }
+    // The button slides over while the page loads. Then the old picture stays until the new page is complete.
+    prepare(next);
+    setTimeout(() => {
+      const shown = new Promise<void>((done) => {
+        swap = { motion: captureMotion(), done };
+        setTimeout(() => { swap = undefined; done(); setTarget(null); }, 3000);
+      });
+      const { ready, finished } = document.startViewTransition(() => { replace(); return shown; });
+      ready.catch(() => {});
+      finished.catch(() => {});
+    }, 240);
   };
 
   return (
@@ -106,7 +167,8 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
         )}
         style={{ transform: `translateX(${LOCALES.findIndex((item) => item.code === selected) * 100}%)` }}
       />
-      {LOCALES.map(({ code, name, Flag }) => {
+      {LOCALES.map(({ code, name, Flag, ...item }) => {
+        const shift = "shift" in item ? item.shift : undefined;
         const active = selected === code;
         return (
           <button
@@ -124,7 +186,7 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
             )}
           >
             <span aria-hidden className="relative block size-4 overflow-hidden rounded-full ring-1 ring-current/25">
-              <Flag className="absolute left-1/2 top-1/2 h-full w-auto min-w-[150%] -translate-x-1/2 -translate-y-1/2" />
+              <Flag className="absolute left-1/2 top-1/2 h-full w-auto min-w-[150%] -translate-x-1/2 -translate-y-1/2" style={shift && { translate: `${shift} -50%` }} />
             </span>
             <span className="hidden sm:inline lg:max-[1440px]:hidden">{code}</span>
           </button>

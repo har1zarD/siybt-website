@@ -90,6 +90,12 @@
 }
 
 /* A drifting row of cards runs to the screen edges and fades out there. */
+/* Switching the language: the two pages melt into each other (src/components/language-switcher.tsx). */
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
 @utility strip-flow {
   margin-inline: calc(var(--edge) * -1);
   mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);

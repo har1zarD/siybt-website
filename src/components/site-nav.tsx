@@ -20,7 +20,7 @@ const NAV = [
   // { href: "/family" as const, key: "family" },
   // { href: "/sponsors" as const, key: "sponsors" },
   { href: "/gallery" as const, key: "gallery" },
-  { href: "/blog" as const, key: "blog" },
+  // The blog is linked from the footer only.
   { href: "/contact" as const, key: "contact" },
 ];
 

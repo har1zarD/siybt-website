@@ -30,9 +30,9 @@ function StripGame({ game, live, copy }: { game: Game; live: boolean; copy?: str
   const score = scoreOf(game.id);
   const quarter = LIVE[game.id]?.quarter;
   return (
-    <li aria-hidden={copy ? true : undefined} className={cn("flex min-w-0 grow shrink-0 basis-[86%] border-y border-r border-white/20 sm:basis-[46%] xl:basis-1/4", copy)}>
+    <li aria-hidden={copy ? true : undefined} className={cn("flex min-w-0 grow shrink-0 basis-[66%] pr-2 sm:basis-[42%] md:pr-3 xl:basis-1/4", copy)}>
       <Link href={matchHref(game)} prefetch={false} tabIndex={copy ? -1 : undefined}
-        className="group relative min-w-0 flex-1 p-3 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-300 before:ease-out hover:bg-white/8 hover:before:scale-x-100 focus-visible:bg-white/8 focus-visible:shadow-none focus-visible:-outline-offset-4 active:bg-white/15 md:px-5 md:py-4">
+        className="group relative min-w-0 flex-1 overflow-hidden rounded-card bg-white/7 p-3 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-300 before:ease-out hover:bg-white/12 hover:before:scale-x-100 focus-visible:bg-white/12 focus-visible:shadow-none focus-visible:-outline-offset-4 active:bg-white/15 md:px-5 md:py-4">
         <span className="flex flex-wrap items-center gap-x-2 text-xs sm:text-sm">
           <b className="font-semibold text-accent">{label(game.category)}</b>
           <span className="text-snow/80"><Name>{game.court}</Name></span>
@@ -73,7 +73,7 @@ export function LiveStrip() {
   const playing = live || next.length > 0;
   return (
     <section className="bg-ink text-snow">
-      <div className="container-edge mx-auto py-4 md:py-8">
+      <div className="container-edge mx-auto pt-3 pb-5 md:py-8">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex min-w-0 flex-col gap-x-4 gap-y-1 text-[clamp(1rem,4.9vw,1.5rem)] sm:flex-row sm:flex-wrap sm:items-baseline sm:text-2xl md:text-3xl">
             <span className={next.length ? "max-sm:font-mono max-sm:text-xs max-sm:font-semibold max-sm:tracking-widest" : "flex items-center gap-3 max-sm:text-2xl"}>
@@ -86,7 +86,7 @@ export function LiveStrip() {
             {playing ? t.live : t.results}<ArrowRight aria-hidden />
           </Link>
         </div>
-        <div ref={row} className={cn("mt-3 overflow-hidden border-l border-white/20 [--edge:clamp(1rem,4.5vw,5rem)] md:mt-5", flow.row)}>
+        <div ref={row} className={cn("mt-3 overflow-hidden [--edge:clamp(1rem,4.5vw,5rem)] md:mt-5", flow.row)}>
           <ul className="flex touch-pan-y touch-pinch-zoom">
             {games.map((game) => <StripGame key={game.id} game={game} live={current.includes(game)} />)}
             {flow.copy && games.map((game) => <StripGame key={`copy-${game.id}`} game={game} live={current.includes(game)} copy={flow.copy} />)}

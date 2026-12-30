@@ -59,41 +59,39 @@ export default async function PostPage({ params }: Props) {
             sizes="(min-width: 48rem) max(100vw, 63rem), calc(max(100vw, 54rem) * 0.7)" style={{ objectPosition: art.position }} />
           <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 via-45% to-ink/20" />
           <div className="container-edge mx-auto flex min-h-[clamp(30rem,74svh,46rem)] flex-col justify-between gap-16 pt-24 pb-9 md:pt-28 md:pb-14">
-            <Link href="/blog" className="inline-flex min-h-11 w-fit items-center gap-2 font-semibold underline-offset-4 hover:underline">
+            <Link href="/blog" className="inline-flex min-h-11 w-fit self-start items-center gap-2 font-semibold underline-offset-4 hover:underline">
               <ArrowLeft aria-hidden className="size-5" />{t("all")}
             </Link>
-            <div className="max-w-6xl">
+            <div className="mx-auto max-w-6xl text-center">
               <h1 className="animate-rise text-[clamp(2rem,4.9vw,5.5rem)] leading-[1.12] text-balance [overflow-wrap:normal]">{title}</h1>
-              <p className="mt-4 max-w-3xl leading-relaxed text-pretty md:mt-6 md:text-xl">{description}</p>
+              <p className="mx-auto mt-4 max-w-3xl leading-relaxed text-balance md:mt-6 md:text-xl">{description}</p>
               <p className="mt-5 text-sm text-snow/85">
                 {CONTACT.organization} · <time dateTime={changed}>{format.dateTime(new Date(changed), { dateStyle: "long", timeZone: EVENT.timeZone })}</time> · {t("minutes", { n: readingMinutes(body) })}
               </p>
             </div>
           </div>
         </header>
-        <div className="bg-accent text-ink">
-          <dl className="container-edge mx-auto grid grid-cols-2 gap-x-4 gap-y-5 py-6 md:grid-cols-4 md:gap-x-8 md:py-8">
+        <div className="container-edge mx-auto py-9 md:py-14">
+          <dl className="mx-auto grid max-w-[50rem] grid-cols-2 gap-y-6 border-b border-line-strong pb-8 text-center md:grid-cols-4 md:pb-10">
             {art.facts.map(({ value, label }) => (
-              <div key={label.en} className="flex flex-col-reverse justify-end">
-                <dt className="text-sm leading-snug font-medium text-balance md:text-base">{label[lang]}</dt>
-                <dd className="font-display text-[clamp(1.75rem,3.4vw,3.5rem)] leading-tight whitespace-nowrap">{value}</dd>
+              <div key={label.en} className="flex flex-col-reverse justify-end border-line-strong px-2 even:border-l md:border-l md:first:border-l-0">
+                <dt className="text-sm leading-snug text-ink/75 text-balance">{label[lang]}</dt>
+                <dd className="font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight whitespace-nowrap text-primary">{value}</dd>
               </div>
             ))}
           </dl>
-        </div>
-        <div className="container-edge mx-auto grid py-10 md:py-16 lg:grid-cols-[minmax(0,17rem)_minmax(0,50rem)] lg:justify-between lg:gap-[6vw] xl:pr-[6vw]">
-          <nav aria-label={t("contents")} className="top-24 self-start max-lg:hidden lg:sticky">
-            <p className="text-eyebrow-soft text-ochre">{t("contents")}</p>
-            <ol className="mt-4 border-l-2 border-line-strong">
-              {sections.map(({ id, title: heading }) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="-ml-0.5 block border-l-2 border-transparent py-2 pl-4 leading-snug text-ink/80 hover:border-primary hover:text-primary">{heading}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <div>
+          <div className="mx-auto max-w-[50rem] pt-8 md:pt-10">
             <div className="post-body post-intro" dangerouslySetInnerHTML={{ __html: intro }} />
+            <nav aria-label={t("contents")} className="mt-8 rounded-card border border-line-strong bg-snow px-5 py-4 md:px-7 md:py-6">
+              <p className="font-semibold">{t("contents")}</p>
+              <ol className="mt-1 gap-x-10 md:mt-2 md:columns-2">
+              {sections.map(({ id, title: heading }) => (
+                  <li key={id} className="break-inside-avoid">
+                    <a href={`#${id}`} className="block py-2 leading-snug text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">{heading}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
             {sections.map(({ id, title: heading, html }, i) => (
               <section key={id} id={id} className="scroll-mt-16 pt-10 md:scroll-mt-20 md:pt-14">
                 <h2 className="mb-4 text-[clamp(1.625rem,2.6vw,2.75rem)] leading-tight text-balance [overflow-wrap:normal] md:mb-5">{heading}</h2>
@@ -105,9 +103,9 @@ export default async function PostPage({ params }: Props) {
         </div>
       </article>
       <section className="bg-primary text-snow">
-        <div className="container-edge mx-auto flex flex-wrap items-center justify-between gap-x-10 gap-y-6 py-10 md:py-14">
+        <div className="container-edge mx-auto flex flex-col items-center gap-6 py-10 text-center md:py-14">
           <h2 className="text-big">{t("next")}</h2>
-          <div className="flex flex-wrap gap-3 max-sm:w-full">
+          <div className="flex flex-wrap justify-center gap-3 max-sm:w-full">
             <Link href="/schedule" className="press-button phone-full">{common("viewSchedule")}<ArrowRight aria-hidden /></Link>
             <Link href="/contact" className="press-button phone-full" data-tone="light">{nav("contact")}</Link>
           </div>

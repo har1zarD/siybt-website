@@ -17,27 +17,29 @@ import { ClubGrid, ClubView } from "./schedule/club-view";
 import { DayView } from "./schedule/day-view";
 import { useCategoryLabel } from "./schedule/parts";
 
-type View = { kind: "category"; code: string } | { kind: "day"; day: Day } | { kind: "club"; club: Club | null };
+type View = { kind: "category"; code: string } | { kind: "day"; day: Day | "all" } | { kind: "club"; club: Club | null };
 
-// Each view has its own address, the same in every language: #u12-a, #dan-22, #klubovi, #klub-bosna.
+// Each view has its own address, the same in every language: #u12-a, #svi-dani, #dan-22, #klubovi, #klub-bosna.
 const categoryHash = (code: string) => "#" + code.toLowerCase();
-const dayHash = (day: Day) => "#dan-" + EVENT.days[day];
+const dayHash = (day: Day | "all") => day === "all" ? "#svi-dani" : "#dan-" + EVENT.days[day];
+const DAY_TABS = ["all", ...DAYS] as const;
 const clubsHash = "#klubovi";
 const clubHash = (slug: string) => "#klub-" + slug;
 
 const VIEWS = [
+  { kind: "day", icon: CalendarDays, hash: dayHash("all") },
   { kind: "category", icon: LayoutGrid, hash: categoryHash(CATEGORIES[0].code) },
-  { kind: "day", icon: CalendarDays, hash: dayHash("thu") },
   { kind: "club", icon: Shield, hash: clubsHash },
 ] as const;
 
 function parse(hash: string): View {
-  const day = DAYS.find((item) => dayHash(item) === hash);
+  const day = DAY_TABS.find((item) => dayHash(item) === hash);
   if (day) return { kind: "day", day };
   const club = CLUBS_PLAYING.find(({ slug }) => clubHash(slug) === hash);
   if (club || hash === clubsHash) return { kind: "club", club: club ?? null };
-  const category = CATEGORIES.find(({ code }) => categoryHash(code) === hash) ?? CATEGORIES[0];
-  return { kind: "category", code: category.code };
+  const category = CATEGORIES.find(({ code }) => categoryHash(code) === hash);
+  // The page opens with every game of the tournament.
+  return category ? { kind: "category", code: category.code } : { kind: "day", day: "all" };
 }
 
 const changed = "schedule:view";
@@ -57,9 +59,9 @@ function BrowseTabs({ view, open }: { view: Exclude<View, { kind: "club" }>; ope
   const tab = "min-h-11 min-w-11 rounded-input px-3 text-primary transition hover:bg-paper-warm active:scale-95 aria-pressed:bg-primary aria-pressed:text-snow aria-pressed:shadow-[inset_0_-3px_var(--color-accent)] focus-visible:-outline-offset-4 focus-visible:outline-primary aria-pressed:focus-visible:outline-accent";
   return (
     <TabStrip active={view.kind === "day" ? view.day : view.code} label={t(`views.${view.kind}`)}>
-      {view.kind === "day" ? DAYS.map((day) => (
+      {view.kind === "day" ? DAY_TABS.map((day) => (
         <button key={day} type="button" aria-pressed={day === view.day} onClick={() => open(dayHash(day))} className={`${tab} font-semibold`}>
-          {t(`days.${day}.tab`)}
+          {day === "all" ? t("allDays") : t(`days.${day}.tab`)}
         </button>
       )) : (["M", "F"] as const).map((gender) => {
         const title = gender === "M" ? words.boys : words.girls;

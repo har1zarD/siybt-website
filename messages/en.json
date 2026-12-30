@@ -16,7 +16,6 @@
     "menu": "Menu",
     "live": "Live",
     "results": "Results",
-    "qr": "QR poster",
     "blog": "Blog"
   },
   "common": {
@@ -437,7 +436,7 @@
   },
   "footer": {
     "eyebrow": "Basketball tournaments",
-    "title": "BT\nOrganization.",
+    "title": "BT Organization.",
     "lead": "International youth basketball in Sarajevo. Current tournament: {date}.",
     "navHeading": "Navigate",
     "contactHeading": "Contact",
@@ -488,7 +487,6 @@
     "minutes": "{n} min read",
     "contents": "In this guide",
     "next": "See when the games are played.",
-    "more": "Read next",
-    "homeTitle": "Before you come to Sarajevo."
+    "more": "Read next"
   }
 }

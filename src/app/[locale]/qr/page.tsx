@@ -5,6 +5,7 @@ import { getPathname } from "@/i18n/navigation";
 import { EVENT } from "@/lib/facts";
 import { siteOrigin } from "@/lib/site-url";
 import { PrintSheet } from "./print-sheet";
+import { sizeOf } from "./paper";
 
 const labels = {
   en: {
@@ -13,7 +14,6 @@ const labels = {
     size: "Paper size",
     print: "Print",
     download: "Download",
-    scan: "Scan to follow the games",
     note: "This code uses the current site address. Check that fans can open it before printing.",
     error: "The poster couldn’t be saved. Try again or print it as a PDF.",
   },
@@ -23,7 +23,6 @@ const labels = {
     size: "Format papira",
     print: "Štampaj",
     download: "Preuzmi",
-    scan: "Skeniraj i prati utakmice",
     note: "Kod koristi trenutnu adresu stranice. Prije štampanja provjerite mogu li je navijači otvoriti.",
     error: "Plakat nije sačuvan. Pokušajte ponovo ili ga odštampajte kao PDF.",
   },
@@ -33,7 +32,6 @@ const labels = {
     size: "Kâğıt boyutu",
     print: "Yazdır",
     download: "İndir",
-    scan: "Maçları takip etmek için okutun",
     note: "Kod, sitenin şu anki adresini kullanır. Yazdırmadan önce taraftarların açabildiğini kontrol edin.",
     error: "Afiş kaydedilemedi. Tekrar deneyin veya PDF olarak yazdırın.",
   },
@@ -43,13 +41,14 @@ export type Labels = typeof labels.en;
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ size?: string }> };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  return pageMetadata("/qr", (await params).locale);
+  // The organiser prints the poster from here. No page links to it and search engines skip it.
+  return { ...(await pageMetadata("/qr", (await params).locale)), robots: { index: false, follow: false } };
 }
 
 export default async function QRPage({ params, searchParams }: Props) {
   const locale = langOf((await params).locale);
   setRequestLocale(locale);
-  const size = (await searchParams).size === "A5" ? "A5" : "A4";
+  const size = sizeOf((await searchParams).size);
   return (
     <PrintSheet
       key={size}
@@ -59,7 +58,6 @@ export default async function QRPage({ params, searchParams }: Props) {
       origin={await siteOrigin()}
       path={getPathname({ locale, href: "/live" })}
       date={EVENT.date[locale]}
-      title={EVENT.title[locale]}
     />
   );
 }
