@@ -1,10 +1,10 @@
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/i18n/lang";
 import { Link } from "@/i18n/navigation";
-import { CATEGORIES, CONTACT, COUNTRIES, EVENT, LOGOS } from "@/lib/facts";
+import { CATEGORIES, CONTACT, COUNTRIES, EVENT } from "@/lib/facts";
 import { POSTERS } from "@/lib/hero-images";
 import previews from "@/lib/image-previews.json";
 import { Countdown } from "@/components/countdown";
@@ -56,11 +56,10 @@ export function Hero() {
           </h1>
 
           <div className="grid items-center gap-[inherit] sm:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-10">
-            <Link href="/tournament" className="group flex max-w-md items-center gap-4">
-              <Image src={LOGOS.crest} alt="" width={112} height={112} loading="eager" className="size-20 shrink-0 md:size-28" />
+            <Link href="/tournament" className="group block max-w-md border-l-4 border-accent pl-4 md:pl-5">
               <span>
                 <span className="block text-eyebrow text-accent">{t("current")}</span>
-                <span className="mt-1 block font-display text-2xl leading-tight uppercase underline-offset-4 group-hover:underline md:text-3xl"><Name>{EVENT.name} {EVENT.year}</Name></span>
+                <span className="mt-1 block font-display text-2xl leading-tight uppercase underline-offset-4 group-hover:underline md:text-3xl">{EVENT.title[lang]}</span>
                 <span className="mt-1 block leading-snug">{EVENT.date[lang]}</span>
                 <span className="mt-1 block text-sm leading-snug text-snow/85 max-md:hidden">{t("subheadline", { teams: EVENT.teams, countries: EVENT.countries, categories: CATEGORIES.length })}</span>
               </span>

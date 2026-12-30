@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { VenuesGallery } from "@/components/venues-gallery";
@@ -22,7 +23,7 @@ export default async function VenuesPage({ params }: { params: Promise<{ locale:
       <section className="bg-[var(--color-paper-warm)] py-10 md:py-14">
         <div className="container-edge mx-auto flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
-            <h3 className="mt-3 font-display text-3xl leading-tight md:text-4xl text-[var(--color-ink)]">{t("stayTeaserTitle")}</h3>
+            <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl text-[var(--color-ink)]">{t("stayTeaserTitle")}</h2>
             <p className="mt-3 text-[var(--color-ink)]/70">{t("stayTeaserBody")}</p>
           </div>
           <Link
@@ -43,6 +44,7 @@ export default async function VenuesPage({ params }: { params: Promise<{ locale:
         <VenuesMap />
         <div className="mt-3 text-sm leading-relaxed text-ink/80">{t("mapNote")}</div>
       </section>
+      <JsonLd data={await pageJsonLd("/venues", locale)} />
     </>
   );
 }

@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Link } from "@/i18n/navigation";
@@ -20,7 +21,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
     <>
       <PageHero eyebrow={nav("family")} title={t("title")} lead={t("lead")} variant="family" index={6} />
 
-      {/* winter hero image strip */}
+      {/* hero image strip */}
       <section className="container-edge mx-auto pt-8 md:pt-12">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] md:aspect-[5/2]">
           <Photo
@@ -72,6 +73,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
           </Link>
         </div>
       </section>
+      <JsonLd data={await pageJsonLd("/family", locale)} />
     </>
   );
 }

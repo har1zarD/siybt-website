@@ -11,7 +11,8 @@ import { TOURNAMENT_ALBUMS } from "@/lib/albums";
 import { ALBUMS } from "@/lib/gallery";
 import previews from "@/lib/image-previews.json";
 import variants from "@/lib/image-variants.json";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 
 const archiveRatios: Record<string, number> = {
   "/photos/tipoff-close.webp": 1,
@@ -77,6 +78,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
           <PhotoWall photos={archive}><PhotoGrid photos={archive} /></PhotoWall>
         </div>
       </section>
+      <JsonLd data={await pageJsonLd("/gallery", locale)} />
     </>
   );
 }

@@ -38,7 +38,7 @@ export function QuarterScores({ game }: { game: Game }) {
   const quarters = STATS[game.id]?.quarters ?? [];
   const columns = Array.from({ length: Math.max(quarters.length, EVENT.quarters) }, (_, i) => i);
   return (
-    <Panel title={t.byQuarter}>
+    <Panel as="h2" title={t.byQuarter}>
       <div className="relative overflow-x-auto rounded-b-md">
         <table className="w-full text-center tabular-nums">
           <caption className="sr-only">{t.byQuarter}</caption>
@@ -69,13 +69,13 @@ export function QuarterScores({ game }: { game: Game }) {
 export function TopScorers({ game }: { game: Game }) {
   const t = useCopy();
   return (
-    <Panel title={t.scorers}>
+    <Panel as="h2" title={t.scorers}>
       <div className="grid grid-cols-2 divide-x divide-line-strong">
         {SIDES.map((side) => {
           const players = topScorers(playersOf(game.id, side), 3);
           return (
             <div key={side} className="min-w-0">
-              <h4 className="flex min-h-13 items-center bg-paper px-3 py-2 font-sans text-sm leading-tight font-semibold tracking-normal normal-case md:px-4"><SideName side={game.sides[side]} /></h4>
+              <h3 className="flex min-h-13 items-center bg-paper px-3 py-2 font-sans text-sm leading-tight font-semibold tracking-normal normal-case md:px-4"><SideName side={game.sides[side]} /></h3>
               <ol className="divide-y divide-line-strong border-t border-line-strong">
                 {[0, 1, 2].map((i) => (
                   <li key={i} className="flex min-h-15 items-center gap-3 px-3 py-2 text-sm leading-tight font-semibold md:px-4 md:text-base">
@@ -99,7 +99,7 @@ export function TeamStats({ game }: { game: Game }) {
   const t = useCopy();
   const [home, away] = SIDES.map((side) => totals(playersOf(game.id, side)));
   return (
-    <Panel title={t.teamStats}>
+    <Panel as="h2" title={t.teamStats}>
       <div className="flex items-center justify-between gap-4 bg-paper px-4 py-2.5 text-sm leading-tight font-semibold md:px-5">
         <SideName side={game.sides[0]} /><span className="text-right"><SideName side={game.sides[1]} /></span>
       </div>

@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { TeamsBoard } from "@/components/teams-board";
@@ -19,6 +20,7 @@ export default async function TeamsPage({ params }: { params: Promise<{ locale: 
     <>
       <PageHero eyebrow={nav("teams")} title={t("title")} lead={t("lead", counts)} variant="teams" index={5} />
       <TeamsBoard />
+      <JsonLd data={await pageJsonLd("/teams", locale)} />
     </>
   );
 }

@@ -53,7 +53,7 @@ function VenueRow({ index, venue }: { index: number; venue: Venue }) {
         {venue.primary ? (
           <div className="mb-4"><MainVenueBadge /></div>
         ) : null}
-        <h3 className="text-[clamp(1.875rem,3vw,3.5rem)] leading-tight"><Name>{venue.name}</Name></h3>
+        <h2 className="text-[clamp(1.875rem,3vw,3.5rem)] leading-tight"><Name>{venue.name}</Name></h2>
         <dl className="mt-5 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)] text-sm">
           <Row k={<span className="inline-flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {t("address")}</span>} v={<Name>{venue.address}</Name>} />
           <Row k={w.coordinates} v={`${venue.lat}, ${venue.lng}`} />

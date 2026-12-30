@@ -9,12 +9,13 @@ export const POSTERS = {
 export const HERO_IMAGES = {
   tournament: "/photos/tipoff-hills.webp",
   schedule: "/photos/layup-crowd.webp",
-  venues: "/photos/court-hills-wide.webp",
+  venues: "/venues/hills1-a.webp",
   teams: "/photos/huddle-white.webp",
   family: "/photos/stands-hills.webp",
   stay: "/hotels/hills-exterior.webp",
   sponsors: "/photos/trophy-lift.webp",
   gallery: "/photos/ceremony-ksc.webp",
+  blog: "/photos/spring25-timeout.webp",
   register: "/photos/team-girls-blue.webp",
   contact: "/photos/coach-back.webp",
   live: "/photos/rebound.webp",
@@ -23,7 +24,7 @@ export const HERO_IMAGES = {
 
 export function destinationImage(path: AppPathname) {
   if (path === "/") return matchMedia("(min-width: 768px)").matches ? POSTERS.desktop : POSTERS.mobile;
-  if (path === "/qr" || path.startsWith("/gallery/")) return null;
+  if (path === "/qr" || path.startsWith("/gallery/") || path.startsWith("/blog/")) return null;
   if (path.startsWith("/live/")) return HERO_IMAGES.live;
   return HERO_IMAGES[path.slice(1) as keyof typeof HERO_IMAGES];
 }

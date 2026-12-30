@@ -32,5 +32,5 @@ test("made-up results are marked and an empty form cannot be saved", () => {
 
 test("site photos exist and file names are plain letters", () => {
   for (const { url } of SITE_PHOTOS) assert.ok(existsSync(`public${url}`), url);
-  assert.equal(fileName({ ...FIRST_POST, kind: "club", club: "ŽKK Bar Basket" }), "sarajevo-winter-club-zkk-bar-basket-en-post.png");
+  assert.equal(fileName({ ...FIRST_POST, kind: "club", club: "ŽKK Bar Basket" }), "bt-organization-club-zkk-bar-basket-en-post.png");
 });

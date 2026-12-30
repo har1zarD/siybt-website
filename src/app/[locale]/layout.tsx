@@ -9,8 +9,10 @@ import { RouteTransition } from "@/components/route-transition";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { CONTACT, EVENT } from "@/lib/facts";
-import { eventJsonLd, jsonLd, pageMetadata } from "@/lib/seo";
+import { SEARCH_DOCS, SEARCH_HELP, searchEndpoint } from "@/lib/agents/http";
+import { WebMcp } from "@/components/web-mcp";
+import { CONTACT } from "@/lib/facts";
+import { jsonLd, pageMetadata, siteJsonLd } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
 import { routing } from "@/i18n/routing";
 
@@ -29,10 +31,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     // Pages set their own address; anything else (match, team, not found) must not inherit the home page's.
     alternates: undefined,
     metadataBase: new URL(await siteOrigin()),
-    title: { default: CONTACT.organization, template: `%s | ${EVENT.name} ${EVENT.year}` },
+    title: { default: CONTACT.organization, template: `%s | ${CONTACT.organization}` },
     applicationName: CONTACT.organization,
     manifest: "/manifest.webmanifest",
-    other: { "geo.region": "BA-SAR", "geo.placename": "Sarajevo", "geo.position": "43.82681;18.31317", ICBM: "43.82681, 18.31317" },
+    other: { "geo.region": "BA-SAR", "geo.placename": "Sarajevo", "geo.position": "43.82681;18.31317", ICBM: "43.82681, 18.31317",
+      "agent:instructions": SEARCH_HELP, "agent:endpoint": searchEndpoint(await siteOrigin()), "agent:method": "GET", "agent:documentation": SEARCH_DOCS,
+    },
   };
 }
 
@@ -50,13 +54,14 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [messages, event] = await Promise.all([getMessages(), eventJsonLd(locale)]);
+  const [messages, site] = await Promise.all([getMessages(), siteJsonLd()]);
   const { nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage, gallery } = messages;
 
   return (
     <html lang={locale} className={`${sans.variable} ${display.variable} ${mono.variable}`}>
       <body className="public-site min-h-svh bg-[var(--color-paper)] text-[var(--color-ink)]">
         <NextIntlClientProvider locale={locale} messages={{ nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage, gallery }}>
+          <WebMcp />
           <CustomCursor />
           <ScrollProgress />
           <RouteTransition>
@@ -65,7 +70,7 @@ export default async function LocaleLayout({
             <SiteFooter />
           </RouteTransition>
         </NextIntlClientProvider>
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(event)} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(site)} />
       </body>
     </html>
   );

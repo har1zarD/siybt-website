@@ -76,7 +76,7 @@ const reelOf = (n: number) => text(`Day ${n} in motion`, `Dan ${n} u pokretu`, `
 type Draft = { story: Text; cover: [chapter: string, index: number]; chapters: (Omit<Chapter, "photos" | "reels"> & { reels?: AlbumReel[] })[] };
 
 const DRAFTS: Record<AlbumSlug, Draft> = {
-  "winter-2026": {
+  "january-2026": {
     story: text(
       "Three January days at Hotel Hills: an opening under the flags of eight countries, games from morning to night, and confetti at the end.",
       "Tri januarska dana u hotelu Hills: otvaranje pod zastavama osam zemalja, utakmice od jutra do večeri i konfete za kraj.",
@@ -84,12 +84,12 @@ const DRAFTS: Record<AlbumSlug, Draft> = {
     ),
     cover: ["awards", 8],
     chapters: [
-      { id: "day1", title: day(1), date: text("Friday, 16 January", "Petak, 16. januar", "16 Ocak Cuma"), reels: [reel("winter-2026-day1", 37.6, reelOf(1))],
+      { id: "day1", title: day(1), date: text("Friday, 16 January", "Petak, 16. januar", "16 Ocak Cuma"), reels: [reel("january-2026-day1", 37.6, reelOf(1))],
         story: text(
           "Games started in the morning. In the late afternoon every team walked onto the court for the opening, and then the ball was up again until the evening.",
           "Utakmice su počele prijepodne. U kasno poslijepodne sve ekipe izašle su na teren na otvaranje, a zatim se igralo do večeri.",
           "Maçlar sabah başladı. Akşamüstü tüm takımlar açılış için sahaya çıktı, ardından akşama kadar oynandı.") },
-      { id: "day2", title: day(2), date: text("Saturday, 17 January", "Subota, 17. januar", "17 Ocak Cumartesi"), reels: [reel("winter-2026-day2", 57.9, reelOf(2))],
+      { id: "day2", title: day(2), date: text("Saturday, 17 January", "Subota, 17. januar", "17 Ocak Cumartesi"), reels: [reel("january-2026-day2", 57.9, reelOf(2))],
         story: text(
           "The fullest day: games on several courts, also away from Hotel Hills. Fans from Slovakia brought a flag and a drum.",
           "Najpuniji dan: igralo se na više terena, i van hotela Hills. Navijači iz Slovačke donijeli su zastavu i bubanj.",
@@ -99,7 +99,7 @@ const DRAFTS: Record<AlbumSlug, Draft> = {
           "Six evening games, team by team: RIM Basket Košice, Troti, İstanbul, Limaspor, Avcılar, Ilirija and Budućnost Novi Sad.",
           "Šest večernjih utakmica, ekipa po ekipa: RIM Basket Košice, Troti, İstanbul, Limaspor, Avcılar, Ilirija i Budućnost Novi Sad.",
           "Altı akşam maçı, takım takım: RIM Basket Košice, Troti, İstanbul, Limaspor, Avcılar, Ilirija ve Budućnost Novi Sad.") },
-      { id: "day3", title: day(3), date: text("Sunday, 18 January", "Nedjelja, 18. januar", "18 Ocak Pazar"), reels: [reel("winter-2026-day3", 155.9, reelOf(3))],
+      { id: "day3", title: day(3), date: text("Sunday, 18 January", "Nedjelja, 18. januar", "18 Ocak Pazar"), reels: [reel("january-2026-day3", 155.9, reelOf(3))],
         story: text(
           "The last day of games. The youngest played in the morning, and the stands filled up for the final games in the afternoon.",
           "Posljednji dan utakmica. Najmlađi su igrali prijepodne, a tribine su se napunile za završne utakmice poslijepodne.",
@@ -171,7 +171,7 @@ const DRAFTS: Record<AlbumSlug, Draft> = {
           "En iyilere ödüller, takımlara madalyalar ve parkede son bir fotoğraf.") },
     ],
   },
-  "winter-2025": {
+  "january-2025": {
     story: text(
       "More than 500 players from seven countries. The first two days are told in video, the last one in photos.",
       "Više od 500 igrača iz sedam zemalja. Prva dva dana pričaju snimci, a posljednji fotografije.",
@@ -180,14 +180,14 @@ const DRAFTS: Record<AlbumSlug, Draft> = {
     cover: ["awards", 11],
     chapters: [
       { id: "day1", title: day(1), date: text("Friday, 17 January", "Petak, 17. januar", "17 Ocak Cuma"),
-        reels: [reel("winter-2025-day1", 56.5, reelOf(1)), reel("winter-2025-opening", 59.5, text("The opening", "Otvaranje", "Açılış"))],
+        reels: [reel("january-2025-day1", 56.5, reelOf(1)), reel("january-2025-opening", 59.5, text("The opening", "Otvaranje", "Açılış"))],
         story: text(
           "Balls, medals and passes ready on the table, then the first games and the line-up of all teams.",
           "Lopte, medalje i akreditacije spremne na stolu, a onda prve utakmice i postrojavanje svih ekipa.",
           "Toplar, madalyalar ve kartlar masada hazır, ardından ilk maçlar ve tüm takımların dizilişi.") },
-      { id: "day2", title: day(2), date: text("Saturday, 18 January", "Subota, 18. januar", "18 Ocak Cumartesi"), reels: [reel("winter-2025-day2", 59.5, reelOf(2))],
+      { id: "day2", title: day(2), date: text("Saturday, 18 January", "Subota, 18. januar", "18 Ocak Cumartesi"), reels: [reel("january-2025-day2", 59.5, reelOf(2))],
         story: text("A full Saturday of games.", "Subota puna utakmica.", "Maçlarla dolu bir cumartesi.") },
-      { id: "finals", title: day(3), date: text("Sunday, 19 January", "Nedjelja, 19. januar", "19 Ocak Pazar"), reels: [reel("winter-2025-finals", 59.7, reelOf(3))],
+      { id: "finals", title: day(3), date: text("Sunday, 19 January", "Nedjelja, 19. januar", "19 Ocak Pazar"), reels: [reel("january-2025-finals", 59.7, reelOf(3))],
         story: text("The last games, in front of full stands.", "Posljednje utakmice, pred punim tribinama.", "Dolu tribünler önünde son maçlar.") },
       { id: "awards", title: AWARDS, date: text("Sunday, 19 January", "Nedjelja, 19. januar", "19 Ocak Pazar"),
         story: text(

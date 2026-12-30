@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { ScheduleBoard } from "@/components/schedule-board";
@@ -42,6 +43,7 @@ export default async function SchedulePage({ params }: { params: Promise<{ local
           </ul>
         </div>
       </section>
+      <JsonLd data={await pageJsonLd("/schedule", locale)} />
     </div>
   );
 }

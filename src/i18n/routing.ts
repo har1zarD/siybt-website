@@ -22,6 +22,8 @@ export const routing = defineRouting({
     "/sponsors": { en: "/sponsors", bs: "/sponzori", tr: "/sponsorlar" },
     "/gallery": { en: "/gallery", bs: "/galerija", tr: "/galeri" },
     "/gallery/[album]": { en: "/gallery/[album]", bs: "/galerija/[album]", tr: "/galeri/[album]" },
+    "/blog": "/blog",
+    "/blog/[slug]": "/blog/[slug]",
     "/register": { en: "/register", bs: "/prijava", tr: "/kayit" },
     "/contact": { en: "/contact", bs: "/kontakt", tr: "/iletisim" },
   },

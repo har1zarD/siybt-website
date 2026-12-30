@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { EVENT } from "@/lib/facts";
+import { CONTACT, EVENT } from "@/lib/facts";
 import { HERO_IMAGES } from "@/lib/hero-images";
 import { useCopy } from "./copy";
 import { Name } from "@/components/name";
@@ -19,7 +19,7 @@ export function LiveHeading({ title, children, page }: {
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-transparent to-ink/50" />
       <div className="container-edge mx-auto pb-7 pt-24 md:pb-8 md:pt-28">
         <div className="flex flex-wrap items-center justify-between gap-3 text-eyebrow">
-          <span className="text-accent"><Name>{EVENT.name}</Name></span>
+          <span className="text-accent"><Name>{CONTACT.organization}</Name></span>
           <span className="hidden text-snow/85 md:inline">{EVENT.dateNumeric}</span>
         </div>
         <div className="my-5 flex flex-wrap items-end justify-between gap-4 md:my-7">

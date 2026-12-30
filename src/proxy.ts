@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { DISCOVERY_LINKS, MARKDOWN_PATH } from "./lib/agents/http";
 import { RULES, rateLimit } from "./lib/rate-limit";
 
 const intl = createMiddleware(routing);
@@ -40,15 +41,27 @@ export default async function proxy(req: NextRequest) {
     if (auth !== expected) {
       return new NextResponse("Unauthorized", {
         status: 401,
-        headers: { "WWW-Authenticate": 'Basic realm="Sarajevo Winter Admin", charset="UTF-8"' },
+        headers: { "WWW-Authenticate": 'Basic realm="BT Organization Admin", charset="UTF-8"' },
       });
     }
     return NextResponse.next();
   }
 
-  return intl(req);
+  // Agents that ask for Markdown get the same page as text (src/app/api/markdown/route.ts).
+  if ((req.method === "GET" || req.method === "HEAD") && /\btext\/markdown\b/.test(req.headers.get("accept") ?? "")) {
+    const headers = new Headers(req.headers);
+    headers.set(MARKDOWN_PATH, pathname + req.nextUrl.search);
+    const response = NextResponse.rewrite(new URL("/api/markdown", req.url), { request: { headers } });
+    response.headers.set("Link", DISCOVERY_LINKS);
+    return response;
+  }
+
+  const response = intl(req);
+  response.headers.append("Link", DISCOVERY_LINKS);
+  response.headers.append("Vary", "Accept");
+  return response;
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)", "/api/:path*"],
+  matcher: ["/((?!api|mcp|_next|_vercel|.*\\..*).*)", "/api/:path*"],
 };

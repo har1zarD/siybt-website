@@ -15,7 +15,7 @@ function photoSizes(columns: number, height: number) {
 
 const cells = [
   {
-    key: "venues", href: "/venues", icon: Building2, image: "/photos/court-hills-wide.webp",
+    key: "venues", href: "/venues", icon: Building2, image: "/venues/hills1-a.webp",
     layout: "lg:col-span-7 lg:row-span-2", sizes: photoSizes(7, 23.5),
   },
   {

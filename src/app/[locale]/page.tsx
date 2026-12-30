@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo";
+import { eventNode, pageJsonLd, pageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/sections/hero";
 import { LiveStrip } from "@/components/live/strip";
@@ -10,6 +10,8 @@ import { Categories } from "@/components/sections/categories";
 import { VenuesPreview } from "@/components/sections/venues-preview";
 import { ClubsWall } from "@/components/sections/clubs-wall";
 import { Gallery } from "@/components/sections/gallery";
+import { Guides } from "@/components/sections/guides";
+import { JsonLd } from "@/components/json-ld";
 import { CtaBlock } from "@/components/sections/cta-block";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,7 +33,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <VenuesPreview />
       <ClubsWall />
       <Gallery />
+      <Guides />
       <CtaBlock />
+      <JsonLd data={await pageJsonLd("/", locale, [await eventNode(locale)])} />
     </>
   );
 }

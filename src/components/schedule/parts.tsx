@@ -167,10 +167,10 @@ export function GamesByDay({ games, category }: { games: readonly Game[]; catego
   });
 }
 
-export function Panel({ title, children }: { title: ReactNode; children: ReactNode }) {
+export function Panel({ title, as: Heading = "h3", children }: { title: ReactNode; as?: "h2" | "h3"; children: ReactNode }) {
   return (
     <section className="min-w-0 break-inside-avoid rounded-card border border-line-strong bg-snow">
-      <div className="schedule-heading"><h3>{title}</h3></div>
+      <div className="schedule-heading"><Heading>{title}</Heading></div>
       {children}
     </section>
   );

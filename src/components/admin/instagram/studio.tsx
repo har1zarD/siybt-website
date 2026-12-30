@@ -127,7 +127,7 @@ function Templates({ post, daysLeft, photos, choose }: { post: Post; daysLeft: n
   );
 }
 
-const STYLE_KEY = "sarajevo-winter.social-style.v1";
+const STYLE_KEY = "bt-organization.social-style.v1";
 type Style = Pick<Post, "color" | "accent" | "modern" | "effects" | "mono" | "logo" | "footer">;
 
 function styleOf({ color, accent, modern, effects, mono, logo, footer }: Style): Style {

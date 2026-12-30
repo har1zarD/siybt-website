@@ -5,7 +5,7 @@ import { EVENT } from "@/lib/facts";
 /** The home page is about the organiser, the tournament page about this year's tournament. */
 export function About({ of }: { of: "organisation" | "about" }) {
   const t = useTranslations(of);
-  const values = { event: `${EVENT.name} ${EVENT.year}`, date: EVENT.date[useLang()], teams: EVENT.teams, countries: EVENT.countries };
+  const values = { date: EVENT.date[useLang()], teams: EVENT.teams, countries: EVENT.countries };
   return (
     <section className="container-edge mx-auto py-12 md:py-20">
       <p className="text-eyebrow-soft text-ochre">{t("eyebrow")}</p>

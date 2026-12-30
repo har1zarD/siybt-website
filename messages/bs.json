@@ -16,7 +16,8 @@
     "menu": "Meni",
     "live": "Uživo",
     "results": "Rezultati",
-    "qr": "QR plakat"
+    "qr": "QR plakat",
+    "blog": "Blog"
   },
   "common": {
     "scroll": "Skrolaj",
@@ -51,12 +52,12 @@
     "title": "Sarajevo je naš domaći teren.",
     "p1": "BT Organization organizuje međunarodne omladinske košarkaške turnire u Sarajevu. Osnivač je Hasan Ibrahimoglu, nekadašnji igrač Fenerbahçea.",
     "p2": "Na našim turnirima dosad je igralo više od 5.000 sportista iz preko 100 klubova.",
-    "p3": "Aktuelni turnir je {event}: {teams} ekipa iz {countries} zemalja, {date}"
+    "p3": "Na aktuelni turnir u Sarajevo dolazi {teams} ekipa iz {countries} zemalja, {date}"
   },
   "about": {
     "eyebrow": "O turniru",
     "title": "Evropska košarka. Sarajevski doček.",
-    "p1": "Sarajevo Winter okuplja mlade košarkaše i košarkašice iz cijele Evrope. Ekipe stižu u četvrtak, kad se igraju i prve utakmice, a turnir traje do nedjelje.",
+    "p1": "U Sarajevu okupljamo mlade košarkaše i košarkašice iz cijele Evrope. Ekipe stižu u četvrtak, kad se igraju i prve utakmice, a turnir traje do nedjelje.",
     "p2": "Između utakmica mladi upoznaju grad, druže se s protivnicima van terena i navijaju za svoje saigrače.",
     "p3": "Glavna dvorana je Hills Sports Center u sklopu hotela Hills. Porodice mogu pratiti utakmice s tribina, putem prijenosa uživo ili online statistike."
   },
@@ -115,7 +116,7 @@
   },
   "sponsorsSection": {
     "eyebrow": "Partneri",
-    "title": "Podržite Sarajevo Winter.",
+    "title": "Postanite partner BT Organizationa.",
     "pitch": "Izaberite paket i vaš logo će biti uz mlade košarkaše i košarkašice, u dvorani i na internetu.",
     "steps": [
       "Izaberite paket.",
@@ -138,8 +139,8 @@
     "ask": "Cijena na upit",
     "choose": "Izaberi",
     "email": "Pošaljite email",
-    "message": "Zdravo, želimo postati partner turnira Sarajevo Winter 2027.",
-    "tierMessage": "Zdravo, zanima nas {tier} za turnir Sarajevo Winter 2027."
+    "message": "Zdravo, želimo postati partner turnira BT Organizationa u januaru 2027.",
+    "tierMessage": "Zdravo, zanima nas {tier} za turnir BT Organizationa u januaru 2027."
   },
   "ctaBlock": {
     "title": "Pratite svaku",
@@ -151,6 +152,7 @@
     "play": "Pokreni prikaz fotografija"
   },
   "tournament": {
+    "title": "Turnir 2027.",
     "lead": "Četiri dana u Sarajevu. Utakmice počinju u četvrtak u 16:00, a u nedjelju se igraju finala.",
     "countdownLabel": "Do početka turnira",
     "categoriesEyebrow": "Kategorije",
@@ -199,11 +201,11 @@
   "editions": {
     "eyebrow": "Naši turniri",
     "title": "Ovo nam nije prvi turnir.",
-    "lead": "Ovako smo stigli do ovogodišnjeg turnira Sarajevo Winter.",
+    "lead": "Od 2023. dovodimo klubove iz cijele Evrope u Sarajevo. Ovo su turniri iza nas i onaj koji slijedi.",
     "sebilj": "Ekipa ispred Sebilja na Baščaršiji",
     "cathedral": "Ekipa ispred sarajevske katedrale",
     "tour": "Između utakmica ekipe obilaze grad.",
-    "trophies": "Pehari turnira iz januara 2026.",
+    "trophies": "Slavlje pobjednika pod zastavama u hotelu Hills",
     "photos": "Fotografije i snimci",
     "now": "Sada",
     "currentNote": "{teams} ekipa iz {clubs} klubova i {countries} zemalja."
@@ -418,7 +420,7 @@
   },
   "register": {
     "title": "Prijave su zatvorene",
-    "lead": "Prijave klubova za Sarajevo Winter su zatvorene. Za pitanja o svojoj ekipi javite se organizatoru putem WhatsAppa ili e-maila."
+    "lead": "Prijave klubova za turnir u januaru 2027. su zatvorene. Za pitanja o svojoj ekipi javite se BT Organizationu putem WhatsAppa ili e-maila."
   },
   "contact": {
     "title": "Kontakt",
@@ -436,7 +438,7 @@
   "footer": {
     "eyebrow": "Košarkaški turniri",
     "title": "BT\nOrganization.",
-    "lead": "Međunarodna omladinska košarka u Sarajevu. Aktuelni turnir: {event}, {date}",
+    "lead": "Međunarodna omladinska košarka u Sarajevu. Aktuelni turnir: {date}",
     "navHeading": "Navigacija",
     "contactHeading": "Kontakt",
     "followHeading": "Pratite",
@@ -477,5 +479,14 @@
     "moreLead": "Starije fotografije i fotografije bez datuma s naših utakmica u Sarajevu.",
     "nextAlbum": "Sljedeći turnir",
     "credit": "Fotografije: Hardino.ba"
+  },
+  "blog": {
+    "eyebrow": "Vodiči",
+    "title": "Blog",
+    "lead": "Praktični vodiči za klubove, trenere i roditelje: kategorije, format, dvorane, putovanje i šta spakovati.",
+    "all": "Svi vodiči",
+    "minutes": "{n} min čitanja",
+    "more": "Pročitajte i",
+    "homeTitle": "Prije dolaska u Sarajevo."
   }
 }

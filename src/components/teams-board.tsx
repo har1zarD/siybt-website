@@ -115,7 +115,7 @@ export function TeamsBoard() {
               <div className="relative h-20 w-full md:h-28">
                 <Image src={tm.crest} alt="" width={112} height={112} className="absolute inset-0 size-full object-contain" />
               </div>
-              <h3 className="mt-5 font-display text-balance text-xl leading-tight tracking-tight md:text-2xl"><Name>{tm.name}</Name></h3>
+              <h2 className="mt-5 font-display text-balance text-xl leading-tight tracking-tight md:text-2xl"><Name>{tm.name}</Name></h2>
               {tm.country && <div className="mt-2 text-sm text-ink/75">{tm.country[lang]}</div>}
               <ul className="mt-auto flex flex-wrap justify-center gap-1.5 pt-4 text-sm font-medium text-primary">
                 {TEAMS.filter((team) => team.club.crest === tm.crest).map((team) => (

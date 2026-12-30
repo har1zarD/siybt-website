@@ -55,7 +55,7 @@ export function headline(post: Post, daysLeft = 0) {
     case "photo": return post.look === 2 ? "" : `${T.photo[lang]} ${T.ofTheDay[lang]}`;
     case "countdown": {
       const n = post.countdown ? Number(post.countdown) : daysLeft;
-      if (n < 0) return `${EVENT.name} ${EVENT.year}`;
+      if (n < 0) return CONTACT.organization;
       return n ? `${n} ${daysWord(n, lang)} ${T.until[lang]}` : T.today[lang];
     }
     case "club": return T.welcome[lang];
@@ -72,7 +72,7 @@ export function subtitle(post: Post) {
   if (post.kind === "partner") return post.shots[0].url.includes(LOGOS.bt) ? CONTACT.organization : "";
   if (post.kind === "country") return COUNTRIES.find(({ code }) => code === post.country)!.intro[post.lang];
   if (post.kind === "announcement") return EVENT.title[post.lang];
-  if (post.kind === "recap" || post.kind === "quote") return `${EVENT.name} ${EVENT.year}`;
+  if (post.kind === "recap" || post.kind === "quote") return CONTACT.organization;
   return "";
 }
 
@@ -95,5 +95,5 @@ export function captionFor(post: Post, daysLeft: number) {
   if (kind === "five" || kind === "leaders" || kind === "mvp") {
     lines.push(category, ...players[kind].map((p) => `${p.name} · ${p.club}`));
   }
-  return [...lines.filter(Boolean), "", `${EVENT.name} · ${EVENT.date[lang]}`, `#SarajevoWinter${EVENT.year} #Basketball`].join("\n");
+  return [...lines.filter(Boolean), "", `${CONTACT.organization} · ${EVENT.date[lang]}`, `#BTOrganization #Sarajevo${EVENT.year} #Basketball`].join("\n");
 }

@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { copy } from "@/components/live/copy";
 import { LiveHeading } from "@/components/live/heading";
@@ -17,6 +18,7 @@ export default async function LivePage({ params }: Props) {
     <>
       <LiveHeading title={copy(locale).live} page="live" />
       <LiveBoard />
+      <JsonLd data={await pageJsonLd("/live", locale)} />
     </>
   );
 }

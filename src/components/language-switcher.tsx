@@ -61,6 +61,11 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   }, [locale, pathname, id, album]);
 
   const destination = (next: Lang) => {
+    // Every language has its own address for a post; the page lists them in its head.
+    if (pathname === "/blog/[slug]") {
+      const alternate = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${next}"]`);
+      return alternate ? new URL(alternate.href).pathname : getPathname({ locale: next, href: "/blog" });
+    }
     const href = pathname === "/live/match/[id]" || pathname === "/live/team/[id]"
       ? { pathname, params: { id } }
       : pathname === "/gallery/[album]" ? { pathname, params: { album } }

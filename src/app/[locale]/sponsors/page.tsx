@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { Marquee } from "@/components/marquee";
@@ -72,6 +73,7 @@ export default async function SponsorsPage({ params }: { params: Promise<{ local
       <div className="border-y border-[var(--color-line-strong)] bg-[var(--color-paper-warm)] py-8">
         <Marquee items={channels} speed="slow" />
       </div>
+      <JsonLd data={await pageJsonLd("/sponsors", locale)} />
     </>
   );
 }

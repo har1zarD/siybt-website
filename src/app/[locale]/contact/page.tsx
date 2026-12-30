@@ -1,4 +1,5 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
 import { OrganiserContact } from "@/components/organiser-contact";
@@ -17,6 +18,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
     <>
       <PageHero eyebrow={nav("contact")} title={t("title")} lead={t("lead")} variant="contact" index={9} />
       <OrganiserContact />
+      <JsonLd data={await pageJsonLd("/contact", locale)} />
     </>
   );
 }

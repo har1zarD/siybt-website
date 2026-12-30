@@ -15,12 +15,10 @@ export const CONTACT = {
 } as const;
 
 export const LOGOS = {
-  crest: "/brand/sarajevo-winter-crest.webp",
   bt: "/brand/bt-organization.webp",
 } as const;
 
 export const EVENT = {
-  name: "Sarajevo Winter",
   title: {
     en: "7th International Basketball Tournament",
     bs: "7. međunarodni košarkaški turnir",
@@ -250,7 +248,7 @@ export type Venue = {
 export const VENUES: readonly Venue[] = [
   {
     id: "hills", name: "Hotel Hills", courts: ["Hills 2", "Hills 3", "Hills 4"], primary: true, address: "Butmirska cesta 18, Ilidža", lat: 43.82681, lng: 18.31317,
-    photos: ["/photos/court-hills-wide.webp", "/venues/hills1-b.webp", "/photos/opening-hills.webp"],
+    photos: ["/venues/hills1-a.webp", "/venues/hills1-b.webp", "/photos/opening-hills.webp"],
   },
   {
     id: "malak", name: "Malak", courts: ["Malak"], address: "Hrasnička cesta bb, Ilidža", lat: 43.82325, lng: 18.30907,
@@ -383,8 +381,8 @@ export const EDITIONS = [
     },
   },
   {
-    name: "Sarajevo Winter",
-    album: "winter-2026",
+    name: "Sarajevo 2026",
+    album: "january-2026",
     date: { en: "16–18 January 2026", bs: "16–18. januara 2026.", tr: "16–18 Ocak 2026" },
     note: {
       en: "The finals and the award ceremony were held at Hotel Hills, under the flags of eight countries.",
@@ -413,8 +411,8 @@ export const EDITIONS = [
     },
   },
   {
-    name: "Sarajevo Winter",
-    album: "winter-2025",
+    name: "Sarajevo 2025",
+    album: "january-2025",
     date: { en: "17–19 January 2025", bs: "17–19. januara 2025.", tr: "17–19 Ocak 2025" },
     note: {
       en: "More than 500 players came from 7 countries.",

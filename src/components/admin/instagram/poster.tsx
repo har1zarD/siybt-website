@@ -103,7 +103,7 @@ function Frame({ backdrop, end, logo = true, children }: { backdrop: ReactNode; 
     <>
       {backdrop}
       <div className={css.body}>
-        {logo && <div className={css.head}><img src={LOGOS.crest} alt="" /></div>}
+        {logo && <div className={css.head}><img src={LOGOS.bt} alt="" /></div>}
         <div className={cn(css.main, end && css.end)}>{children}</div>
       </div>
     </>
@@ -525,7 +525,7 @@ function Announcement({ post }: { post: Post }) {
     <div className={css.cover}>
       <Frame end={!plain} backdrop={background}>
         <div className={css.coverText}>
-          <div className={css.edition}><span className={css.stripes} /><Name>{EVENT.name} {EVENT.year}</Name></div>
+          <div className={css.edition}><span className={css.stripes} /><Name>{CONTACT.organization}</Name></div>
           <Fit max={plain ? 212 : split ? 128 : 174} lines={plain ? 3 : 2} className={cn(css.tall, css.headline)}>{headline(post)}</Fit>
           {subtitle(post) && <Fit className={css.deck} max={44} lines={2}>{subtitle(post)}</Fit>}
         </div>
@@ -538,7 +538,7 @@ function Highlights({ post }: { post: Post }) {
   return (
     <Frame logo={false} backdrop={<><div className={cn(css.layer, css.glow)} /><Beams /></>}>
       <div className={css.masthead}>
-        <div className={css.head}><img src={LOGOS.crest} alt="" /></div>
+        <div className={css.head}><img src={LOGOS.bt} alt="" /></div>
         <div style={{ flex: 1, minWidth: 0, textAlign: "left" }}>
           <Fit max={114} lines={1} className={cn(css.tall, css.headline)}>{headline(post)}</Fit>
           {subtitle(post) && <Fit max={36} lines={1} className={css.deck}>{subtitle(post)}</Fit>}

@@ -18,8 +18,12 @@ const nextConfig: NextConfig = {
       headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
     },
   ],
-  // The Media page was removed; its old addresses lead to the home page of the same language.
+  // The January albums had other addresses until 30 December 2026.
   redirects: async () => [
+    ...["2025", "2026"].flatMap((year) => ["/gallery", "/bs/galerija", "/tr/galeri"].map((path) => (
+      { source: `${path}/winter-${year}`, destination: `${path}/january-${year}`, permanent: true }
+    ))),
+    // The Media page was removed; its old addresses lead to the home page of the same language.
     { source: "/media", destination: "/", permanent: false },
     { source: "/bs/medija", destination: "/bs", permanent: false },
     { source: "/tr/medya", destination: "/tr", permanent: false },

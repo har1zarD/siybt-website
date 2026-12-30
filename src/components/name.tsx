@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /**
  * A proper name: the tournament, a club, a hall, a street. On the Turkish pages the browser
- * upper-cases text by Turkish rules (i becomes İ), which would turn "Winter" into "WİNTER".
+ * upper-cases text by Turkish rules (i becomes İ), which would turn "Hills" into "HİLLS".
  * Marking the name keeps its own spelling in every language.
  */
 export function Name({ children }: { children: ReactNode }) {

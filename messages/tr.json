@@ -16,7 +16,8 @@
     "menu": "Menü",
     "live": "Canlı",
     "results": "Sonuçlar",
-    "qr": "QR afişi"
+    "qr": "QR afişi",
+    "blog": "Blog"
   },
   "common": {
     "scroll": "Kaydır",
@@ -51,12 +52,12 @@
     "title": "Saraybosna bizim sahamız.",
     "p1": "BT Organization, Saraybosna'da uluslararası altyapı basketbol turnuvaları düzenliyor. Kurucusu, eski Fenerbahçe oyuncusu Hasan İbrahimoğlu.",
     "p2": "Bugüne kadar turnuvalarımızda 100'den fazla kulüpten 5.000'i aşkın sporcu forma giydi.",
-    "p3": "Güncel turnuvamız {event}: {countries} ülkeden {teams} takım, {date}."
+    "p3": "Güncel turnuvamızda {countries} ülkeden {teams} takım Saraybosna'da buluşuyor, {date}."
   },
   "about": {
     "eyebrow": "Turnuva hakkında",
     "title": "Avrupa basketbolu. Saraybosna ev sahipliği.",
-    "p1": "Sarajevo Winter, Avrupa'nın dört bir yanından genç basketbolcuları Saraybosna'da buluşturuyor. Takımlar perşembe günü geliyor, ilk maçlar aynı gün öğleden sonra başlıyor ve turnuva pazara kadar sürüyor.",
+    "p1": "Avrupa'nın dört bir yanından genç basketbolcuları Saraybosna'da buluşturuyoruz. Takımlar perşembe günü geliyor, ilk maçlar aynı gün öğleden sonra başlıyor ve turnuva pazara kadar sürüyor.",
     "p2": "Maç aralarında gençler şehri keşfediyor, rakipleriyle saha dışında kaynaşıyor ve takım arkadaşlarını destekliyor.",
     "p3": "Ana salon, Hotel Hills bünyesindeki Hills Sports Center. Aileler maçları tribünden, canlı yayından veya online istatistiklerden takip edebilir."
   },
@@ -138,8 +139,8 @@
     "ask": "Fiyat talep üzerine",
     "choose": "Seç",
     "email": "E-posta gönderin",
-    "message": "Merhaba, Sarajevo Winter 2027 turnuvasına sponsor olmak istiyoruz.",
-    "tierMessage": "Merhaba, Sarajevo Winter 2027 için {tier} hakkında bilgi almak istiyoruz."
+    "message": "Merhaba, BT Organization'ın Ocak 2027 turnuvasına sponsor olmak istiyoruz.",
+    "tierMessage": "Merhaba, BT Organization'ın Ocak 2027 turnuvası için {tier} hakkında bilgi almak istiyoruz."
   },
   "ctaBlock": {
     "title": "Her maçı",
@@ -151,6 +152,7 @@
     "play": "Slayt gösterisini başlat"
   },
   "tournament": {
+    "title": "Turnuva 2027",
     "lead": "Saraybosna'da dört gün. Maçlar perşembe günü 16:00'da başlıyor, finaller pazar günü oynanıyor.",
     "countdownLabel": "Turnuvaya kalan süre",
     "categoriesEyebrow": "Kategoriler",
@@ -199,11 +201,11 @@
   "editions": {
     "eyebrow": "Turnuvalarımız",
     "title": "Bu ilk turnuvamız değil.",
-    "lead": "Bu yılki Sarajevo Winter'a böyle geldik.",
+    "lead": "2023'ten beri Avrupa'nın dört bir yanından kulüpleri Saraybosna'ya getiriyoruz. Geride kalan turnuvalarımız ve sıradaki turnuva burada.",
     "sebilj": "Başçarşı'daki Sebil Çeşmesi önünde bir takım",
     "cathedral": "Saraybosna Katedrali önünde bir takım",
     "tour": "Maç aralarında takımlar şehri geziyor.",
-    "trophies": "Ocak 2026 turnuvasının kupaları",
+    "trophies": "Hotel Hills'te bayraklar altında şampiyonların sevinci",
     "photos": "Fotoğraflar ve videolar",
     "now": "Şimdi",
     "currentNote": "{countries} ülkeden {clubs} kulüp ve {teams} takım."
@@ -418,7 +420,7 @@
   },
   "register": {
     "title": "Başvurular kapandı",
-    "lead": "Sarajevo Winter için kulüp başvuruları kapandı. Takımınızla ilgili sorularınız için organizatöre WhatsApp veya e-posta üzerinden ulaşın."
+    "lead": "Ocak 2027 turnuvası için kulüp başvuruları kapandı. Takımınızla ilgili sorularınız için BT Organization'a WhatsApp veya e-posta üzerinden ulaşın."
   },
   "contact": {
     "title": "İletişim",
@@ -436,7 +438,7 @@
   "footer": {
     "eyebrow": "Basketbol turnuvaları",
     "title": "BT\nOrganization.",
-    "lead": "Saraybosna'da uluslararası altyapı basketbolu. Güncel turnuva: {event}, {date}.",
+    "lead": "Saraybosna'da uluslararası altyapı basketbolu. Güncel turnuva: {date}.",
     "navHeading": "Sayfalar",
     "contactHeading": "İletişim",
     "followHeading": "Takip edin",
@@ -477,5 +479,14 @@
     "moreLead": "Saraybosna'daki maçlarımızdan eski ve tarihsiz fotoğraflar.",
     "nextAlbum": "Sıradaki turnuva",
     "credit": "Fotoğraflar: Hardino.ba"
+  },
+  "blog": {
+    "eyebrow": "Rehberler",
+    "title": "Blog",
+    "lead": "Kulüpler, antrenörler ve veliler için rehberler: yaş kategorileri, format, salonlar, yolculuk ve hazırlık.",
+    "all": "Tüm rehberler",
+    "minutes": "{n} dk okuma",
+    "more": "Sıradaki yazılar",
+    "homeTitle": "Saraybosna'ya gelmeden önce."
   }
 }

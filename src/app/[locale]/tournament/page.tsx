@@ -1,8 +1,8 @@
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { eventNode, faqNode, pageJsonLd, pageMetadata } from "@/lib/seo";
 import { langOf } from "@/i18n/lang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
-import { Name } from "@/components/name";
 import { Countdown } from "@/components/countdown";
 import { EVENT } from "@/lib/facts";
 import { Categories } from "@/components/sections/categories";
@@ -18,7 +18,6 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("tournament");
-  const nav = await getTranslations("nav");
 
   const lang = langOf(locale);
   const faqs: Array<{ q: string; a: string }> = [
@@ -31,8 +30,8 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
   return (
     <>
       <PageHero
-        eyebrow={nav("tournament")}
-        title={<Name>{EVENT.name} {EVENT.year}</Name>}
+        eyebrow={EVENT.title[lang]}
+        title={t("title")}
         lead={t("lead")}
         variant="tournament"
         index={1}
@@ -118,6 +117,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
       </section>
 
       <CtaBlock />
+      <JsonLd data={await pageJsonLd("/tournament", locale, [await eventNode(locale), faqNode(faqs)])} />
     </>
   );
 }

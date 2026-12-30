@@ -3,7 +3,6 @@ import { useLang } from "@/i18n/lang";
 import { useTranslations } from "next-intl";
 import { COUNTRIES, EVENT } from "@/lib/facts";
 import { FLAGS } from "@/components/flags";
-import { Name } from "@/components/name";
 
 export function Stats() {
   const t = useTranslations("stats");
@@ -32,7 +31,7 @@ export function Stats() {
       <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-[var(--color-ink)]/80 to-transparent to-60% md:block" />
 
       <div className="container-edge relative z-10 mx-auto flex flex-col justify-end pb-10 pt-36 md:pb-14 md:pt-24">
-        <p className="text-eyebrow mb-3 text-accent"><Name>{EVENT.name} {EVENT.year}</Name></p>
+        <p className="text-eyebrow mb-3 text-accent">{EVENT.date[locale]}</p>
         <p className="font-display uppercase">
           <span className="block text-[clamp(6.5rem,16vw,17rem)] leading-[0.95] text-[var(--color-accent)]">
             {EVENT.athletes}+

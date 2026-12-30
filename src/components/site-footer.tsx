@@ -22,6 +22,7 @@ export function SiteFooter() {
     // ["/family", "family"],
     // ["/sponsors", "sponsors"],
     ["/gallery", "gallery"],
+    ["/blog", "blog"],
     ["/contact", "contact"],
     ["/live", "live"],
     ["/results", "results"],
@@ -36,7 +37,7 @@ export function SiteFooter() {
           <div className="sm:col-span-2 lg:col-span-4">
             <div className="text-eyebrow text-snow/75 flex flex-col items-center gap-5 lg:flex-row lg:gap-3"><Image src={LOGOS.bt} width={96} height={96} className="size-20 lg:size-16" sizes="(min-width: 1024px) 64px, 80px" alt="" />{t("eyebrow")}</div>
             <h2 className="mt-6 whitespace-pre-line font-display leading-tight text-[clamp(44px,4.6vw,76px)] [hyphens:none]" lang="en">{t("title")}</h2>
-            <p className="mx-auto mt-5 max-w-md text-balance text-base lg:mx-0 text-snow/85 leading-relaxed">{t("lead", { event: `${EVENT.name} ${EVENT.year}`, date: EVENT.date[lang] })}</p>
+            <p className="mx-auto mt-5 max-w-md text-balance text-base lg:mx-0 text-snow/85 leading-relaxed">{t("lead", { date: EVENT.date[lang] })}</p>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3">
@@ -68,7 +69,6 @@ export function SiteFooter() {
             <ul className="mt-6 space-y-3 text-sm text-snow/90">
               <li><a href={CONTACT.instagram} className="hover:text-accent">Instagram</a></li>
               <li><a href={CONTACT.facebook} className="hover:text-accent">Facebook</a></li>
-              <li><Image className="mx-auto lg:mx-0" src={LOGOS.crest} alt={`${EVENT.name} ${EVENT.year}`} width={72} height={72} /></li>
             </ul>
           </div>
         </div>

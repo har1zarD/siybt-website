@@ -14,7 +14,7 @@ const shots = (list: [string, string, string, string][]): Shot[] =>
  */
 export const ALBUMS: { title: Text; shots: Shot[] }[] = [
   {
-    title: { en: "Winter, January 2026", bs: "Zima, januar 2026.", tr: "Kış, Ocak 2026" },
+    title: { en: "January 2026", bs: "Januar 2026.", tr: "Ocak 2026" },
     shots: shots([
       ["winter26-champions", "Champions", "Pobjednici", "Şampiyonlar"],
       ["winter26-dunk", "At the rim", "Na obruču", "Çemberde"],
@@ -24,7 +24,6 @@ export const ALBUMS: { title: Text; shots: Shot[] }[] = [
       ["winter26-block", "Duel in the air", "Duel u zraku", "Havada mücadele"],
       ["winter26-dribble", "One on one", "Jedan na jedan", "Bire bir"],
       ["winter26-circle", "Winners' circle", "Pobjednički krug", "Galibiyet çemberi"],
-      ["winter26-trophies", "Trophies waiting", "Pehari čekaju", "Kupalar bekliyor"],
       ["winter26-layup", "Through the defence", "Kroz odbranu", "Savunmanın arasından"],
       ["winter26-slovakia", "Medals for Slovakia", "Medalje za Slovačku", "Slovakya'ya madalya"],
       ["winter26-slovenia", "Medals for Slovenia", "Medalje za Sloveniju", "Slovenya'ya madalya"],
@@ -57,7 +56,7 @@ export const ALBUMS: { title: Text; shots: Shot[] }[] = [
     ]),
   },
   {
-    title: { en: "Winter, January 2025", bs: "Zima, januar 2025.", tr: "Kış, Ocak 2025" },
+    title: { en: "January 2025", bs: "Januar 2025.", tr: "Ocak 2025" },
     shots: shots([
       ["winter25-champions", "Winners with the trophy", "Pobjednici s peharom", "Kupayla şampiyonlar"],
       ["winter25-medals", "Medals and a trophy", "Medalje i pehar", "Madalyalar ve kupa"],
@@ -86,10 +85,8 @@ export const ALBUMS: { title: Text; shots: Shot[] }[] = [
       ["celebration-court", "Joy on the court", "Radost na terenu", "Sahada sevinç"],
       ["action-wide-hills", "Jump shot", "Skok-šut", "Sıçrayarak şut"],
       ["stands-hills", "In the stands", "Na tribinama", "Tribünde"],
-      ["court-hills-wide", "Hotel Hills court", "Teren u hotelu Hills", "Hotel Hills sahası"],
       ["opening-hills", "All teams on the court", "Sve ekipe na terenu", "Tüm takımlar sahada"],
       ["ceremony-ksc", "Line-up of the teams", "Postrojavanje ekipa", "Takımların sıralanışı"],
-      ["arena-ksc-wide", "View from the stands", "Pogled s tribina", "Tribünden görünüm"],
     ]),
   },
 ];

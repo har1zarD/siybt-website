@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Images } from "lucide-react";
-import { EVENT, LOGOS } from "@/lib/facts";
+import { CONTACT, EVENT, LOGOS } from "@/lib/facts";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -17,9 +17,9 @@ export function AdminNavigation() {
     <header className="border-b bg-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/admin" className="flex items-center gap-2.5 py-3 lg:py-4">
-          <Image src={LOGOS.crest} width={44} height={44} alt="" />
+          <Image src={LOGOS.bt} width={44} height={44} alt="" />
           <span className="text-base font-bold leading-tight">
-            {EVENT.name}
+            {CONTACT.organization}
             <span className="mt-0.5 block font-mono text-[10px] tracking-widest text-cold uppercase">{EVENT.year} / Admin</span>
           </span>
         </Link>

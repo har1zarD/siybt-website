@@ -1,6 +1,7 @@
 import { CATEGORIES, CLUBS, CLUBS_WITHOUT_COUNTRY, CONTACT, COUNTRIES, EDITIONS, EVENT, HOTELS, PACKAGE, VENUES } from "@/lib/facts";
+import { POSTS } from "@/content/blog";
 import { routing } from "@/i18n/routing";
-import { isIndexable, localPath, pageCopy, STATIC_ROUTES } from "@/lib/seo";
+import { inSitemap, localPath, pageCopy, postUrls, STATIC_ROUTES } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
 
 // Plain-text facts for AI search and assistants, built from the same data as the pages.
@@ -9,11 +10,9 @@ export async function GET() {
   const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join("\n");
   const text = `# ${CONTACT.organization}
 
-> ${CONTACT.organization} runs international youth basketball tournaments in Sarajevo, Bosnia and Herzegovina. The current one is ${EVENT.name} ${EVENT.year}.
+> ${CONTACT.organization} runs international youth basketball tournaments in Sarajevo, Bosnia and Herzegovina. The current one is played on ${EVENT.date.en}.
 
-## Current tournament: ${EVENT.name} ${EVENT.year}
-
-${EVENT.name} is the ${EVENT.title.en}, a youth tournament in Sarajevo, Bosnia and Herzegovina, on ${EVENT.date.en}. Bosnian name: ${EVENT.name}, ${EVENT.title.bs}.
+The current tournament is the ${EVENT.title.en} (Bosnian: ${EVENT.title.bs}). The full text of the guides is in ${origin}/llms-full.txt.
 
 ## Key facts
 ${list([
@@ -43,8 +42,15 @@ ${list(EDITIONS.map((edition) => `${edition.name}, ${edition.date.en}: ${edition
 ## Contact
 ${list([`WhatsApp: ${CONTACT.whatsapp}`, `Phone (Bosnia and Herzegovina): ${CONTACT.phone}`, `Email: ${CONTACT.email}`, `Instagram: ${CONTACT.instagram}`])}
 
+## Data for programs
+Public and read only, no key needed. Any page is also available as Markdown with the header \`Accept: text/markdown\`.
+${list([`API description: ${origin}/openapi.json`, `Games: ${origin}/api/v1/games?club=Bosna&category=U14&day=sat`, `Clubs: ${origin}/api/v1/clubs`, `Courts: ${origin}/api/v1/venues`, `Search: ${origin}/.well-known/search?q={query}`, `MCP server: ${origin}/mcp`])}
+
+## Guides
+${routing.locales.flatMap((lang) => POSTS.map((post) => `- [${post[lang].title}](${postUrls(post, origin)[lang]}): ${post[lang].description}`)).join("\n")}
+
 ## Pages
-${routing.locales.flatMap((lang) => STATIC_ROUTES.filter(isIndexable).map((route) => `- [${pageCopy(route, lang).title}](${origin}${localPath(route, lang)}): ${pageCopy(route, lang).description}`)).join("\n")}
+${routing.locales.flatMap((lang) => STATIC_ROUTES.filter(inSitemap).map((route) => `- [${pageCopy(route, lang).title}](${origin}${localPath(route, lang)}): ${pageCopy(route, lang).description}`)).join("\n")}
 `;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

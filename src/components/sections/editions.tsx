@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 
 const EVENT_COUNTS = { teams: EVENT.teams, clubs: EVENT.clubs, countries: EVENT.countries };
-const current = { name: EVENT.name, date: EVENT.date, note: EVENT.title, album: null };
+const current = { name: `Sarajevo ${EVENT.year}`, date: EVENT.date, note: EVENT.title, album: null };
 
 export async function Editions() {
   const t = await getTranslations("editions");
@@ -43,7 +43,7 @@ export async function Editions() {
         </div>
         <figure className="md:col-span-5">
           <Photo
-            src="/photos/winter26-trophies.webp"
+            src="/photos/winter26-confetti.webp"
             alt={t("trophies")}
             width={1920}
             height={1280}

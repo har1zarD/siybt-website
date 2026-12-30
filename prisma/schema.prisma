@@ -1,4 +1,4 @@
-// Prisma schema for Sarajevo Winter 2027 - Postgres on Supabase
+// Prisma schema for BT Organization - Postgres on Supabase
 // Run:
 //   npx prisma generate          (after schema changes)
 //   npx prisma migrate dev       (local development)

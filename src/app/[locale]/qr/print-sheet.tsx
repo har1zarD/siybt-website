@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Lang } from "@/i18n/lang";
 import { Download, Printer } from "lucide-react";
 import QRCode from "qrcode";
-import { EVENT, LOGOS } from "@/lib/facts";
+import { CONTACT, LOGOS } from "@/lib/facts";
 import type { Labels } from "./page";
 import "./print.css";
 import { Name } from "@/components/name";
@@ -62,7 +62,7 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
     setFailed(false);
     try {
       const { download } = await import("./download");
-      await download(poster.current, format, paper[size], `sarajevo-winter-${locale}-${size}`);
+      await download(poster.current, format, paper[size], `bt-organization-${locale}-${size}`);
     } catch {
       setFailed(true);
     } finally {
@@ -75,7 +75,7 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
       <style media="print">{`@page { size: ${size} portrait; margin: 0; }`}</style>
       <div className="container-edge mx-auto grid max-w-7xl items-center gap-10 pt-32 pb-16 md:grid-cols-2 md:py-32">
         <div className="min-w-0">
-          <p className="text-eyebrow-section text-accent"><span><Name>{EVENT.name}</Name> · {date}</span></p>
+          <p className="text-eyebrow-section text-accent"><span><Name>{CONTACT.organization}</Name> · {date}</span></p>
           <h1 className="text-giant mt-3">{labels.title}</h1>
           <p className="mt-4 max-w-md text-base leading-relaxed text-snow/80 md:text-lg">{labels.lead}</p>
           <fieldset className="mt-8">
@@ -120,19 +120,19 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
         </div>
         <svg
           ref={poster} className="qr-sheet mx-auto h-auto w-full max-w-[472px] rounded-card bg-snow"
-          role="img" aria-label={`${EVENT.name} · ${labels.scan} · ${url}`}
+          role="img" aria-label={`${CONTACT.organization} · ${labels.scan} · ${url}`}
           width={`${width}mm`} height={`${height}mm`} viewBox="0 0 420 594"
           fill="var(--color-ink)" fontFamily="var(--font-mono)" textAnchor="middle"
         >
           <rect width="420" height="594" fill="var(--color-snow)" />
-          <image href={LOGOS.crest} x="28" y="24" width="64" height="64" />
+          <image href={LOGOS.bt} x="24" y="18" width="76" height="76" />
           <text x="392" y="47" fontSize="13" fontWeight="600" textAnchor="end" letterSpacing="1.8">
             {date.toUpperCase()}
           </text>
           <text x="392" y="70" fontSize="10" textAnchor="end" letterSpacing=".55">{title.toUpperCase()}</text>
           <g fontFamily="var(--font-display)">
             <text x="210" y="138" fontSize="49" textLength="364" lengthAdjust="spacingAndGlyphs">
-              {EVENT.name.toUpperCase()}
+              {CONTACT.organization.toUpperCase()}
             </text>
             <text x="210" y="174" fontSize={locale === "en" ? 30 : 27} fill="var(--color-accent)">
               {labels.scan.toUpperCase()}
@@ -145,7 +145,7 @@ export function PrintSheet({ initialSize, locale, labels, origin, path, date, ti
           <Code url={url} />
           <text x="210" y="498" fontSize={Math.min(14, 580 / url.length)} fontWeight="600">{url}</text>
           <path d="M28 519H392" stroke="var(--color-ink)" strokeWidth=".7" />
-          <image href={LOGOS.bt} x="28" y="526" width="46" height="46" />
+          <text x="210" y="549" fontSize="13" fontWeight="600">{CONTACT.whatsapp} · {CONTACT.email}</text>
         </svg>
       </div>
     </section>

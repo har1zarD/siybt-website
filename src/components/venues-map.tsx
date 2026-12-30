@@ -47,7 +47,7 @@ export function VenuesMap({ venue }: { venue?: Venue }) {
       } else {
         instance.fitBounds(VENUES.map((v) => [v.lat, v.lng]), { padding: [40, 40] });
         // At overview scale the three Ilidža pins are closer than their diameter.
-        const updatePins = () => element.classList.toggle("winter-compact", instance.getZoom() < 13);
+        const updatePins = () => element.classList.toggle("venue-compact", instance.getZoom() < 13);
         updatePins();
         instance.on("zoomend", updatePins);
       }
@@ -61,7 +61,7 @@ export function VenuesMap({ venue }: { venue?: Venue }) {
       for (const v of venue ? [venue] : VENUES) {
         const number = VENUES.indexOf(v) + 1;
         const icon = L.divIcon({
-          className: `winter-pin winter-pin-${number}`,
+          className: `venue-pin venue-pin-${number}`,
           html: `<span class="pin-num">${number}</span>`,
           iconSize: [28, 28],
           iconAnchor: [14, 14],
@@ -71,7 +71,7 @@ export function VenuesMap({ venue }: { venue?: Venue }) {
         }).addTo(instance);
         if (preview) continue;
         marker.bindPopup(`
-          <div class="winter-popup">
+          <div class="venue-popup">
             <div class="pp-eyebrow">${w.venue} 0${number}</div>
             <div class="pp-name" lang="en">${v.name}</div>
             <div class="pp-area" lang="en">${v.address}</div>
@@ -94,7 +94,7 @@ export function VenuesMap({ venue }: { venue?: Venue }) {
       role="region"
       aria-label={`${w.map} · ${venue?.name ?? "Sarajevo"}`}
       className={cn(
-        "winter-map relative w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-paper-warm)] z-0",
+        "venue-map relative w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-paper-warm)] z-0",
         venue ? "aspect-[16/10]" : "aspect-[16/8] min-h-80"
       )}
     />

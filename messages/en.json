@@ -16,7 +16,8 @@
     "menu": "Menu",
     "live": "Live",
     "results": "Results",
-    "qr": "QR poster"
+    "qr": "QR poster",
+    "blog": "Blog"
   },
   "common": {
     "scroll": "Scroll",
@@ -51,12 +52,12 @@
     "title": "Sarajevo is our home court.",
     "p1": "BT Organization runs international youth basketball tournaments in Sarajevo. It was founded by Hasan Ibrahimoglu, a former Fenerbahçe player.",
     "p2": "More than 5,000 athletes from over 100 clubs have played at our tournaments.",
-    "p3": "Our current tournament is {event}: {teams} teams from {countries} countries, {date}."
+    "p3": "Our current tournament brings {teams} teams from {countries} countries to Sarajevo, {date}."
   },
   "about": {
     "eyebrow": "About the tournament",
     "title": "Continental scale. Sarajevo precision.",
-    "p1": "Sarajevo Winter brings young basketball players from across Europe to Sarajevo. Teams arrive on Thursday, the first games tip off that afternoon, and play runs through Sunday.",
+    "p1": "We bring young basketball players from across Europe to Sarajevo. Teams arrive on Thursday, the first games tip off that afternoon, and play runs through Sunday.",
     "p2": "Between games, players get to know the city, meet their opponents off the court and cheer on their teammates.",
     "p3": "Hills Sports Center at Hotel Hills is the main venue. Families can follow the action in the stands, on the live stream or through online statistics."
   },
@@ -115,7 +116,7 @@
   },
   "sponsorsSection": {
     "eyebrow": "Partners",
-    "title": "Partner with Sarajevo Winter.",
+    "title": "Partner with BT Organization.",
     "pitch": "Choose a package and put your logo alongside young basketball players, in the hall and online.",
     "steps": [
       "Choose a package.",
@@ -138,8 +139,8 @@
     "ask": "Price on request",
     "choose": "Choose",
     "email": "Send an email",
-    "message": "Hello, we would like to become a partner of Sarajevo Winter 2027.",
-    "tierMessage": "Hello, we are interested in the {tier} for Sarajevo Winter 2027."
+    "message": "Hello, we would like to become a partner of the BT Organization tournament in January 2027.",
+    "tierMessage": "Hello, we are interested in the {tier} for the BT Organization tournament in January 2027."
   },
   "ctaBlock": {
     "title": "Follow",
@@ -151,6 +152,7 @@
     "play": "Play slideshow"
   },
   "tournament": {
+    "title": "Tournament 2027",
     "lead": "Four days in Sarajevo. Games begin on Thursday at 16:00, and Sunday brings the finals.",
     "countdownLabel": "Tournament starts in",
     "categoriesEyebrow": "Categories",
@@ -199,11 +201,11 @@
   "editions": {
     "eyebrow": "Our tournaments",
     "title": "We have done this before.",
-    "lead": "This is how we got to this year’s Sarajevo Winter.",
+    "lead": "Since 2023 we have brought clubs from across Europe to Sarajevo. These are the tournaments behind us and the one coming up.",
     "sebilj": "A team at the Sebilj fountain in Baščaršija",
     "cathedral": "A team in front of Sarajevo Cathedral",
     "tour": "Between games, teams explore the city.",
-    "trophies": "Trophies of the January 2026 tournament",
+    "trophies": "Winners celebrating under the flags at Hotel Hills",
     "photos": "Photos and videos",
     "now": "Now",
     "currentNote": "{teams} teams from {clubs} clubs and {countries} countries."
@@ -418,7 +420,7 @@
   },
   "register": {
     "title": "Applications closed",
-    "lead": "Club applications for Sarajevo Winter are closed. For questions about your team, contact the organiser on WhatsApp or by email."
+    "lead": "Club applications for the January 2027 tournament are closed. For questions about your team, contact BT Organization on WhatsApp or by email."
   },
   "contact": {
     "title": "Contact",
@@ -436,7 +438,7 @@
   "footer": {
     "eyebrow": "Basketball tournaments",
     "title": "BT\nOrganization.",
-    "lead": "International youth basketball in Sarajevo. Current tournament: {event}, {date}.",
+    "lead": "International youth basketball in Sarajevo. Current tournament: {date}.",
     "navHeading": "Navigate",
     "contactHeading": "Contact",
     "followHeading": "Follow",
@@ -477,5 +479,14 @@
     "moreLead": "Older and undated photos from our games in Sarajevo.",
     "nextAlbum": "Next tournament",
     "credit": "Photos: Hardino.ba"
+  },
+  "blog": {
+    "eyebrow": "Guides",
+    "title": "Blog",
+    "lead": "Practical guides for clubs, coaches and parents: age categories, format, courts, travel and what to pack.",
+    "all": "All guides",
+    "minutes": "{n} min read",
+    "more": "Read next",
+    "homeTitle": "Before you come to Sarajevo."
   }
 }

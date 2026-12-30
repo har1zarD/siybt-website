@@ -1,6 +1,6 @@
-# Sarajevo Winter 2027 - 7th International Basketball Tournament
+# BT Organization
 
-Website for Sarajevo Winter 2027 (21 - 24 January 2027, Sarajevo). Facts live in `src/lib/facts.ts`, search metadata in `src/lib/seo.ts`, the game schedule in `src/lib/tournament/fixtures.json` and final scores in `src/lib/tournament/results.ts`.
+Website of BT Organization, organiser of youth basketball tournaments in Sarajevo (btorganization.com). The current tournament is played 21 - 24 January 2027. Facts live in `src/lib/facts.ts`, search metadata in `src/lib/seo.ts`, the game schedule in `src/lib/tournament/fixtures.json` and final scores in `src/lib/tournament/results.ts`.
 
 ## Stack
 
@@ -28,10 +28,20 @@ Canonical English paths (Bosnian mirror in parentheses):
 - `/stay` - Hotels and the team package (`/bs/smjestaj`)
 - `/live` - Games on court now and next (`/bs/uzivo`)
 - `/results` - Group standings and placement games (`/bs/rezultati`)
+- `/gallery` - Photos and videos by tournament (`/bs/galerija`)
+- `/blog` - Guides in all three languages (`/bs/blog`); texts are in `src/content/posts`
 - `/register` - Application status and organiser contacts (`/bs/prijava`)
 - `/contact` - WhatsApp, phone, email and social links (`/bs/kontakt`)
 
 Public enquiries go directly to the organiser. The admin dashboard and the existing registration API remain available.
+
+## For search engines and AI agents
+
+- `/sitemap.xml`, `/robots.txt` (with Content Signals), `/llms.txt`, `/llms-full.txt`
+- Any page with `Accept: text/markdown` is returned as Markdown (`src/proxy.ts`, `src/app/api/markdown`)
+- Read-only API under `/api/v1` (`/openapi.json`), MCP server at `/mcp`, site search at `/.well-known/search?q=`
+- Discovery: `/.well-known/api-catalog`, `/.well-known/ai-catalog.json`, `/.well-known/agent-skills/index.json`, `/mcp/server-card`
+- Data for all of them comes from `src/lib/agents/data.ts`; WebMCP tools are in `src/components/web-mcp.tsx`
 
 ## Local development
 

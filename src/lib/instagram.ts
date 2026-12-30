@@ -30,7 +30,7 @@ export const KINDS = {
 } as const satisfies Record<string, { label: string; looks: readonly string[]; shots: readonly number[]; data: boolean }>;
 
 export const COLORS = {
-  blue: { label: "Winter", tone: "#004aad", accent: "#ffde59" },
+  blue: { label: "Blue", tone: "#004aad", accent: "#ffde59" },
   black: { label: "Gold", tone: "#131315", accent: "#ffd780" },
   ice: { label: "Ice", tone: "#d3e8ff", accent: "#004aad" },
   red: { label: "Flame", tone: "#b21b36", accent: "#ffb583" },
@@ -96,7 +96,7 @@ export const SITE_PHOTOS = GALLERY.map(({ src, en, bs, tr }) => ({
 
 // Where the action is in the site photos, so an upright crop does not cut the player.
 const FOCUS: Record<string, [number, number]> = {
-  "action-wide-hills": [28, 50], "celebration-court": [48, 40], "coach-back": [60, 50], "court-hills-wide": [60, 50],
+  "action-wide-hills": [28, 50], "celebration-court": [48, 40], "coach-back": [60, 50],
   "flags-hills": [22, 50], "huddle-girls-red": [45, 60], "layup-crowd": [26, 40], "player-scoreboard-back": [32, 50],
   "shot-in-air": [30, 50], "team-girls-blue": [72, 50], "tipoff-hills": [58, 40],
   "winter26-dunk": [32, 42], "winter26-layup": [45, 35], "winter26-block": [40, 36], "tipoff-close": [53, 25],
@@ -178,13 +178,13 @@ function exampleData(category: string) {
 const PLAYERS = [["tipoff-close", 30, 62, 1.7], ["rebound", 84, 62, 1.9], ["layup-red", 53, 62, 2.5], ["player-scoreboard-back", 33, 80, 1.3], ["layup-crowd", 38, 52, 2.4]] as const;
 const FIRST_PHOTOS: Partial<Record<Kind, string>> = {
   announcement: "winter26-block", champion: "winter26-confetti", quote: "coach-back", recap: "winter26-layup",
-  result: "layup-crowd", results: "stands-hills", match: "huddle-girls-red", schedule: "court-hills-wide", mvp: "player-scoreboard-back",
-  standings: "stands-hills", club: "huddle-white", photo: "layup-crowd", countdown: "arena-ksc-wide", numbers: "trophy-lift",
+  result: "layup-crowd", results: "stands-hills", match: "huddle-girls-red", schedule: "winter26-referee", mvp: "player-scoreboard-back",
+  standings: "stands-hills", club: "huddle-white", photo: "layup-crowd", countdown: "winter26-flags", numbers: "trophy-lift",
 };
 
 export function firstShots(kind: Kind): Shot[] {
   const players = PLAYERS.map(([name, x, y, zoom]) => ({ url: `/photos/${name}.webp`, x, y, zoom }));
-  if (kind === "partner") return [shotOf(LOGOS.bt), shotOf("/photos/court-hills-wide.webp"), ...players.slice(2)];
+  if (kind === "partner") return [shotOf(LOGOS.bt), shotOf("/photos/winter26-flags.webp"), ...players.slice(2)];
   const first = FIRST_PHOTOS[kind];
   if (!first) return players;
   const others = ["huddle-white", "trophy-lift", "rebound", "celebration-red", "flags-hills"].filter((name) => name !== first);
@@ -281,7 +281,7 @@ export function fileName(post: Post) {
     announcement: [post.title], partner: [post.title], recap: [post.title], quote: [post.subtitle ?? ""],
   };
   const example = post.example && KINDS[post.kind].data ? ["example"] : [];
-  return [EVENT.name, post.kind, ...(parts[post.kind] ?? []), post.lang, post.format, ...example].join("-")
+  return ["BT Organization", post.kind, ...(parts[post.kind] ?? []), post.lang, post.format, ...example].join("-")
     .toLowerCase().replaceAll("đ", "d").replaceAll("ı", "i").normalize("NFD").replace(/\p{Mark}/gu, "")
     .replace(/[^a-z0-9]+/g, "-") + ".png";
 }

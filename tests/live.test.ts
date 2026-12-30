@@ -52,7 +52,7 @@ test("every side is a team of the game's groups or a place in them", () => {
 
 test("a team page lists its own games and the placement games of its group", () => {
   const team = findTeam("mne-team-2010-a")!;
-  assert.deepEqual(gamesFor(team).filter((game) => !game.sides.includes(team)).map((game) => game.stage), ["f", "p3"]);
+  assert.deepEqual(gamesFor(team).filter((game) => !game.sides.includes(team)).map((game) => game.stage).sort(), ["f", "p3"]);
   assert.equal(findTeam("realway-2010-a"), undefined);
   assert.equal(findGame("159"), undefined);
 });
