@@ -24,19 +24,6 @@ CREATE TABLE "Registration" (
 );
 
 -- CreateTable
-CREATE TABLE "ContactMessage" (
-    "id" TEXT NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "name" TEXT NOT NULL,
-    "email" TEXT NOT NULL,
-    "subject" TEXT NOT NULL,
-    "message" TEXT NOT NULL,
-    "read" BOOLEAN NOT NULL DEFAULT false,
-
-    CONSTRAINT "ContactMessage_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
 CREATE TABLE "FamilyBooking" (
     "id" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -74,12 +61,6 @@ CREATE INDEX "Registration_createdAt_idx" ON "Registration"("createdAt");
 
 -- CreateIndex
 CREATE INDEX "Registration_status_idx" ON "Registration"("status");
-
--- CreateIndex
-CREATE INDEX "ContactMessage_createdAt_idx" ON "ContactMessage"("createdAt");
-
--- CreateIndex
-CREATE INDEX "ContactMessage_read_idx" ON "ContactMessage"("read");
 
 -- CreateIndex
 CREATE INDEX "FamilyBooking_createdAt_idx" ON "FamilyBooking"("createdAt");

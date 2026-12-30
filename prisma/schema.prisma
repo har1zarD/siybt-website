@@ -36,19 +36,6 @@ model Registration {
   @@index([status])
 }
 
-model ContactMessage {
-  id        String   @id @default(cuid())
-  createdAt DateTime @default(now())
-  name      String
-  email     String
-  subject   String
-  message   String
-  read      Boolean  @default(false)
-
-  @@index([createdAt])
-  @@index([read])
-}
-
 model FamilyBooking {
   id        String    @id @default(cuid())
   createdAt DateTime  @default(now())

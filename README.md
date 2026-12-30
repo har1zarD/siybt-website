@@ -10,7 +10,7 @@ Website for Sarajevo Winter 2027 (21 - 24 January 2027, Sarajevo). Facts live in
 - CSS transitions, native scrolling and reduced-motion support
 - Zod for API validation
 - **Prisma 6 + Supabase Postgres** for persistence
-- **Resend** for transactional email (contact + registration)
+- **Resend** for transactional email (registration)
 - Embla Carousel for venue and hotel galleries
 - `/admin` dashboard protected with HTTP Basic auth
 
@@ -31,7 +31,7 @@ Canonical English paths (Bosnian mirror in parentheses):
 - `/register` - Application status and organiser contacts (`/bs/prijava`)
 - `/contact` - WhatsApp, phone, email and social links (`/bs/kontakt`)
 
-Public enquiries go directly to the organiser. The admin dashboard and the existing contact and registration APIs remain available.
+Public enquiries go directly to the organiser. The admin dashboard and the existing registration API remain available.
 
 ## Local development
 
@@ -55,7 +55,6 @@ Open http://localhost:3000. Admin lives at http://localhost:3000/admin.
 Tables managed by Prisma:
 
 - `Registration` - club registrations
-- `ContactMessage` - contact messages
 - `FamilyBooking` - family package requests
 - `PressAccreditation` - media applications
 
@@ -70,7 +69,6 @@ Pages:
 - `/admin` - social design shortcuts, application counts and recent activity
 - `/admin/instagram` - Social studio for posts (1080 × 1350), stories (1080 × 1920) and square images (1080 × 1080)
 - `/admin/registrations` - full club registration list
-- `/admin/contact` - inbound contact messages
 - `/admin/family` - family package booking requests
 - `/admin/press` - press accreditation applications
 
@@ -105,7 +103,7 @@ Run `npm run images:optimize` after adding or replacing a source image in `publi
 
 ## Environment
 
-- `RESEND_API_KEY` - used by the contact and registration APIs to send mail. When unset, the API routes accept submissions and return ok with `sent: false` (no mail leaves the box).
+- `RESEND_API_KEY` - used by the registration API to send mail. When unset, the API route accepts submissions and returns ok with `sent: false` (no mail leaves the box).
 - `NEXT_PUBLIC_SITE_URL` - overrides the canonical site URL in metadata.
 
 - `KV_REST_API_URL`, `KV_REST_API_TOKEN` - Upstash Redis for rate limiting (`UPSTASH_REDIS_REST_URL` / `_TOKEN` also work). When unset, each server instance counts in its own memory.

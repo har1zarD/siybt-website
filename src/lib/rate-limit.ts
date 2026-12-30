@@ -1,7 +1,7 @@
 export type Rule = { name: string; limit: number; windowSec: number };
 
 export const RULES = {
-  /** Contact and registration submissions, counted together. */
+  /** Registration submissions. */
   forms: { name: "forms", limit: 5, windowSec: 10 * 60 },
   /** Wrong admin passwords. */
   login: { name: "login", limit: 10, windowSec: 15 * 60 },
