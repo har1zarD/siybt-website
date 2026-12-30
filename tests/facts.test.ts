@@ -63,10 +63,10 @@ test("thirteen categories: boys U11 to U18, some in two draws, and girls U14 and
   assert.ok(CATEGORIES.every((c) => c.year === 2027 - c.age));
 });
 
-test("nine courts at six locations, each with an address, a photo and a point in Sarajevo", () => {
-  assert.equal(new Set(COURTS).size, 9);
+test("eight courts at five locations, each with an address, a photo and a point in Sarajevo", () => {
+  assert.equal(new Set(COURTS).size, 8);
   assert.equal(COURTS.length, EVENT.courts);
-  assert.equal(VENUES.length, 6);
+  assert.equal(VENUES.length, 5);
   assert.equal(VENUES.find((v) => v.primary)?.courts.length, 3);
   for (const { address, photos, lat, lng } of VENUES) {
     assert.ok(address && photos.length);

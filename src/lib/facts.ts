@@ -38,7 +38,7 @@ export const EVENT = {
   athletes: 1000,
   clubs: 37,
   countries: 14,
-  courts: 9,
+  courts: 8,
   minGames: 4,
   quarters: 4,
   quarterMinutes: 10,
@@ -265,10 +265,6 @@ export const VENUES: readonly Venue[] = [
   {
     id: "skenderija", name: "Skenderija", courts: ["Skenderija 1", "Skenderija 2"], address: "Terezije bb, Sarajevo", lat: 43.85436, lng: 18.41436,
     photos: ["/venues/skenderija.webp"], caption: { en: "Skenderija Centre", bs: "Centar Skenderija", tr: "Skenderija Merkezi" },
-  },
-  {
-    id: "ivan-pavao", name: "Ivan Pavao II", courts: ["Ivan Pavao II"], address: "Gatačka 18, Sarajevo", lat: 43.84528, lng: 18.36278,
-    photos: ["/venues/ivan-pavao.webp"],
   },
 ];
 

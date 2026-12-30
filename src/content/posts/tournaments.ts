@@ -11,7 +11,7 @@ BT Organization runs international youth basketball tournaments in Sarajevo, Bos
 
 ## The January 2027 tournament
 
-There are 13 categories: boys from U11 to U18 and girls in U14 and U15. In four days they play 158 games on nine courts at six locations in the city.
+There are 13 categories: boys from U11 to U18 and girls in U14 and U15. In four days they play 158 games on eight courts at five locations in the city.
 
 The main venue is Hills Sports Center at Hotel Hills in Ilidža. Club applications are closed, but the stands are not: see the [full schedule](/schedule) or find a team on the [clubs page](/teams).
 
@@ -48,7 +48,7 @@ BT Organization organizuje međunarodne omladinske košarkaške turnire u Saraje
 
 ## Turnir u januaru 2027.
 
-Kategorija je 13: dječaci od U11 do U18 i djevojčice u U14 i U15. Za četiri dana odigraju 158 utakmica na devet terena, na šest lokacija u gradu.
+Kategorija je 13: dječaci od U11 do U18 i djevojčice u U14 i U15. Za četiri dana odigraju 158 utakmica na osam terena, na pet lokacija u gradu.
 
 Glavna dvorana je Hills Sports Center u hotelu Hills na Ilidži. Prijave klubova su zatvorene, ali tribine nisu: pogledajte [cijeli raspored](/schedule) ili pronađite ekipu na stranici [klubova](/teams).
 
@@ -85,7 +85,7 @@ BT Organization, Bosna-Hersek'in başkenti Saraybosna'da uluslararası altyapı 
 
 ## Ocak 2027 turnuvası
 
-Toplam 13 kategori var: erkekler U11'den U18'e, kızlar U14 ve U15. Dört günde şehrin altı ayrı yerindeki dokuz sahada 158 maç oynanacak.
+Toplam 13 kategori var: erkekler U11'den U18'e, kızlar U14 ve U15. Dört günde şehrin beş ayrı yerindeki sekiz sahada 158 maç oynanacak.
 
 Ana salon, Ilidža'daki Hotel Hills'in içinde bulunan Hills Sports Center. Kulüp başvuruları kapandı ama tribünler açık: [maç programının tamamına](/schedule) bakın veya [kulüpler sayfasında](/teams) bir takım bulun.
 

@@ -4,10 +4,10 @@ export const courts: Post = {
   id: "courts", published: "2026-12-30", image: "/venues/hills1-b.webp", width: 1600, height: 1200,
   en: {
     slug: "basketball-courts-in-sarajevo",
-    title: "Basketball courts in Sarajevo: the nine floors of our tournament",
-    description: "Addresses, distances and games on each of the nine basketball courts in Sarajevo used in January 2027, from Hotel Hills to Skenderija.",
+    title: "Basketball courts in Sarajevo: the eight floors of our tournament",
+    description: "Addresses, distances and games on each of the eight basketball courts in Sarajevo used in January 2027, from Hotel Hills to Skenderija.",
     body: `
-Our January 2027 tournament is played on **nine courts at six locations in Sarajevo**. Three of them are under one roof at Hotel Hills in Ilidža. The others are at most about nine kilometres away.
+Our January 2027 tournament is played on **eight courts at five locations in Sarajevo**. Three of them are under one roof at Hotel Hills in Ilidža. The others are at most about nine kilometres away.
 
 ## All halls at a glance
 
@@ -16,9 +16,8 @@ Our January 2027 tournament is played on **nine courts at six locations in Saraj
 | Hotel Hills | Butmirska cesta 18, Ilidža | 3 | – | 72 |
 | Malak | Hrasnička cesta bb, Ilidža | 1 | 0.5 km | 24 |
 | Richmond College | Francuske revolucije bb, Ilidža | 1 | 0.9 km | 19 |
-| Ivan Pavao II | Gatačka 18, Sarajevo | 1 | 4.5 km | 2 |
 | Goran Čengić | Bulevar Ivice Osima 23, Grbavica | 1 | 6.5 km | 19 |
-| Skenderija | Terezije bb, Sarajevo | 2 | 8.7 km | 22 |
+| Skenderija | Terezije bb, Sarajevo | 2 | 8.7 km | 24 |
 
 Distances are straight lines on the map. The road is longer, so leave extra time in city traffic.
 
@@ -32,7 +31,7 @@ Both halls are within a kilometre of Hotel Hills. Teams that stay in Ilidža rea
 
 ## In the city: Goran Čengić and Skenderija
 
-The Goran Čengić hall in Grbavica hosts both girls' finals on Saturday evening. Skenderija, close to the old town, has two courts. If your team plays there, you can combine the game with a walk to [Baščaršija](/blog/parents).
+The Goran Čengić hall in Grbavica hosts both girls' finals on Saturday. Skenderija, close to the old town, has two courts. If your team plays there, you can combine the game with a walk to [Baščaršija](/blog/parents).
 
 ## Which games are streamed?
 
@@ -43,10 +42,10 @@ For a map with directions to each hall, open the [venues page](/venues).
   },
   bs: {
     slug: "kosarkaske-dvorane-u-sarajevu",
-    title: "Košarkaške dvorane u Sarajevu: devet terena našeg turnira",
-    description: "Adrese, udaljenosti i broj utakmica na svakom od devet košarkaških terena u Sarajevu u januaru 2027, od hotela Hills do Skenderije.",
+    title: "Košarkaške dvorane u Sarajevu: osam terena našeg turnira",
+    description: "Adrese, udaljenosti i broj utakmica na svakom od osam košarkaških terena u Sarajevu u januaru 2027, od hotela Hills do Skenderije.",
     body: `
-Turnir u januaru 2027. igra se na **devet terena na šest lokacija u Sarajevu**. Tri su pod istim krovom u hotelu Hills na Ilidži. Ostali su udaljeni najviše devetak kilometara.
+Turnir u januaru 2027. igra se na **osam terena na pet lokacija u Sarajevu**. Tri su pod istim krovom u hotelu Hills na Ilidži. Ostali su udaljeni najviše devetak kilometara.
 
 ## Sve dvorane na jednom mjestu
 
@@ -55,9 +54,8 @@ Turnir u januaru 2027. igra se na **devet terena na šest lokacija u Sarajevu**.
 | Hotel Hills | Butmirska cesta 18, Ilidža | 3 | – | 72 |
 | Malak | Hrasnička cesta bb, Ilidža | 1 | 0,5 km | 24 |
 | Richmond College | Francuske revolucije bb, Ilidža | 1 | 0,9 km | 19 |
-| Ivan Pavao II | Gatačka 18, Sarajevo | 1 | 4,5 km | 2 |
 | Goran Čengić | Bulevar Ivice Osima 23, Grbavica | 1 | 6,5 km | 19 |
-| Skenderija | Terezije bb, Sarajevo | 2 | 8,7 km | 22 |
+| Skenderija | Terezije bb, Sarajevo | 2 | 8,7 km | 24 |
 
 Udaljenosti su zračna linija na mapi. Cestom je duže, pa u gradskoj gužvi krenite ranije.
 
@@ -71,7 +69,7 @@ Obje dvorane su na manje od kilometra od hotela Hills. Ekipe koje spavaju na Ili
 
 ## U gradu: Goran Čengić i Skenderija
 
-U dvorani Goran Čengić na Grbavici igraju se oba finala djevojčica u subotu uveče. Skenderija, blizu starog grada, ima dva terena. Ako vaša ekipa igra tamo, utakmicu možete spojiti sa šetnjom do [Baščaršije](/blog/parents).
+U dvorani Goran Čengić na Grbavici igraju se oba finala djevojčica u subotu. Skenderija, blizu starog grada, ima dva terena. Ako vaša ekipa igra tamo, utakmicu možete spojiti sa šetnjom do [Baščaršije](/blog/parents).
 
 ## Koje utakmice imaju prijenos?
 
@@ -82,10 +80,10 @@ Mapa s uputama do svake dvorane je na stranici [Dvorane](/venues).
   },
   tr: {
     slug: "saraybosna-basketbol-salonlari",
-    title: "Saraybosna'daki basketbol salonları: turnuvamızın dokuz sahası",
-    description: "Ocak 2027'de kullanılan dokuz basketbol sahasının adresleri, uzaklıkları ve maç sayıları: Hotel Hills'ten Skenderija'ya Saraybosna salonları.",
+    title: "Saraybosna'daki basketbol salonları: turnuvamızın sekiz sahası",
+    description: "Ocak 2027'de kullanılan sekiz basketbol sahasının adresleri, uzaklıkları ve maç sayıları: Hotel Hills'ten Skenderija'ya Saraybosna salonları.",
     body: `
-Ocak 2027 turnuvamız **Saraybosna'da altı yerde, dokuz sahada** oynanıyor. Üçü, Ilidža'daki Hotel Hills'te aynı çatı altında. Diğerleri en fazla dokuz kilometre kadar uzakta.
+Ocak 2027 turnuvamız **Saraybosna'da beş yerde, sekiz sahada** oynanıyor. Üçü, Ilidža'daki Hotel Hills'te aynı çatı altında. Diğerleri en fazla dokuz kilometre kadar uzakta.
 
 ## Bir bakışta tüm salonlar
 
@@ -94,9 +92,8 @@ Ocak 2027 turnuvamız **Saraybosna'da altı yerde, dokuz sahada** oynanıyor. Ü
 | Hotel Hills | Butmirska cesta 18, Ilidža | 3 | – | 72 |
 | Malak | Hrasnička cesta bb, Ilidža | 1 | 0,5 km | 24 |
 | Richmond College | Francuske revolucije bb, Ilidža | 1 | 0,9 km | 19 |
-| Ivan Pavao II | Gatačka 18, Sarajevo | 1 | 4,5 km | 2 |
 | Goran Čengić | Bulevar Ivice Osima 23, Grbavica | 1 | 6,5 km | 19 |
-| Skenderija | Terezije bb, Sarajevo | 2 | 8,7 km | 22 |
+| Skenderija | Terezije bb, Sarajevo | 2 | 8,7 km | 24 |
 
 Uzaklıklar haritada kuş uçuşu ölçülmüştür. Karayolu daha uzundur, şehir trafiği için fazladan zaman ayırın.
 
@@ -110,7 +107,7 @@ Hills Sports Center'da otelin yanında üç FIBA sahası var. U12-B, U15-B, U17 
 
 ## Şehirde: Goran Čengić ve Skenderija
 
-Grbavica'daki Goran Čengić salonu, cumartesi akşamı kızların iki finaline ev sahipliği yapıyor. Eski şehre yakın Skenderija'da iki saha var. Takımınız orada oynuyorsa maçı [Başçarşı](/blog/parents) yürüyüşüyle birleştirebilirsiniz.
+Grbavica'daki Goran Čengić salonu, cumartesi günü kızların iki finaline ev sahipliği yapıyor. Eski şehre yakın Skenderija'da iki saha var. Takımınız orada oynuyorsa maçı [Başçarşı](/blog/parents) yürüyüşüyle birleştirebilirsiniz.
 
 ## Hangi maçlar yayınlanıyor?
 

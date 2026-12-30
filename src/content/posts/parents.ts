@@ -17,7 +17,7 @@ Parents can watch every game of our tournament from the stands, and games on thr
 
 ## Following from home
 
-Games on **Hills 3, Goran Čengić and Skenderija 1** are streamed. The [live page](/live) shows which games are being played now and which come next, on all nine courts. All times are local time in Sarajevo, which is Central European Time.
+Games on **Hills 3, Goran Čengić and Skenderija 1** are streamed. The [live page](/live) shows which games are being played now and which come next, on all eight courts. All times are local time in Sarajevo, which is Central European Time.
 
 ## The family package
 
@@ -51,7 +51,7 @@ Roditelji svaku utakmicu našeg turnira mogu gledati s tribina, a utakmice s tri
 
 ## Od kuće
 
-Prenose se utakmice s terena **Hills 3, Goran Čengić i Skenderija 1**. Na stranici [Uživo](/live) vidite koje se utakmice upravo igraju i koje slijede, na svih devet terena. Svi termini su po lokalnom vremenu u Sarajevu.
+Prenose se utakmice s terena **Hills 3, Goran Čengić i Skenderija 1**. Na stranici [Uživo](/live) vidite koje se utakmice upravo igraju i koje slijede, na svih osam terena. Svi termini su po lokalnom vremenu u Sarajevu.
 
 ## Porodični paket
 
@@ -85,7 +85,7 @@ Veliler turnuvamızın her maçını tribünden izleyebilir; üç sahadaki maçl
 
 ## Evden takip
 
-**Hills 3, Goran Čengić ve Skenderija 1** sahalarındaki maçlar yayınlanıyor. [Canlı](/live) sayfası, dokuz sahada şu an oynanan ve sıradaki maçları gösteriyor. Tüm saatler Saraybosna yerel saatidir; Türkiye saatinden iki saat geridir.
+**Hills 3, Goran Čengić ve Skenderija 1** sahalarındaki maçlar yayınlanıyor. [Canlı](/live) sayfası, sekiz sahada şu an oynanan ve sıradaki maçları gösteriyor. Tüm saatler Saraybosna yerel saatidir; Türkiye saatinden iki saat geridir.
 
 ## Aile paketi
 

@@ -57,8 +57,8 @@ export const ART: Record<string, Art> = {
   },
   courts: {
     facts: [
-      { value: "9", label: label("courts", "terena", "saha") },
-      { value: "6", label: label("locations", "lokacija", "konum") },
+      { value: "8", label: label("courts", "terena", "saha") },
+      { value: "5", label: label("locations", "lokacija", "konum") },
       { value: "3", label: label("courts at Hotel Hills", "terena u hotelu Hills", "saha Hotel Hills'te") },
       { value: "158", label: label("games", "utakmica", "maç") },
     ],

@@ -21,7 +21,7 @@ Canonical English paths (Bosnian mirror in parentheses):
 - `/` - Homepage (`/bs`)
 - `/tournament` - Tournament details (`/bs/turnir`)
 - `/schedule` - All games by category, day and club (`/bs/raspored`)
-- `/venues` - Six venues with map (`/bs/dvorane`)
+- `/venues` - Five venues with map (`/bs/dvorane`)
 - `/teams` - Confirmed teams board (`/bs/ekipe`)
 - `/family` - Family package (`/bs/family`)
 - `/sponsors` - Sponsorship tiers (`/bs/sponzori`)

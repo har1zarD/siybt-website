@@ -53,7 +53,7 @@ function VenueCard({ venue, href }: { venue: Venue; href: string }) {
         className="group flex h-full flex-col rounded-sm motion-safe:transition-transform motion-safe:active:scale-[0.98] max-lg:overflow-hidden max-lg:bg-ink max-lg:text-snow lg:block lg:rounded-md">
         <div className="relative isolate overflow-hidden bg-primary max-lg:min-h-14 max-lg:grow lg:aspect-[3/2] lg:rounded-md">
           <Photo src={venue.photos[0]} alt="" fill className={`-z-10 ${photoClass}`}
-            sizes="(min-width: 64rem) calc((min(100vw, 120rem) - 2 * min(4.5vw, 5rem) - 4rem) / 5), (min-width: 40rem) calc(22.75vw - 0.1875rem), calc(50vw - max(1rem, 4.5vw) - 0.125rem)" />
+            sizes="(min-width: 64rem) calc((min(100vw, 120rem) - 2 * min(4.5vw, 5rem) - 3rem) / 4), (min-width: 40rem) calc(22.75vw - 0.1875rem), calc(50vw - max(1rem, 4.5vw) - 0.125rem)" />
           <span className="absolute top-1.5 left-1.5 rounded-xs bg-primary px-1.5 py-0.5 text-xs font-semibold text-snow lg:top-3 lg:left-3 lg:rounded-sm lg:px-2.5 lg:py-1 lg:text-sm">
             {venue.courts.length} {venue.courts.length === 1 ? w.court : w.courtsShort}
           </span>
@@ -88,11 +88,11 @@ export function VenuesPreview() {
           </Link>
         </div>
         <MainVenue href={`${path}#${main.id}`} />
-        <ul className="grid grid-cols-2 gap-1 lg:col-span-full lg:grid-cols-5 lg:gap-4">
+        <ul className="grid grid-cols-2 gap-1 lg:col-span-full lg:grid-cols-4 lg:gap-4">
           {others.map((venue) => (
             <VenueCard key={venue.id} venue={venue} href={`${path}#${venue.id}`} />
           ))}
-          <li className="lg:hidden">
+          <li className="col-span-2 lg:hidden">
             <Link href="/venues" className="group flex h-full min-h-22 flex-col justify-between rounded-input bg-accent p-2.5 font-display text-lg leading-tight text-balance text-ink uppercase">
               <ArrowRight aria-hidden className="size-5 self-end transition-transform motion-safe:group-hover:translate-x-1" />
               {c("viewAll")}
