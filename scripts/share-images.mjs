@@ -1,11 +1,14 @@
-// Makes public/og/{en,bs,tr}.jpg (a team photo behind the name), the picture shown with a shared link: node scripts/share-images.mjs
+// Makes public/og/{en,bs,tr}.jpg (a real team above the name), the picture shown with a shared link: node scripts/share-images.mjs
 // Needs Chrome and `npm i --no-save puppeteer-core`. After a new picture raise SHARE_VERSION in src/lib/seo.ts.
 import { readFile } from "node:fs/promises";
 import puppeteer from "puppeteer-core";
 import sharp from "sharp";
 
 const uri = async (file, type) => `data:${type};base64,${(await readFile(file)).toString("base64")}`;
-const background = await uri("public/photos/trophy-lift.webp", "image/webp");
+const PHOTO = { file: "trophy-lift", position: "50% 17%", width: 1200 };
+const background = await uri(`public/photos/${PHOTO.file}.webp`, "image/webp");
+// An empty arena in the colours of the logo, made with Codex. It has no people in it.
+const arena = await uri("scripts/share-arena.webp", "image/webp");
 const logo = await uri("public/brand/bt-organization.png", "image/png");
 const TEXT = {
   en: ["Youth basketball tournaments", "21–24 January 2027 · Sarajevo"],
@@ -22,15 +25,15 @@ for (const [lang, [line, date]] of Object.entries(TEXT)) {
 <style>
   * { margin: 0; box-sizing: border-box }
   body { width: 1200px; height: 630px; overflow: hidden; background: #00112e; color: #fff; font-family: "Anton" }
-  .photo { position: absolute; inset: 0; background: url(${background}) 390px 35% / 1010px auto no-repeat }
-  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #00112e 34%, #00112eb3 48%, #00112e1a 66%, transparent), linear-gradient(0deg, #00112ecc, transparent 38%) }
-  main { position: absolute; inset: 0 0 0 64px; display: flex; flex-direction: column; justify-content: center }
-  img { width: 132px; height: 110px; object-fit: cover; margin-bottom: 12px }
-  h1 { font-weight: 400; font-size: 124px; line-height: 1.06; text-transform: uppercase }
-  h2 { font-weight: 400; font-size: 46px; line-height: 1.3; margin-top: 10px; color: #ffde59 }
-  p { width: fit-content; margin-top: 16px; padding: 10px 18px; border-radius: 8px; background: #ffde59; color: #00112e; font: 700 30px/1.2 "Inter Tight" }
+  .photo { position: absolute; inset: 0 0 226px; background: url(${background}) ${PHOTO.position} / ${PHOTO.width}px auto no-repeat }
+  main { position: absolute; inset: auto 0 0; height: 236px; border-top: 10px solid #ffde59; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(#004aad99, #004aad66), url(${arena}) 50% 34% / 1300px auto #004aad }
+  .name { display: flex; align-items: center; gap: 26px }
+  img { width: 150px; height: 125px; object-fit: cover }
+  h1 { font-weight: 400; font-size: 122px; line-height: 1.12; text-transform: uppercase; white-space: nowrap }
+  p { color: #ffde59; font: 700 32px/1.25 "Inter Tight"; white-space: nowrap }
 </style>
-<div class="photo"></div><div class="shade"></div><main><img src="${logo}"><h1 lang="en">BT<br>Organization</h1><h2>${line}</h2><p>${date}</p></main>`, { waitUntil: "load" });
+<div class="photo"></div><main><div class="name"><img src="${logo}"><h1 lang="en">BT Organization</h1></div><p>${line} · ${date}</p></main>`, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   const shot = await sharp(await page.screenshot()).resize(1200, 630).toBuffer();
   await sharp(shot).jpeg({ quality: 86, mozjpeg: true }).toFile(`public/og/${lang}.jpg`);
