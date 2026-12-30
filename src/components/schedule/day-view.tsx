@@ -14,7 +14,8 @@ import { AllDays } from "./all-days";
 import { EmptyState, FilterReset, GameRow, GamesByDay, SideLabel, StreamBadge, useCategoryLabel } from "./parts";
 import { Name } from "@/components/name";
 
-export function GridGame({ game }: { game: Game }) {
+/** `crests` shows the crests on every screen; a narrow grid of courts has no room for them. */
+export function GridGame({ game, crests }: { game: Game; crests?: boolean }) {
   const t = useTranslations("schedule");
   const label = useCategoryLabel();
   const score = scoreOf(game.id);
@@ -29,7 +30,7 @@ export function GridGame({ game }: { game: Game }) {
       </span>
       {game.sides.map((side, i) => (
         <span key={i} className="flex items-center justify-between gap-1 font-semibold">
-          <SideLabel side={side} className="gap-1.5 max-xl:[&_img]:hidden print:[&_img]:hidden" />
+          <SideLabel side={side} className={cn("gap-1.5 print:[&_img]:hidden", !crests && "max-xl:[&_img]:hidden")} />
           {score && <b className="tabular-nums">{score[i]}</b>}
         </span>
       ))}

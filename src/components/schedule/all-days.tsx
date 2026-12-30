@@ -51,7 +51,7 @@ export function AllDays() {
   ));
 
   return (
-    <div className="-mx-[clamp(1rem,4.5vw,5rem)] mt-6 border-y border-line-strong bg-snow [--col:9.5rem] [--time:3.75rem] xl:[--col:10.5rem] xl:[--time:4.5rem]">
+    <div className="-mx-[clamp(1rem,4.5vw,5rem)] mt-6 border-y border-line-strong bg-snow [--col:10rem] [--time:3.75rem] xl:[--col:10.5rem] xl:[--time:4.5rem]">
       <div className="sticky top-[var(--schedule-top)] z-20">
         <div ref={head} aria-hidden className="flex overflow-hidden bg-primary text-snow">
           {TABLE.map(({ day, courts }) => (
@@ -103,7 +103,7 @@ export function AllDays() {
                         const game = time && AT.get(`${day} ${time} ${court}`);
                         return (
                           <td key={court} className={cn("h-px border-t border-l border-line-strong p-0 align-top", !game && "bg-paper/70", game && game.stage === "f" && "bg-accent/20")}>
-                            {game && <GridGame game={game} />}
+                            {game && <GridGame game={game} crests />}
                           </td>
                         );
                       })}
