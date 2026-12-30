@@ -48,10 +48,9 @@ export function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // A blog post starts on white paper. Every other page sits on a dark hero at the top - keep the navbar in "snow" tone
+  // Every page sits on a dark hero at the top - keep the navbar in "snow" tone
   // until the user scrolls past it, then switch to "ink" once the paper backdrop kicks in.
-  const light = pathname === "/blog/[slug]";
-  const tone = scrolled || open || light ? "ink" : "snow";
+  const tone = scrolled || open ? "ink" : "snow";
 
   // The open menu is the whole screen: the page behind it neither shows nor scrolls.
   useEffect(() => {
@@ -79,8 +78,6 @@ export function SiteNav() {
           ? "flex h-dvh flex-col bg-[var(--color-paper)] max-xl:border-0"
           : scrolled
           ? "bg-paper border-b border-line-strong"
-          : light
-          ? "bg-snow border-b border-line"
           : "bg-linear-to-b from-ink/85 to-ink/20"
       )}
     >

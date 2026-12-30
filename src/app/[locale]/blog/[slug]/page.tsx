@@ -1,15 +1,14 @@
-import { ArrowLeft } from "lucide-react";
-import Image from "next/image";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { PostCard } from "@/components/blog/post-card";
 import { JsonLd } from "@/components/json-ld";
 import { Photo } from "@/components/photo";
-import { captionOf, POST_PHOTOS } from "@/content/art";
+import { ART, captionOf } from "@/content/art";
 import { findPost, POSTS, readingMinutes, relatedTo } from "@/content/blog";
-import { langOf } from "@/i18n/lang";
+import { langOf, type Lang } from "@/i18n/lang";
 import { Link } from "@/i18n/navigation";
-import { CONTACT, EVENT, LOGOS } from "@/lib/facts";
+import { CONTACT, EVENT } from "@/lib/facts";
 import { postParts } from "@/lib/markdown";
 import { postJsonLd, postMetadata } from "@/lib/seo";
 
@@ -26,71 +25,103 @@ export async function generateMetadata({ params }: Props) {
   return postMetadata(post, locale);
 }
 
+function SectionPhoto({ src, lang }: { src: string; lang: Lang }) {
+  const caption = captionOf(src, lang);
+  return (
+    <figure className="mt-7 md:mt-9">
+      <div className="relative aspect-3/2 overflow-hidden rounded-card bg-ink">
+        <Photo src={src} alt={caption} fill sizes="(min-width: 64rem) 50rem, 91vw" />
+      </div>
+      <figcaption className="mt-3 text-sm text-ink/75">{caption}</figcaption>
+    </figure>
+  );
+}
+
 export default async function PostPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const lang = langOf(locale);
   const post = findPost(slug, lang);
   if (!post) notFound();
-  const t = await getTranslations("blog");
+  const [t, common, nav] = await Promise.all([getTranslations("blog"), getTranslations("common"), getTranslations("nav")]);
   const format = await getFormatter();
   const { title, description, body } = post[lang];
   const changed = post.updated ?? post.published;
+
   const { intro, sections } = postParts(body, lang);
+  const art = ART[post.id];
 
   return (
-    <div className="bg-snow">
-      <article className="container-edge mx-auto pt-24 pb-14 md:pt-32 md:pb-20">
-        <header className="mx-auto max-w-[44rem]">
-          <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-primary underline-offset-4 hover:underline">
-            <ArrowLeft aria-hidden className="size-4" />{t("all")}
-          </Link>
-          <h1 className="post-title mt-3 text-[clamp(1.875rem,1.4rem+2.2vw,3rem)] leading-[1.15]">{title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-pretty text-ink/75 md:text-xl md:leading-relaxed">{description}</p>
-          <div className="mt-6 flex items-center gap-3 text-sm leading-snug">
-            <Image src={LOGOS.bt} alt="" width={44} height={44} className="size-11 object-contain" />
-            <div>
-              <p className="font-semibold">{CONTACT.organization}</p>
-              <p className="text-ink/75">
-                <time dateTime={changed}>{format.dateTime(new Date(changed), { dateStyle: "long", timeZone: EVENT.timeZone })}</time> · {t("minutes", { n: readingMinutes(body) })}
+    <>
+      <article>
+        <header className="relative isolate overflow-hidden bg-ink text-snow">
+          <Photo src={post.image} alt="" fill loading="eager" fetchPriority="high" className="-z-20"
+            sizes="(min-width: 48rem) max(100vw, 63rem), calc(max(100vw, 54rem) * 0.7)" style={{ objectPosition: art.position }} />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 via-45% to-ink/20" />
+          <div className="container-edge mx-auto flex min-h-[clamp(30rem,74svh,46rem)] flex-col justify-between gap-16 pt-24 pb-9 md:pt-28 md:pb-14">
+            <Link href="/blog" className="inline-flex min-h-11 w-fit items-center gap-2 font-semibold underline-offset-4 hover:underline">
+              <ArrowLeft aria-hidden className="size-5" />{t("all")}
+            </Link>
+            <div className="max-w-6xl">
+              <h1 className="animate-rise text-[clamp(2rem,4.9vw,5.5rem)] leading-[1.12] text-balance [overflow-wrap:normal]">{title}</h1>
+              <p className="mt-4 max-w-3xl leading-relaxed text-pretty md:mt-6 md:text-xl">{description}</p>
+              <p className="mt-5 text-sm text-snow/85">
+                {CONTACT.organization} · <time dateTime={changed}>{format.dateTime(new Date(changed), { dateStyle: "long", timeZone: EVENT.timeZone })}</time> · {t("minutes", { n: readingMinutes(body) })}
               </p>
             </div>
           </div>
         </header>
-        <div className="relative mx-auto mt-8 aspect-3/2 max-w-[60rem] overflow-hidden rounded-card bg-ink md:mt-10 md:aspect-video">
-          <Photo src={post.image} alt="" fill loading="eager" fetchPriority="high" sizes="(min-width: 66rem) 60rem, 91vw" style={{ objectPosition: "50% 35%" }} />
+        <div className="bg-accent text-ink">
+          <dl className="container-edge mx-auto grid grid-cols-2 gap-x-4 gap-y-5 py-6 md:grid-cols-4 md:gap-x-8 md:py-8">
+            {art.facts.map(({ value, label }) => (
+              <div key={label.en} className="flex flex-col-reverse justify-end">
+                <dt className="text-sm leading-snug font-medium text-balance md:text-base">{label[lang]}</dt>
+                <dd className="font-display text-[clamp(1.75rem,3.4vw,3.5rem)] leading-tight whitespace-nowrap">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="mx-auto mt-9 max-w-[44rem] md:mt-12">
-          <div className="post-body" dangerouslySetInnerHTML={{ __html: intro }} />
-          {sections.map(({ id, title: heading, html }, i) => {
-            const photo = POST_PHOTOS[post.id][i];
-            const caption = photo && captionOf(photo, lang);
-            return (
-              <section key={id} className="post-body">
-                <h2 id={id}>{heading}</h2>
+        <div className="container-edge mx-auto grid py-10 md:py-16 lg:grid-cols-[minmax(0,17rem)_minmax(0,50rem)] lg:justify-between lg:gap-[6vw] xl:pr-[6vw]">
+          <nav aria-label={t("contents")} className="top-24 self-start max-lg:hidden lg:sticky">
+            <p className="text-eyebrow-soft text-ochre">{t("contents")}</p>
+            <ol className="mt-4 border-l-2 border-line-strong">
+              {sections.map(({ id, title: heading }) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="-ml-0.5 block border-l-2 border-transparent py-2 pl-4 leading-snug text-ink/80 hover:border-primary hover:text-primary">{heading}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div>
+            <div className="post-body post-intro" dangerouslySetInnerHTML={{ __html: intro }} />
+            {sections.map(({ id, title: heading, html }, i) => (
+              <section key={id} id={id} className="scroll-mt-16 pt-10 md:scroll-mt-20 md:pt-14">
+                <h2 className="mb-4 text-[clamp(1.625rem,2.6vw,2.75rem)] leading-tight text-balance [overflow-wrap:normal] md:mb-5">{heading}</h2>
                 <div className="post-body" dangerouslySetInnerHTML={{ __html: html }} />
-                {photo && (
-                  <figure>
-                    <div className="relative aspect-3/2 overflow-hidden rounded-card bg-ink">
-                      <Photo src={photo} alt={caption} fill sizes="(min-width: 50rem) 44rem, 91vw" />
-                    </div>
-                    <figcaption className="mt-2 text-sm text-ink/75">{caption}</figcaption>
-                  </figure>
-                )}
+                {art.photos[i] && <SectionPhoto src={art.photos[i]} lang={lang} />}
               </section>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </article>
-      <section className="border-t border-line-strong py-10 md:py-16">
+      <section className="bg-primary text-snow">
+        <div className="container-edge mx-auto flex flex-wrap items-center justify-between gap-x-10 gap-y-6 py-10 md:py-14">
+          <h2 className="text-big">{t("next")}</h2>
+          <div className="flex flex-wrap gap-3 max-sm:w-full">
+            <Link href="/schedule" className="press-button phone-full">{common("viewSchedule")}<ArrowRight aria-hidden /></Link>
+            <Link href="/contact" className="press-button phone-full" data-tone="light">{nav("contact")}</Link>
+          </div>
+        </div>
+      </section>
+      <section className="border-t border-line-strong bg-paper-warm py-10 md:py-16">
         <div className="container-edge mx-auto">
-          <h2 className="post-title mb-6 text-2xl md:text-3xl">{t("more")}</h2>
+          <h2 className="mb-7 text-big">{t("more")}</h2>
           <div className="grid gap-x-[min(2.5vw,3rem)] gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {relatedTo(post).map((other) => <PostCard key={other.id} post={other} as="h3" />)}
           </div>
         </div>
       </section>
       <JsonLd data={await postJsonLd(post, locale)} />
-    </div>
+    </>
   );
 }
