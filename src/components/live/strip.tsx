@@ -1,27 +1,37 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useNow } from "@/lib/tournament/now";
 import { LIVE, RESULTS, scoreOf } from "@/lib/tournament/results";
 import { GAMES, isTeam } from "@/lib/tournament/schedule";
 import type { Game } from "@/lib/tournament/types";
+import { cn } from "@/lib/utils";
 import { Name } from "@/components/name";
 import { useCategoryLabel, useSideText } from "../schedule/parts";
 import { useAutoplay } from "./autoplay";
 import { matchHref, useCopy } from "./copy";
 import { TeamCrest } from "./crest";
 
-function StripGame({ game, live }: { game: Game; live: boolean }) {
+/** Where the row drifts, by how many games there are. A short row needs copies to go round. */
+function flowOf(count: number) {
+  if (count > 5) return { when: "all", row: "strip-flow" };
+  if (count > 3) return { when: "all", row: "strip-flow", copy: "flex" };
+  if (count > 2) return { when: "(width < 80rem)", row: "max-xl:strip-flow", copy: "xl:hidden" };
+  if (count > 1) return { when: "(width < 40rem)", row: "max-sm:strip-flow", copy: "sm:hidden" };
+  return { when: "not all", row: "" };
+}
+
+function StripGame({ game, live, copy }: { game: Game; live: boolean; copy?: string }) {
   const t = useCopy();
   const label = useCategoryLabel();
   const text = useSideText();
   const score = scoreOf(game.id);
   const quarter = LIVE[game.id]?.quarter;
   return (
-    <li className="flex min-w-0 grow shrink-0 basis-[86%] snap-start border-y border-r border-white/20 last:border-r-0 sm:basis-[46%] xl:basis-1/4">
-      <Link href={matchHref(game)} prefetch={false}
+    <li aria-hidden={copy ? true : undefined} className={cn("flex min-w-0 grow shrink-0 basis-[86%] border-y border-r border-white/20 sm:basis-[46%] xl:basis-1/4", copy)}>
+      <Link href={matchHref(game)} prefetch={false} tabIndex={copy ? -1 : undefined}
         className="group relative min-w-0 flex-1 p-3 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-300 before:ease-out hover:bg-white/8 hover:before:scale-x-100 focus-visible:bg-white/8 focus-visible:shadow-none focus-visible:-outline-offset-4 active:bg-white/15 md:px-5 md:py-4">
         <span className="flex flex-wrap items-center gap-x-2 text-xs sm:text-sm">
           <b className="font-semibold text-accent">{label(game.category)}</b>
@@ -56,7 +66,8 @@ export function LiveStrip() {
   const finished = GAMES.filter((game) => game.end <= now && RESULTS[game.id]).reverse();
   const games = [...current, ...next].slice(0, 9);
   if (games.length < 4) games.push(...finished.slice(0, 4 - games.length));
-  const row = useAutoplay(games.length);
+  const flow = flowOf(games.length);
+  const row = useAutoplay(flow.when);
   if (!games.length) return null;
   const live = current.length > 0;
   const playing = live || next.length > 0;
@@ -71,21 +82,16 @@ export function LiveStrip() {
             </span>
             {next.length > 0 && <span className="text-accent">{schedule(`days.${next[0].day}.title`)} · {next[0].time}</span>}
           </h2>
-          <div className="flex shrink-0 gap-2">
-            {row.overflows && (
-              <button type="button" onClick={row.toggle} aria-label={row.paused ? t.play : t.pause}
-                className="press-button w-11 px-0! motion-reduce:hidden" data-tone="light" data-size="sm">
-                {row.paused ? <Play aria-hidden fill="currentColor" /> : <Pause aria-hidden fill="currentColor" />}
-              </button>
-            )}
-            <Link href={playing ? "/live" : "/results"} className="press-button max-sm:px-3 max-sm:[&>svg]:hidden" data-tone="light" data-size="sm">
-              {playing ? t.live : t.results}<ArrowRight aria-hidden />
-            </Link>
-          </div>
+          <Link href={playing ? "/live" : "/results"} className="press-button shrink-0 max-sm:px-3 max-sm:[&>svg]:hidden" data-tone="light" data-size="sm">
+            {playing ? t.live : t.results}<ArrowRight aria-hidden />
+          </Link>
         </div>
-        <ul ref={row.ref} className="snap-row mt-3 flex [--edge:clamp(1rem,4.5vw,5rem)] max-xl:-mx-(--edge) max-xl:scroll-px-(--edge) max-xl:px-(--edge) md:mt-5">
-          {games.map((game) => <StripGame key={game.id} game={game} live={current.includes(game)} />)}
-        </ul>
+        <div ref={row} className={cn("mt-3 overflow-hidden border-l border-white/20 [--edge:clamp(1rem,4.5vw,5rem)] md:mt-5", flow.row)}>
+          <ul className="flex touch-pan-y touch-pinch-zoom">
+            {games.map((game) => <StripGame key={game.id} game={game} live={current.includes(game)} />)}
+            {flow.copy && games.map((game) => <StripGame key={`copy-${game.id}`} game={game} live={current.includes(game)} copy={flow.copy} />)}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,5 @@
-import { PageHeader } from "@/components/admin/data-table";
 import { Studio } from "@/components/admin/instagram/studio";
-import { EVENT } from "@/lib/facts";
-import type { Photo } from "@/lib/instagram";
+import { daysUntilTournament, KINDS, type Kind, type Photo } from "@/lib/instagram";
 import { PHOTO_BUCKET, supabaseAdmin } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
@@ -27,17 +25,11 @@ async function uploadedPhotos(): Promise<{ photos: Photo[]; status: "ready" | "o
   return { photos: links.flatMap((link) => link.signedUrl && link.path ? [{ id: link.path, url: link.signedUrl }] : []), status: "ready" };
 }
 
-function daysLeft() {
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: EVENT.timeZone }).format(new Date());
-  return Math.max(0, Math.round((Date.parse(EVENT.start.slice(0, 10)) - Date.parse(today)) / 86_400_000));
-}
-
-export default async function InstagramPage() {
-  const { photos, status } = await uploadedPhotos();
+export default async function InstagramPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ photos, status }, params] = await Promise.all([uploadedPhotos(), searchParams]);
+  const kind = (Object.keys(KINDS) as Kind[]).find((key) => key === params.template) ?? "announcement";
+  const start = params.templates === "all" ? "templates" : kind === "photo" && params.photos === "1" ? "photos" : "content";
   return (
-    <>
-      <PageHeader title="Instagram" subtitle="Pick a template, enter the details and save the image." />
-      <Studio uploaded={photos} storage={status} daysLeft={daysLeft()} />
-    </>
+    <Studio key={`${kind}-${start}`} initialKind={kind} start={start} uploaded={photos} storage={status} daysLeft={daysUntilTournament()} />
   );
 }

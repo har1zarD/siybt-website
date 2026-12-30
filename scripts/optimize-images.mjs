@@ -6,7 +6,7 @@ import sharp from "sharp";
 const deviceSizes = [420, 640, 828, 1080, 1280, 1600, 2048];
 const files = (await readdir("public", { recursive: true }))
   .map((file) => file.replaceAll("\\", "/"))
-  .filter((file) => !file.startsWith("responsive/") && /\.(jpe?g|png|webp)$/i.test(file))
+  .filter((file) => !/^(responsive|gallery)\//.test(file) && /\.(jpe?g|png|webp)$/i.test(file))
   .sort();
 const sources = new Map();
 for (const file of files) {

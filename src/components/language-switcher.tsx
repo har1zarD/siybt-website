@@ -36,7 +36,7 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
   const locale = useLang();
   const pathname = usePathname();
   const router = useRouter();
-  const { id } = useParams<{ id: string }>();
+  const { id, album } = useParams<{ id: string; album: string }>();
   const [pending, start] = useTransition();
   const [selected, select] = useOptimistic(locale);
 
@@ -58,11 +58,12 @@ export function LanguageSwitcher({ tone = "snow" }: { tone?: "snow" | "ink" }) {
       if (rail && saved.left !== undefined) rail.scrollLeft = saved.left;
     });
     return () => cancelAnimationFrame(frame);
-  }, [locale, pathname, id]);
+  }, [locale, pathname, id, album]);
 
   const destination = (next: Lang) => {
     const href = pathname === "/live/match/[id]" || pathname === "/live/team/[id]"
       ? { pathname, params: { id } }
+      : pathname === "/gallery/[album]" ? { pathname, params: { album } }
       : pathname;
     return getPathname({ locale: next, href }) + location.search;
   };

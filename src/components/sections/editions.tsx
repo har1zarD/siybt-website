@@ -3,9 +3,11 @@ import { langOf } from "@/i18n/lang";
 import { getLocale, getTranslations } from "next-intl/server";
 import { EDITIONS, EVENT } from "@/lib/facts";
 import { Name } from "@/components/name";
+import { Link } from "@/i18n/navigation";
+import { ArrowUpRight } from "lucide-react";
 
 const EVENT_COUNTS = { teams: EVENT.teams, clubs: EVENT.clubs, countries: EVENT.countries };
-const current = { name: EVENT.name, date: EVENT.date, note: EVENT.title };
+const current = { name: EVENT.name, date: EVENT.date, note: EVENT.title, album: null };
 
 export async function Editions() {
   const t = await getTranslations("editions");
@@ -20,11 +22,17 @@ export async function Editions() {
           <p className="mt-6 max-w-xl leading-relaxed text-[var(--color-ink)]/70">{t("lead")}</p>
           <ol className="mt-10 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)]">
             {[current, ...EDITIONS].map((edition) => (
-              <li key={edition.date.en} className="grid gap-x-8 gap-y-2 py-6 lg:grid-cols-[10rem_1fr]">
+              <li key={edition.date.en} className="relative grid gap-x-8 gap-y-2 py-6 lg:grid-cols-[10rem_1fr]">
                 <span className="text-ink/75">{edition.date[lang]}</span>
                 <div>
                   <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-2xl leading-tight md:text-3xl">
-                    <Name>{edition.name}</Name>
+                    {edition.album ? (
+                      <Link href={{ pathname: "/gallery/[album]", params: { album: edition.album } }} className="group/link inline-flex items-center gap-2 after:absolute after:inset-0">
+                        <Name>{edition.name}</Name>
+                        <ArrowUpRight aria-hidden className="size-6 text-ochre" />
+                        <span className="sr-only">, {edition.date[lang]}: {t("photos")}</span>
+                      </Link>
+                    ) : <Name>{edition.name}</Name>}
                     {edition === current && <span className="rounded-sm bg-accent px-2 py-0.5 font-sans text-sm font-semibold">{t("now")}</span>}
                   </h3>
                   <p className="mt-2 max-w-lg leading-relaxed text-[var(--color-ink)]/70">{edition === current ? t("currentNote", EVENT_COUNTS) : edition.note[lang]}</p>

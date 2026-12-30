@@ -370,9 +370,11 @@ export const HOTELS: readonly Hotel[] = [
 ];
 
 // Earlier events by the same organiser: his posters, the 2025 press report, and his own list and photos.
+// `album` is the page in the gallery (src/lib/albums.ts); null where we have no photos of that event.
 export const EDITIONS = [
   {
     name: "Sarajevo Spring",
+    album: null,
     date: { en: "15–17 May 2026", bs: "15–17. maja 2026.", tr: "15–17 Mayıs 2026" },
     note: {
       en: "24 teams from 15 clubs and 7 countries played 48 games in 4 halls.",
@@ -382,6 +384,7 @@ export const EDITIONS = [
   },
   {
     name: "Sarajevo Winter",
+    album: "winter-2026",
     date: { en: "16–18 January 2026", bs: "16–18. januara 2026.", tr: "16–18 Ocak 2026" },
     note: {
       en: "The finals and the award ceremony were held at Hotel Hills, under the flags of eight countries.",
@@ -391,6 +394,7 @@ export const EDITIONS = [
   },
   {
     name: "Sarajevo Pre-Season",
+    album: "pre-season-2025",
     date: { en: "5–7 September 2025", bs: "5–7. septembra 2025.", tr: "5–7 Eylül 2025" },
     note: {
       en: "Krka, Feniks and a team from Podgorica were among those who warmed up for the season at Hotel Hills.",
@@ -400,6 +404,7 @@ export const EDITIONS = [
   },
   {
     name: "Sarajevo Spring",
+    album: "spring-2025",
     date: { en: "4–6 April 2025", bs: "4–6. aprila 2025.", tr: "4–6 Nisan 2025" },
     note: {
       en: "Boys and girls played, with teams from Sarajevo and Podgorica among them.",
@@ -409,6 +414,7 @@ export const EDITIONS = [
   },
   {
     name: "Sarajevo Winter",
+    album: "winter-2025",
     date: { en: "17–19 January 2025", bs: "17–19. januara 2025.", tr: "17–19 Ocak 2025" },
     note: {
       en: "More than 500 players came from 7 countries.",
@@ -418,6 +424,7 @@ export const EDITIONS = [
   },
   {
     name: "Sarajevo U16",
+    album: null,
     date: { en: "24–26 November 2023", bs: "24–26. novembra 2023.", tr: "24–26 Kasım 2023" },
     note: {
       en: "Fenerbahçe won the title. Bayern, Budućnost VOLI and KK Ilidža played at Hotel Hills too.",

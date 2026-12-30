@@ -204,6 +204,7 @@
     "cathedral": "Ekipa ispred sarajevske katedrale",
     "tour": "Između utakmica ekipe obilaze grad.",
     "trophies": "Pehari turnira iz januara 2026.",
+    "photos": "Fotografije i snimci",
     "now": "Sada",
     "currentNote": "{teams} ekipa iz {clubs} klubova i {countries} zemalja."
   },
@@ -455,19 +456,26 @@
   },
   "gallery": {
     "title": "Galerija.",
-    "lead": "Utakmice, ekipe i slavlja. Odaberite fotografiju da je vidite u punoj veličini.",
+    "lead": "Svaki turnir ima svoju priču. Odaberite jedan i pogledajte ga dan po dan, u fotografijama i snimcima.",
     "open": "Otvori fotografiju",
     "close": "Zatvori",
     "previous": "Prethodna fotografija",
     "next": "Sljedeća fotografija",
-    "videoEyebrow": "Video",
-    "videoTitle": "Poslušajte igrače.",
-    "videoLead": "Dva kratka snimka s turnira u septembru 2025. Izjave igrača imaju engleski titl.",
     "play": "Pokreni",
     "pause": "Pauziraj",
     "mute": "Isključi zvuk",
     "unmute": "Uključi zvuk",
     "seek": "Premotaj",
-    "fullscreen": "Cijeli ekran"
+    "fullscreen": "Cijeli ekran",
+    "tournaments": "Turniri",
+    "photoCount": "{n, plural, one {# fotografija} few {# fotografije} other {# fotografija}}",
+    "videoCount": "{n, plural, one {# snimak} few {# snimka} other {# snimaka}}",
+    "openAlbum": "Otvori galeriju",
+    "allTournaments": "Svi turniri",
+    "chapters": "Dani",
+    "moreTitle": "Još s naših turnira",
+    "moreLead": "Starije fotografije i fotografije bez datuma s naših utakmica u Sarajevu.",
+    "nextAlbum": "Sljedeći turnir",
+    "credit": "Fotografije: Hardino.ba"
   }
 }

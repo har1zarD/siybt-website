@@ -24,23 +24,26 @@ export function DataTable<T extends { id: string }>({
     );
   }
   return (
-    <div className="overflow-x-auto rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)]">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-[var(--color-line-strong)] bg-[var(--color-paper)] text-left text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]/65">
+    <div className="lg:overflow-x-auto lg:rounded-2xl lg:border lg:bg-white">
+      <table className="block w-full text-sm lg:table">
+        <thead className="max-lg:sr-only">
+          <tr className="border-b bg-paper-warm/50 text-left text-xs text-cold">
             {columns.map((c) => (
-              <th key={String(c.key)} className={`px-4 py-3 font-mono font-medium ${c.className ?? ""}`}>
+              <th key={String(c.key)} scope="col" className={`px-4 py-3.5 font-semibold ${c.className ?? ""}`}>
                 {c.label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="grid gap-4 lg:table-row-group">
           {rows.map((r) => (
-            <tr key={r.id} className="border-b border-[var(--color-line)] last:border-0 align-top hover:bg-[var(--color-paper)]/50">
+            <tr key={r.id} className="grid min-w-0 rounded-2xl border bg-white p-4 align-top lg:table-row lg:rounded-none lg:border-x-0 lg:border-t-0 lg:p-0 lg:last:border-0 lg:hover:bg-paper/50">
               {columns.map((c) => (
-                <td key={String(c.key)} className={`px-4 py-3 ${c.className ?? ""}`}>
-                  {c.render ? c.render(r) : (r as Record<string, unknown>)[c.key as string] as ReactNode}
+                <td key={String(c.key)} className={`flex min-w-0 items-start gap-3 py-1.5 lg:table-cell lg:px-4 lg:py-4 ${c.className ?? ""}`}>
+                  {c.label && <span aria-hidden className="w-20 shrink-0 text-xs leading-5 font-medium text-cold lg:hidden">{c.label}</span>}
+                  <div className="min-w-0 max-lg:wrap-anywhere max-lg:[&>.line-clamp-3]:line-clamp-none max-lg:[&>.line-clamp-4]:line-clamp-none">
+                    {c.render ? c.render(r) : (r as Record<string, unknown>)[c.key as string] as ReactNode}
+                  </div>
                 </td>
               ))}
             </tr>
@@ -51,23 +54,12 @@ export function DataTable<T extends { id: string }>({
   );
 }
 
-export function StatCard({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
-  return (
-    <div className="rounded-[var(--radius-md)] border border-[var(--color-line-strong)] bg-[var(--color-snow)] p-6">
-      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]/55">{label}</div>
-      <div className="mt-3 font-mono text-4xl tabular-nums">{value}</div>
-      {sub ? <div className="mt-2 text-xs text-[var(--color-ink)]/55">{sub}</div> : null}
-    </div>
-  );
-}
-
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="mb-8 flex items-end justify-between gap-4 border-b border-[var(--color-line-strong)] pb-6">
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
       <div>
-        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-ochre)]">Admin</div>
-        <h1 className="mt-2 font-display text-4xl tracking-tight">{title}</h1>
-        {subtitle ? <p className="mt-2 text-sm text-[var(--color-ink)]/65">{subtitle}</p> : null}
+        <h1 className="font-sans text-[1.75rem] font-bold tracking-tight normal-case sm:text-[2.125rem]">{title}</h1>
+        {subtitle ? <p className="mt-1 text-sm text-cold">{subtitle}</p> : null}
       </div>
       {action}
     </div>
@@ -76,9 +68,9 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 
 export function ModeBadge({ mode }: { mode: "live" | "sample" }) {
   if (mode === "live") {
-    return <span className="inline-block rounded-[2px] bg-[var(--color-ink)] px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-[var(--color-snow)]">Live DB</span>;
+    return <span className="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800"><span className="size-2 rounded-full bg-emerald-600" />Live data</span>;
   }
-  return <span className="inline-block rounded-[2px] bg-[var(--color-accent)] px-2 py-0.5 text-[9px] uppercase tracking-[0.18em] text-[var(--color-ink)]">Sample data - set DATABASE_URL</span>;
+  return <span title="Set DATABASE_URL to connect the database" className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">Sample data</span>;
 }
 
 export function fmtDate(d: Date | string) {

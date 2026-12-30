@@ -204,6 +204,7 @@
     "cathedral": "A team in front of Sarajevo Cathedral",
     "tour": "Between games, teams explore the city.",
     "trophies": "Trophies of the January 2026 tournament",
+    "photos": "Photos and videos",
     "now": "Now",
     "currentNote": "{teams} teams from {clubs} clubs and {countries} countries."
   },
@@ -455,19 +456,26 @@
   },
   "gallery": {
     "title": "Gallery.",
-    "lead": "Games, teams and celebrations. Select a photo to see it in full size.",
+    "lead": "Every tournament has its own story. Choose one to see it day by day, in photos and videos.",
     "open": "Open photo",
     "close": "Close",
     "previous": "Previous photo",
     "next": "Next photo",
-    "videoEyebrow": "Video",
-    "videoTitle": "Hear it from the players.",
-    "videoLead": "Two short videos from the September 2025 tournament. The players' words have English subtitles.",
     "play": "Play",
     "pause": "Pause",
     "mute": "Mute",
     "unmute": "Unmute",
     "seek": "Seek",
-    "fullscreen": "Full screen"
+    "fullscreen": "Full screen",
+    "tournaments": "Tournaments",
+    "photoCount": "{n, plural, one {# photo} other {# photos}}",
+    "videoCount": "{n, plural, one {# video} other {# videos}}",
+    "openAlbum": "Open the gallery",
+    "allTournaments": "All tournaments",
+    "chapters": "Days",
+    "moreTitle": "More from our tournaments",
+    "moreLead": "Older and undated photos from our games in Sarajevo.",
+    "nextAlbum": "Next tournament",
+    "credit": "Photos: Hardino.ba"
   }
 }

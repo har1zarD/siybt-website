@@ -1,87 +1,113 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { preload } from "react-dom";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { Photo } from "@/components/photo";
-import { useLang } from "@/i18n/lang";
-import { ALBUMS, GALLERY } from "@/lib/gallery";
 import { cn } from "@/lib/utils";
 
+type Picture = { src: string; width: number; height: number; preview: string; caption: string };
+type Selection = { index: number; trigger: HTMLAnchorElement };
+const Wall = createContext<{ photos: Picture[]; open: (selection: Selection) => void } | null>(null);
 const BUTTON = "grid size-12 place-items-center rounded-full bg-snow/15 transition-colors hover:bg-accent hover:text-ink";
 
-export function PhotoWall() {
-  const lang = useLang();
-  const t = useTranslations("gallery");
-  const [open, setOpen] = useState<number | null>(null);
+export function PhotoWall({ photos, children }: { photos: Picture[]; children: ReactNode }) {
+  const [selection, setSelection] = useState<Selection | null>(null);
+
   return (
-    <>
-      {ALBUMS.map((album) => {
-        // An odd number of cells would leave a hole in the two phone columns, so the first photo takes both.
-        const wide = (album.shots.length + album.shots.filter((shot) => shot.tall).length) % 2 === 1;
-        return (
-          <section key={album.title.en} className="mt-10 first:mt-0 md:mt-16">
-            <h2 className="mb-4 font-display text-3xl leading-tight md:mb-6 md:text-5xl">{album.title[lang]}</h2>
-            <ul className="grid grid-flow-dense grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3">
-              {album.shots.map((shot, i) => (
-                <li key={shot.src} className={cn("relative before:block", shot.tall ? "row-span-2 before:aspect-3/4" : "before:aspect-3/2", wide && i === 0 && "max-md:col-span-2")}>
-                  <button type="button" onClick={() => setOpen(GALLERY.indexOf(shot))} aria-label={`${t("open")}: ${shot[lang]}`} className="group absolute inset-0 overflow-hidden rounded-card bg-ink">
-                    <Photo
-                      src={shot.src} alt="" fill draggable={false}
-                      sizes={wide && i === 0 ? "(min-width: 1920px) 580px, (min-width: 768px) 31vw, 92vw" : "(min-width: 1920px) 580px, (min-width: 768px) 31vw, 45vw"}
-                      className="transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-                    />
-                    <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink via-ink/70 to-transparent px-3 pt-10 pb-3 text-left font-display text-base leading-tight text-snow sm:text-xl md:px-4 md:pb-4">{shot[lang]}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
-      {open !== null && <Viewer index={open} go={setOpen} close={() => setOpen(null)} />}
-    </>
+    <Wall value={{ photos, open: setSelection }}>
+      {children}
+      {selection && <Viewer photos={photos} start={selection} close={() => setSelection(null)} />}
+    </Wall>
   );
 }
 
-function Viewer({ index, go, close }: { index: number; go: (index: number) => void; close: () => void }) {
-  const lang = useLang();
+type PhotoProps = { index: number; sizes: string; eager?: boolean; className?: string; style?: CSSProperties };
+
+export function WallPhoto({ index, sizes, eager, className, style }: PhotoProps) {
+  const { photos, open } = useContext(Wall)!;
+  const photo = photos[index];
+  const t = useTranslations("gallery");
+
+  return (
+    <a href={photo.src} aria-haspopup="dialog" aria-label={`${t("open")}: ${photo.caption}, ${index + 1} / ${photos.length}`}
+      className={cn("group block min-w-0 scroll-mt-16 overflow-hidden rounded-input bg-ink focus-visible:relative focus-visible:z-10", className)}
+      style={style}
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        open({ index, trigger: event.currentTarget });
+      }}>
+      <Image src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} sizes={sizes}
+        placeholder="blur" blurDataURL={photo.preview} loading={eager ? "eager" : "lazy"} draggable={false}
+        className="h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out-expo motion-safe:group-hover:scale-[1.025]" />
+    </a>
+  );
+}
+
+function Viewer({ photos, start, close }: { photos: Picture[]; start: Selection; close: () => void }) {
   const t = useTranslations("gallery");
   const dialog = useRef<HTMLDialogElement>(null);
-  const shot = GALLERY[index];
-  const step = (by: number) => go((index + by + GALLERY.length) % GALLERY.length);
+  const swipe = useRef<Touch | null>(null);
+  const [index, setIndex] = useState(start.index);
+  const shot = photos[index];
+  const count = photos.length;
+  const step = (by: number) => setIndex((current) => (current + by + count) % count);
 
-  // The page behind the open photo does not scroll. Closing gives the focus back to the photo that was clicked.
   useLayoutEffect(() => {
     const node = dialog.current!;
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
     node.showModal();
-    document.documentElement.style.overflow = "hidden";
+    root.style.overflow = "hidden";
     return () => {
-      document.documentElement.style.overflow = "";
+      root.style.overflow = overflow;
       node.close();
+      start.trigger.focus({ preventScroll: true });
     };
-  }, []);
+  }, [start]);
+
+  useEffect(() => {
+    for (const by of [-1, 1]) {
+      preload(photos[(index + by + count) % count].src, { as: "image", fetchPriority: "low" });
+    }
+  }, [count, index, photos]);
 
   return (
     <dialog
-      ref={dialog} aria-label={shot[lang]}
-      className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink text-snow"
+      ref={dialog} aria-label={shot.caption}
+      className="m-0 h-dvh max-h-none w-full max-w-none overflow-hidden overscroll-contain bg-ink text-snow"
       onCancel={(event) => { event.preventDefault(); close(); }}
-      onKeyDown={(event) => { if (event.key === "ArrowLeft") step(-1); if (event.key === "ArrowRight") step(1); }}
+      onKeyDown={(event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        step(event.key === "ArrowLeft" ? -1 : 1);
+      }}
     >
-      <div className="flex h-full flex-col">
-        <div className="flex items-center justify-between gap-4 p-3 md:px-6">
-          <span className="font-mono text-sm">{index + 1} / {GALLERY.length}</span>
-          <button type="button" onClick={close} aria-label={t("close")} className={BUTTON}><X aria-hidden /></button>
+      <div className="photo-viewer">
+        <span aria-hidden className="photo-position font-mono text-sm">{index + 1} / {count}</span>
+        <button type="button" onClick={close} aria-label={t("close")} className={`${BUTTON} photo-close`}><X aria-hidden /></button>
+        <div className="photo-stage min-h-0 touch-pan-y touch-pinch-zoom select-none"
+          onTouchStart={({ touches }) => { swipe.current = touches.length === 1 ? touches[0] : null; }}
+          onTouchCancel={() => { swipe.current = null; }}
+          onTouchEnd={({ changedTouches }) => {
+            const from = swipe.current;
+            swipe.current = null;
+            if (!from || (window.visualViewport?.scale ?? 1) > 1) return;
+            const dx = changedTouches[0].clientX - from.clientX;
+            const dy = changedTouches[0].clientY - from.clientY;
+            if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
+          }}>
+          <Image key={shot.src} src={shot.src} alt={shot.caption} width={shot.width} height={shot.height}
+            unoptimized loading="eager" fetchPriority="high" placeholder="blur" blurDataURL={shot.preview}
+            draggable={false} className="size-full" style={{ objectFit: "contain" }} />
         </div>
-        <div className="relative min-h-0 flex-1">
-          <Photo key={shot.src} src={shot.src} alt={shot[lang]} fill sizes="100vw" loading="eager" style={{ objectFit: "contain" }} />
-        </div>
-        <div className="flex items-center justify-between gap-4 p-3 md:px-6 md:py-4">
-          <button type="button" onClick={() => step(-1)} aria-label={t("previous")} className={BUTTON}><ChevronLeft aria-hidden /></button>
-          <p aria-live="polite" className="text-center font-display text-xl leading-tight md:text-3xl">{shot[lang]}</p>
-          <button type="button" onClick={() => step(1)} aria-label={t("next")} className={BUTTON}><ChevronRight aria-hidden /></button>
-        </div>
+        <button type="button" onClick={() => step(-1)} aria-label={t("previous")} className={`${BUTTON} photo-prev`}><ChevronLeft aria-hidden /></button>
+        <p aria-live="polite" aria-atomic="true" className="photo-caption text-center text-base leading-tight font-semibold md:text-xl">
+          <span className="sr-only">{index + 1} / {count} · </span>{shot.caption}
+        </p>
+        <button type="button" onClick={() => step(1)} aria-label={t("next")} className={`${BUTTON} photo-next`}><ChevronRight aria-hidden /></button>
       </div>
     </dialog>
   );

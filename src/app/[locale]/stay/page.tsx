@@ -14,7 +14,7 @@ export default async function StayPage({ params }: { params: Promise<{ locale: s
   const nav = await getTranslations("nav");
   return (
     <>
-      <PageHero eyebrow={nav("stay")} title={t("title")} lead={t("lead")} variant="stay" index={4} />
+      <PageHero eyebrow={nav("stay")} title={<span className="text-[0.85em]">{t("title")}</span>} lead={t("lead")} variant="stay" index={4} />
       <HotelsSection />
     </>
   );

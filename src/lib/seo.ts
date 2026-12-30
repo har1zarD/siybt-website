@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { langOf, type Lang } from "@/i18n/lang";
 import { routing, type AppPathname } from "@/i18n/routing";
 import { CLUBS, CLUBS_WITHOUT_COUNTRY, CONTACT, COUNTRIES, EVENT, LOGOS, VENUES } from "@/lib/facts";
+import type { TournamentAlbum } from "@/lib/albums";
 import { siteOrigin } from "@/lib/site-url";
 import { RESULTS } from "@/lib/tournament/results";
 import { GAMES } from "@/lib/tournament/schedule";
@@ -106,6 +107,30 @@ export const languageUrls = (route: StaticRoute, origin: string) => ({
   ...(Object.fromEntries(routing.locales.map((lang) => [lang, origin + localPath(route, lang)])) as Record<Lang, string>),
   "x-default": origin + localPath(route, routing.defaultLocale),
 });
+
+const albumPath = (slug: string, lang: Lang) => `${localPath("/gallery", lang)}/${slug}`;
+
+export const albumUrls = (slug: string, origin: string) => ({
+  ...(Object.fromEntries(routing.locales.map((lang) => [lang, origin + albumPath(slug, lang)])) as Record<Lang, string>),
+  "x-default": origin + albumPath(slug, routing.defaultLocale),
+});
+
+export async function albumMetadata(album: TournamentAlbum, locale: string): Promise<Metadata> {
+  const lang = langOf(locale);
+  const origin = await siteOrigin();
+  const title = `${album.name}, ${album.date[lang]} | ${CONTACT.organization}`;
+  const description = album.story[lang];
+  const url = origin + albumPath(album.slug, lang);
+  const image = { url: origin + album.cover.src, width: album.cover.width, height: album.cover.height, alt: album.cover.caption[lang] };
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url, languages: albumUrls(album.slug, origin) },
+    robots: { index: true, follow: true, "max-image-preview": "large" },
+    openGraph: { type: "website", siteName: CONTACT.organization, title, description, url, locale: { en: "en_GB", bs: "bs_BA", tr: "tr_TR" }[lang], images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
+  };
+}
 
 export const pageCopy = (route: StaticRoute, lang: Lang) => PAGES[route][lang];
 

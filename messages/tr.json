@@ -204,6 +204,7 @@
     "cathedral": "Saraybosna Katedrali önünde bir takım",
     "tour": "Maç aralarında takımlar şehri geziyor.",
     "trophies": "Ocak 2026 turnuvasının kupaları",
+    "photos": "Fotoğraflar ve videolar",
     "now": "Şimdi",
     "currentNote": "{countries} ülkeden {clubs} kulüp ve {teams} takım."
   },
@@ -455,19 +456,26 @@
   },
   "gallery": {
     "title": "Galeri.",
-    "lead": "Maçlar, takımlar ve kutlamalar. Tam boyutta görmek için bir fotoğraf seçin.",
+    "lead": "Her turnuvanın kendi hikâyesi var. Birini seçin; gün gün, fotoğraf ve videolarla görün.",
     "open": "Fotoğrafı aç",
     "close": "Kapat",
     "previous": "Önceki fotoğraf",
     "next": "Sonraki fotoğraf",
-    "videoEyebrow": "Video",
-    "videoTitle": "Oyunculardan dinleyin.",
-    "videoLead": "Eylül 2025 turnuvasından iki kısa video. Oyuncuların sözleri İngilizce altyazılıdır.",
     "play": "Oynat",
     "pause": "Duraklat",
     "mute": "Sesi kapat",
     "unmute": "Sesi aç",
     "seek": "İleri veya geri sar",
-    "fullscreen": "Tam ekran"
+    "fullscreen": "Tam ekran",
+    "tournaments": "Turnuvalar",
+    "photoCount": "{n, plural, other {# fotoğraf}}",
+    "videoCount": "{n, plural, other {# video}}",
+    "openAlbum": "Galeriyi aç",
+    "allTournaments": "Tüm turnuvalar",
+    "chapters": "Günler",
+    "moreTitle": "Turnuvalarımızdan daha fazlası",
+    "moreLead": "Saraybosna'daki maçlarımızdan eski ve tarihsiz fotoğraflar.",
+    "nextAlbum": "Sıradaki turnuva",
+    "credit": "Fotoğraflar: Hardino.ba"
   }
 }

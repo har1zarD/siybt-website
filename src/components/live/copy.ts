@@ -5,7 +5,7 @@ import type { Day, Game, StatKey } from "@/lib/tournament/types";
 
 const en = {
   live: "Live", now: "On court now", next: "Up next", results: "Results", schedule: "Schedule",
-  match: "Game", team: "Team", close: "Close", pause: "Pause the games", play: "Play the games",
+  match: "Game", team: "Team", close: "Close",
   days: { thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" },
   category: "Category", court: "Court", time: "Time", stage: "Stage",
   placement: "Placement games", table: "Group standings", played: "Played", wins: "Wins",
@@ -21,7 +21,7 @@ const en = {
 };
 const bs: typeof en = {
   live: "Uživo", now: "Na terenu", next: "Slijedi", results: "Rezultati", schedule: "Raspored",
-  match: "Utakmica", team: "Ekipa", close: "Zatvori", pause: "Zaustavi listanje utakmica", play: "Pokreni listanje utakmica",
+  match: "Utakmica", team: "Ekipa", close: "Zatvori",
   days: { thu: "Čet", fri: "Pet", sat: "Sub", sun: "Ned" },
   category: "Kategorija", court: "Teren", time: "Termin", stage: "Faza",
   placement: "Utakmice za plasman", table: "Tabela grupe", played: "Odigrano", wins: "Pobjede",
@@ -37,7 +37,7 @@ const bs: typeof en = {
 };
 const tr: typeof en = {
   live: "Canlı", now: "Şu an sahada", next: "Sıradaki", results: "Sonuçlar", schedule: "Program",
-  match: "Maç", team: "Takım", close: "Kapat", pause: "Maç geçişini durdur", play: "Maç geçişini başlat",
+  match: "Maç", team: "Takım", close: "Kapat",
   days: { thu: "Per", fri: "Cum", sat: "Cmt", sun: "Paz" },
   category: "Kategori", court: "Saha", time: "Saat", stage: "Aşama",
   placement: "Sıralama maçları", table: "Grup puan durumu", played: "Maç", wins: "Galibiyet",

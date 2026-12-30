@@ -23,7 +23,7 @@ export const HERO_IMAGES = {
 
 export function destinationImage(path: AppPathname) {
   if (path === "/") return matchMedia("(min-width: 768px)").matches ? POSTERS.desktop : POSTERS.mobile;
-  if (path === "/qr") return null;
+  if (path === "/qr" || path.startsWith("/gallery/")) return null;
   if (path.startsWith("/live/")) return HERO_IMAGES.live;
   return HERO_IMAGES[path.slice(1) as keyof typeof HERO_IMAGES];
 }

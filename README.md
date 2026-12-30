@@ -67,16 +67,20 @@ When `DATABASE_URL` is unset, the API routes still validate and return ok - they
 
 Pages:
 
-- `/admin` - counts and recent activity
-- `/admin/instagram` - makes Instagram posts and stories as PNG files, in the browser, from HTML and CSS
+- `/admin` - social design shortcuts, application counts and recent activity
+- `/admin/instagram` - Social studio for posts (1080 × 1350), stories (1080 × 1920) and square images (1080 × 1080)
 - `/admin/registrations` - full club registration list
 - `/admin/contact` - inbound contact messages
 - `/admin/family` - family package booking requests
 - `/admin/press` - press accreditation applications
 
-### Instagram photos
+### Social studio
 
-Photos added on `/admin/instagram` go to the private Supabase Storage bucket `tournament-photos`, which is created on the first upload. They are reduced to 2560 px first; PNG files keep their transparency. This needs `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (server only, never public). Without them the page works with the site photos, and added photos stay until the page is closed. The templates open with the site's demo results and players, and those files have `example` in their name. Clear them and type in the real ones before posting.
+Choose a design from the dashboard or open **Templates** in the editor. **Content** controls the post language, text and tournament details. Known fixtures and group standings come from the tournament schedule and results. Sample scores, players and winners appear only in template previews. Editing a post leaves the public website unchanged.
+
+Use **Design** to change layout, colours, typography and branding. **Save my style** saves these visual preferences, excluding the layout, in this browser. Use **Apply my style** on another design to reuse them. Use **Photos** to choose a tournament image or upload your own. Download the PNG and copy the editable caption. Browsers with file sharing support also offer **Share** after export.
+
+Uploaded photos are resized to a maximum side of 2560 px. PNGs retain transparency. With `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (server only), photos go into the private Supabase Storage bucket `tournament-photos`, created on the first upload. Without storage, added photos are available until the page is closed or refreshed.
 
 ## Build
 

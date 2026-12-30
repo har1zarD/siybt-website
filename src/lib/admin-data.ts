@@ -19,34 +19,6 @@ const SAMPLE = {
 
 const dbReady = () => Boolean(process.env.DATABASE_URL);
 
-export async function getOverview() {
-  if (!dbReady()) {
-    return {
-      counts: {
-        registrations: SAMPLE.registrations.length,
-        contact: SAMPLE.contact.length,
-        family: SAMPLE.family.length,
-        press: SAMPLE.press.length,
-      },
-      recent: { registrations: SAMPLE.registrations, contact: SAMPLE.contact },
-      mode: "sample" as const,
-    };
-  }
-  const [registrations, contact, family, press, recentRegs, recentContact] = await Promise.all([
-    prisma.registration.count(),
-    prisma.contactMessage.count(),
-    prisma.familyBooking.count(),
-    prisma.pressAccreditation.count(),
-    prisma.registration.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
-    prisma.contactMessage.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
-  ]);
-  return {
-    counts: { registrations, contact, family, press },
-    recent: { registrations: recentRegs, contact: recentContact },
-    mode: "live" as const,
-  };
-}
-
 export async function getRegistrations() {
   if (!dbReady()) return { rows: SAMPLE.registrations, mode: "sample" as const };
   const rows = await prisma.registration.findMany({ orderBy: { createdAt: "desc" } });

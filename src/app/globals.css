@@ -89,6 +89,13 @@
   }
 }
 
+/* A drifting row of cards runs to the screen edges and fades out there. */
+@utility strip-flow {
+  margin-inline: calc(var(--edge) * -1);
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  & > ul { transform: translateX(var(--edge)); }
+}
+
 @layer utilities {
   .text-mega, .text-giant, .text-big {
     line-height: 1.25;
@@ -738,6 +745,33 @@
   @media print {
     .gallery-slot { break-inside: avoid; }
     .gallery-print { box-shadow: none; print-color-adjust: exact; }
+  }
+  .photo-viewer {
+    display: grid;
+    height: 100%;
+    grid-template:
+      "position position close" 4rem
+      "stage stage stage" minmax(0, 1fr)
+      "prev caption next" minmax(4.5rem, auto) / 4rem minmax(0, 1fr) 4rem;
+    place-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .photo-position { grid-area: position; justify-self: start; padding-inline-start: 1rem; }
+  .photo-close { grid-area: close; }
+  .photo-stage { grid-area: stage; place-self: stretch; }
+  .photo-prev { grid-area: prev; }
+  .photo-next { grid-area: next; }
+  .photo-caption { grid-area: caption; padding-block: 0.5rem; }
+  @media (orientation: landscape) {
+    .photo-viewer {
+      grid-template:
+        ". stage close" 4rem
+        "prev stage next" minmax(0, 1fr)
+        ". stage ." 4rem
+        "position caption ." minmax(3rem, auto) / clamp(4rem, 7vw, 7rem) minmax(0, 1fr) clamp(4rem, 7vw, 7rem);
+    }
+    .photo-position { white-space: nowrap; }
+    .photo-caption { padding-inline: 3rem; }
   }
   /* End Gallery */
 

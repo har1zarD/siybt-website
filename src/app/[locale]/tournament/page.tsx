@@ -7,6 +7,7 @@ import { Countdown } from "@/components/countdown";
 import { EVENT } from "@/lib/facts";
 import { Categories } from "@/components/sections/categories";
 import { About } from "@/components/sections/about";
+import { Editions } from "@/components/sections/editions";
 import { CtaBlock } from "@/components/sections/cta-block";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -87,6 +88,8 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
           </div>
         </div>
       </section>
+
+      <Editions />
 
       {/* rules + faq */}
       <section className="container-edge mx-auto py-12 md:py-20">
