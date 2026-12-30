@@ -9,7 +9,7 @@ import { RouteTransition } from "@/components/route-transition";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { EVENT } from "@/lib/facts";
+import { CONTACT, EVENT } from "@/lib/facts";
 import { eventJsonLd, jsonLd, pageMetadata } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
 import { routing } from "@/i18n/routing";
@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     // Pages set their own address; anything else (match, team, not found) must not inherit the home page's.
     alternates: undefined,
     metadataBase: new URL(await siteOrigin()),
-    title: { default: `${EVENT.name} ${EVENT.year}`, template: `%s | ${EVENT.name} ${EVENT.year}` },
-    applicationName: EVENT.name,
+    title: { default: CONTACT.organization, template: `%s | ${EVENT.name} ${EVENT.year}` },
+    applicationName: CONTACT.organization,
     manifest: "/manifest.webmanifest",
     other: { "geo.region": "BA-SAR", "geo.placename": "Sarajevo", "geo.position": "43.82681;18.31317", ICBM: "43.82681, 18.31317" },
   };

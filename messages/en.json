@@ -6,8 +6,8 @@
     "tournament": "Tournament",
     "schedule": "Schedule",
     "venues": "Venues",
-    "stay": "Stay",
-    "teams": "Teams",
+    "stay": "Accommodation",
+    "teams": "Clubs",
     "family": "Family",
     "sponsors": "Sponsors",
     "gallery": "Gallery",
@@ -32,6 +32,8 @@
     "seconds": "SEC"
   },
   "hero": {
+    "title": "Youth basketball tournaments in Sarajevo",
+    "current": "Current tournament",
     "tagline": "WHERE BALKAN BASKETBALL MEETS THE WORLD.",
     "subheadline": "{teams} teams, {categories} categories and {countries} countries. Four days of competition in Sarajevo.",
     "ctaPrimary": "Live",
@@ -43,6 +45,13 @@
     "courts": "{n} courts",
     "teams": "{n} teams",
     "countries": "{n} countries"
+  },
+  "organisation": {
+    "eyebrow": "BT Organization",
+    "title": "Sarajevo is our home court.",
+    "p1": "BT Organization runs international youth basketball tournaments in Sarajevo. It was founded by Hasan Ibrahimoglu, a former Fenerbahçe player.",
+    "p2": "More than 5,000 athletes from over 100 clubs have played at our tournaments.",
+    "p3": "Our current tournament is {event}: {teams} teams from {countries} countries, {date}."
   },
   "about": {
     "eyebrow": "About the tournament",
@@ -102,7 +111,7 @@
     "title": "From Stockholm to Izmir.",
     "subtitle": "{clubs} clubs from {countries} countries are coming to Sarajevo. Choose a country to see who is on the way.",
     "all": "All clubs",
-    "more": "All teams"
+    "more": "All clubs"
   },
   "sponsorsSection": {
     "eyebrow": "Partners",
@@ -142,7 +151,6 @@
     "play": "Play slideshow"
   },
   "tournament": {
-    "title": "Tournament",
     "lead": "Four days in Sarajevo. Games begin on Thursday at 16:00, and Sunday brings the finals.",
     "countdownLabel": "Tournament starts in",
     "categoriesEyebrow": "Categories",
@@ -189,17 +197,19 @@
     }
   },
   "editions": {
-    "eyebrow": "Earlier editions",
+    "eyebrow": "Our tournaments",
     "title": "We have done this before.",
-    "lead": "Hasan Ibrahimoglu, a former Fenerbahçe player, has been bringing youth teams to Sarajevo for years. More than 5,000 athletes from over 100 clubs have played at his tournaments.",
+    "lead": "This is how we got to this year’s Sarajevo Winter.",
     "sebilj": "A team at the Sebilj fountain in Baščaršija",
     "cathedral": "A team in front of Sarajevo Cathedral",
     "tour": "Between games, teams explore the city.",
-    "trophies": "Trophies of the January 2026 tournament"
+    "trophies": "Trophies of the January 2026 tournament",
+    "now": "Now",
+    "currentNote": "{teams} teams from {clubs} clubs and {countries} countries."
   },
   "teams": {
-    "title": "Teams",
-    "lead": "{teams} teams from {clubs} clubs across {countries} countries. Browse the announced clubs below.",
+    "title": "Clubs",
+    "lead": "{teams} teams from {clubs} clubs across {countries} countries. Here is who plays, and in which categories.",
     "confirmed": "Announced club",
     "of": "of",
     "search": "Search clubs or countries",
@@ -324,7 +334,7 @@
     "directions": "Directions"
   },
   "stayPage": {
-    "title": "Stay",
+    "title": "Accommodation",
     "lead": "Stay at Hotel Hills (5★) or Hotel Hollywood (4★) in Ilidža, with full board and indoor pool access."
   },
   "family": {
@@ -423,8 +433,9 @@
     "socialLabel": "Social"
   },
   "footer": {
-    "title": "Sarajevo\nWinter 2027.",
-    "lead": "Youth basketball in Sarajevo. {teams} teams, {clubs} clubs and {countries} countries. Four days of games, from Thursday to Sunday.",
+    "eyebrow": "Basketball tournaments",
+    "title": "BT\nOrganization.",
+    "lead": "International youth basketball in Sarajevo. Current tournament: {event}, {date}.",
     "navHeading": "Navigate",
     "contactHeading": "Contact",
     "followHeading": "Follow",

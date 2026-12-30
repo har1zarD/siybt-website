@@ -4,13 +4,14 @@ import test from "node:test";
 import { POST } from "../src/app/api/register/route";
 import { ANNOUNCED_CLUBS, findClubs } from "../src/lib/data";
 import { GALLERY } from "../src/lib/gallery";
+import { CLUBS_PLAYING } from "../src/lib/tournament/schedule";
 import {
   CATEGORIES, CLUBS, COUNTRIES, COURTS, EVENT, HOTELS, LOGOS, PACKAGE, TOURNAMENT_START, VENUES,
 } from "../src/lib/facts";
 
 test("37 distinct announced clubs from 14 countries, each with its own crest", () => {
   const clubs = new Set(ANNOUNCED_CLUBS.map((club) => club.name));
-  const countries = new Set(ANNOUNCED_CLUBS.map((club) => club.country.code));
+  const countries = new Set(ANNOUNCED_CLUBS.flatMap((club) => club.country?.code ?? []));
   assert.equal(clubs.size, 37);
   assert.equal(ANNOUNCED_CLUBS.length, clubs.size);
   assert.equal(countries.size, 14);
@@ -23,7 +24,7 @@ test("37 distinct announced clubs from 14 countries, each with its own crest", (
   assert.ok(CLUBS.LT.includes("VKM Basketball"));
   assert.ok(CLUBS.HR.includes("KK Vrijednosnice Osijek"));
   assert.ok(CLUBS.RS.includes("KK Budućnost Novi Sad"));
-  assert.ok(ANNOUNCED_CLUBS.every((club) => !("category" in club)));
+  assert.deepEqual(ANNOUNCED_CLUBS.map((club) => club.crest).sort(), CLUBS_PLAYING.map((club) => club.crest).sort());
   assert.equal(new Set(ANNOUNCED_CLUBS.map((club) => club.crest)).size, 37);
   assert.ok(ANNOUNCED_CLUBS.every((club) => existsSync(`public${club.crest}`)));
 });

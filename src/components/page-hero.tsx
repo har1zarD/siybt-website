@@ -30,7 +30,7 @@ export function PageHero({
   children,
 }: {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   lead: string;
   meta?: ReactNode;
   children?: ReactNode;

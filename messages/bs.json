@@ -7,7 +7,7 @@
     "schedule": "Raspored",
     "venues": "Dvorane",
     "stay": "Smještaj",
-    "teams": "Ekipe",
+    "teams": "Klubovi",
     "family": "Porodica",
     "sponsors": "Sponzori",
     "gallery": "Galerija",
@@ -32,6 +32,8 @@
     "seconds": "SEK"
   },
   "hero": {
+    "title": "Omladinski košarkaški turniri u Sarajevu",
+    "current": "Aktuelni turnir",
     "tagline": "GDJE SE BALKANSKA KOŠARKA SUSREĆE SA SVIJETOM.",
     "subheadline": "{teams} ekipa, {categories} kategorija i {countries} zemalja. Četiri dana takmičenja u Sarajevu.",
     "ctaPrimary": "Uživo",
@@ -43,6 +45,13 @@
     "courts": "{n} terena",
     "teams": "{n} ekipa",
     "countries": "{n} zemalja"
+  },
+  "organisation": {
+    "eyebrow": "BT Organization",
+    "title": "Sarajevo je naš domaći teren.",
+    "p1": "BT Organization organizuje međunarodne omladinske košarkaške turnire u Sarajevu. Osnivač je Hasan Ibrahimoglu, nekadašnji igrač Fenerbahçea.",
+    "p2": "Na našim turnirima dosad je igralo više od 5.000 sportista iz preko 100 klubova.",
+    "p3": "Aktuelni turnir je {event}: {teams} ekipa iz {countries} zemalja, {date}"
   },
   "about": {
     "eyebrow": "O turniru",
@@ -102,7 +111,7 @@
     "title": "Od Stockholma do Izmira.",
     "subtitle": "{clubs} klubova iz {countries} zemalja dolazi u Sarajevo. Odaberite zemlju i pogledajte ko stiže.",
     "all": "Svi klubovi",
-    "more": "Sve ekipe"
+    "more": "Svi klubovi"
   },
   "sponsorsSection": {
     "eyebrow": "Partneri",
@@ -142,7 +151,6 @@
     "play": "Pokreni prikaz fotografija"
   },
   "tournament": {
-    "title": "Turnir",
     "lead": "Četiri dana u Sarajevu. Utakmice počinju u četvrtak u 16:00, a u nedjelju se igraju finala.",
     "countdownLabel": "Do početka turnira",
     "categoriesEyebrow": "Kategorije",
@@ -189,17 +197,19 @@
     }
   },
   "editions": {
-    "eyebrow": "Ranija izdanja",
+    "eyebrow": "Naši turniri",
     "title": "Ovo nam nije prvi turnir.",
-    "lead": "Hasan Ibrahimoglu, nekadašnji igrač Fenerbahçea, dovodi mlade ekipe u Sarajevo godinama. Do sada je na njegovim turnirima igralo više od 5.000 sportista iz preko 100 klubova.",
+    "lead": "Ovako smo stigli do ovogodišnjeg turnira Sarajevo Winter.",
     "sebilj": "Ekipa ispred Sebilja na Baščaršiji",
     "cathedral": "Ekipa ispred sarajevske katedrale",
     "tour": "Između utakmica ekipe obilaze grad.",
-    "trophies": "Pehari turnira iz januara 2026."
+    "trophies": "Pehari turnira iz januara 2026.",
+    "now": "Sada",
+    "currentNote": "{teams} ekipa iz {clubs} klubova i {countries} zemalja."
   },
   "teams": {
-    "title": "Ekipe",
-    "lead": "{teams} ekipa iz {clubs} klubova i {countries} zemalja. U nastavku su najavljeni klubovi.",
+    "title": "Klubovi",
+    "lead": "{teams} ekipa iz {clubs} klubova i {countries} zemalja. Pogledajte ko igra i u kojim kategorijama.",
     "confirmed": "Najavljeni klub",
     "of": "od",
     "search": "Pretraži klubove ili zemlje",
@@ -423,8 +433,9 @@
     "socialLabel": "Društvene mreže"
   },
   "footer": {
-    "title": "Sarajevo\nWinter 2027.",
-    "lead": "Omladinska košarka u Sarajevu. {teams} ekipa, {clubs} klubova i {countries} zemalja. Četiri dana utakmica, od četvrtka do nedjelje.",
+    "eyebrow": "Košarkaški turniri",
+    "title": "BT\nOrganization.",
+    "lead": "Međunarodna omladinska košarka u Sarajevu. Aktuelni turnir: {event}, {date}",
     "navHeading": "Navigacija",
     "contactHeading": "Kontakt",
     "followHeading": "Pratite",

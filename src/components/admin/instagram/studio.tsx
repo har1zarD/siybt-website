@@ -24,7 +24,7 @@ const CARD = "rounded-[var(--radius-md)] border border-[var(--color-line-strong)
 const MAX_SIDE = 2560;
 const options = <T extends string>(list: Record<T, string>) =>
   (Object.entries(list) as [T, string][]).map(([value, label]) => ({ value, label }));
-const clubOptions = ANNOUNCED_CLUBS.map(({ name, country }) => ({ value: name, label: name, group: country.en }));
+const clubOptions = ANNOUNCED_CLUBS.map(({ name, country }) => ({ value: name, label: name, group: country?.en ?? "Other" }));
 const categoryOptions = CATEGORIES.map(({ code, name }) => ({ value: code as string, label: name.en }));
 const courtOptions = [{ value: "", label: "Not shown" }, ...COURTS.map((name) => ({ value: name as string, label: name as string }))];
 const STAGE_NAMES = { group: "Group stage", semifinal: "Semifinal", final: "Final" };

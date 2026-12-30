@@ -1,6 +1,6 @@
 # Messages
 
-This folder contains user-facing translations for the Sarajevo Winter website.
+This folder contains user-facing translations for the BT Organization website.
 
 - `en.json` - English (default locale, served at `/`).
 - `bs.json` - Bosnian (served at `/bs`).
@@ -14,7 +14,7 @@ Top-level keys group strings by surface area:
 - `nav` / `footer` - global chrome.
 - `common` - buttons and microcopy reused across pages.
 - `countdown` - labels for the countdown grid.
-- `hero`, `marquee`, `about`, `stats`, `bento`, `categories`, `venuesSection`, `clubsWall`, `sponsorsSection`, `ctaBlock` - homepage sections.
+- `hero`, `marquee`, `organisation`, `about`, `stats`, `bento`, `categories`, `venuesSection`, `clubsWall`, `sponsorsSection`, `ctaBlock` - homepage sections.
 - `tournament`, `teams`, `schedule`, `venuesPage`, `family`, `sponsors`, `gallery`, `register`, `contact` - per-route pages.
 - `languageSwitcher` - accessible label for the EN/BS/TR switcher.
 

@@ -7,7 +7,7 @@
     "schedule": "Program",
     "venues": "Salonlar",
     "stay": "Konaklama",
-    "teams": "Takımlar",
+    "teams": "Kulüpler",
     "family": "Aileler",
     "sponsors": "Sponsorlar",
     "gallery": "Galeri",
@@ -32,6 +32,8 @@
     "seconds": "SN"
   },
   "hero": {
+    "title": "Saraybosna'da altyapı basketbol turnuvaları",
+    "current": "Güncel turnuva",
     "tagline": "BALKAN BASKETBOLUNUN DÜNYAYLA BULUŞTUĞU YER.",
     "subheadline": "{teams} takım, {categories} kategori ve {countries} ülke. Saraybosna'da dört gün süren mücadele.",
     "ctaPrimary": "Canlı",
@@ -43,6 +45,13 @@
     "courts": "{n} saha",
     "teams": "{n} takım",
     "countries": "{n} ülke"
+  },
+  "organisation": {
+    "eyebrow": "BT Organization",
+    "title": "Saraybosna bizim sahamız.",
+    "p1": "BT Organization, Saraybosna'da uluslararası altyapı basketbol turnuvaları düzenliyor. Kurucusu, eski Fenerbahçe oyuncusu Hasan İbrahimoğlu.",
+    "p2": "Bugüne kadar turnuvalarımızda 100'den fazla kulüpten 5.000'i aşkın sporcu forma giydi.",
+    "p3": "Güncel turnuvamız {event}: {countries} ülkeden {teams} takım, {date}."
   },
   "about": {
     "eyebrow": "Turnuva hakkında",
@@ -102,7 +111,7 @@
     "title": "Stockholm'den İzmir'e.",
     "subtitle": "{countries} ülkeden {clubs} kulüp Saraybosna'ya geliyor. Bir ülke seçin, kimlerin geldiğini görün.",
     "all": "Tüm kulüpler",
-    "more": "Tüm takımlar"
+    "more": "Tüm kulüpler"
   },
   "sponsorsSection": {
     "eyebrow": "Sponsorlar",
@@ -142,7 +151,6 @@
     "play": "Slayt gösterisini başlat"
   },
   "tournament": {
-    "title": "Turnuva",
     "lead": "Saraybosna'da dört gün. Maçlar perşembe günü 16:00'da başlıyor, finaller pazar günü oynanıyor.",
     "countdownLabel": "Turnuvaya kalan süre",
     "categoriesEyebrow": "Kategoriler",
@@ -189,17 +197,19 @@
     }
   },
   "editions": {
-    "eyebrow": "Önceki turnuvalar",
+    "eyebrow": "Turnuvalarımız",
     "title": "Bu ilk turnuvamız değil.",
-    "lead": "Eski Fenerbahçe oyuncusu Hasan İbrahimoğlu, yıllardır altyapı takımlarını Saraybosna'ya getiriyor. Bugüne kadar turnuvalarında 100'den fazla kulüpten 5.000'i aşkın sporcu forma giydi.",
+    "lead": "Bu yılki Sarajevo Winter'a böyle geldik.",
     "sebilj": "Başçarşı'daki Sebil Çeşmesi önünde bir takım",
     "cathedral": "Saraybosna Katedrali önünde bir takım",
     "tour": "Maç aralarında takımlar şehri geziyor.",
-    "trophies": "Ocak 2026 turnuvasının kupaları"
+    "trophies": "Ocak 2026 turnuvasının kupaları",
+    "now": "Şimdi",
+    "currentNote": "{countries} ülkeden {clubs} kulüp ve {teams} takım."
   },
   "teams": {
-    "title": "Takımlar",
-    "lead": "{countries} ülkeden, {clubs} kulüpten {teams} takım. Açıklanan kulüpler aşağıda.",
+    "title": "Kulüpler",
+    "lead": "{countries} ülkeden, {clubs} kulüpten {teams} takım. Kimlerin hangi kategorilerde oynadığını görün.",
     "confirmed": "Açıklanan kulüp",
     "of": "/",
     "search": "Kulüp veya ülke ara",
@@ -423,8 +433,9 @@
     "socialLabel": "Sosyal medya"
   },
   "footer": {
-    "title": "Sarajevo\nWinter 2027.",
-    "lead": "Saraybosna'da altyapı basketbolu. {teams} takım, {clubs} kulüp ve {countries} ülke. Perşembeden pazara dört gün maç.",
+    "eyebrow": "Basketbol turnuvaları",
+    "title": "BT\nOrganization.",
+    "lead": "Saraybosna'da uluslararası altyapı basketbolu. Güncel turnuva: {event}, {date}.",
     "navHeading": "Sayfalar",
     "contactHeading": "İletişim",
     "followHeading": "Takip edin",

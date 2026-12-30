@@ -13,6 +13,8 @@ import { FLAGS } from "./flags";
 import { useCopy } from "./live/copy";
 import { Select } from "./select";
 import { Name } from "@/components/name";
+import { TEAMS } from "@/lib/tournament/schedule";
+import { useCategoryLabel } from "./schedule/parts";
 
 export function TeamsBoard() {
   const t = useTranslations("teams");
@@ -21,6 +23,7 @@ export function TeamsBoard() {
   const lang = useLang();
   const w = useWords();
   const labels = useCopy();
+  const categoryLabel = useCategoryLabel();
   const search = useRef<HTMLInputElement>(null);
   const [sort, setSort] = useState("announced");
   const [country, setCountry] = useState<string>("all");
@@ -113,7 +116,12 @@ export function TeamsBoard() {
                 <Image src={tm.crest} alt="" width={112} height={112} className="absolute inset-0 size-full object-contain" />
               </div>
               <h3 className="mt-5 font-display text-balance text-xl leading-tight tracking-tight md:text-2xl"><Name>{tm.name}</Name></h3>
-              <div className="mt-2 text-sm text-ink/75">{tm.country[lang]}</div>
+              {tm.country && <div className="mt-2 text-sm text-ink/75">{tm.country[lang]}</div>}
+              <ul className="mt-auto flex flex-wrap justify-center gap-1.5 pt-4 text-sm font-medium text-primary">
+                {TEAMS.filter((team) => team.club.crest === tm.crest).map((team) => (
+                  <li key={team.id} className="rounded-sm bg-paper px-1.5 py-0.5">{categoryLabel(team.category)}</li>
+                ))}
+              </ul>
             </article>
           ))
         )}

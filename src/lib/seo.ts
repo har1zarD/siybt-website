@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { langOf, type Lang } from "@/i18n/lang";
 import { routing, type AppPathname } from "@/i18n/routing";
-import { CLUBS, CONTACT, COUNTRIES, EVENT, LOGOS, VENUES } from "@/lib/facts";
+import { CLUBS, CLUBS_WITHOUT_COUNTRY, CONTACT, COUNTRIES, EVENT, LOGOS, VENUES } from "@/lib/facts";
 import { siteOrigin } from "@/lib/site-url";
 import { RESULTS } from "@/lib/tournament/results";
 import { GAMES } from "@/lib/tournament/schedule";
@@ -19,15 +19,9 @@ const { teams, clubs, countries, athletes, courts, date, name, year, minGames } 
 
 const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: string }>> = {
   "/": {
-    en: {
-      title: `${name} ${year} | ${EVENT.title.en}`,
-      description: `${name}, the ${EVENT.title.en}, brings ${teams} youth teams from ${countries} countries to Sarajevo on ${date.en}. Boys U11 to U18, girls U14 and U15.`,
-    },
-    bs: {
-      title: `${name} ${year} | ${EVENT.title.bs}`,
-      description: `${name}, ${EVENT.title.bs}, okuplja ${teams} omladinskih ekipa iz ${countries} zemalja u Sarajevu, ${date.bs} Dječaci U11 do U18, djevojčice U14 i U15.`,
-    },
-    tr: { title: `${name} ${year} | ${EVENT.title.tr}`, description: `${name}, ${EVENT.title.tr}, ${date.tr} tarihlerinde ${countries} ülkeden ${teams} altyapı takımını Saraybosna'da buluşturuyor. Erkekler U11–U18, kızlar U14 ve U15.` },
+    en: { title: `${CONTACT.organization} | Youth basketball tournaments in Sarajevo`, description: `${CONTACT.organization} runs international youth basketball tournaments in Sarajevo. Now: ${name} ${year}, ${teams} teams from ${countries} countries, ${date.en}.` },
+    bs: { title: `${CONTACT.organization} | Omladinski košarkaški turniri u Sarajevu`, description: `${CONTACT.organization} organizuje međunarodne omladinske košarkaške turnire u Sarajevu. Aktuelni turnir je ${name} ${year}: ${teams} ekipa iz ${countries} zemalja, ${date.bs}` },
+    tr: { title: `${CONTACT.organization} | Saraybosna'da altyapı basketbol turnuvaları`, description: `${CONTACT.organization}, Saraybosna'da uluslararası altyapı basketbol turnuvaları düzenliyor. Güncel turnuva ${name} ${year}: ${countries} ülkeden ${teams} takım, ${date.tr}.` },
   },
   "/tournament": {
     en: { title: "Tournament guide: categories, format and rules", description: `Boys U11 to U18, girls U14 and U15, at least ${minGames} games per team and FIBA rules. Everything clubs need to know about ${name}, ${date.en}.` },
@@ -96,6 +90,9 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
   },
 };
 
+// These pages are about the organiser, all others about this year's tournament.
+const ORGANISER_ROUTES: readonly StaticRoute[] = ["/gallery", "/contact"];
+
 export const STATIC_ROUTES = Object.keys(PAGES) as StaticRoute[];
 
 export function localPath(route: StaticRoute, lang: Lang) {
@@ -116,7 +113,7 @@ export async function pageMetadata(route: StaticRoute, locale: string): Promise<
   const lang = langOf(locale);
   const origin = await siteOrigin();
   const { title, description } = PAGES[route][lang];
-  const fullTitle = route === "/" ? title : `${title} | ${name} ${year}`;
+  const fullTitle = route === "/" ? title : `${title} | ${ORGANISER_ROUTES.includes(route) ? CONTACT.organization : `${name} ${year}`}`;
   const url = origin + localPath(route, lang);
   const image = { url: `${origin}/og/${lang}.jpg`, width: 1200, height: 630, alt: `${name} ${year}, ${date[lang]}` };
   return {
@@ -124,7 +121,7 @@ export async function pageMetadata(route: StaticRoute, locale: string): Promise<
     description,
     alternates: { canonical: url, languages: languageUrls(route, origin) },
     robots: isIndexable(route) ? { index: true, follow: true, "max-image-preview": "large" } : { index: false, follow: true },
-    openGraph: { type: "website", siteName: name, title: fullTitle, description, url, locale: { en: "en_GB", bs: "bs_BA", tr: "tr_TR" }[lang], images: [image] },
+    openGraph: { type: "website", siteName: CONTACT.organization, title: fullTitle, description, url, locale: { en: "en_GB", bs: "bs_BA", tr: "tr_TR" }[lang], images: [image] },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
   };
 }
@@ -146,14 +143,14 @@ export async function eventJsonLd(locale: string) {
         telephone: CONTACT.whatsapp.replaceAll(" ", ""),
         sameAs: [CONTACT.instagram, CONTACT.facebook],
       },
-      { "@type": "WebSite", "@id": `${origin}/#website`, name, alternateName: `${name} ${year}`, url: origin, inLanguage: routing.locales, publisher: organizer },
+      { "@type": "WebSite", "@id": `${origin}/#website`, name: CONTACT.organization, alternateName: `${name} ${year}`, url: origin, inLanguage: routing.locales, publisher: organizer },
       {
         "@type": "SportsEvent",
         "@id": `${origin}/#event`,
         name: `${name} ${year}`,
         alternateName: Object.values(EVENT.title),
-        description: PAGES["/"][lang].description,
-        url: origin + localPath("/", lang),
+        description: PAGES["/tournament"][lang].description,
+        url: origin + localPath("/tournament", lang),
         image: [`${origin}/og/${lang}.webp`, origin + LOGOS.crest],
         startDate: EVENT.start.slice(0, 10),
         endDate: EVENT.endDate,
@@ -167,9 +164,12 @@ export async function eventJsonLd(locale: string) {
           address: { "@type": "PostalAddress", streetAddress: venue.address.split(",")[0], addressLocality: "Sarajevo", addressCountry: "BA" },
           geo: { "@type": "GeoCoordinates", latitude: venue.lat, longitude: venue.lng },
         })),
-        competitor: COUNTRIES.flatMap((country) =>
-          CLUBS[country.code].map((club) => ({ "@type": "SportsTeam", name: club, sport: "Basketball", location: { "@type": "Country", name: country[lang] } }))
-        ),
+        competitor: [
+          ...COUNTRIES.flatMap((country) =>
+            CLUBS[country.code].map((club) => ({ "@type": "SportsTeam", name: club, sport: "Basketball", location: { "@type": "Country", name: country[lang] } }))
+          ),
+          ...CLUBS_WITHOUT_COUNTRY.map((club) => ({ "@type": "SportsTeam", name: club, sport: "Basketball" })),
+        ],
       },
     ],
   };

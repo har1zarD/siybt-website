@@ -82,15 +82,15 @@ export function ClubsWall() {
 
         <ul className="mt-6 grid grid-cols-10 gap-2 sm:grid-cols-16 md:gap-y-3 xl:grid-cols-26">
           {ANNOUNCED_CLUBS.map((club, index) => {
-            const off = code !== null && code !== club.country.code;
+            const off = code !== null && code !== club.country?.code;
             return (
               <li key={club.name} className="col-span-2 col-start-(--phone) sm:col-start-(--tablet) xl:col-start-(--desktop)"
                 style={{ "--phone": phone.starts[index], "--tablet": tablet.starts[index], "--desktop": desktop.starts[index] } as CSSProperties}>
                 <button
                   type="button"
                   title={club.name}
-                  aria-pressed={code === club.country.code}
-                  onClick={() => toggle(club.country.code)}
+                  aria-pressed={code !== null && code === club.country?.code}
+                  onClick={() => club.country && toggle(club.country.code)}
                   className={`relative mx-auto block aspect-square w-full max-w-28 rounded-card transition-opacity hover:bg-white/75 ${off ? "opacity-35 hover:opacity-100" : ""}`}
                 >
                   <Image src={club.crest} alt={club.name} width={112} height={112}

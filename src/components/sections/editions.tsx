@@ -1,8 +1,11 @@
 import { Photo } from "@/components/photo";
 import { langOf } from "@/i18n/lang";
 import { getLocale, getTranslations } from "next-intl/server";
-import { EDITIONS } from "@/lib/facts";
+import { EDITIONS, EVENT } from "@/lib/facts";
 import { Name } from "@/components/name";
+
+const EVENT_COUNTS = { teams: EVENT.teams, clubs: EVENT.clubs, countries: EVENT.countries };
+const current = { name: EVENT.name, date: EVENT.date, note: EVENT.title };
 
 export async function Editions() {
   const t = await getTranslations("editions");
@@ -16,12 +19,15 @@ export async function Editions() {
           <h2 className="mt-2 text-big text-[var(--color-ink)]">{t("title")}</h2>
           <p className="mt-6 max-w-xl leading-relaxed text-[var(--color-ink)]/70">{t("lead")}</p>
           <ol className="mt-10 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)]">
-            {EDITIONS.map((edition) => (
+            {[current, ...EDITIONS].map((edition) => (
               <li key={edition.date.en} className="grid gap-x-8 gap-y-2 py-6 lg:grid-cols-[10rem_1fr]">
                 <span className="text-ink/75">{edition.date[lang]}</span>
                 <div>
-                  <h3 className="font-display text-2xl leading-tight md:text-3xl"><Name>{edition.name}</Name></h3>
-                  <p className="mt-2 max-w-lg leading-relaxed text-[var(--color-ink)]/70">{edition.note[lang]}</p>
+                  <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-2xl leading-tight md:text-3xl">
+                    <Name>{edition.name}</Name>
+                    {edition === current && <span className="rounded-sm bg-accent px-2 py-0.5 font-sans text-sm font-semibold">{t("now")}</span>}
+                  </h3>
+                  <p className="mt-2 max-w-lg leading-relaxed text-[var(--color-ink)]/70">{edition === current ? t("currentNote", EVENT_COUNTS) : edition.note[lang]}</p>
                 </div>
               </li>
             ))}

@@ -57,7 +57,7 @@ export const ALBUMS: { title: Text; shots: Shot[] }[] = [
     ]),
   },
   {
-    title: { en: "Winter Cup, January 2025", bs: "Winter Cup, januar 2025.", tr: "Kış Kupası, Ocak 2025" },
+    title: { en: "Winter, January 2025", bs: "Zima, januar 2025.", tr: "Kış, Ocak 2025" },
     shots: shots([
       ["winter25-champions", "Winners with the trophy", "Pobjednici s peharom", "Kupayla şampiyonlar"],
       ["winter25-medals", "Medals and a trophy", "Medalje i pehar", "Madalyalar ve kupa"],

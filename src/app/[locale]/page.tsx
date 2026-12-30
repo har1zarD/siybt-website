@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/hero";
 import { LiveStrip } from "@/components/live/strip";
 import { MarqueeBar } from "@/components/sections/marquee-bar";
 import { About } from "@/components/sections/about";
+import { Editions } from "@/components/sections/editions";
 import { Stats } from "@/components/sections/stats";
 import { Bento } from "@/components/sections/bento";
 import { Categories } from "@/components/sections/categories";
@@ -24,12 +25,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero />
       <LiveStrip />
       <MarqueeBar />
-      <About />
+      <About of="organisation" />
       <Stats />
       <Bento />
       <Categories />
       <VenuesPreview />
       <ClubsWall />
+      <Editions />
       <Gallery />
       <CtaBlock />
     </>

@@ -1,4 +1,4 @@
-import { CATEGORIES, CLUBS, CONTACT, COUNTRIES, EVENT, HOTELS, PACKAGE, VENUES } from "@/lib/facts";
+import { CATEGORIES, CLUBS, CLUBS_WITHOUT_COUNTRY, CONTACT, COUNTRIES, EDITIONS, EVENT, HOTELS, PACKAGE, VENUES } from "@/lib/facts";
 import { routing } from "@/i18n/routing";
 import { isIndexable, localPath, pageCopy, STATIC_ROUTES } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
@@ -7,9 +7,13 @@ import { siteOrigin } from "@/lib/site-url";
 export async function GET() {
   const origin = await siteOrigin();
   const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join("\n");
-  const text = `# ${EVENT.name} ${EVENT.year}
+  const text = `# ${CONTACT.organization}
 
-> ${EVENT.name} is the ${EVENT.title.en}, a youth tournament in Sarajevo, Bosnia and Herzegovina, on ${EVENT.date.en}. Bosnian name: ${EVENT.name}, ${EVENT.title.bs}.
+> ${CONTACT.organization} runs international youth basketball tournaments in Sarajevo, Bosnia and Herzegovina. The current one is ${EVENT.name} ${EVENT.year}.
+
+## Current tournament: ${EVENT.name} ${EVENT.year}
+
+${EVENT.name} is the ${EVENT.title.en}, a youth tournament in Sarajevo, Bosnia and Herzegovina, on ${EVENT.date.en}. Bosnian name: ${EVENT.name}, ${EVENT.title.bs}.
 
 ## Key facts
 ${list([
@@ -30,8 +34,11 @@ ${list(VENUES.map((venue) => `${venue.name}: ${venue.courts.length} ${venue.cour
 ## Accommodation
 ${list([...HOTELS.map((hotel) => `${hotel.name}, ${hotel.stars} stars, ${hotel.address}`), ...PACKAGE.includes.en, PACKAGE.price.en])}
 
-## Announced clubs
-${list(COUNTRIES.map((country) => `${country.en}: ${CLUBS[country.code].join(", ")}`))}
+## Clubs
+${list([...COUNTRIES.map((country) => `${country.en}: ${CLUBS[country.code].join(", ")}`), ...CLUBS_WITHOUT_COUNTRY])}
+
+## Earlier tournaments
+${list(EDITIONS.map((edition) => `${edition.name}, ${edition.date.en}: ${edition.note.en}`))}
 
 ## Contact
 ${list([`WhatsApp: ${CONTACT.whatsapp}`, `Phone (Bosnia and Herzegovina): ${CONTACT.phone}`, `Email: ${CONTACT.email}`, `Instagram: ${CONTACT.instagram}`])}

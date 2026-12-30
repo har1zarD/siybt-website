@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
-import { EVENT, LOGOS } from "@/lib/facts";
+import { CONTACT, LOGOS } from "@/lib/facts";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "./language-switcher";
 import Image from "next/image";
@@ -81,9 +81,9 @@ export function SiteNav() {
       )}
     >
       <div className={cn("container-edge mx-auto flex w-full items-center justify-between xl:gap-5", scrolled ? "py-2.5" : "py-4")}>
-        <Link href="/" onClick={() => closeIfCurrent("/")} className={cn("flex items-center gap-2 sm:gap-3 transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")} aria-label={EVENT.name}>
-          <Image src={LOGOS.crest} alt="" width={40} height={40} loading="eager" className="h-9 w-9 object-contain" />
-          <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-20 max-[345px]:w-17"><Name>{EVENT.name}<span className="hidden sm:inline"> {EVENT.year}</span></Name></span>
+        <Link href="/" onClick={() => closeIfCurrent("/")} className={cn("flex items-center gap-2 sm:gap-3 transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")} aria-label={CONTACT.organization}>
+          <Image src={LOGOS.bt} alt="" width={48} height={48} loading="eager" className="size-11 object-contain" />
+          <span className="font-display text-base uppercase leading-tight tracking-[0.06em] max-sm:w-28"><Name>{CONTACT.organization}</Name></span>
         </Link>
 
         <nav className={cn("hidden xl:flex items-center gap-5 2xl:gap-7 text-[0.9375rem] font-medium transition-colors", tone === "snow" ? "text-[var(--color-snow)]" : "text-[var(--color-ink)]")}>

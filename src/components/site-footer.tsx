@@ -34,9 +34,9 @@ export function SiteFooter() {
         {/* columns */}
         <div className="grid gap-9 text-center sm:grid-cols-2 lg:grid-cols-12 lg:gap-6 lg:text-left xl:gap-10">
           <div className="sm:col-span-2 lg:col-span-4">
-            <div className="text-eyebrow text-snow/75 flex flex-col items-center gap-5 lg:flex-row lg:gap-3"><Image src={LOGOS.crest} width={88} height={88} className="size-16 lg:size-13" sizes="(min-width: 1024px) 52px, 64px" alt={EVENT.name} />{EVENT.date[lang]}</div>
+            <div className="text-eyebrow text-snow/75 flex flex-col items-center gap-5 lg:flex-row lg:gap-3"><Image src={LOGOS.bt} width={96} height={96} className="size-20 lg:size-16" sizes="(min-width: 1024px) 64px, 80px" alt="" />{t("eyebrow")}</div>
             <h2 className="mt-6 whitespace-pre-line font-display leading-tight text-[clamp(44px,4.6vw,76px)] [hyphens:none]" lang="en">{t("title")}</h2>
-            <p className="mx-auto mt-5 max-w-md text-balance text-base lg:mx-0 text-snow/85 leading-relaxed">{t("lead", { teams: EVENT.teams, clubs: EVENT.clubs, countries: EVENT.countries })}</p>
+            <p className="mx-auto mt-5 max-w-md text-balance text-base lg:mx-0 text-snow/85 leading-relaxed">{t("lead", { event: `${EVENT.name} ${EVENT.year}`, date: EVENT.date[lang] })}</p>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3">
@@ -68,13 +68,13 @@ export function SiteFooter() {
             <ul className="mt-6 space-y-3 text-sm text-snow/90">
               <li><a href={CONTACT.instagram} className="hover:text-accent">Instagram</a></li>
               <li><a href={CONTACT.facebook} className="hover:text-accent">Facebook</a></li>
-              <li><Image className="mx-auto lg:mx-0" src={LOGOS.bt} alt={CONTACT.organization} width={60} height={60} /></li>
+              <li><Image className="mx-auto lg:mx-0" src={LOGOS.crest} alt={`${EVENT.name} ${EVENT.year}`} width={72} height={72} /></li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 flex flex-col items-center gap-4 border-t text-center border-white/10 pt-6 text-xs text-snow/75 md:flex-row md:items-center md:justify-between">
-          <div>© {EVENT.year} <Name>{EVENT.name}</Name>. {t("rights")}</div>
+          <div>© {EVENT.year} <Name>{CONTACT.organization}</Name>. {t("rights")}</div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             {(["privacy", "terms"] as const).map((key) => (
               <a key={key} href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(t(key))}`}
@@ -89,7 +89,7 @@ export function SiteFooter() {
       {/* giant wordmark background */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex justify-center overflow-hidden leading-[0.78]">
         <span className="font-display text-[clamp(180px,30vw,520px)] tracking-[-0.04em] text-white opacity-[0.04] whitespace-nowrap">
-          SARAJEVO WINTER
+          BT ORGANIZATION
         </span>
       </div>
     </footer>

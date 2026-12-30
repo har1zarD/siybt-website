@@ -31,7 +31,7 @@ async function sendMail(d: z.infer<typeof schema>) {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM || `${EVENT.name} <${CONTACT.email}>`,
+      from: process.env.RESEND_FROM || `${CONTACT.organization} <${CONTACT.email}>`,
       to: [CONTACT.email],
       reply_to: d.email,
       subject: `[Register] ${d.clubName}`,

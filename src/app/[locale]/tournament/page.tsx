@@ -2,10 +2,11 @@ import { pageMetadata } from "@/lib/seo";
 import { langOf } from "@/i18n/lang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
+import { Name } from "@/components/name";
 import { Countdown } from "@/components/countdown";
 import { EVENT } from "@/lib/facts";
 import { Categories } from "@/components/sections/categories";
-import { Editions } from "@/components/sections/editions";
+import { About } from "@/components/sections/about";
 import { CtaBlock } from "@/components/sections/cta-block";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -30,7 +31,7 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
     <>
       <PageHero
         eyebrow={nav("tournament")}
-        title={t("title")}
+        title={<Name>{EVENT.name} {EVENT.year}</Name>}
         lead={t("lead")}
         variant="tournament"
         index={1}
@@ -45,6 +46,8 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
           <Countdown tone="ink" />
         </div>
       </section>
+
+      <About of="about" />
 
       <Categories tournament />
 
@@ -84,8 +87,6 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
           </div>
         </div>
       </section>
-
-      <Editions />
 
       {/* rules + faq */}
       <section className="container-edge mx-auto py-12 md:py-20">

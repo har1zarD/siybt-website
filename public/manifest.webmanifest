@@ -1,7 +1,7 @@
 {
-  "name": "Sarajevo Winter 2027",
-  "short_name": "Sarajevo Winter",
-  "description": "Sarajevo Winter 2027 · 7th International Basketball Tournament",
+  "name": "BT Organization",
+  "short_name": "BT Organization",
+  "description": "International youth basketball tournaments in Sarajevo",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f4f7fc",

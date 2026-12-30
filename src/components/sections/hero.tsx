@@ -1,10 +1,10 @@
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/i18n/lang";
 import { Link } from "@/i18n/navigation";
-import { EVENT, CATEGORIES } from "@/lib/facts";
+import { CATEGORIES, CONTACT, COUNTRIES, EVENT, LOGOS } from "@/lib/facts";
 import { POSTERS } from "@/lib/hero-images";
 import previews from "@/lib/image-previews.json";
 import { Countdown } from "@/components/countdown";
@@ -44,19 +44,27 @@ export function Hero() {
         <div className="flex items-center justify-between gap-3 text-eyebrow text-snow/90">
           <span className="flex items-center gap-2 text-accent max-md:text-[clamp(0.6875rem,3.25vw,0.75rem)] md:gap-3">
             <span aria-hidden className="size-2 shrink-0 bg-accent" />
-            <span>{EVENT.date[lang]} · <Name>Sarajevo</Name></span>
+            <span><Name>Sarajevo</Name> · {COUNTRIES[0][lang]}</span>
           </span>
           <span className="hidden md:inline">N 43°51′ · E 18°25′</span>
         </div>
 
         <div className="flex flex-col gap-[clamp(1rem,3svh,1.75rem)] md:gap-9">
           <h1 className="animate-rise">
-            <span className="block text-[min(13.2vw,76px)] md:text-[clamp(64px,min(9.6vw,19svh),172px)]"><Name>{EVENT.name}</Name></span>{" "}
-            <span className="mt-2 block text-[min(6.8vw,40px)] leading-tight text-balance text-accent md:text-[clamp(32px,min(4.7vw,9.3svh),84px)]">{EVENT.title[lang]}</span>
+            <span className="block text-[min(13.2vw,76px)] md:text-[clamp(64px,min(9.6vw,19svh),172px)]"><Name>{CONTACT.organization}</Name></span>{" "}
+            <span className="mt-2 block text-[min(6.8vw,40px)] leading-tight text-balance text-accent md:text-[clamp(32px,min(4.7vw,9.3svh),84px)]">{t("title")}</span>
           </h1>
 
           <div className="grid items-center gap-[inherit] sm:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-10">
-            <p className="max-w-md text-base leading-snug md:text-lg md:leading-relaxed">{t("subheadline", { teams: EVENT.teams, countries: EVENT.countries, categories: CATEGORIES.length })}</p>
+            <Link href="/tournament" className="group flex max-w-md items-center gap-4">
+              <Image src={LOGOS.crest} alt="" width={112} height={112} loading="eager" className="size-20 shrink-0 md:size-28" />
+              <span>
+                <span className="block text-eyebrow text-accent">{t("current")}</span>
+                <span className="mt-1 block font-display text-2xl leading-tight uppercase underline-offset-4 group-hover:underline md:text-3xl"><Name>{EVENT.name} {EVENT.year}</Name></span>
+                <span className="mt-1 block leading-snug">{EVENT.date[lang]}</span>
+                <span className="mt-1 block text-sm leading-snug text-snow/85 max-md:hidden">{t("subheadline", { teams: EVENT.teams, countries: EVENT.countries, categories: CATEGORIES.length })}</span>
+              </span>
+            </Link>
             <Countdown />
             <div className="flex flex-wrap gap-2.5 sm:col-span-2 sm:gap-3 lg:col-span-1 lg:justify-end">
               <Link href="/live" className="press-button" data-tone="live" data-shine>

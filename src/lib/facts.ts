@@ -172,7 +172,7 @@ export const COUNTRIES = [
 ] as const satisfies readonly (Text & { code: string; intro: Text })[];
 
 export const CLUBS: Record<(typeof COUNTRIES)[number]["code"], readonly string[]> = {
-  BA: ["KK Bosna BH Telecom", "KK Ilidža", "KK Realway", "KK MVP Sarajevo", "Huskies", "KK Radnički Goražde", "KK Lokomotiva Mostar"],
+  BA: ["KK Bosna BH Telecom", "KK Ilidža", "KK MVP Sarajevo", "Huskies", "KK Radnički Goražde", "KK Lokomotiva Mostar"],
   HR: ["KK Belišće", "KK Dubrava", "KK Larus", "KK Vrijednosnice Osijek"],
   SI: ["Kansai Helios Domžale", "KK Triglav"],
   RS: ["KK Danubius", "Basketball Academy Vizura", "ŽKK Proleter", "KK Budućnost Novi Sad", "KK Čubi"],
@@ -188,11 +188,13 @@ export const CLUBS: Record<(typeof COUNTRIES)[number]["code"], readonly string[]
   SK: ["RIM Basket Košice", "Basketbal Malacky", "BK Pezinok"],
 };
 
+/** Clubs in the schedule whose country the organiser has not given. */
+export const CLUBS_WITHOUT_COUNTRY: readonly string[] = ["All4u Travel"];
+
 // Club crests from the organiser's welcome posters, files in public/clubs.
 export const CRESTS: Record<string, string> = {
   "KK Bosna BH Telecom": "bosna",
   "KK Ilidža": "ilidza",
-  "KK Realway": "realway",
   "KK MVP Sarajevo": "mvp",
   "Huskies": "huskies",
   "KK Radnički Goražde": "radnicki",
@@ -227,6 +229,7 @@ export const CRESTS: Record<string, string> = {
   "RIM Basket Košice": "rim",
   "Basketbal Malacky": "malacky",
   "BK Pezinok": "pezinok",
+  "All4u Travel": "all4u",
 };
 
 export type Venue = {
@@ -405,12 +408,12 @@ export const EDITIONS = [
     },
   },
   {
-    name: "Sarajevo Realway Winter Cup",
+    name: "Sarajevo Winter",
     date: { en: "17–19 January 2025", bs: "17–19. januara 2025.", tr: "17–19 Ocak 2025" },
     note: {
-      en: "More than 500 players from 7 countries, organised together with KK Realway.",
-      bs: "Više od 500 igrača iz 7 zemalja, u saradnji s KK Realway.",
-      tr: "7 ülkeden 500'den fazla oyuncu; KK Realway ile birlikte düzenlendi.",
+      en: "More than 500 players came from 7 countries.",
+      bs: "Igralo je više od 500 igrača iz 7 zemalja.",
+      tr: "7 ülkeden 500'den fazla oyuncu katıldı.",
     },
   },
   {

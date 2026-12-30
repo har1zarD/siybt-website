@@ -1,10 +1,14 @@
 import type { Lang } from "@/i18n/lang";
-import { CLUBS, COUNTRIES, CRESTS } from "./facts";
+import { CLUBS, CLUBS_WITHOUT_COUNTRY, COUNTRIES, CRESTS } from "./facts";
 
-// The organiser announced clubs by country, without age divisions or team rosters.
-export const ANNOUNCED_CLUBS = COUNTRIES.flatMap((country) =>
-  CLUBS[country.code].map((name) => ({ name, country, crest: `/clubs/${CRESTS[name]}.webp` }))
-);
+type AnnouncedClub = { name: string; crest: string; country?: (typeof COUNTRIES)[number] };
+const announced = (name: string, country?: AnnouncedClub["country"]): AnnouncedClub => ({ name, country, crest: `/clubs/${CRESTS[name]}.webp` });
+
+// The clubs of this year's schedule by country, without age divisions or team rosters.
+export const ANNOUNCED_CLUBS = [
+  ...COUNTRIES.flatMap((country) => CLUBS[country.code].map((name) => announced(name, country))),
+  ...CLUBS_WITHOUT_COUNTRY.map((name) => announced(name)),
+];
 
 export function normalize(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{Mark}/gu, "").replaceAll("đ", "d").trim();
@@ -13,8 +17,8 @@ export function normalize(value: string) {
 export function findClubs(query: string, country: string, sort: string, locale: Lang) {
   const search = normalize(query);
   const clubs = ANNOUNCED_CLUBS.filter((club) =>
-    (country === "all" || club.country.code === country) &&
-    normalize(`${club.name} ${club.country[locale]}`).includes(search)
+    (country === "all" || club.country?.code === country) &&
+    normalize(`${club.name} ${club.country?.[locale] ?? ""}`).includes(search)
   );
   if (sort !== "announced") {
     const collator = new Intl.Collator(locale);
