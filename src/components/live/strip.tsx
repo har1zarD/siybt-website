@@ -82,7 +82,7 @@ export function LiveStrip() {
             </span>
             {next.length > 0 && <span className="text-accent">{schedule(`days.${next[0].day}.title`)} · {next[0].time}</span>}
           </h2>
-          <Link href={playing ? "/live" : "/results"} className="press-button shrink-0 max-sm:px-3 max-sm:[&>svg]:hidden" data-tone="light" data-size="sm">
+          <Link href={playing ? "/live" : "/results"} className="press-button shrink-0" data-tone="light" data-size="sm">
             {playing ? t.live : t.results}<ArrowRight aria-hidden />
           </Link>
         </div>

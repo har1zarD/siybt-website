@@ -11,8 +11,6 @@ const daily = DAYS.map((day) => {
   return { day, count: times.length, first: times[0], last: times.at(-1) };
 });
 
-const action = "press-button sm:px-3 sm:text-base xl:px-5 xl:text-[1.0625rem]";
-
 export function CtaBlock() {
   const lang = useLang();
   const t = useTranslations("ctaBlock");
@@ -34,10 +32,10 @@ export function CtaBlock() {
             </h2>
           </div>
           <div className="flex flex-wrap gap-2.5 px-(--edge) max-sm:py-4 sm:gap-3">
-            <Link href="/live" className={action} data-tone="live" data-shine>
+            <Link href="/live" className="press-button" data-tone="live" data-shine>
               <span aria-hidden className="live-dot" />{nav("live")}
             </Link>
-            <Link href="/schedule" className={action} data-shine>
+            <Link href="/schedule" className="press-button" data-shine>
               {nav("schedule")}<ArrowRight aria-hidden />
             </Link>
           </div>

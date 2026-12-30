@@ -117,8 +117,10 @@ export function SiteNav() {
             onClick={() => setMenuPath(open ? null : pathname)}
             aria-label={t("menu")}
             aria-expanded={open}
-            data-tone={tone === "snow" ? "light" : "outline"}
-            className="raise xl:hidden inline-flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-input"
+            className={cn(
+              "xl:hidden inline-flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-input border transition-colors active:bg-accent active:text-ink",
+              tone === "snow" ? "border-white/30 text-snow" : "border-line-strong text-ink"
+            )}
           >
             <span className={cn("h-px w-5 bg-current transition-transform", open && "translate-y-[3px] rotate-45")} />
             <span className={cn("h-px w-5 bg-current transition-transform", open && "-translate-y-[3px] -rotate-45")} />

@@ -175,7 +175,7 @@
 
   .rounded-pill { border-radius: var(--radius-pill); }
   .rounded-card { border-radius: var(--radius-md); }
-  .rounded-input { border-radius: var(--radius-lg); }
+  .rounded-input { border-radius: var(--radius-sm); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -285,71 +285,91 @@
     .category-photo { min-height: clamp(17rem, 56svh, 100svh - 17rem); }
   }
 
-  /* One surface for everything that is pressed: light from above, a soft shadow below, and it sinks under the finger.
-     --face is the colour. Used by .press-button (main links), .raise (icon buttons) and .raise-on (the chosen tab). */
+  /* Everything that is pressed: a flat face on a darker edge, like a key. It goes down on its edge under the finger.
+     Used by .press-button (main links, in the type of the headings), .raise (icon buttons) and .raise-on (the chosen tab). */
   .press-button, .raise, .raise-on[aria-pressed="true"] {
     --face: var(--color-accent);
-    --shine: rgb(255 255 255 / 0.42);
-    --lip: rgb(255 255 255 / 0.65);
-    --rim: color-mix(in oklab, var(--face), var(--color-ink) 26%);
-    --drop: rgb(0 22 56 / 0.42);
+    --edge-color: #dba914;
+    --cell: #f7cd36;
+    --ledge: 3px;
     border: 0;
-    background: linear-gradient(var(--shine), transparent 52%, rgb(0 10 30 / 0.07)) var(--face);
-    box-shadow: inset 0 1px 0 var(--lip), inset 0 -1px 0 rgb(0 10 30 / 0.12), 0 0 0 1px var(--rim), 0 1px 2px var(--drop), 0 8px 16px -8px var(--drop);
-    transition: background-color 180ms, color 180ms, box-shadow 180ms, translate 180ms var(--ease-out-expo), scale 180ms var(--ease-out-expo);
+    background: var(--face);
+    box-shadow: inset 0 calc(var(--ledge) * -1) 0 var(--edge-color), 0 10px 18px -10px rgb(0 22 56 / 0.5);
+    transition: background-color 160ms, color 160ms, box-shadow 160ms, translate 120ms;
     -webkit-tap-highlight-color: transparent;
   }
   .press-button {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
     min-height: 3.25rem;
-    padding: 0.5rem 1.5rem;
-    border-radius: 0.625rem;
+    padding: 0.5rem 1.375rem calc(0.5rem + var(--ledge));
+    border-radius: var(--radius-sm);
     color: var(--color-ink);
-    font-size: 1.0625rem;
-    font-weight: 600;
+    font-family: var(--font-display), Impact, sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 400;
     line-height: 1.25;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
-  .press-button[data-size="sm"] { min-height: 2.75rem; padding-inline: 1.25rem; font-size: 0.9375rem; }
-  .press-button > svg { flex: none; width: 1.125rem; height: 1.125rem; transition: transform 220ms var(--ease-out-expo); }
+  .press-button[data-size="sm"] { min-height: 2.75rem; padding-inline: 1rem; font-size: 1.0625rem; }
+  .press-button > svg { flex: none; width: 1.125rem; height: 1.125rem; }
+  /* The arrow has its own field at the end of the button. */
+  .press-button:has(> .lucide-arrow-right) { --field: 2.875rem; padding-inline: 1.125rem calc(var(--field) + 1.125rem); }
+  .press-button[data-size="sm"]:has(> .lucide-arrow-right) { --field: 2.375rem; padding-inline: 0.875rem calc(var(--field) + 0.875rem); }
+  .press-button > .lucide-arrow-right {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: var(--field);
+    height: calc(100% - var(--ledge));
+    padding-inline: calc((var(--field) - 1.125rem) / 2);
+    border-radius: 0 var(--radius-sm) 0 0;
+    background: var(--cell);
+    transition: background-color 160ms, padding 220ms var(--ease-out-expo);
+  }
 
-  :is(.press-button, .raise, .raise-on[aria-pressed="true"])[data-tone="dark"] { --face: #06285c; --shine: rgb(255 255 255 / 0.13); --lip: rgb(255 255 255 / 0.24); --rim: #001638; color: var(--color-snow); }
-  :is(.press-button, .raise, .raise-on[aria-pressed="true"])[data-tone="blue"] { --face: var(--color-primary); --shine: rgb(255 255 255 / 0.16); --lip: rgb(255 255 255 / 0.32); color: var(--color-snow); }
-  :is(.press-button, .raise)[data-tone="outline"] { --face: var(--color-snow); --rim: rgb(0 22 56 / 0.2); --drop: rgb(0 22 56 / 0.24); color: var(--color-ink); }
-  .press-button[data-tone="live"] { --face: var(--color-live); --shine: rgb(255 255 255 / 0.15); --lip: rgb(255 255 255 / 0.38); --rim: #8f0f15; color: var(--color-snow); }
-  /* Glass, for dark photos. */
-  :is(.press-button, .raise)[data-tone="light"] { --face: rgb(8 32 74 / 0.62); --shine: rgb(255 255 255 / 0.14); --lip: rgb(255 255 255 / 0.3); --rim: rgb(255 255 255 / 0.26); color: var(--color-snow); backdrop-filter: blur(10px); }
+  :is(.press-button, .raise)[data-tone="dark"] { --face: var(--color-ink); --edge-color: var(--color-primary); --cell: #0b2a5c; color: var(--color-snow); }
+  :is(.press-button, .raise)[data-tone="blue"] { --face: var(--color-primary); --edge-color: var(--color-primary-deep); color: var(--color-snow); }
+  .raise-on[aria-pressed="true"][data-tone="blue"] { --face: var(--color-primary); --edge-color: var(--color-accent); color: var(--color-snow); }
+  :is(.press-button, .raise)[data-tone="outline"] { --face: var(--color-snow); --edge-color: #a9b9d2; --cell: var(--color-paper-warm); color: var(--color-ink); }
+  .press-button[data-tone="live"] { --face: var(--color-live); --edge-color: #8b0d13; --cell: #b3141b; color: var(--color-snow); }
+  :is(.press-button, .raise)[data-tone="light"] {
+    --ledge: 0px;
+    --face: rgb(0 22 56 / 0.5);
+    --edge-color: rgb(255 255 255 / 0.4);
+    --cell: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 0 0 1px var(--edge-color);
+    color: var(--color-snow);
+  }
   /* In the header it is a pill, as tall as the language switcher beside it. */
-  .press-button[data-tone="live"][data-size="sm"] { min-height: 2.625rem; padding: 0 1.125rem 0 1rem; border-radius: 999px; }
+  .press-button[data-tone="live"][data-size="sm"] { --ledge: 0px; min-height: 2.625rem; padding: 0 1.125rem 0 1rem; border-radius: 999px; }
 
   @media (hover: hover) {
-    :is(.press-button, .raise):hover {
-      --face: var(--color-accent-glow);
-      translate: 0 -1px;
-      box-shadow: inset 0 1px 0 var(--lip), inset 0 -1px 0 rgb(0 10 30 / 0.12), 0 0 0 1px var(--rim), 0 2px 4px var(--drop), 0 14px 22px -10px var(--drop);
-    }
-    :is(.press-button, .raise)[data-tone="dark"]:hover { --face: #0b3a80; }
+    :is(.press-button, .raise):hover { --face: var(--color-accent-glow); }
+    :is(.press-button, .raise)[data-tone="dark"]:hover { --face: var(--color-primary-deep); --edge-color: var(--color-accent); }
     :is(.press-button, .raise)[data-tone="blue"]:hover { --face: #0a5ac8; }
-    :is(.press-button, .raise)[data-tone="outline"]:hover { --face: #fffbe8; }
-    :is(.press-button, .raise)[data-tone="light"]:hover { --face: rgb(28 66 130 / 0.8); }
-    .press-button[data-tone="live"]:hover { --face: #d9222b; }
-    .press-button:hover > .lucide-arrow-right { transform: translateX(4px); }
+    :is(.press-button, .raise)[data-tone="outline"]:hover { --edge-color: var(--color-accent); }
+    :is(.press-button, .raise)[data-tone="light"]:hover { --face: rgb(0 74 173 / 0.9); --edge-color: var(--color-accent); }
+    .press-button[data-tone="live"]:hover { --face: #da2029; }
+    .press-button:hover > .lucide-arrow-right { padding-inline: calc((var(--field) - 1.125rem) / 2 + 4px) calc((var(--field) - 1.125rem) / 2 - 4px); }
   }
   :is(.press-button, .raise):active, .press-button[data-pending] {
-    translate: 0 1px;
-    scale: 0.985;
-    box-shadow: inset 0 2px 5px rgb(0 10 30 / 0.28), 0 0 0 1px var(--rim), 0 1px 1px var(--drop);
+    translate: 0 2px;
+    box-shadow: inset 0 calc(var(--ledge) * -1) 0 var(--edge-color), 0 3px 6px -3px rgb(0 22 56 / 0.5);
   }
   :is(.press-button, .raise, .raise-on):focus-visible { box-shadow: 0 0 0 3px var(--color-ink); }
 
-  /* The pressed link turns its icon into a ring until the new page is there. The width does not change. */
-  .press-button[data-pending] > svg { display: none; }
-  .press-button[data-pending]:has(> svg)::after {
+  /* The arrow of the pressed link turns into a ring until the new page is there. */
+  .press-button[data-pending] > .lucide-arrow-right { color: transparent; }
+  .press-button[data-pending]:has(> .lucide-arrow-right)::after {
     content: "";
+    position: absolute;
+    top: calc(50% - 0.5625rem - var(--ledge) / 2);
+    right: calc((var(--field) - 1.125rem) / 2);
     width: 1.125rem;
     height: 1.125rem;
     border: 2.5px solid rgb(from currentColor r g b / 0.28);
@@ -376,19 +396,10 @@
   @keyframes music-bar { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
   @keyframes live-ping { from { transform: scale(1); opacity: 0.8; } 80%, to { transform: scale(2.75); opacity: 0; } }
 
-  .press-button[data-shine] {
-    font-weight: 700;
-    white-space: normal;
-    text-align: center;
-  }
+  .press-button[data-shine] { white-space: normal; text-align: center; }
   @media (width < 40rem) {
-    .press-button[data-shine] {
-      flex: 1 0 auto;
-      max-width: 100%;
-      padding-inline: 0.625rem;
-      gap: 0.5rem;
-      font-size: clamp(0.875rem, 4.3vw, 1.0625rem);
-    }
+    .press-button[data-shine] { flex: 1 0 auto; max-width: 100%; padding-inline: 0.75rem; font-size: clamp(0.9375rem, 4.8vw, 1.1875rem); }
+    .press-button[data-shine]:has(> .lucide-arrow-right) { --field: clamp(2.125rem, 11vw, 2.875rem); padding-inline: 0.75rem calc(var(--field) + 0.75rem); }
   }
 
   .match-link {
@@ -477,7 +488,7 @@
   .select-trigger {
     display: flex; align-items: center; gap: 0.75rem;
     width: 100%; min-height: 3rem; padding: 0.625rem 1rem;
-    border: 1px solid var(--select-line); border-radius: var(--radius-lg);
+    border: 1px solid var(--select-line); border-radius: var(--radius-sm);
     background: var(--select-bg); color: var(--select-fg);
     font-size: 0.875rem; line-height: 1.25rem; text-align: left;
     box-shadow: 0 1px 2px rgb(0 22 56 / 0.1), 0 6px 12px -8px rgb(0 22 56 / 0.3);
