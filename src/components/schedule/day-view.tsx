@@ -117,25 +117,28 @@ export function DayView({ day }: { day: Day | "all" }) {
   return (
     <>
       <style media="print">{"@page { size: A4 landscape; margin: 8mm; }"}</style>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="text-[clamp(2rem,3.8vw,4rem)]">{day === "all" ? t("allDays") : t(`days.${day}.title`)}</h2>
-        {all.length > 0 && <p className="text-ink/80 md:text-lg">{day === "all" ? `${t("gameCount", { n: all.length })} · ${courtsIn(all).length} ${t("counters.courts")}`
-          : t("dayLead", { n: all.length, courts: courtsIn(all).length, time: all[0].time })}</p>}
-      </div>
+      <div className="container-edge mx-auto print:px-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 className="text-[clamp(2rem,3.8vw,4rem)]">{day === "all" ? t("allDays") : t(`days.${day}.title`)}</h2>
+          {all.length > 0 && <p className="text-ink/80 md:text-lg">{day === "all" ? `${t("gameCount", { n: all.length })} · ${courtsIn(all).length} ${t("counters.courts")}`
+            : t("dayLead", { n: all.length, courts: courtsIn(all).length, time: all[0].time })}</p>}
+        </div>
 
-      <div className="relative mt-5 flex flex-wrap items-end has-[dialog[open]]:z-40 gap-3 border-t border-line-strong pt-4 print:hidden">
-        <CategorySelect label={t("filterCategory")} labelClassName={filterLabel} all={t("allCategories")}
-          codes={new Set(all.filter(onCourt).map((game) => game.category))}
-          value={category} onChange={setCategory} className="min-w-0 flex-1 basis-36 sm:max-w-64" />
-        <Select label={t("filterCourt")} labelClassName={filterLabel} closeLabel={labels.close}
-          value={court} onChange={setCourt} className="min-w-0 flex-1 basis-36 sm:max-w-64"
-          options={[{ value: "all", label: t("allCourts") }, ...courtsIn(all.filter(inCategory)).map((name) => ({ value: name, label: STREAMED.includes(name) ? `${name} · ${t("live")}` : name }))]} />
-        {filtered && <FilterReset count={t("gameCount", { n: games.length })} onReset={() => { setCategory("all"); setCourt("all"); }} />}
-      </div>
+        <div className="relative mt-5 flex flex-wrap items-end has-[dialog[open]]:z-40 gap-3 border-t border-line-strong pt-4 print:hidden">
+          <CategorySelect label={t("filterCategory")} labelClassName={filterLabel} all={t("allCategories")}
+            codes={new Set(all.filter(onCourt).map((game) => game.category))}
+            value={category} onChange={setCategory} className="min-w-0 flex-1 basis-36 sm:max-w-64" />
+          <Select label={t("filterCourt")} labelClassName={filterLabel} closeLabel={labels.close}
+            value={court} onChange={setCourt} className="min-w-0 flex-1 basis-36 sm:max-w-64"
+            options={[{ value: "all", label: t("allCourts") }, ...courtsIn(all.filter(inCategory)).map((name) => ({ value: name, label: STREAMED.includes(name) ? `${name} · ${t("live")}` : name }))]} />
+          {filtered && <FilterReset count={t("gameCount", { n: games.length })} onReset={() => { setCategory("all"); setCourt("all"); }} />}
+        </div>
 
-      {games.length === 0 ? <EmptyState>{t("noGames")}</EmptyState> : day !== "all" ? (
-        <DayGames games={games} courts={courtsIn(games)} category={category} court={court} />
-      ) : filtered ? <div className="mt-6"><GamesByDay games={games} category={category === "all"} /></div> : <AllDays />}
+        {games.length === 0 ? <EmptyState>{t("noGames")}</EmptyState> : day !== "all" ? (
+          <DayGames games={games} courts={courtsIn(games)} category={category} court={court} />
+        ) : filtered && <div className="mt-6"><GamesByDay games={games} category={category === "all"} /></div>}
+      </div>
+      {day === "all" && !filtered && games.length > 0 && <AllDays />}
     </>
   );
 }

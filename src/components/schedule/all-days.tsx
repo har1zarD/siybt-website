@@ -51,11 +51,12 @@ export function AllDays() {
   ));
 
   return (
-    <div className="-mx-[clamp(1rem,4.5vw,5rem)] mt-6 border-y border-line-strong bg-snow [--col:10rem] [--time:3.75rem] xl:[--col:10.5rem] xl:[--time:4.5rem]">
+    <div className="mt-6 border-y border-line-strong bg-snow [--col:10rem] [--time:3.75rem] xl:[--col:10.5rem] xl:[--time:4.5rem]">
       <div className="sticky top-[var(--schedule-top)] z-20">
-        <div ref={head} aria-hidden className="flex overflow-hidden bg-primary text-snow">
+        {/* A window wider than the table, as when zoomed far out, gets the table in the middle; the bars go on to both edges. */}
+        <div ref={head} aria-hidden className="flex overflow-hidden bg-primary bg-[linear-gradient(var(--color-ink)_2.75rem,transparent_0)] text-snow">
           {TABLE.map(({ day, courts }) => (
-            <div key={day} data-day={day} className="flex shrink-0 flex-col" style={{ width: `calc(var(--time) + var(--col) * ${courts.length})` }}>
+            <div key={day} data-day={day} className="flex shrink-0 flex-col first:ml-auto last:mr-auto" style={{ width: `calc(var(--time) + var(--col) * ${courts.length})` }}>
               <div className="flex h-11 items-center bg-ink">
                 <span className="sticky left-0 border-l-4 border-accent px-3 font-display text-xl whitespace-nowrap text-accent">{t(`days.${day}.title`)}</span>
               </div>
@@ -81,7 +82,7 @@ export function AllDays() {
       </div>
       <div ref={body} role="region" aria-label={t("byCourt")} tabIndex={0} onScroll={(event) => { head.current!.scrollLeft = event.currentTarget.scrollLeft; }}
         className="overflow-x-auto overscroll-x-contain focus-visible:-outline-offset-4">
-        <table className="table-fixed border-separate border-spacing-0 text-left" style={{ width: `calc(var(--time) * ${TABLE.length} + var(--col) * ${COURT_COLUMNS})` }}>
+        <table className="mx-auto table-fixed border-separate border-spacing-0 text-left" style={{ width: `calc(var(--time) * ${TABLE.length} + var(--col) * ${COURT_COLUMNS})` }}>
           <caption className="sr-only">{t("byCourt")}</caption>
           <colgroup>
             {TABLE.flatMap(({ day, courts }) => ["", ...courts].map((court) => <col key={day + court} className={court ? "w-(--col)" : "w-(--time)"} />))}

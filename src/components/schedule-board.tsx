@@ -171,7 +171,8 @@ export function ScheduleBoard() {
         </div>
       </div>
 
-      <div className="container-edge mx-auto py-6 md:py-8 lg:pb-14 print:p-0">
+      {/* The day views set their own edges: the table of all days runs across the whole window. */}
+      <div className={`py-6 md:py-8 lg:pb-14 print:p-0 ${view.kind === "day" ? "" : "container-edge mx-auto"}`}>
         {view.kind === "category" ? <CategoryView code={view.code} />
           : view.kind === "day" ? <DayView key={view.day} day={view.day} />
           : view.club ? <ClubView club={view.club} team={team} day={clubDay} onReset={resetClub} />
