@@ -566,6 +566,8 @@
   /* Schedule */
   .schedule-page :is(a, button, input, [tabindex]) { scroll-margin-top: 8rem; }
   .schedule-page .schedule-courts a { scroll-margin-top: 12rem; }
+  /* The server sends all days. A view named in the address stays hidden until the browser has drawn it. */
+  html[data-schedule-hash] .schedule-board:not([data-ready]) { visibility: hidden; }
   .schedule-page .select { --select-line: color-mix(in srgb, var(--color-primary) 55%, transparent); }
   .schedule-page .select-trigger { font-weight: 500; }
   @media (max-width: 40rem) {

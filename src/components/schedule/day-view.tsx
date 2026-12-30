@@ -4,14 +4,14 @@ import { ArrowUpRight, Trophy } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { COURTS, STREAMED } from "@/lib/facts";
 import { scoreOf } from "@/lib/tournament/results";
-import { GAMES } from "@/lib/tournament/schedule";
+import { CEREMONIES, GAMES } from "@/lib/tournament/schedule";
 import type { Day, Game } from "@/lib/tournament/types";
 import { cn } from "@/lib/utils";
 import { CategorySelect } from "../category-select";
 import { matchHref, useCopy } from "../live/copy";
 import { Select } from "../select";
 import { AllDays } from "./all-days";
-import { EmptyState, FilterReset, GameRow, GamesByDay, SideLabel, StreamBadge, useCategoryLabel } from "./parts";
+import { CeremonyCell, CeremonyRow, EmptyState, FilterReset, GameRow, GamesByDay, SideLabel, StreamBadge, useCategoryLabel } from "./parts";
 import { Name } from "@/components/name";
 
 /** `crests` shows the crests on every screen; a narrow grid of courts has no room for them. */
@@ -46,7 +46,8 @@ export function GridGame({ game, crests }: { game: Game; crests?: boolean }) {
 
 export function CourtGrid({ games, courts }: { games: Game[]; courts: string[] }) {
   const t = useTranslations("schedule");
-  const times = [...new Set(games.map((game) => game.time))].sort();
+  const ceremonies = CEREMONIES.filter((item) => item.day === games[0]?.day);
+  const times = [...new Set([...games, ...ceremonies].map((item) => item.time))].sort();
   return (
     <div role="region" aria-label={t("byCourt")} className="schedule-courts hidden lg:block print:block">
       <table className="w-full table-fixed border-separate border-spacing-0 text-left">
@@ -67,9 +68,11 @@ export function CourtGrid({ games, courts }: { games: Game[]; courts: string[] }
               <th scope="row" className="border-t border-line-strong bg-paper px-2 py-2.5 align-top font-display text-xl font-normal text-primary tabular-nums print:py-1 print:text-base">{time}</th>
               {courts.map((name) => {
                 const game = games.find((item) => item.time === time && item.court === name);
+                const ceremony = ceremonies.find((item) => item.time === time && item.court === name);
                 return (
                   <td key={name} className={cn("h-px border-t border-l border-line-strong p-0 align-top", !game && "bg-paper/70", game?.stage === "f" && "bg-accent/20")}>
                     {game && <GridGame game={game} />}
+                    {ceremony && <CeremonyCell ceremony={ceremony} />}
                   </td>
                 );
               })}
@@ -97,6 +100,8 @@ function DayGames({ games, courts, category, court }: {
       ) : <CourtGrid games={games} courts={courts} />}
       <ul className={cn("divide-y divide-line-strong", !filtered && "lg:hidden print:hidden")}>
         {games.map((game) => <GameRow key={game.id} game={game} category={category === "all"} court={court === "all"} />)}
+        {category === "all" && CEREMONIES.filter((item) => item.day === games[0].day && (court === "all" || item.court === court))
+          .map((item) => <CeremonyRow key={item.name} ceremony={item} />)}
       </ul>
     </section>
   );

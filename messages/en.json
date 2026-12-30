@@ -238,6 +238,9 @@
     "browse": "Browse the schedule",
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "zoomReset": "Reset zoom",
     "views": {
       "category": "Categories",
       "day": "Days",
@@ -282,6 +285,10 @@
     "start": "Start",
     "noGame": "don’t meet",
     "meetings": "Games between teams in group {group}",
+    "ceremonies": {
+      "opening": "Opening ceremony",
+      "closing": "Closing ceremony"
+    },
     "byCourt": "Schedule by court",
     "dayLead": "{n} games on {courts} courts, from {time}.",
     "placementNote": "Placement games are shown for the whole group until the standings are known.",
@@ -308,7 +315,7 @@
       "three": "Everyone plays everyone in the group. Saturday’s semifinals pair the winner of one group with the runner-up of the other. Sunday has the final and the 3rd place game, and the third-placed teams play two games for 5th place.",
       "ab": "Everyone plays everyone in the group. On Sunday teams with the same rank in the two groups meet: first for the title, second for 3rd place, third for 5th and fourth for 7th.",
       "cd": "Everyone plays everyone in the group. Saturday’s semifinals pair the winner of one group with the runner-up of the other. On Sunday the winners play the final and the losers play for 3rd place. The third-placed teams play two games for 5th place, decided by the total score of both.",
-      "girls": "Four teams, everyone plays everyone. On Saturday evening the top two in the group play the final, and the third and fourth play for 3rd place."
+      "girls": "Four teams, everyone plays everyone. On Saturday the top two in the group play the final, and the third and fourth play for 3rd place."
     },
     "guideTitle": "How to read the schedule",
     "guide": [

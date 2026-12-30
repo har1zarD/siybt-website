@@ -4,6 +4,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, CalendarDays, LayoutGrid, Printer, Search, Shield, X } from "lucide-react";
 import { CATEGORIES, EVENT } from "@/lib/facts";
+import { ALL_DAYS_HASH } from "@/lib/schedule-boot";
 import { CLUBS_PLAYING, DAYS, teamsOf } from "@/lib/tournament/schedule";
 import type { Club, Day } from "@/lib/tournament/types";
 import { useLang } from "@/i18n/lang";
@@ -21,7 +22,7 @@ type View = { kind: "category"; code: string } | { kind: "day"; day: Day | "all"
 
 // Each view has its own address, the same in every language: #u12-a, #svi-dani, #dan-22, #klubovi, #klub-bosna.
 const categoryHash = (code: string) => "#" + code.toLowerCase();
-const dayHash = (day: Day | "all") => day === "all" ? "#svi-dani" : "#dan-" + EVENT.days[day];
+const dayHash = (day: Day | "all") => day === "all" ? ALL_DAYS_HASH : "#dan-" + EVENT.days[day];
 const DAY_TABS = ["all", ...DAYS] as const;
 const clubsHash = "#klubovi";
 const clubHash = (slug: string) => "#klub-" + slug;
@@ -109,7 +110,9 @@ export function ScheduleBoard() {
   const t = useTranslations("schedule");
   const labels = useCopy();
   const categoryLabel = useCategoryLabel();
-  const view = parse(useSyncExternalStore(subscribe, () => window.location.hash, () => ""));
+  // The server cannot see the hash: null until the browser has read it.
+  const hash = useSyncExternalStore<string | null>(subscribe, () => window.location.hash, () => null);
+  const view = parse(hash ?? "");
   const board = useRef<HTMLElement>(null);
   const [query, setQuery] = useState("");
   const [clubCategory, setClubCategory] = useState("all");
@@ -131,7 +134,7 @@ export function ScheduleBoard() {
 
   const teams = view.kind === "club" && view.club ? teamsOf(view.club) : [];
   return (
-    <section ref={board} className="-scroll-mt-4 [--schedule-top:11rem]">
+    <section ref={board} data-ready={hash === null ? undefined : ""} className="schedule-board -scroll-mt-4 [--schedule-top:11rem]">
       <div className="sticky top-16 z-30 bg-snow shadow-card print:hidden">
         <div className="bg-ink text-snow">
           <div className="container-edge mx-auto flex h-14 items-center justify-between gap-2">

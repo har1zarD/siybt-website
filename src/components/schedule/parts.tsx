@@ -3,11 +3,11 @@
 import { Fragment, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useLinkStatus } from "next/link";
-import { ArrowUpRight, Info, LoaderCircle, SearchX, Trophy, X } from "lucide-react";
+import { ArrowUpRight, Info, LoaderCircle, PartyPopper, SearchX, Trophy, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { CATEGORIES, STREAMED } from "@/lib/facts";
 import { scoreOf } from "@/lib/tournament/results";
-import { DAYS, DRAWS, isTeam, meeting, teamsIn } from "@/lib/tournament/schedule";
+import { type CEREMONIES, DAYS, DRAWS, isTeam, meeting, teamsIn } from "@/lib/tournament/schedule";
 import type { Club, Game, Side, Team } from "@/lib/tournament/types";
 import { cn } from "@/lib/utils";
 import { dateLabel, matchHref, useCopy } from "../live/copy";
@@ -144,6 +144,33 @@ export function GameRow({ game, category = false, court = true }: { game: Game; 
         <span className="font-mono text-xs whitespace-nowrap text-ink/70 schedule-number">{t("number", { n: game.id })}</span>
         <MatchArrow />
       </Link>
+    </li>
+  );
+}
+
+type Ceremony = (typeof CEREMONIES)[number];
+const hours = ({ time, end }: Ceremony) => end ? `${time} – ${end}` : time;
+
+/** A ceremony in the grid of courts. */
+export function CeremonyCell({ ceremony }: { ceremony: Ceremony }) {
+  const t = useTranslations("schedule");
+  return (
+    <div className="flex h-full flex-col gap-1.5 border-t-4 border-accent bg-primary px-2 py-3 text-snow [print-color-adjust:exact] xl:px-2.5 print:p-1">
+      <PartyPopper aria-hidden className="size-5 text-accent print:hidden" />
+      <span className="text-[0.9375rem] leading-tight font-bold wrap-anywhere print:text-[8pt]">{t(`ceremonies.${ceremony.name}`)}</span>
+      <span className="text-sm font-semibold whitespace-nowrap text-accent tabular-nums print:text-[8pt]">{hours(ceremony)}</span>
+    </div>
+  );
+}
+
+/** A ceremony in a list of games. */
+export function CeremonyRow({ ceremony }: { ceremony: Ceremony }) {
+  const t = useTranslations("schedule");
+  return (
+    <li className="flex break-inside-avoid flex-wrap items-center gap-x-4 gap-y-1.5 border-l-4 border-accent bg-primary px-4 py-4 text-snow [print-color-adjust:exact]">
+      <span className="font-display text-2xl leading-tight whitespace-nowrap text-accent tabular-nums">{hours(ceremony)}</span>
+      <b className="flex items-center gap-2 font-bold"><PartyPopper aria-hidden className="size-5 shrink-0 text-accent" />{t(`ceremonies.${ceremony.name}`)}</b>
+      <Name>{ceremony.court}</Name>
     </li>
   );
 }

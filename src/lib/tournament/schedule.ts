@@ -44,6 +44,12 @@ export const GAMES: readonly Game[] = data.games.map(({ id, day, time, court, gr
   };
 });
 
+/** Ceremonies stand in the schedule next to the games. `end` is there only when the organiser has set it. */
+export const CEREMONIES: readonly { name: "opening" | "closing"; day: Day; time: string; end?: string; court: string }[] = [
+  { name: "opening", day: "fri", time: "22:00", end: "22:30", court: "Hills 3" },
+  { name: "closing", day: "sun", time: "14:30", court: "Hills 3" },
+];
+
 export const isTeam = (item: Side): item is Team => "club" in item;
 export const findGame = (id: string) => GAMES.find((game) => String(game.id) === id);
 export const findTeam = (id: string) => TEAMS.find((team) => team.id === id);

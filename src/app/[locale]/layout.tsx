@@ -14,6 +14,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SEARCH_DOCS, SEARCH_HELP, searchEndpoint } from "@/lib/agents/http";
 import { WebMcp } from "@/components/web-mcp";
 import { CONTACT } from "@/lib/facts";
+import { SCHEDULE_BOOT } from "@/lib/schedule-boot";
 import { jsonLd, pageMetadata, siteJsonLd } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
 import { routing } from "@/i18n/routing";
@@ -60,8 +61,10 @@ export default async function LocaleLayout({
   const { nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage, gallery } = messages;
 
   return (
-    <html lang={locale} className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+    // The boot script writes to <html> before React starts.
+    <html lang={locale} className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="public-site min-h-svh bg-[var(--color-paper)] text-[var(--color-ink)]">
+        <script dangerouslySetInnerHTML={{ __html: SCHEDULE_BOOT }} />
         <NextIntlClientProvider locale={locale} messages={{ nav, languageSwitcher, countdown, clubsWall, common, teams, schedule, venuesPage, gallery }}>
           <WebMcp />
           <CustomCursor />

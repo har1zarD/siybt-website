@@ -238,6 +238,9 @@
     "browse": "Programa göz atın",
     "scrollLeft": "Sola kaydır",
     "scrollRight": "Sağa kaydır",
+    "zoomOut": "Uzaklaştır",
+    "zoomIn": "Yakınlaştır",
+    "zoomReset": "Yakınlaştırmayı sıfırla",
     "views": {
       "category": "Kategoriler",
       "day": "Günler",
@@ -282,6 +285,10 @@
     "start": "Saat",
     "noGame": "maç yok",
     "meetings": "{group} grubundaki maçlar",
+    "ceremonies": {
+      "opening": "Açılış töreni",
+      "closing": "Kapanış töreni"
+    },
     "byCourt": "Sahalara göre program",
     "dayLead": "{courts} sahada {n} maç, ilk maç {time}.",
     "placementNote": "Sıralama belli olana kadar sıralama maçları grubun tamamı için gösterilir.",
@@ -308,7 +315,7 @@
       "three": "Grupta herkes birbiriyle oynar. Cumartesi yarı finallerinde bir grubun birincisi diğer grubun ikincisiyle karşılaşır. Pazar günü final ve üçüncülük maçı vardır; grup üçüncüleri beşincilik için iki maç yapar.",
       "ab": "Grupta herkes birbiriyle oynar. Pazar günü iki grubun aynı sıradaki takımları karşılaşır: birinciler şampiyonluk, ikinciler üçüncülük, üçüncüler beşincilik, dördüncüler yedincilik için oynar.",
       "cd": "Grupta herkes birbiriyle oynar. Cumartesi yarı finallerinde bir grubun birincisi diğer grubun ikincisiyle karşılaşır. Pazar günü kazananlar finali, kaybedenler üçüncülük maçını oynar. Grup üçüncüleri beşincilik için iki maç yapar; iki maçın toplam skoru belirleyici olur.",
-      "girls": "Dört takım, herkes birbiriyle oynar. Cumartesi akşamı grubun ilk iki takımı finali, üçüncüsü ile dördüncüsü üçüncülük maçını oynar."
+      "girls": "Dört takım, herkes birbiriyle oynar. Cumartesi günü grubun ilk iki takımı finali, üçüncüsü ile dördüncüsü üçüncülük maçını oynar."
     },
     "guideTitle": "Program nasıl okunur",
     "guide": [
