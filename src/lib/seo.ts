@@ -184,7 +184,7 @@ export const detailUrls = (route: DetailRoute, id: string | number, origin: stri
 });
 
 /** Chat apps remember a link picture by its address: raise this when public/og changes. */
-const SHARE_VERSION = 5;
+const SHARE_VERSION = 6;
 
 async function detailMetadata(route: DetailRoute, id: string | number, lang: Lang, title: string, description: string, index = true): Promise<Metadata> {
   const origin = await siteOrigin();
