@@ -132,7 +132,7 @@ export async function postMetadata(post: Post, locale: string): Promise<Metadata
   const origin = await siteOrigin();
   const { title, description } = post[lang];
   const url = origin + postPath(post, lang);
-  const image = { url: origin + post.image.replace(".webp", ".jpg"), width: post.width, height: post.height, alt: title };
+  const image = shareImage(origin, lang, "post", post.id, title);
   return {
     title: { absolute: title },
     description,
@@ -160,7 +160,7 @@ export async function albumMetadata(album: TournamentAlbum, locale: string): Pro
   const title = `${album.name}, ${album.date[lang]} | ${CONTACT.organization}`;
   const description = album.story[lang];
   const url = origin + albumPath(album.slug, lang);
-  const image = { url: origin + album.cover.src, width: album.cover.width, height: album.cover.height, alt: album.cover.caption[lang] };
+  const image = shareImage(origin, lang, "album", album.slug, title);
   return {
     title: { absolute: title },
     description,
@@ -184,13 +184,18 @@ export const detailUrls = (route: DetailRoute, id: string | number, origin: stri
 });
 
 /** Chat apps remember a link picture by its address: raise this when public/og changes. */
-const SHARE_VERSION = 8;
+const SHARE_VERSION = 9;
 
-async function detailMetadata(route: DetailRoute, id: string | number, lang: Lang, title: string, description: string, index = true): Promise<Metadata> {
+/** The picture of a shared link: its own for every address, drawn in src/app/og. */
+const shareImage = (origin: string, lang: Lang, kind: "page" | "post" | "album" | "team" | "match", name: string | number, alt: string, stamp = "") => ({
+  url: `${origin}/og/${lang}/${kind}/${name}.jpg?v=${SHARE_VERSION}${stamp}`, width: 1200, height: 630, alt,
+});
+
+async function detailMetadata(route: DetailRoute, id: string | number, lang: Lang, title: string, description: string, index = true, stamp = ""): Promise<Metadata> {
   const origin = await siteOrigin();
   const languages = detailUrls(route, id, origin);
   const full = `${title} | ${brand}`;
-  const image = { url: `${origin}/og/${lang}.jpg?v=${SHARE_VERSION}`, width: 1200, height: 630, alt: title };
+  const image = shareImage(origin, lang, route === "/live/team/[id]" ? "team" : "match", id, title, stamp);
   return {
     title: { absolute: full },
     description,
@@ -201,7 +206,7 @@ async function detailMetadata(route: DetailRoute, id: string | number, lang: Lan
   };
 }
 
-const categoryName = (code: string, lang: Lang) => CATEGORIES.find((category) => category.code === code)!.name[lang];
+export const categoryName = (code: string, lang: Lang) => CATEGORIES.find((category) => category.code === code)!.name[lang];
 
 export function teamMetadata(team: Team, locale: string) {
   const lang = langOf(locale);
@@ -226,7 +231,7 @@ export function gameMetadata(game: Game, stage: string, locale: string) {
     en: `${what}. ${EVENT.days[game.day]} January ${EVENT.year} at ${game.time}, ${game.court}, Sarajevo. Score, quarters and player statistics.`,
     bs: `${what}. ${day}. u ${game.time}, ${game.court}, Sarajevo. Rezultat, četvrtine i statistika igrača.`,
     tr: `${what}. ${EVENT.days[game.day]} Ocak ${EVENT.year}, ${game.time}, ${game.court}, Saraybosna. Skor, çeyrekler ve oyuncu istatistikleri.`,
-  }[lang], known);
+  }[lang], known, `-${game.day}${game.time.replace(":", "")}`); // A game that moves gets a new picture in chats.
 }
 
 export const pageCopy = (route: StaticRoute, lang: Lang) => PAGES[route][lang];
@@ -237,7 +242,9 @@ export async function pageMetadata(route: StaticRoute, locale: string): Promise<
   const { title, description } = PAGES[route][lang];
   const fullTitle = `${title} | ${brand}`;
   const url = origin + localPath(route, lang);
-  const image = { url: `${origin}/og/${lang}.jpg?v=${SHARE_VERSION}`, width: 1200, height: 630, alt: PAGES["/"][lang].title };
+  const image = route === "/"
+    ? { url: `${origin}/og/${lang}.jpg?v=${SHARE_VERSION}`, width: 1200, height: 630, alt: title }
+    : shareImage(origin, lang, "page", route.slice(1), title);
   return {
     title: { absolute: fullTitle },
     description,

@@ -5,6 +5,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Read from the disk by src/og/card.tsx.
+  outputFileTracingIncludes: { "/og/[lang]/[kind]/[name]": ["./src/og/fonts/*", "./src/og/plates/*"] },
   images: {
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
