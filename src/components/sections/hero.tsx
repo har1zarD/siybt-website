@@ -56,6 +56,10 @@ export function Hero() {
         <div className="flex flex-col gap-[clamp(1rem,3svh,1.75rem)] md:gap-9">
           <h1 className="animate-rise">
             <span className="block text-[min(13.2vw,76px)] md:text-[clamp(64px,min(9.6vw,19svh),172px)]"><Name>{CONTACT.organization}</Name></span>{" "}
+            <span className="flex items-center gap-3 font-mono text-[clamp(0.8125rem,3.6vw,1rem)] font-semibold tracking-[0.12em] text-snow md:mt-1 md:gap-4 md:text-[clamp(1rem,1.3vw,1.375rem)]">
+              <span aria-hidden className="h-0.5 w-7 shrink-0 bg-accent md:w-10" />
+              <Name>by {CONTACT.name}</Name>
+            </span>{" "}
             <span className="mt-2 block text-[min(6.8vw,40px)] leading-tight text-balance text-accent md:text-[clamp(32px,min(4.7vw,9.3svh),84px)]">{t("title")}</span>
           </h1>
 
