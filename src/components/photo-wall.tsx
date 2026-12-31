@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type Touch } from "react";
 import { preload } from "react-dom";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { phoneSizes } from "@/lib/photo-sizes";
@@ -71,7 +71,9 @@ function Viewer({ photos, start, close }: { photos: Picture[]; start: Selection;
 
   useEffect(() => {
     for (const by of [-1, 1]) {
-      preload(photos[(index + by + count) % count].src, { as: "image", fetchPriority: "low" });
+      const { src, width, height } = photos[(index + by + count) % count];
+      const { props } = getImageProps({ src, alt: "", width, height, sizes: "100vw" });
+      preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: "low" });
     }
   }, [count, index, photos]);
 
@@ -101,7 +103,7 @@ function Viewer({ photos, start, close }: { photos: Picture[]; start: Selection;
             if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
           }}>
           <Image key={shot.src} src={shot.src} alt={shot.caption} width={shot.width} height={shot.height}
-            unoptimized loading="eager" fetchPriority="high" placeholder="blur" blurDataURL={shot.preview}
+            sizes="100vw" loading="eager" fetchPriority="high" placeholder="blur" blurDataURL={shot.preview}
             draggable={false} className="size-full" style={{ objectFit: "contain" }} />
         </div>
         <button type="button" onClick={() => step(-1)} aria-label={t("previous")} className={`${BUTTON} photo-prev`}><ChevronLeft aria-hidden /></button>

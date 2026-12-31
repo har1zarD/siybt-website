@@ -9,6 +9,7 @@ import { FLAGS } from "@/components/flags";
 import { Link } from "@/i18n/navigation";
 import { ANNOUNCED_CLUBS } from "@/lib/data";
 import { COUNTRIES, EVENT } from "@/lib/facts";
+import { phoneSizes } from "@/lib/photo-sizes";
 
 // Each crest spans two tracks. Centre the staggered rows and let the link finish a short row.
 function honeycomb(columns: number, first = columns - 1) {
@@ -45,7 +46,7 @@ export function ClubsWall() {
       <div className="relative isolate bg-ink">
         {/* On wide screens the photo starts beside the title, so every flag stays in view. */}
         <div aria-hidden className="absolute inset-0 -z-10 md:left-[44%]">
-          <Image src="/photos/flags-hills.webp" alt="" fill sizes="(min-width: 768px) 56vw, 130vw" className="object-cover object-[15%_50%] md:object-[40%_55%]" />
+          <Image src="/photos/flags-hills.webp" alt="" fill sizes={phoneSizes("(min-width: 768px) 56vw, 130vw")} className="object-cover object-[15%_50%] md:object-[40%_55%]" />
           <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/45 to-transparent md:bg-linear-to-r md:from-ink md:via-transparent md:via-12%" />
         </div>
         <div className="container-edge mx-auto flex min-h-84 flex-col md:min-h-[clamp(18rem,34vw,38rem)] justify-end py-8 md:justify-center md:py-12">
@@ -94,7 +95,7 @@ export function ClubsWall() {
                   className={`relative mx-auto block aspect-square w-full max-w-28 rounded-card transition-opacity hover:bg-white/75 ${off ? "opacity-35 hover:opacity-100" : ""}`}
                 >
                   <Image src={club.crest} alt={club.name} width={112} height={112}
-                    sizes="(min-width: 80rem) min(7rem, (91vw - 6rem) / 13), (min-width: 40rem) min(7rem, (91vw - 3.5rem) / 8), calc((100vw - 2 * max(1rem, 4.5vw) - 2rem) / 5)"
+                    sizes={phoneSizes("(min-width: 80rem) min(7rem, (91vw - 6rem) / 13), (min-width: 40rem) min(7rem, (91vw - 3.5rem) / 8), calc((100vw - 2 * max(1rem, 4.5vw) - 2rem) / 5)")}
                     className="absolute inset-0 size-full object-contain" />
                 </button>
               </li>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { LoaderCircle, Maximize, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useTranslations } from "next-intl";
+import imageLoader from "@/lib/image-loader";
 import { cn } from "@/lib/utils";
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
@@ -62,7 +63,7 @@ export function ReelPlayer({ name, label, seconds, className }: { name: string; 
 
   return (
     <div ref={box} onPointerMove={playing ? wake : undefined} className={cn("group @container relative aspect-9/16 w-full overflow-hidden rounded-card bg-ink text-snow", playing && !shown && "cursor-none", className)}>
-      <video ref={video} data-reel controls={!enhanced} playsInline preload="none" poster={`/reels/${name}.webp`} aria-label={label}
+      <video ref={video} data-reel controls={!enhanced} playsInline preload="none" poster={imageLoader({ src: `/reels/${name}.webp`, width: 720 })} aria-label={label}
         className="absolute inset-0 size-full object-cover in-[:fullscreen]:object-contain"
         onClick={enhanced ? () => { wake(); toggle(); } : undefined}
         onPlay={() => setPlaying(true)} onPause={() => { setPlaying(false); setWaiting(false); }}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
+import { phoneSizes } from "@/lib/photo-sizes";
 import { shouldSaveData } from "@/lib/utils";
 
 const shots = [
@@ -97,7 +98,7 @@ export function ClosingSlideshow({ label, photo, pause, play }: Labels) {
         return (
           <div key={name} className="absolute inset-0" hidden={!active && previous !== index}
             data-reveal={active && previous !== -1 ? "" : undefined}>
-            <Image ref={queued ? incoming : null} src={`/photos/${name}.webp`} alt="" fill sizes={sizes(ratio)}
+            <Image ref={queued ? incoming : null} src={`/photos/${name}.webp`} alt="" fill sizes={phoneSizes(sizes(ratio))}
               loading={queued ? "eager" : "lazy"} style={{ objectFit: "cover", objectPosition: position }}
               onLoad={() => setReady(true)} onError={() => setReady(true)} />
           </div>

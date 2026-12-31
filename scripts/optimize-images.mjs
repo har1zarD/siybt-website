@@ -43,14 +43,14 @@ async function encode(name, file) {
   const tournament = name.startsWith("photos/");
   const maxWidth = tournament ? meta.width : brand ? 512 : photo ? 1600 : 1920;
   const full = club ? Math.max(meta.width, meta.height) : Math.min(meta.width, maxWidth);
-  const steps = club ? [48, 96, 112, 192, 224]
+  const steps = club ? [48, 96, 112, 128, 192, 224]
     : brand ? [48, 96, 128, 256, 512]
     : poster ? deviceSizes
     : photo ? [320, ...deviceSizes] : [];
   const widths = [...steps.filter((w) => w < full * 0.94), full];
   const hash = createHash("sha256");
   const graphic = club || brand || /^(icon-|logo|og\/)/.test(name);
-  const quality = graphic || tournament ? 86 : poster ? 74 : 78;
+  const quality = graphic ? 86 : tournament ? 82 : poster ? 74 : 78;
   const sizes = [];
   if (photo || poster) {
     const tiny = await input.clone().resize(16, 16, { fit: "inside" }).webp({ quality: 35 }).toBuffer();
