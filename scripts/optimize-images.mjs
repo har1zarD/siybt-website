@@ -41,10 +41,10 @@ async function encode(name, file) {
   const poster = name.startsWith("hero-poster");
   const photo = /^(photos|venues|hotels|highlights)\//.test(name);
   const tournament = name.startsWith("photos/");
-  const maxWidth = tournament ? meta.width : brand ? 512 : photo ? 1600 : 1920;
+  const maxWidth = tournament ? meta.width : brand ? 1024 : photo ? 1600 : 1920;
   const full = club ? Math.max(meta.width, meta.height) : Math.min(meta.width, maxWidth);
   const steps = club ? [48, 96, 112, 128, 192, 224]
-    : brand ? [48, 96, 128, 256, 512]
+    : brand ? [48, 96, 128, 256, 512, 768]
     : poster ? deviceSizes
     : photo ? [320, ...deviceSizes] : [];
   const widths = [...steps.filter((w) => w < full * 0.94), full];
@@ -65,7 +65,8 @@ async function encode(name, file) {
     if (!keep) {
       let image = input.clone().resize({ width, height: club ? width : undefined, fit: "inside", withoutEnlargement: true });
       if (tournament) image = await tournamentPhoto(image, width < meta.width);
-      buffer = await image.webp({ quality, effort: 5, smartSubsample: true }).toBuffer();
+      // The logo has flat colours and small letters: near-lossless keeps them clean at about the same size.
+      buffer = await image.webp(brand ? { nearLossless: true, quality: 60, effort: 6 } : { quality, effort: 5, smartSubsample: true }).toBuffer();
       await mkdir(dirname(output), { recursive: true });
       await writeFile(output, buffer);
     }

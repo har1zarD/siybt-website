@@ -90,7 +90,7 @@ export function RouteTransition({ children }: { children: ReactNode }) {
       }}>
         {["left", "right"].map((side) => (
           <div key={side} className="route-panel">
-            <Image src={LOGOS.bt} alt="" width={128} height={128} loading="eager" fetchPriority="low" draggable={false} />
+            <Image src={LOGOS.bt} alt="" width={320} height={320} loading="eager" fetchPriority="low" draggable={false} />
           </div>
         ))}
       </div>

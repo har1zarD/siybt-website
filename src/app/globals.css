@@ -269,7 +269,7 @@
   }
   .route-panel::after {
     content: "";
-    width: clamp(9rem, 23vmin, 16rem);
+    width: clamp(15rem, 46vmin, 26rem);
     aspect-ratio: 1;
     border-radius: 50%;
     border: 1px solid rgb(244 180 28 / 0.45);
@@ -277,7 +277,7 @@
   }
   .route-panel img {
     z-index: 1;
-    width: clamp(5rem, 14vmin, 9rem);
+    width: clamp(11.5rem, 36vmin, 20rem);
     height: auto;
   }
   @media print, (prefers-reduced-motion: reduce) {
