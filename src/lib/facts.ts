@@ -60,17 +60,17 @@ export const TOURNAMENT_START = new Date(EVENT.start);
 
 // Age groups with many teams play as two separate draws, A and B.
 const division = (gender: "M" | "F", age: number, draw = "") => {
-  const label = `U${age}${draw && `-${draw}`}`;
+  const group = `U${age}${draw && `-${draw}`}`;
   return {
-    code: gender === "F" ? `${label}F` : label,
-    label,
+    code: gender === "F" ? `${group}F` : group,
+    label: gender === "F" ? `${group}-W` : group,
     year: EVENT.year - age,
     age,
     gender,
     name: {
-      en: `${gender === "M" ? "Boys" : "Girls"} ${label}`,
-      bs: `${gender === "M" ? "Dječaci" : "Djevojčice"} ${label}`,
-      tr: `${gender === "M" ? "Erkekler" : "Kızlar"} ${label}`,
+      en: `${gender === "M" ? "Boys" : "Girls"} ${group}`,
+      bs: `${gender === "M" ? "Dječaci" : "Djevojčice"} ${group}`,
+      tr: `${gender === "M" ? "Erkekler" : "Kızlar"} ${group}`,
     },
   };
 };

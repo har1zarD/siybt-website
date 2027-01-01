@@ -221,30 +221,68 @@
     .public-site:has(dialog:modal) .cursor-ring { display: none; }
   }
 
-  /* Opening another page (src/components/route-transition.tsx): the page stays, a line on top shows the progress. */
-  .route-line {
+  /* Opening another page (src/components/route-transition.tsx): two panels with the BT logo close and open. */
+  .route-curtain {
     position: fixed;
-    inset: 0 0 auto;
+    inset: 0;
     z-index: 110;
-    height: 3px;
     overflow: hidden;
-    background: var(--color-ink);
-    opacity: 0;
+    visibility: hidden;
     pointer-events: none;
+    transition: visibility 0s 420ms;
   }
-  .route-line::before {
+  .route-curtain[data-closed] {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  .route-panel {
+    --seam: calc(100% - 1px);
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(50% + 1px);
+    overflow: hidden;
+    background: radial-gradient(circle at var(--seam) 50%, #1c2532, var(--color-ink) 68%);
+    transform: translate3d(-101%, 0, 0);
+    transition: transform 350ms cubic-bezier(0.65, 0, 0.15, 1) 70ms;
+  }
+  .route-panel:last-child {
+    --seam: 1px;
+    inset-inline: auto 0;
+    transform: translate3d(101%, 0, 0);
+  }
+  .route-curtain[data-closed] .route-panel {
+    transform: translate3d(0, 0, 0);
+    transition: transform 240ms cubic-bezier(0.65, 0, 0.22, 1);
+  }
+  .route-panel::before, .route-panel::after, .route-panel img {
+    position: absolute;
+    top: 50%;
+    left: var(--seam);
+    transform: translate(-50%, -50%);
+  }
+  .route-panel::before {
     content: "";
-    display: block;
+    width: 2px;
     height: 100%;
-    border-radius: 0 3px 3px 0;
-    background: var(--color-accent);
-    transform: translateX(-100%);
+    background: linear-gradient(transparent, var(--color-accent) 35%, var(--color-accent) 65%, transparent);
   }
-  .route-line[data-state] { opacity: 1; }
-  .route-line[data-state="loading"]::before { transform: translateX(-7%); transition: transform 9s cubic-bezier(0.05, 0.75, 0.1, 1); }
-  .route-line[data-state="done"] { opacity: 0; transition: opacity 220ms 200ms; }
-  .route-line[data-state="done"]::before { transform: none; transition: transform 200ms ease-out; }
-  @media print { .route-line { display: none; } }
+  .route-panel::after {
+    content: "";
+    width: clamp(9rem, 23vmin, 16rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgb(244 180 28 / 0.45);
+    background: var(--color-ink-soft);
+  }
+  .route-panel img {
+    z-index: 1;
+    width: clamp(5rem, 14vmin, 9rem);
+    height: auto;
+  }
+  @media print, (prefers-reduced-motion: reduce) {
+    .route-curtain { display: none; }
+  }
 
   .snap-row {
     overflow-x: auto;
@@ -349,22 +387,8 @@
     :is(.press-button, .raise):not([data-tone="light"]):hover { box-shadow: inset 0 1px 0 var(--lip), inset 0 0 0 1px var(--rim), 0 3px 6px rgb(0 16 42 / 0.24), 0 18px 30px -10px var(--glow); }
     .press-button:hover > .lucide-arrow-right { transform: translateX(4px); }
   }
-  :is(.press-button, .raise):active, .press-button[data-pending] { translate: 0; scale: 0.98; }
+  :is(.press-button, .raise):active { translate: 0; scale: 0.98; }
   :is(.press-button, .raise, .raise-on):focus-visible { box-shadow: 0 0 0 3px var(--color-ink); }
-
-  /* The arrow of the pressed link turns into a ring until the new page is there. The width does not change. */
-  .press-button[data-pending] > svg { display: none; }
-  .press-button[data-pending]:has(> svg)::after {
-    content: "";
-    flex: none;
-    width: 1.125rem;
-    height: 1.125rem;
-    border: 2.5px solid rgb(from currentColor r g b / 0.28);
-    border-top-color: currentColor;
-    border-radius: 50%;
-    animation: ring 700ms linear infinite;
-  }
-  @keyframes ring { to { rotate: 1turn; } }
 
   .live-dot { position: relative; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
   .live-dot::after {
@@ -424,11 +448,11 @@
     border-radius: var(--radius-sm);
     transition: background-color 160ms;
   }
-  .match-link:is(:focus-visible, :active, [data-pending]) {
+  .match-link:is(:focus-visible, :active, :has([data-pending])) {
     background-color: var(--color-snow);
     box-shadow: inset 3px 0 var(--color-accent);
   }
-  .match-link:is(:focus-visible, :active, [data-pending]) .match-arrow {
+  .match-link:is(:focus-visible, :active, :has([data-pending])) .match-arrow {
     color: var(--color-accent);
     background: var(--color-ink);
     border-color: var(--color-ink);
@@ -446,11 +470,7 @@
     .match-link:hover .match-score { background: var(--color-paper-warm); }
   }
   .match-link:active .match-arrow { scale: 0.92; }
-  .match-arrow > :last-child { display: none; }
-  [data-pending] .match-arrow > :first-child { display: none; }
-  [data-pending] .match-arrow > :last-child { display: block; animation: ring 700ms linear infinite; }
-  .schedule-page td a[data-pending] { background: rgb(255 222 89 / 0.4); }
-  .match-link:is(:active, [data-pending]) .match-score { background: var(--color-accent); }
+  .match-link:is(:active, :has([data-pending])) .match-score { background: var(--color-accent); }
   @media print {
     .match-arrow { display: none; }
     .match-link { padding-inline: 0; }

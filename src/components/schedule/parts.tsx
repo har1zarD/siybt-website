@@ -2,6 +2,7 @@
 
 import { Fragment, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { useLinkStatus } from "next/link";
 import { ArrowUpRight, Info, LoaderCircle, PartyPopper, SearchX, Trophy, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { CATEGORIES, STREAMED } from "@/lib/facts";
@@ -14,11 +15,7 @@ import { TeamCrest } from "../live/crest";
 import { Name } from "@/components/name";
 
 export function useCategoryLabel() {
-  const t = useTranslations("schedule");
-  return (code: string) => {
-    const { label, gender } = CATEGORIES.find((c) => c.code === code)!;
-    return gender === "F" ? `${label} ${t("girls")}` : label;
-  };
+  return (code: string) => CATEGORIES.find((c) => c.code === code)!.label;
 }
 
 /** The birth year and draws of a category, such as "2012-A i B". */
@@ -61,10 +58,10 @@ export function StreamBadge({ court }: { court: string }) {
 }
 
 export function MatchArrow() {
+  const { pending } = useLinkStatus();
   return (
-    <span aria-hidden className="match-arrow">
-      <ArrowUpRight className="size-5" />
-      <LoaderCircle className="size-4" />
+    <span aria-hidden className="match-arrow" data-pending={pending || undefined}>
+      {pending ? <LoaderCircle className="size-4 motion-safe:animate-spin" /> : <ArrowUpRight className="size-5" />}
     </span>
   );
 }

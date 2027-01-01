@@ -95,7 +95,7 @@ export function SiteNav() {
                 {t(n.key)}
                 <span aria-hidden className={cn(
                   "absolute bottom-0 left-0 h-0.5 w-full origin-left bg-accent transition-transform duration-200",
-                  active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100 group-data-pending:scale-x-100"
+                  active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                 )} />
               </Link>
             );
