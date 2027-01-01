@@ -1,5 +1,7 @@
+import { FaqList } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
-import { eventNode, faqNode, pageJsonLd, pageMetadata } from "@/lib/seo";
+import { faqsFor } from "@/content/faq";
+import { eventNode, pageJsonLd, pageMetadata } from "@/lib/seo";
 import { langOf } from "@/i18n/lang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/page-hero";
@@ -20,18 +22,12 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
   const t = await getTranslations("tournament");
 
   const lang = langOf(locale);
-  const faqs: Array<{ q: string; a: string }> = [
-    { q: t("faq.q1"), a: t("faq.a1") },
-    { q: t("faq.q2"), a: t("faq.a2") },
-    { q: t("faq.q3"), a: t("faq.a3") },
-    { q: t("faq.q4"), a: t("faq.a4") },
-  ];
 
   return (
     <>
       <PageHero
         eyebrow={EVENT.title[lang]}
-        title={t("title")}
+        title={<span className="text-[0.7em]">{t("title")}</span>}
         lead={t("lead")}
         variant="tournament"
         index={1}
@@ -99,25 +95,13 @@ export default async function TournamentPage({ params }: { params: Promise<{ loc
             <p className="mt-6 text-ink/80 leading-relaxed">{t("rulesBody", { referees: EVENT.referees[lang] })}</p>
           </div>
           <div className="md:col-span-7">
-            <ul className="mt-6 divide-y divide-[var(--color-line-strong)] border-y border-[var(--color-line-strong)]">
-              {faqs.map((f, i) => (
-                <li key={i} className="py-6">
-                  <details className="group">
-                    <summary className="flex items-baseline justify-between text-lg font-medium">
-                      {f.q}
-                      <span className="ml-4 font-mono text-xl text-ochre transition-transform group-open:rotate-45">+</span>
-                    </summary>
-                    <p className="mt-3 max-w-2xl text-ink/80 leading-relaxed">{f.a}</p>
-                  </details>
-                </li>
-              ))}
-            </ul>
+            <FaqList faqs={faqsFor("/tournament", lang)} />
           </div>
         </div>
       </section>
 
       <CtaBlock />
-      <JsonLd data={await pageJsonLd("/tournament", locale, [await eventNode(locale), faqNode(faqs)])} />
+      <JsonLd data={await pageJsonLd("/tournament", locale, [await eventNode(locale)])} />
     </>
   );
 }

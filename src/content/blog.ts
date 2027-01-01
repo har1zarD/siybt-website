@@ -1,6 +1,7 @@
 import type { Lang } from "@/i18n/lang";
 import { categories } from "./posts/categories";
 import { checklist } from "./posts/checklist";
+import { choose } from "./posts/choose";
 import { courts } from "./posts/courts";
 import { format } from "./posts/format";
 import { parents } from "./posts/parents";
@@ -13,7 +14,7 @@ export type Post = Record<Lang, Article> & {
   id: string; published: string; updated?: string; image: string; width: number; height: number;
 };
 
-export const POSTS: readonly Post[] = [tournaments, checklist, categories, format, courts, travel, parents];
+export const POSTS: readonly Post[] = [tournaments, choose, checklist, categories, format, courts, travel, parents];
 
 export const findPost = (slug: string, lang: Lang) => POSTS.find((post) => post[lang].slug === slug);
 export const readingMinutes = (body: string) => Math.max(2, Math.round(body.trim().split(/\s+/).length / 200));

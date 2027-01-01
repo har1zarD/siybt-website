@@ -6,7 +6,7 @@ import { siteOrigin } from "@/lib/site-url";
 const NOISE = "script, style, svg, button, video, noscript, template, img, [aria-hidden=true], [role=timer]";
 const converter = new NodeHtmlMarkdown();
 
-/** The page a visitor would see, as Markdown. src/proxy.ts sends requests with `Accept: text/markdown` here. */
+/** The page a visitor would see, as Markdown. src/proxy.ts sends requests with `Accept: text/markdown` and addresses ending in .md here. */
 export async function GET(request: Request) {
   const path = request.headers.get(MARKDOWN_PATH) ?? "";
   if (!/^\/(?!\/|\\|api\/|admin)/.test(path)) return new Response("Not found", { status: 404 });
@@ -40,6 +40,6 @@ ${body.replaceAll("](/", `](${origin}/`).replace(/[ \t]+$/gm, "").replace(/\n{3,
 `;
   return new Response(text, {
     status: page.status,
-    headers: { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept", "X-Markdown-Tokens": String(Math.ceil(text.length / 4)) },
+    headers: { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept", Link: `<${origin}${path.split("?")[0]}>; rel="canonical"`, "X-Markdown-Tokens": String(Math.ceil(text.length / 4)) },
   });
 }

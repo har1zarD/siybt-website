@@ -1,4 +1,5 @@
 import { POSTS } from "@/content/blog";
+import { FAQ_ROUTES, faqsFor } from "@/content/faq";
 import { routing } from "@/i18n/routing";
 import type { Lang } from "@/i18n/lang";
 import { ANNOUNCED_CLUBS, normalize } from "@/lib/data";
@@ -7,14 +8,8 @@ import { detailUrls, inSitemap, languageUrls, pageCopy, postUrls, STATIC_ROUTES 
 import { LIVE, RESULTS } from "@/lib/tournament/results";
 import { GAMES, isTeam, TEAMS } from "@/lib/tournament/schedule";
 import type { Day, Side } from "@/lib/tournament/types";
-import en from "../../../messages/en.json";
-import bs from "../../../messages/bs.json";
-import tr from "../../../messages/tr.json";
 
 // Public tournament data for programs: the API under /api/v1, the MCP server and the site search.
-
-const faqs = { en: en.tournament.faq, bs: bs.tournament.faq, tr: tr.tournament.faq };
-export const faqsIn = (lang: Lang) => ([1, 2, 3, 4] as const).map((n) => ({ q: faqs[lang][`q${n}`], a: faqs[lang][`a${n}`] }));
 
 const DATE: Record<Day, string> = { thu: "2027-01-21", fri: "2027-01-22", sat: "2027-01-23", sun: "2027-01-24" };
 
@@ -87,7 +82,7 @@ type Entry = { title: string; description: string; text: string; url: string };
 const entries = (origin: string): Entry[] => routing.locales.flatMap((lang) => [
   ...STATIC_ROUTES.filter(inSitemap).map((route) => ({ ...pageCopy(route, lang), text: "", url: languageUrls(route, origin)[lang] })),
   ...POSTS.map((post) => ({ title: post[lang].title, description: post[lang].description, text: post[lang].body, url: postUrls(post, origin)[lang] })),
-  ...faqsIn(lang).map(({ q, a }) => ({ title: q, description: a, text: "", url: languageUrls("/tournament", origin)[lang] })),
+  ...FAQ_ROUTES.flatMap((route) => faqsFor(route, lang).map(({ q, a }) => ({ title: q, description: a, text: "", url: languageUrls(route, origin)[lang] }))),
   ...TEAMS.map((team) => {
     const club = ANNOUNCED_CLUBS.find(({ crest }) => crest === team.club.crest);
     return {

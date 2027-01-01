@@ -1,7 +1,7 @@
 import type { Post } from "../blog";
 
 export const tournaments: Post = {
-  id: "tournaments", published: "2026-12-30", image: "/photos/winter26-confetti.webp", width: 1920, height: 1280,
+  id: "tournaments", published: "2026-12-30", updated: "2027-01-01", image: "/photos/winter26-confetti.webp", width: 1920, height: 1280,
   en: {
     slug: "youth-basketball-tournaments-sarajevo",
     title: "Youth basketball tournaments in Sarajevo: dates, clubs and results",
@@ -41,10 +41,10 @@ If you would like to bring a team to a future tournament, [contact us](/contact)
   },
   bs: {
     slug: "omladinski-kosarkaski-turniri-u-sarajevu",
-    title: "Omladinski košarkaški turniri u Sarajevu: termini, klubovi i rezultati",
-    description: "Svi omladinski košarkaški turniri BT Organizationa u Sarajevu od 2023: datumi, broj ekipa, dvorane i šta nas čeka u januaru 2027.",
+    title: "Košarkaški turniri u Sarajevu: termini, klubovi i rezultati",
+    description: "Svi košarkaški turniri BT Organizationa za mlađe kategorije u Sarajevu od 2023: datumi, broj ekipa, dvorane i šta nas čeka u januaru 2027.",
     body: `
-BT Organization organizuje međunarodne omladinske košarkaške turnire u Sarajevu. Sljedeći se igra **od 21. do 24. januara 2027**, sa 79 ekipa iz 37 klubova i 14 zemalja. To je naš sedmi turnir.
+BT Organization organizuje međunarodne košarkaške turnire za mlađe kategorije u Sarajevu. Sljedeći se igra **od 21. do 24. januara 2027**, sa 79 ekipa iz 37 klubova i 14 zemalja. To je naš sedmi turnir.
 
 ## Turnir u januaru 2027.
 

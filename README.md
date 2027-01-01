@@ -38,9 +38,12 @@ Public enquiries go directly to the organiser. The admin dashboard and the exist
 ## For search engines and AI agents
 
 - `/sitemap.xml`, `/robots.txt` (with Content Signals), `/llms.txt`, `/llms-full.txt`
-- Any page with `Accept: text/markdown` is returned as Markdown (`src/proxy.ts`, `src/app/api/markdown`)
+- Any page with `Accept: text/markdown`, or its address with `.md` (`/index.md` for the home page), is returned as Markdown (`src/proxy.ts`, `src/app/api/markdown`)
+- Questions and answers at the end of each page, in FAQPage markup, `/llms-full.txt` and the search: `src/content/faq.ts`
+- RSS of the guides: `/rss.xml`, `/bs/rss.xml`, `/tr/rss.xml` (`src/lib/feed.ts`)
+- After changing page texts raise `PAGES_UPDATED` in `src/lib/facts.ts`; the sitemap shows it
 - Read-only API under `/api/v1` (`/openapi.json`), MCP server at `/mcp`, site search at `/.well-known/search?q=`
-- Discovery: `/.well-known/api-catalog`, `/.well-known/ai-catalog.json`, `/.well-known/agent-skills/index.json`, `/mcp/server-card`
+- Discovery: `/.well-known/api-catalog`, `/.well-known/ai-catalog.json`, `/.well-known/agent-skills/index.json`, `/mcp/server-card` (also `/.well-known/mcp/server-card.json`)
 - Data for all of them comes from `src/lib/agents/data.ts`; WebMCP tools are in `src/components/web-mcp.tsx`
 
 ## Local development

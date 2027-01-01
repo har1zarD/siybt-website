@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -19,7 +20,7 @@ export default async function VenuesPage({ params }: { params: Promise<{ locale:
   const nav = await getTranslations("nav");
   return (
     <>
-      <PageHero eyebrow={nav("venues")} title={t("title")} lead={t("lead", VENUE_SUMMARY)} variant="venues" index={3} />
+      <PageHero eyebrow={nav("venues")} title={<span className="text-[0.7em]">{t("heading")}</span>} lead={t("lead", VENUE_SUMMARY)} variant="venues" index={3} />
       <VenuesGallery />
       <section className="bg-[var(--color-paper-warm)] py-10 md:py-14">
         <div className="container-edge mx-auto flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -45,6 +46,7 @@ export default async function VenuesPage({ params }: { params: Promise<{ locale:
         <VenuesMap />
         <div className="mt-3 text-sm leading-relaxed text-ink/80">{t("mapNote")}</div>
       </section>
+      <FaqSection route="/venues" />
       <JsonLd data={await pageJsonLd("/venues", locale)} />
     </>
   );

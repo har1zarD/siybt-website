@@ -1,8 +1,8 @@
 import { POSTS } from "@/content/blog";
 import { routing } from "@/i18n/routing";
-import { faqsIn } from "@/lib/agents/data";
+import { FAQ_ROUTES, faqsFor } from "@/content/faq";
 import { CONTACT } from "@/lib/facts";
-import { pathFor, postUrls } from "@/lib/seo";
+import { languageUrls, pageCopy, pathFor, postUrls } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
 
 const NAMES = { en: "English", bs: "Bosanski", tr: "Türkçe" } as const;
@@ -20,7 +20,11 @@ ${post[lang].body.trim().replace(/^## /gm, "### ").replace(/\]\((\/[^)]*)\)/g, (
 
 ## FAQ
 
-${faqsIn(lang).map(({ q, a }) => `**${q}** ${a}`).join("\n\n")}`);
+${FAQ_ROUTES.map((route) => `### ${pageCopy(route, lang).title}
+
+Source: ${languageUrls(route, origin)[lang]}
+
+${faqsFor(route, lang).map(({ q, a }) => `**${q}** ${a}`).join("\n\n")}`).join("\n\n")}`);
   const text = `# ${CONTACT.organization}: full text\n\nShort version with facts and links: ${origin}/llms.txt\n\n${parts.join("\n\n")}\n`;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

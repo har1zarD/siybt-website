@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { AlbumView } from "@/components/gallery/album-view";
+import { JsonLd } from "@/components/json-ld";
 import { findAlbum, TOURNAMENT_ALBUMS } from "@/lib/albums";
-import { albumMetadata } from "@/lib/seo";
+import { albumJsonLd, albumMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; album: string }> };
 
@@ -21,5 +22,10 @@ export default async function AlbumPage({ params }: Props) {
   setRequestLocale(locale);
   const album = findAlbum(slug);
   if (!album) notFound();
-  return <AlbumView album={album} />;
+  return (
+    <>
+      <AlbumView album={album} />
+      <JsonLd data={await albumJsonLd(album, locale)} />
+    </>
+  );
 }

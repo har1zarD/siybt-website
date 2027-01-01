@@ -56,6 +56,9 @@ export const EVENT = {
   },
 } as const;
 
+/** When the texts of the pages last changed; the sitemap shows it. Posts have their own dates. */
+export const PAGES_UPDATED = "2027-01-01";
+
 export const TOURNAMENT_START = new Date(EVENT.start);
 
 // Age groups with many teams play as two separate draws, A and B.

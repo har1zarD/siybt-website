@@ -1,3 +1,4 @@
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -18,6 +19,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
     <>
       <PageHero eyebrow={nav("register")} title={t("title")} lead={t("lead")} variant="register" index={10} />
       <OrganiserContact />
+      <FaqSection route="/register" />
       <JsonLd data={await pageJsonLd("/register", locale)} />
     </>
   );

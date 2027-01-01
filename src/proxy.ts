@@ -47,12 +47,14 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Agents that ask for Markdown get the same page as text (src/app/api/markdown/route.ts).
-  if ((req.method === "GET" || req.method === "HEAD") && /\btext\/markdown\b/.test(req.headers.get("accept") ?? "")) {
+  // Agents that ask for Markdown, or for the address with .md, get the same page as text (src/app/api/markdown/route.ts).
+  const file = pathname.endsWith(".md");
+  if ((req.method === "GET" || req.method === "HEAD") && (file || /\btext\/markdown\b/.test(req.headers.get("accept") ?? ""))) {
+    const page = file ? pathname.slice(0, -3).replace(/\/index$/, "") || "/" : pathname;
     const headers = new Headers(req.headers);
-    headers.set(MARKDOWN_PATH, pathname + req.nextUrl.search);
+    headers.set(MARKDOWN_PATH, page + req.nextUrl.search);
     const response = NextResponse.rewrite(new URL("/api/markdown", req.url), { request: { headers } });
-    response.headers.set("Link", DISCOVERY_LINKS);
+    response.headers.append("Link", DISCOVERY_LINKS);
     return response;
   }
 
@@ -63,5 +65,5 @@ export default async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|mcp|_next|_vercel|.*\\..*).*)", "/api/:path*"],
+  matcher: ["/((?!api|mcp|_next|_vercel|.*\\..*).*)", "/api/:path*", "/((?!\\.well-known|auth\\.md).+\\.md)"],
 };

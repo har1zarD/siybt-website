@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { JsonLd } from "@/components/json-ld";
 import { Match } from "@/components/live/match";
-import { gameMetadata } from "@/lib/seo";
+import { gameJsonLd, gameMetadata } from "@/lib/seo";
 import { findGame } from "@/lib/tournament/schedule";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
@@ -17,6 +18,13 @@ export async function generateMetadata({ params }: Props) {
 export default async function MatchPage({ params }: Props) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  if (!findGame(id)) notFound();
-  return <Match id={id} />;
+  const game = findGame(id);
+  if (!game) notFound();
+  const t = await getTranslations("schedule");
+  return (
+    <>
+      <Match id={id} />
+      <JsonLd data={await gameJsonLd(game, t(`stages.${game.stage}`), locale)} />
+    </>
+  );
 }

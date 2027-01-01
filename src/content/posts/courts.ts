@@ -1,10 +1,10 @@
 import type { Post } from "../blog";
 
 export const courts: Post = {
-  id: "courts", published: "2026-12-30", image: "/venues/hills1-b.webp", width: 1600, height: 1200,
+  id: "courts", published: "2026-12-30", updated: "2027-01-01", image: "/venues/hills1-b.webp", width: 1600, height: 1200,
   en: {
     slug: "basketball-courts-in-sarajevo",
-    title: "Basketball courts in Sarajevo: the eight floors of our tournament",
+    title: "Basketball courts in Sarajevo: Hotel Hills, Skenderija and more",
     description: "Addresses, distances and games on each of the eight basketball courts in Sarajevo used in January 2027, from Hotel Hills to Skenderija.",
     body: `
 Our January 2027 tournament is played on **eight courts at five locations in Sarajevo**. Three of them are under one roof at Hotel Hills in Ilidža. The others are at most about nine kilometres away.
@@ -42,7 +42,7 @@ For a map with directions to each hall, open the [venues page](/venues).
   },
   bs: {
     slug: "kosarkaske-dvorane-u-sarajevu",
-    title: "Košarkaške dvorane u Sarajevu: osam terena našeg turnira",
+    title: "Košarkaške dvorane u Sarajevu: Hotel Hills, Skenderija i druge",
     description: "Adrese, udaljenosti i broj utakmica na svakom od osam košarkaških terena u Sarajevu u januaru 2027, od hotela Hills do Skenderije.",
     body: `
 Turnir u januaru 2027. igra se na **osam terena na pet lokacija u Sarajevu**. Tri su pod istim krovom u hotelu Hills na Ilidži. Ostali su udaljeni najviše devetak kilometara.
@@ -80,7 +80,7 @@ Mapa s uputama do svake dvorane je na stranici [Dvorane](/venues).
   },
   tr: {
     slug: "saraybosna-basketbol-salonlari",
-    title: "Saraybosna'daki basketbol salonları: turnuvamızın sekiz sahası",
+    title: "Saraybosna'daki basketbol salonları: Hotel Hills, Skenderija ve diğerleri",
     description: "Ocak 2027'de kullanılan sekiz basketbol sahasının adresleri, uzaklıkları ve maç sayıları: Hotel Hills'ten Skenderija'ya Saraybosna salonları.",
     body: `
 Ocak 2027 turnuvamız **Saraybosna'da beş yerde, sekiz sahada** oynanıyor. Üçü, Ilidža'daki Hotel Hills'te aynı çatı altında. Diğerleri en fazla dokuz kilometre kadar uzakta.

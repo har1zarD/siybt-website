@@ -41,7 +41,7 @@
     "seconds": "SEK"
   },
   "hero": {
-    "title": "Omladinski košarkaški turniri u Sarajevu",
+    "title": "Košarkaški turniri za mlade u Sarajevu",
     "current": "Aktuelni turnir",
     "tagline": "GDJE SE BALKANSKA KOŠARKA SUSREĆE SA SVIJETOM.",
     "subheadline": "{teams} ekipa, {categories} kategorija i {countries} zemalja. Četiri dana takmičenja u Sarajevu.",
@@ -58,7 +58,7 @@
   "organisation": {
     "eyebrow": "BT Organization",
     "title": "Sarajevo je naš domaći teren.",
-    "p1": "BT Organization organizuje međunarodne omladinske košarkaške turnire u Sarajevu. Osnivač je Hasan Ibrahimoglu, nekadašnji igrač Fenerbahçea.",
+    "p1": "BT Organization organizuje međunarodne košarkaške turnire za mlađe kategorije u Sarajevu. Osnivač je Hasan Ibrahimoglu, nekadašnji igrač Fenerbahçea.",
     "p2": "Na našim turnirima dosad je igralo više od 5.000 sportista iz preko 100 klubova.",
     "p3": "Na aktuelni turnir u Sarajevo dolazi {teams} ekipa iz {countries} zemalja, {date}"
   },
@@ -160,7 +160,7 @@
     "play": "Pokreni prikaz fotografija"
   },
   "tournament": {
-    "title": "Turnir 2027.",
+    "title": "Košarkaški turnir Sarajevo 2027",
     "lead": "Četiri dana u Sarajevu. Utakmice počinju u četvrtak u 16:00, a u nedjelju se igraju finala.",
     "countdownLabel": "Do početka turnira",
     "categoriesEyebrow": "Kategorije",
@@ -196,14 +196,18 @@
     "rulesTitle": "Pravila FIBA-e.",
     "rulesBody": "{referees} vode utakmice. U svim kategorijama igraju se četiri četvrtine po deset minuta. Zdravstvene i sigurnosne mjere primjenjuju se tokom cijelog turnira.",
     "faq": {
-      "q1": "Kako se provjerava pravo nastupa?",
-      "a1": "Na akreditaciju u četvrtak donesite važeći pasoš i potvrdu o registraciji u klubu za svakog igrača i igračicu. Kategorija se određuje prema godištu.",
-      "q2": "Je li putno osiguranje obavezno?",
-      "a2": "Da. Svaki klub osigurava putno i zdravstveno osiguranje za svoju delegaciju.",
-      "q3": "Koliko utakmica igra svaka ekipa?",
-      "a3": "Svaka ekipa igra najmanje četiri utakmice. Igraju se četiri četvrtine po deset minuta.",
-      "q4": "Mogu li roditelji doći na turnir?",
-      "a4": "Da. Porodični paket uključuje doručak i ulaz na sve utakmice. Za ponudu se javite organizatoru."
+      "q1": "Kada i gdje se igra košarkaški turnir u Sarajevu 2027. godine?",
+      "a1": "Od 21. do 24. januara 2027, na osam terena u Sarajevu. Glavna dvorana je Hills Sports Center u hotelu Hills na Ilidži, a igra se i u dvoranama Malak, Richmond College, Goran Čengić i Skenderija.",
+      "q2": "Koje mlađe kategorije igraju?",
+      "a2": "Dječaci od U11 do U18 i djevojčice U14 i U15, ukupno 13 kategorija. Dolazi 79 ekipa iz 37 klubova i 14 zemalja.",
+      "q3": "Kako se provjerava pravo nastupa?",
+      "a3": "Na akreditaciju u četvrtak donesite važeći pasoš i potvrdu o registraciji u klubu za svakog igrača i igračicu. Kategorija se određuje prema godištu.",
+      "q4": "Je li putno osiguranje obavezno?",
+      "a4": "Da. Svaki klub osigurava putno i zdravstveno osiguranje za svoju delegaciju.",
+      "q5": "Koliko utakmica igra svaka ekipa?",
+      "a5": "Svaka ekipa igra najmanje četiri utakmice. Igraju se četiri četvrtine po deset minuta.",
+      "q6": "Mogu li roditelji doći na turnir i plaća li se ulaz?",
+      "a6": "Da, ulaz na sve utakmice je besplatan. Ako vam treba smještaj, porodični paket uključuje hotelsku sobu s doručkom. Za ponudu se javite organizatoru."
     }
   },
   "editions": {
@@ -331,6 +335,7 @@
   },
   "venuesPage": {
     "title": "Dvorane",
+    "heading": "Košarkaške dvorane u Sarajevu",
     "lead": "{courts} terena na {locations} lokacija u Sarajevu. Glavna dvorana je {mainVenue} ({mainCourts} FIBA terena).",
     "primary": "Glavna dvorana",
     "address": "Adresa",
@@ -503,5 +508,8 @@
     "contents": "U ovom vodiču",
     "next": "Pogledajte kada se igra.",
     "more": "Pročitajte i"
+  },
+  "faq": {
+    "title": "Pitanja i odgovori"
   }
 }

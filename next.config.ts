@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
     ...["2025", "2026"].flatMap((year) => ["/gallery", "/bs/galerija", "/tr/galeri"].map((path) => (
       { source: `${path}/winter-${year}`, destination: `${path}/january-${year}`, permanent: true }
     ))),
+    // Addresses where feed readers and crawlers look for the feed.
+    ...["/feed", "/feed.xml", "/blog/rss.xml", "/blogs/rss.xml"].map((source) => ({ source, destination: "/rss.xml", permanent: true })),
     // The Media page was removed; its old addresses lead to the home page of the same language.
     { source: "/media", destination: "/", permanent: false },
     { source: "/bs/medija", destination: "/bs", permanent: false },

@@ -1,3 +1,4 @@
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
@@ -18,6 +19,7 @@ export default async function ResultsPage({ params }: Props) {
     <>
       <LiveHeading title={copy(locale).results} page="results" />
       <Results />
+      <FaqSection route="/results" />
       <JsonLd data={await pageJsonLd("/results", locale)} />
     </>
   );

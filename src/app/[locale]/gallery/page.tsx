@@ -11,6 +11,7 @@ import { TOURNAMENT_ALBUMS } from "@/lib/albums";
 import { ALBUMS } from "@/lib/gallery";
 import previews from "@/lib/image-previews.json";
 import variants from "@/lib/image-variants.json";
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -78,6 +79,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
           <PhotoWall photos={archive}><PhotoGrid photos={archive} /></PhotoWall>
         </div>
       </section>
+      <FaqSection route="/gallery" />
       <JsonLd data={await pageJsonLd("/gallery", locale)} />
     </>
   );

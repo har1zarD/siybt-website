@@ -5,8 +5,9 @@ import { CATEGORIES, CLUBS, CLUBS_WITHOUT_COUNTRY, CONTACT, COUNTRIES, EVENT, VE
 import type { TournamentAlbum } from "@/lib/albums";
 import { siteOrigin } from "@/lib/site-url";
 import { POSTS, type Post } from "@/content/blog";
-import { GAMES } from "@/lib/tournament/schedule";
-import type { Game, Team } from "@/lib/tournament/types";
+import { faqsFor, type FaqRoute } from "@/content/faq";
+import { GAMES, gamesFor, isTeam } from "@/lib/tournament/schedule";
+import type { Game, Side, Team } from "@/lib/tournament/types";
 
 export type StaticRoute = Exclude<AppPathname, `${string}[${string}`>;
 
@@ -21,13 +22,13 @@ const brand = CONTACT.organization;
 const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: string }>> = {
   "/": {
     en: { title: "Youth Basketball Tournaments in Sarajevo", description: `${brand} runs international youth basketball tournaments in Sarajevo. Next: ${date.en}, ${teams} teams from ${countries} countries, U11 to U18, boys and girls.` },
-    bs: { title: "Omladinski košarkaški turniri u Sarajevu", description: `${brand} organizuje međunarodne omladinske košarkaške turnire u Sarajevu. Sljedeći je 21–24. januara 2027: ${teams} ekipa iz ${countries} zemalja, od U11 do U18.` },
+    bs: { title: "Košarkaški turniri za mlade u Sarajevu", description: `${brand} organizuje međunarodne košarkaške turnire za mlađe kategorije u Sarajevu. Sljedeći je 21–24. januara 2027: ${teams} ekipa iz ${countries} zemalja, od U11 do U18.` },
     tr: { title: "Saraybosna Altyapı Basketbol Turnuvaları", description: `${brand}, Saraybosna'da uluslararası altyapı basketbol turnuvaları düzenliyor. Sıradaki: ${date.tr}, ${countries} ülkeden ${teams} takım, U11'den U18'e.` },
   },
   "/tournament": {
-    en: { title: "Basketball tournament, January 2027", description: `International youth basketball tournament in Sarajevo, ${date.en}. Boys U11 to U18, girls U14 and U15, at least ${minGames} games per team, FIBA rules.` },
-    bs: { title: "Košarkaški turnir, januar 2027.", description: `Međunarodni omladinski košarkaški turnir u Sarajevu, 21–24. januara 2027. Dječaci U11–U18, djevojčice U14 i U15, najmanje ${minGames} utakmice po ekipi, FIBA pravila.` },
-    tr: { title: "Basketbol turnuvası, Ocak 2027", description: `Saraybosna'da uluslararası altyapı basketbol turnuvası, ${date.tr}. Erkekler U11–U18, kızlar U14 ve U15, takım başına en az ${minGames} maç, FIBA kuralları.` },
+    en: { title: "Sarajevo Basketball Tournament 2027", description: `International youth basketball tournament in Sarajevo, ${date.en}. Boys U11 to U18, girls U14 and U15, at least ${minGames} games per team, FIBA rules.` },
+    bs: { title: "Košarkaški turnir Sarajevo 2027", description: `Međunarodni košarkaški turnir za mlađe kategorije u Sarajevu, 21–24. januara 2027. Dječaci U11–U18, djevojčice U14 i U15, najmanje ${minGames} utakmice po ekipi, FIBA pravila.` },
+    tr: { title: "Saraybosna Basketbol Turnuvası 2027", description: `Saraybosna'da uluslararası altyapı basketbol turnuvası, ${date.tr}. Erkekler U11–U18, kızlar U14 ve U15, takım başına en az ${minGames} maç, FIBA kuralları.` },
   },
   "/teams": {
     en: { title: `${clubs} clubs from ${countries} countries`, description: `The ${clubs} basketball clubs and ${teams} youth teams that play in Sarajevo, ${date.en}. Filter them by country and age category.` },
@@ -35,9 +36,9 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
     tr: { title: `${countries} ülkeden ${clubs} kulüp`, description: `${date.tr} tarihlerinde Saraybosna'da oynayacak ${clubs} basketbol kulübü ve ${teams} altyapı takımı. Ülkeye ve yaş kategorisine göre süzün.` },
   },
   "/schedule": {
-    en: { title: "Game schedule, 21–24 January 2027", description: `All ${GAMES.length} games of the youth basketball tournament in Sarajevo with times and courts, by category, day and club.` },
-    bs: { title: "Raspored utakmica, 21–24. 1. 2027.", description: `Svih ${GAMES.length} utakmica omladinskog košarkaškog turnira u Sarajevu, s terminima i terenima, po kategorijama, danima i klubovima.` },
-    tr: { title: "Maç programı, 21–24 Ocak 2027", description: `Saraybosna'daki altyapı basketbol turnuvasının ${GAMES.length} maçının tamamı: saatler ve sahalar, kategoriye, güne ve kulübe göre.` },
+    en: { title: "Game schedule, Sarajevo 21–24 January 2027", description: `All ${GAMES.length} games of the youth basketball tournament in Sarajevo with times and courts, by category, day and club.` },
+    bs: { title: "Raspored utakmica, Sarajevo 21–24. 1. 2027.", description: `Svih ${GAMES.length} utakmica omladinskog košarkaškog turnira u Sarajevu, s terminima i terenima, po kategorijama, danima i klubovima.` },
+    tr: { title: "Maç programı, Saraybosna 21–24 Ocak 2027", description: `Saraybosna'daki altyapı basketbol turnuvasının ${GAMES.length} maçının tamamı: saatler ve sahalar, kategoriye, güne ve kulübe göre.` },
   },
   "/live": {
     en: { title: "Live: games on court now", description: `See which youth basketball games are on court in Sarajevo now and which come next, on all ${courts} courts.` },
@@ -45,9 +46,9 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
     tr: { title: "Canlı: şu an sahadaki maçlar", description: `Saraybosna'daki ${courts} sahada şu an oynanan ve sıradaki altyapı basketbol maçlarını görün.` },
   },
   "/results": {
-    en: { title: "Results and group standings", description: "Final scores, group standings and placement games of our youth basketball tournament in Sarajevo, January 2027." },
-    bs: { title: "Rezultati i poredak u grupama", description: "Konačni rezultati, poredak u grupama i utakmice za plasman na našem omladinskom košarkaškom turniru u Sarajevu, januar 2027." },
-    tr: { title: "Sonuçlar ve grup puan durumu", description: "Saraybosna'daki altyapı basketbol turnuvamızın maç sonuçları, grup puan durumları ve sıralama maçları, Ocak 2027." },
+    en: { title: "Results and standings, Sarajevo 2027", description: "Final scores, group standings and placement games of our youth basketball tournament in Sarajevo, January 2027." },
+    bs: { title: "Rezultati i tabele, Sarajevo 2027", description: "Konačni rezultati, poredak u grupama i utakmice za plasman na našem omladinskom košarkaškom turniru u Sarajevu, januar 2027." },
+    tr: { title: "Sonuçlar ve puan durumu, Saraybosna 2027", description: "Saraybosna'daki altyapı basketbol turnuvamızın maç sonuçları, grup puan durumları ve sıralama maçları, Ocak 2027." },
   },
   "/venues": {
     en: { title: "Basketball halls in Sarajevo", description: `The ${courts} basketball courts in Sarajevo where our tournament is played, three of them at Hotel Hills. Addresses, photos, a map and directions.` },
@@ -105,10 +106,13 @@ export function localPath(route: StaticRoute, lang: Lang) {
   return path === "/" ? `/${lang}` : `/${lang}${path}`;
 }
 
-export const languageUrls = (route: StaticRoute, origin: string) => ({
-  ...(Object.fromEntries(routing.locales.map((lang) => [lang, origin + localPath(route, lang)])) as Record<Lang, string>),
-  "x-default": origin + localPath(route, routing.defaultLocale),
-});
+/** One page in every language. Searchers with Croatian or Serbian settings get the Bosnian page, not the English one. */
+function alternates(address: (lang: Lang) => string) {
+  const urls = Object.fromEntries(routing.locales.map((lang) => [lang, address(lang)])) as Record<Lang, string>;
+  return { ...urls, hr: urls.bs, sr: urls.bs, "x-default": urls[routing.defaultLocale] };
+}
+
+export const languageUrls = (route: StaticRoute, origin: string) => alternates((lang) => origin + localPath(route, lang));
 
 /** The address of a page in one language; `/blog/<id>` finds the post. Used by links inside the posts. */
 export function pathFor(path: string, lang: Lang) {
@@ -120,9 +124,19 @@ export function pathFor(path: string, lang: Lang) {
 
 export const postPath = (post: Post, lang: Lang) => `${localPath("/blog", lang)}/${post[lang].slug}`;
 
-export const postUrls = (post: Post, origin: string) => ({
-  ...(Object.fromEntries(routing.locales.map((lang) => [lang, origin + postPath(post, lang)])) as Record<Lang, string>),
-  "x-default": origin + postPath(post, routing.defaultLocale),
+export const postUrls = (post: Post, origin: string) => alternates((lang) => origin + postPath(post, lang));
+
+/** Every page is also a Markdown file: its address with .md (src/proxy.ts). */
+export const markdownUrl = (url: string, origin: string) => `${url.replace(/\/$/, "") === origin ? `${origin}/index` : url}.md`;
+export const feedUrl = (lang: Lang, origin: string) => `${origin}${lang === routing.defaultLocale ? "" : `/${lang}`}/rss.xml`;
+
+/** The address of a page, its translations and its versions for programs. */
+const alternatesOf = (languages: Record<Lang, string>, lang: Lang, origin: string) => ({
+  canonical: languages[lang], languages,
+  types: {
+    "text/markdown": markdownUrl(languages[lang], origin),
+    "application/rss+xml": [{ url: feedUrl(lang, origin), title: `${brand}: ${PAGES["/blog"][lang].title}` }],
+  },
 });
 
 const OG_LOCALE = { en: "en_GB", bs: "bs_BA", tr: "tr_TR" } as const;
@@ -137,7 +151,7 @@ export async function postMetadata(post: Post, locale: string): Promise<Metadata
     title: { absolute: title },
     description,
     authors: [{ name: CONTACT.organization, url: origin }],
-    alternates: { canonical: url, languages: postUrls(post, origin) },
+    alternates: alternatesOf(postUrls(post, origin), lang, origin),
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     openGraph: {
       type: "article", siteName: CONTACT.organization, title, description, url, locale: OG_LOCALE[lang], images: [image],
@@ -149,10 +163,7 @@ export async function postMetadata(post: Post, locale: string): Promise<Metadata
 
 const albumPath = (slug: string, lang: Lang) => `${localPath("/gallery", lang)}/${slug}`;
 
-export const albumUrls = (slug: string, origin: string) => ({
-  ...(Object.fromEntries(routing.locales.map((lang) => [lang, origin + albumPath(slug, lang)])) as Record<Lang, string>),
-  "x-default": origin + albumPath(slug, routing.defaultLocale),
-});
+export const albumUrls = (slug: string, origin: string) => alternates((lang) => origin + albumPath(slug, lang));
 
 export async function albumMetadata(album: TournamentAlbum, locale: string): Promise<Metadata> {
   const lang = langOf(locale);
@@ -164,7 +175,7 @@ export async function albumMetadata(album: TournamentAlbum, locale: string): Pro
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url, languages: albumUrls(album.slug, origin) },
+    alternates: alternatesOf(albumUrls(album.slug, origin), lang, origin),
     robots: { index: true, follow: true, "max-image-preview": "large" },
     openGraph: { type: "website", siteName: CONTACT.organization, title, description, url, locale: OG_LOCALE[lang], images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
@@ -178,10 +189,7 @@ const detailPath = (route: DetailRoute, id: string | number, lang: Lang) => {
   return lang === routing.defaultLocale ? path : `/${lang}${path}`;
 };
 
-export const detailUrls = (route: DetailRoute, id: string | number, origin: string) => ({
-  ...(Object.fromEntries(routing.locales.map((lang) => [lang, origin + detailPath(route, id, lang)])) as Record<Lang, string>),
-  "x-default": origin + detailPath(route, id, routing.defaultLocale),
-});
+export const detailUrls = (route: DetailRoute, id: string | number, origin: string) => alternates((lang) => origin + detailPath(route, id, lang));
 
 /** Chat apps remember a link picture by its address: raise this when public/og changes. */
 const SHARE_VERSION = 9;
@@ -199,7 +207,7 @@ async function detailMetadata(route: DetailRoute, id: string | number, lang: Lan
   return {
     title: { absolute: full },
     description,
-    alternates: { canonical: languages[lang], languages },
+    alternates: alternatesOf(languages, lang, origin),
     robots: { index, follow: true },
     openGraph: { type: "website", siteName: brand, title: full, description, url: languages[lang], locale: OG_LOCALE[lang], images: [image] },
     twitter: { card: "summary_large_image", title: full, description, images: [image.url] },
@@ -248,7 +256,7 @@ export async function pageMetadata(route: StaticRoute, locale: string): Promise<
   return {
     title: { absolute: fullTitle },
     description,
-    alternates: { canonical: url, languages: languageUrls(route, origin) },
+    alternates: alternatesOf(languageUrls(route, origin), lang, origin),
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     openGraph: { type: "website", siteName: CONTACT.organization, title: fullTitle, description, url, locale: OG_LOCALE[lang], images: [image] },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
@@ -264,7 +272,7 @@ export async function siteJsonLd() {
   const origin = await siteOrigin();
   return graph([
     {
-      "@type": "SportsOrganization",
+      "@type": ["Organization", "SportsOrganization"],
       "@id": `${origin}/#organizer`,
       name: CONTACT.organization,
       alternateName: "BT Organization Sarajevo",
@@ -313,12 +321,13 @@ export async function pageJsonLd(route: StaticRoute, locale: string, more: Node[
       ...(route !== "/" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     },
     ...(route === "/" ? [] : [breadcrumb(url, [{ name: HOME[lang], url: origin + localPath("/", lang) }, { name: title, url }])]),
+    ...(route === "/qr" ? [] : [faqNode(url, faqsFor(route as FaqRoute, lang))]),
     ...more,
   ]);
 }
 
-export const faqNode = (faqs: readonly { q: string; a: string }[]): Node => ({
-  "@type": "FAQPage",
+const faqNode = (url: string, faqs: readonly { q: string; a: string }[]): Node => ({
+  "@type": "FAQPage", "@id": `${url}#faq`,
   mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
 });
 
@@ -336,6 +345,62 @@ export async function albumJsonLd(album: TournamentAlbum, locale: string) {
     breadcrumb(url, [
       { name: HOME[lang], url: origin + localPath("/", lang) },
       { name: PAGES["/gallery"][lang].title, url: origin + localPath("/gallery", lang) },
+      { name, url },
+    ]),
+  ]);
+}
+
+/** A game for programs. Sides that are not known yet are left out. */
+function gameNode(game: Game, name: string, lang: Lang, origin: string): Node {
+  const venue = VENUES.find(({ courts: names }) => names.includes(game.court))!;
+  const sideNode = (side: Side) => isTeam(side)
+    ? { "@type": "SportsTeam", name: side.club.name, url: detailUrls("/live/team/[id]", side.id, origin)[lang] } : undefined;
+  const [home, away] = game.sides.map(sideNode);
+  const url = detailUrls("/live/match/[id]", game.id, origin)[lang];
+  return {
+    "@type": "SportsEvent", "@id": `${url}#game`, url, name, sport: "Basketball",
+    startDate: new Date(game.start).toISOString(), endDate: new Date(game.end).toISOString(), eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "SportsActivityLocation", name: game.court,
+      address: { "@type": "PostalAddress", streetAddress: venue.address.split(",")[0], addressLocality: "Sarajevo", addressCountry: "BA" },
+    },
+    organizer: { "@id": `${origin}/#organizer` },
+    superEvent: { "@type": "SportsEvent", "@id": `${origin}/#event`, name: EVENT.title[lang], startDate: EVENT.start.slice(0, 10), endDate: EVENT.endDate, url: languageUrls("/tournament", origin)[lang],
+      location: { "@type": "City", name: "Sarajevo" } },
+    homeTeam: home, awayTeam: away,
+  };
+}
+
+const gameName = ({ sides: [home, away], category }: Game, stage: string, lang: Lang) =>
+  `${isTeam(home) && isTeam(away) ? `${home.club.name} – ${away.club.name}` : stage}, ${categoryName(category, lang)}`;
+
+export async function gameJsonLd(game: Game, stage: string, locale: string) {
+  const lang = langOf(locale);
+  const origin = await siteOrigin();
+  const url = detailUrls("/live/match/[id]", game.id, origin)[lang];
+  const name = gameName(game, stage, lang);
+  return graph([
+    gameNode(game, name, lang, origin),
+    breadcrumb(url, [
+      { name: HOME[lang], url: origin + localPath("/", lang) },
+      { name: PAGES["/schedule"][lang].title, url: origin + localPath("/schedule", lang) },
+      { name, url },
+    ]),
+  ]);
+}
+
+/** The team and its games against known opponents. */
+export async function teamJsonLd(team: Team, locale: string) {
+  const lang = langOf(locale);
+  const origin = await siteOrigin();
+  const url = detailUrls("/live/team/[id]", team.id, origin)[lang];
+  const name = `${team.club.name}, ${categoryName(team.category, lang)}`;
+  return graph([
+    { "@type": "SportsTeam", "@id": `${url}#team`, url, name, sport: "Basketball", logo: origin + team.club.crest },
+    ...gamesFor(team).filter(({ sides }) => sides.every(isTeam)).map((game) => gameNode(game, gameName(game, "", lang), lang, origin)),
+    breadcrumb(url, [
+      { name: HOME[lang], url: origin + localPath("/", lang) },
+      { name: PAGES["/teams"][lang].title, url: origin + localPath("/teams", lang) },
       { name, url },
     ]),
   ]);
@@ -388,6 +453,9 @@ export async function eventNode(locale: string): Promise<Node> {
       })),
       { "@type": "VirtualLocation", url: origin + localPath("/live", lang) },
     ],
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "BAM", availability: "https://schema.org/InStock", url: origin + localPath("/tournament", lang) },
+    performer: [...COUNTRIES.flatMap((country) => CLUBS[country.code]), ...CLUBS_WITHOUT_COUNTRY].map((name) => ({ "@type": "SportsTeam", name })),
     competitor: [
       ...COUNTRIES.flatMap((country) =>
         CLUBS[country.code].map((club) => ({ "@type": "SportsTeam", name: club, sport: "Basketball", location: { "@type": "Country", name: country[lang] } }))

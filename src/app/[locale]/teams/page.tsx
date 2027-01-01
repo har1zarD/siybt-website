@@ -1,3 +1,4 @@
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,6 +21,7 @@ export default async function TeamsPage({ params }: { params: Promise<{ locale: 
     <>
       <PageHero eyebrow={nav("teams")} title={t("title")} lead={t("lead", counts)} variant="teams" index={5} />
       <TeamsBoard />
+      <FaqSection route="/teams" />
       <JsonLd data={await pageJsonLd("/teams", locale)} />
     </>
   );

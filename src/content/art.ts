@@ -25,6 +25,16 @@ export const ART: Record<string, Art> = {
     ],
     photos: { 1: "/photos/preseason25-everyone.webp", 2: "/photos/huddle-white.webp" },
   },
+  choose: {
+    position: "50% 50%",
+    facts: [
+      { value: "7", label: label("questions for the organiser", "pitanja za organizatora", "soru, organizatöre") },
+      { value: "4", label: label("games at least", "utakmice najmanje", "maç en az") },
+      { value: "3 h", label: label("at least between two games", "najmanje između dvije utakmice", "iki maç arası en az") },
+      { value: "14", label: label("countries in Sarajevo", "zemalja u Sarajevu", "ülke Saraybosna'da") },
+    ],
+    photos: { 1: "/photos/winter26-two-teams.webp", 2: "/photos/winter26-block.webp", 5: "/photos/player-scoreboard-back.webp" },
+  },
   checklist: {
     position: "50% 60%",
     facts: [

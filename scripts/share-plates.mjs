@@ -21,6 +21,7 @@ const PLATES = {
   contact: ["highlights/vijecnica-snow.jpg", 1480, 610, 50],
   qr: ["photos/layup-red.jpg", 945, 147],
   "post-tournaments": ["photos/winter25-medals.jpg", 945, -110],
+  "post-choose": ["photos/opening-hills.jpg", 945, 70],
   "post-checklist": ["photos/winter26-timeout.jpg", 945, -30],
   "post-categories": ["photos/spring25-girls.jpg", 945, -20],
   "post-format": ["photos/winter26-referee.jpg", 945, 40],

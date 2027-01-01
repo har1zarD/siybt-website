@@ -160,7 +160,7 @@
     "play": "Slayt gösterisini başlat"
   },
   "tournament": {
-    "title": "Turnuva 2027",
+    "title": "Saraybosna Basketbol Turnuvası 2027",
     "lead": "Saraybosna'da dört gün. Maçlar perşembe günü 16:00'da başlıyor, finaller pazar günü oynanıyor.",
     "countdownLabel": "Turnuvaya kalan süre",
     "categoriesEyebrow": "Kategoriler",
@@ -196,14 +196,18 @@
     "rulesTitle": "FIBA kuralları.",
     "rulesBody": "Maçları {referees} yönetir. Tüm kategorilerde on dakikalık dört çeyrek oynanır. Sağlık ve güvenlik önlemleri turnuva boyunca uygulanır.",
     "faq": {
-      "q1": "Katılım hakkı nasıl kontrol ediliyor?",
-      "a1": "Perşembe günkü akreditasyona her oyuncunun geçerli pasaportunu ve güncel kulüp lisansını getirin. Yaş kategorisi doğum yılına göre belirlenir.",
-      "q2": "Seyahat sigortası zorunlu mu?",
-      "a2": "Evet. Her kulüp, kendi kafilesi için seyahat ve sağlık sigortası yaptırır.",
-      "q3": "Her takım kaç maç oynayacak?",
-      "a3": "Her takım en az dört maç oynar. Maçlar on dakikalık dört çeyrek üzerinden oynanır.",
-      "q4": "Veliler turnuvaya gelebilir mi?",
-      "a4": "Evet. Aile paketi kahvaltıyı ve tüm maçlara girişi kapsar. Teklif için organizatörle iletişime geçin."
+      "q1": "2027 Saraybosna basketbol turnuvası ne zaman ve nerede?",
+      "a1": "21–24 Ocak 2027'de, Saraybosna'daki sekiz sahada. Ana salon, Ilidža'daki Hotel Hills'te bulunan Hills Sports Center. Maçlar Malak, Richmond College, Goran Čengić ve Skenderija salonlarında da oynanıyor.",
+      "q2": "Hangi yaş grupları oynuyor?",
+      "a2": "Erkekler U11'den U18'e, kızlar U14 ve U15: toplam 13 kategori. 14 ülkeden 37 kulübün 79 takımı geliyor.",
+      "q3": "Katılım hakkı nasıl kontrol ediliyor?",
+      "a3": "Perşembe günkü akreditasyona her oyuncunun geçerli pasaportunu ve güncel kulüp lisansını getirin. Yaş kategorisi doğum yılına göre belirlenir.",
+      "q4": "Seyahat sigortası zorunlu mu?",
+      "a4": "Evet. Her kulüp, kendi kafilesi için seyahat ve sağlık sigortası yaptırır.",
+      "q5": "Her takım kaç maç oynayacak?",
+      "a5": "Her takım en az dört maç oynar. Maçlar on dakikalık dört çeyrek üzerinden oynanır.",
+      "q6": "Veliler turnuvaya gelebilir mi, giriş ücretli mi?",
+      "a6": "Evet, tüm maçlara giriş ücretsiz. Konaklamaya ihtiyacınız varsa aile paketi kahvaltı dahil otel odasını kapsar. Teklif için organizatörle iletişime geçin."
     }
   },
   "editions": {
@@ -331,6 +335,7 @@
   },
   "venuesPage": {
     "title": "Salonlar",
+    "heading": "Saraybosna'daki basketbol salonları",
     "lead": "Saraybosna'da {locations} noktada {courts} saha. Ana salon: {mainVenue} ({mainCourts} FIBA sahası).",
     "primary": "Ana salon",
     "address": "Adres",
@@ -503,5 +508,8 @@
     "contents": "Bu rehberde",
     "next": "Maçların saatlerine bakın.",
     "more": "Sıradaki yazılar"
+  },
+  "faq": {
+    "title": "Sorular ve yanıtlar"
   }
 }

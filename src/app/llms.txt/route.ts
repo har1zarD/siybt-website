@@ -1,7 +1,8 @@
 import { CATEGORIES, CLUBS, CLUBS_WITHOUT_COUNTRY, CONTACT, COUNTRIES, EDITIONS, EVENT, HOTELS, PACKAGE, VENUES } from "@/lib/facts";
 import { POSTS } from "@/content/blog";
+import { faqsFor } from "@/content/faq";
 import { routing } from "@/i18n/routing";
-import { inSitemap, localPath, pageCopy, postUrls, STATIC_ROUTES } from "@/lib/seo";
+import { feedUrl, inSitemap, localPath, pageCopy, postUrls, STATIC_ROUTES } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site-url";
 
 // Plain-text facts for AI search and assistants, built from the same data as the pages.
@@ -23,9 +24,13 @@ ${list([
   `Format: at least ${EVENT.minGames} games per team, ${EVENT.quarters} x ${EVENT.quarterMinutes} minutes, ${EVENT.rules} rules`,
   `Referees: ${EVENT.referees.en}`,
   `Coverage: ${EVENT.coverage.en}`,
+  "Spectators: entry to all games is free",
   `Club applications: ${EVENT.registrationOpen ? "open" : "closed"}`,
   `Organiser: ${CONTACT.organization}, founder ${CONTACT.name}`,
 ])}
+
+## Common questions
+${list(faqsFor("/", "en").map(({ q, a }) => `${q} ${a}`))}
 
 ## Halls
 ${list(VENUES.map((venue) => `${venue.name}: ${venue.courts.length} ${venue.courts.length === 1 ? "court" : "courts"}${venue.primary ? " (main venue)" : ""}, ${venue.address} (${venue.lat}, ${venue.lng})`))}
@@ -43,8 +48,8 @@ ${list(EDITIONS.map((edition) => `${edition.name}, ${edition.date.en}: ${edition
 ${list([`WhatsApp: ${CONTACT.whatsapp}`, `Phone (Bosnia and Herzegovina): ${CONTACT.phone}`, `Email: ${CONTACT.email}`, `Instagram: ${CONTACT.instagram}`])}
 
 ## Data for programs
-Public and read only, no key needed. Any page is also available as Markdown with the header \`Accept: text/markdown\`.
-${list([`API description: ${origin}/openapi.json`, `Games: ${origin}/api/v1/games?club=Bosna&category=U14&day=sat`, `Clubs: ${origin}/api/v1/clubs`, `Courts: ${origin}/api/v1/venues`, `Search: ${origin}/.well-known/search?q={query}`, `MCP server: ${origin}/mcp`])}
+Public and read only, no key needed. Any page is also available as Markdown: add \`.md\` to its address (\`/index.md\` for the home page) or send the header \`Accept: text/markdown\`.
+${list([`API description: ${origin}/openapi.json`, `Games: ${origin}/api/v1/games?club=Bosna&category=U14&day=sat`, `Clubs: ${origin}/api/v1/clubs`, `Courts: ${origin}/api/v1/venues`, `Search: ${origin}/.well-known/search?q={query}`, `MCP server: ${origin}/mcp`, `RSS of the guides: ${routing.locales.map((lang) => feedUrl(lang, origin)).join(", ")}`])}
 
 ## Guides
 ${routing.locales.flatMap((lang) => POSTS.map((post) => `- [${post[lang].title}](${postUrls(post, origin)[lang]}): ${post[lang].description}`)).join("\n")}

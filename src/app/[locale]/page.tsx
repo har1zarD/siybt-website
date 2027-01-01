@@ -10,6 +10,7 @@ import { Categories } from "@/components/sections/categories";
 import { VenuesPreview } from "@/components/sections/venues-preview";
 import { ClubsWall } from "@/components/sections/clubs-wall";
 import { Gallery } from "@/components/sections/gallery";
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { CtaBlock } from "@/components/sections/cta-block";
 
@@ -32,6 +33,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <VenuesPreview />
       <ClubsWall />
       <Gallery />
+      <FaqSection route="/" />
       <CtaBlock />
       <JsonLd data={await pageJsonLd("/", locale, [await eventNode(locale)])} />
     </>

@@ -1,3 +1,4 @@
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -17,6 +18,7 @@ export default async function StayPage({ params }: { params: Promise<{ locale: s
     <>
       <PageHero eyebrow={nav("stay")} title={<span className="text-[0.85em]">{t("title")}</span>} lead={t("lead")} variant="stay" index={4} />
       <HotelsSection />
+      <FaqSection route="/stay" />
       <JsonLd data={await pageJsonLd("/stay", locale)} />
     </>
   );

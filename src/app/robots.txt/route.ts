@@ -3,7 +3,7 @@ import { siteOrigin } from "@/lib/site-url";
 // Named so that the policy is explicit: everyone may read and quote the public pages.
 const AI_BOTS = [
   "OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Perplexity-User",
-  "Google-Extended", "Applebot-Extended", "Amzn-SearchBot", "Amazonbot", "DuckAssistBot", "Meta-WebIndexer", "Meta-ExternalAgent", "MistralAI-User", "CCBot",
+  "Google-Extended", "Applebot", "Applebot-Extended", "Amzn-SearchBot", "Amazonbot", "DuckAssistBot", "Meta-WebIndexer", "Meta-ExternalAgent", "Meta-ExternalFetcher", "MistralAI-User", "YouBot", "cohere-ai", "CCBot",
 ];
 const RULES = `Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /

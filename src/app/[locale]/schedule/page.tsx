@@ -1,3 +1,4 @@
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -46,6 +47,7 @@ export default async function SchedulePage({ params, searchParams }: {
           </ul>
         </div>
       </section>
+      <FaqSection route="/schedule" />
       <JsonLd data={await pageJsonLd("/schedule", locale)} />
     </div>
   );

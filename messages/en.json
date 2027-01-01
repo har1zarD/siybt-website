@@ -160,7 +160,7 @@
     "play": "Play slideshow"
   },
   "tournament": {
-    "title": "Tournament 2027",
+    "title": "Sarajevo Basketball Tournament 2027",
     "lead": "Four days in Sarajevo. Games begin on Thursday at 16:00, and Sunday brings the finals.",
     "countdownLabel": "Tournament starts in",
     "categoriesEyebrow": "Categories",
@@ -196,14 +196,18 @@
     "rulesTitle": "FIBA rules.",
     "rulesBody": "{referees} oversee the games. All categories play four ten-minute quarters. Health and safety measures apply throughout the tournament.",
     "faq": {
-      "q1": "How is eligibility checked?",
-      "a1": "Bring each player’s valid passport and current club registration to accreditation on Thursday. The birth year determines the age category.",
-      "q2": "Is travel insurance required?",
-      "a2": "Yes. Each club arranges travel and medical insurance for its delegation.",
-      "q3": "How many games will each team play?",
-      "a3": "Every team plays at least four games, each with four ten-minute quarters.",
-      "q4": "Can parents attend?",
-      "a4": "Yes. The family package includes breakfast and access to every game. Ask the organiser for an offer."
+      "q1": "When and where is the 2027 basketball tournament in Sarajevo?",
+      "a1": "From 21 to 24 January 2027, on eight courts in Sarajevo. The main venue is Hills Sports Center at Hotel Hills in Ilidža. Games are also played at Malak, Richmond College, Goran Čengić and Skenderija.",
+      "q2": "Which age groups play?",
+      "a2": "Boys from U11 to U18 and girls in U14 and U15, 13 categories in all. There are 79 teams from 37 clubs and 14 countries.",
+      "q3": "How is eligibility checked?",
+      "a3": "Bring each player’s valid passport and current club registration to accreditation on Thursday. The birth year determines the age category.",
+      "q4": "Is travel insurance required?",
+      "a4": "Yes. Each club arranges travel and medical insurance for its delegation.",
+      "q5": "How many games will each team play?",
+      "a5": "Every team plays at least four games, each with four ten-minute quarters.",
+      "q6": "Can parents attend, and is entry free?",
+      "a6": "Yes, entry to every game is free. If you need somewhere to stay, the family package includes a hotel room with breakfast. Ask the organiser for an offer."
     }
   },
   "editions": {
@@ -331,6 +335,7 @@
   },
   "venuesPage": {
     "title": "Venues",
+    "heading": "Basketball halls in Sarajevo",
     "lead": "{courts} courts at {locations} locations across Sarajevo. The main venue is {mainVenue} ({mainCourts} FIBA courts).",
     "primary": "Main venue",
     "address": "Address",
@@ -503,5 +508,8 @@
     "contents": "In this guide",
     "next": "See when the games are played.",
     "more": "Read next"
+  },
+  "faq": {
+    "title": "Questions and answers"
   }
 }

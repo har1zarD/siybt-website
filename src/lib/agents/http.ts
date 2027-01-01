@@ -5,7 +5,7 @@ export const reply = (body: unknown, type = "application/json", headers: Headers
     headers: { "Content-Type": type, ...PUBLIC, ...headers },
   });
 
-export const SEARCH_HELP = "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.";
+export const SEARCH_HELP = "All public pages may be read, crawled and quoted. To find content faster, use this search API with keywords or natural-language queries. Results are returned in Markdown.";
 export const SEARCH_DOCS = "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/";
 export const searchEndpoint = (origin: string) => `${origin}/.well-known/search?q={query}`;
 

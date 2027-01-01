@@ -1,3 +1,4 @@
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -73,6 +74,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
           </Link>
         </div>
       </section>
+      <FaqSection route="/family" />
       <JsonLd data={await pageJsonLd("/family", locale)} />
     </>
   );
