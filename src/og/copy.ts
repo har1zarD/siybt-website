@@ -46,9 +46,9 @@ export const PAGE_CARDS: Record<Exclude<StaticRoute, "/">, Record<Lang, CardText
     tr: ["Saraybosna'da takım otelleri", "Tam pansiyon", "Hotel Hills ve Hotel Hollywood"],
   },
   "/family": {
-    en: ["Family package for parents", date.en, "Hotel, breakfast and all games"],
-    bs: ["Porodični paket za roditelje", date.bs, "Hotel, doručak i ulaz na sve utakmice"],
-    tr: ["Veliler için aile paketi", date.tr, "Otel, kahvaltı ve tüm maçlara giriş"],
+    en: ["Family package for parents", date.en, "Hotel and breakfast, free entry"],
+    bs: ["Porodični paket za roditelje", date.bs, "Hotel i doručak, besplatan ulaz"],
+    tr: ["Veliler için aile paketi", date.tr, "Otel ve kahvaltı, ücretsiz giriş"],
   },
   "/sponsors": {
     en: ["Sponsor youth basketball", `${athletes}+ athletes`, `${teams} teams from ${countries} countries`],

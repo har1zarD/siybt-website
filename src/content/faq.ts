@@ -2,6 +2,7 @@ import type { Lang, Text } from "@/i18n/lang";
 import { CATEGORIES, CONTACT, EVENT, HOTELS, PACKAGE, STREAMED, VENUES } from "@/lib/facts";
 import type { StaticRoute } from "@/lib/seo";
 import { GAMES } from "@/lib/tournament/schedule";
+import type { Day } from "@/lib/tournament/types";
 import en from "../../messages/en.json";
 import bs from "../../messages/bs.json";
 import tr from "../../messages/tr.json";
@@ -17,6 +18,9 @@ const text = (en: string, bs: string, tr: string): Text => ({ en, bs, tr });
 const { teams, clubs, countries, courts, minGames, minAthletes, date } = EVENT;
 const games = GAMES.length;
 const categories = CATEGORIES.length;
+const on = (day: Day) => GAMES.filter((game) => game.day === day).length;
+const at = (hall: string) => GAMES.filter((game) => game.court.startsWith(hall)).length;
+const onAir = (day?: Day) => GAMES.filter((game) => STREAMED.includes(game.court) && (!day || game.day === day)).length;
 const { whatsapp, phone, email, organization } = CONTACT;
 const [hills, hollywood] = HOTELS;
 const streamed = { en: `${STREAMED.slice(0, -1).join(", ")} and ${STREAMED.at(-1)}`, bs: `${STREAMED.slice(0, -1).join(", ")} i ${STREAMED.at(-1)}`, tr: `${STREAMED.slice(0, -1).join(", ")} ve ${STREAMED.at(-1)}` };
@@ -96,6 +100,27 @@ const FAQ: Record<FaqRoute, readonly Entry[]> = {
         "Potražite klub na ovoj stranici ili ga odaberite u rasporedu. Svaka ekipa ima i svoju stranicu sa svim utakmicama, terminima, terenima i rezultatima te tabelom grupe.",
         "Kulübü bu sayfada arayın veya maç programında seçin. Her takımın ayrıca tüm maçlarını, saatlerini, sahalarını, sonuçlarını ve grup tablosunu gösteren kendi sayfası var."),
     },
+    {
+      q: text("Which clubs bring the most teams?", "Koji klubovi dovode najviše ekipa?", "En çok takımla gelen kulüpler hangileri?"),
+      a: text(
+        "KK Feniks has six teams and KK Budućnost Novi Sad five. KK Nikšić, KK Triglav, KK Vizura and KK Domžale have four each.",
+        "KK Feniks ima šest ekipa, a KK Budućnost Novi Sad pet. Po četiri imaju KK Nikšić, KK Triglav, KK Vizura i KK Domžale.",
+        "KK Feniks altı, KK Budućnost Novi Sad beş takımla geliyor. KK Nikšić, KK Triglav, KK Vizura ve KK Domžale'nin dörder takımı var."),
+    },
+    {
+      q: text("How many games does each team play?", "Koliko utakmica igra svaka ekipa?", "Her takım kaç maç oynuyor?"),
+      a: text(
+        `At least ${minGames}, each with four ten-minute quarters. The group games come first, then the games for the places. Two games of the same team on one day are at least three hours apart.`,
+        `Najmanje ${minGames}, svaka s četiri četvrtine po deset minuta. Prvo se igra u grupi, a zatim za plasman. Između dvije utakmice iste ekipe u jednom danu su najmanje tri sata.`,
+        `En az ${minGames} maç; her maç on dakikalık dört çeyrek. Önce grup maçları, ardından sıralama maçları oynanır. Aynı takımın bir gündeki iki maçı arasında en az üç saat var.`),
+    },
+    {
+      q: text("Which categories have the most teams?", "U kojim kategorijama ima najviše ekipa?", "En çok takım hangi kategorilerde?"),
+      a: text(
+        "Boys U14, U15-A, U16 and U17, with eight teams each. Girls play in U14 and U15, with four teams in each category.",
+        "Među dječacima U14, U15-A, U16 i U17, s po osam ekipa. Djevojčice igraju u kategorijama U14 i U15, s po četiri ekipe.",
+        "Erkeklerde U14, U15-A, U16 ve U17; her birinde sekiz takım var. Kızlar U14 ve U15'te, her kategoride dört takımla oynuyor."),
+    },
   ],
   "/schedule": [
     {
@@ -155,6 +180,76 @@ const FAQ: Record<FaqRoute, readonly Entry[]> = {
         "On the results page, with group tables and placement games. Each team page shows the results of that team.",
         "Na stranici s rezultatima, uz tabele grupa i utakmice za plasman. Na stranici svake ekipe su njeni rezultati.",
         "Sonuçlar sayfasında; grup tabloları ve sıralama maçlarıyla birlikte. Her takımın sayfasında da o takımın sonuçları var."),
+    },
+    {
+      q: text("When are the games played?", "Kada se igraju utakmice?", "Maçlar hangi saatlerde oynanıyor?"),
+      a: text(
+        `${on("thu")} games on Thursday from 16:00, ${on("fri")} on Friday and ${on("sat")} on Saturday from 10:00, and ${on("sun")} on Sunday from 08:30. On the first three days the last games start at 20:30, on Sunday at 13:00.`,
+        `U četvrtak ${on("thu")} utakmica od 16:00, u petak ${on("fri")} i u subotu ${on("sat")} od 10:00, a u nedjelju ${on("sun")} od 08:30. Prva tri dana posljednje utakmice počinju u 20:30, a u nedjelju u 13:00.`,
+        `Perşembe 16:00'dan itibaren ${on("thu")}, cuma ${on("fri")} ve cumartesi ${on("sat")} maç 10:00'dan, pazar ${on("sun")} maç 08:30'dan itibaren. İlk üç gün son maçlar 20:30'da, pazar günü 13:00'te başlıyor.`),
+    },
+    {
+      q: text("When can I watch the finals live?", "Kada mogu gledati finala uživo?", "Finalleri canlı olarak ne zaman izleyebilirim?"),
+      a: text(
+        "The girls' finals are on Saturday from Goran Čengić, U15 at 16:00 and U14 at 17:30. The boys' finals are on Sunday at 08:30, 10:00, 11:30 and 13:00. Up to three are played at the same time, each on a court with a stream.",
+        "Finala djevojčica su u subotu iz dvorane Goran Čengić: U15 u 16:00 i U14 u 17:30. Finala dječaka su u nedjelju u 08:30, 10:00, 11:30 i 13:00. Istovremeno se igraju najviše tri, svako na terenu s prijenosom.",
+        "Kız finalleri cumartesi Goran Čengić'ten: U15 16:00'da, U14 17:30'da. Erkek finalleri pazar 08:30, 10:00, 11:30 ve 13:00'te. Aynı anda en fazla üç final oynanıyor, hepsi yayın olan sahalarda."),
+    },
+    {
+      q: text("Which courts have no stream?", "Koji tereni nemaju prijenos?", "Hangi sahalarda yayın yok?"),
+      a: text(
+        "Hills 2, Hills 4, Malak, Richmond College and Skenderija 2. Games on these courts are on this page too, with their scores.",
+        "Hills 2, Hills 4, Malak, Richmond College i Skenderija 2. I utakmice s tih terena su na ovoj stranici, s rezultatima.",
+        "Hills 2, Hills 4, Malak, Richmond College ve Skenderija 2. Bu sahalardaki maçlar da skorlarıyla birlikte bu sayfada."),
+    },
+    {
+      q: text("What is on the page of a game?", "Šta je na stranici utakmice?", "Maç sayfasında neler var?"),
+      a: text(
+        "The time, court and score, points by quarter, team statistics, top scorers and player statistics. Player names and statistics appear when the game starts.",
+        "Termin, teren i rezultat, poeni po četvrtinama, statistika ekipa, najbolji strijelci i statistika igrača. Imena igrača i statistika pojavljuju se kad utakmica počne.",
+        "Saat, saha ve skor, çeyreklere göre sayılar, takım istatistikleri, en skorer oyuncular ve oyuncu istatistikleri. Oyuncu isimleri ve istatistikler maç başladığında görünür."),
+    },
+    {
+      q: text("How do I follow one team?", "Kako da pratim jednu ekipu?", "Tek bir takımı nasıl takip ederim?"),
+      a: text(
+        "Select its name in any game, or find the club on the clubs page. The team page shows all its games with times, courts and results, and its group table. It has its own address, so you can save it or send it to the family.",
+        "Odaberite njeno ime u bilo kojoj utakmici ili pronađite klub na stranici Klubovi. Na stranici ekipe su sve njene utakmice s terminima, terenima i rezultatima te tabela grupe. Ima svoju adresu, pa je možete sačuvati ili poslati porodici.",
+        "Herhangi bir maçta adını seçin veya kulübü kulüpler sayfasında bulun. Takım sayfasında saatleri, sahaları ve sonuçlarıyla tüm maçları ve grup tablosu var. Kendi adresi olduğu için kaydedebilir veya ailenize gönderebilirsiniz."),
+    },
+    {
+      q: text("Can I watch the games in the hall?", "Mogu li utakmice gledati u dvorani?", "Maçları salonda izleyebilir miyim?"),
+      a: text(
+        "Yes. Entry to all games is free for everyone. More games are played at Hotel Hills in Ilidža than in any other hall. The addresses of the five halls and directions are on the venues page.",
+        "Da. Ulaz na sve utakmice je besplatan za sve. Najviše se igra u hotelu Hills na Ilidži. Adrese pet dvorana i upute za dolazak su na stranici Dvorane.",
+        "Evet. Tüm maçlara giriş herkes için ücretsiz. En çok maç Ilidža'daki Hotel Hills'te oynanıyor. Beş salonun adresleri ve yol tarifleri salonlar sayfasında."),
+    },
+    {
+      q: text("How long does a game last?", "Koliko traje utakmica?", "Bir maç ne kadar sürüyor?"),
+      a: text(
+        "Four quarters of ten minutes under FIBA rules. With breaks and the change of teams, each game has 90 minutes in the schedule.",
+        "Četiri četvrtine po deset minuta, po pravilima FIBA-e. S pauzama i izmjenom ekipa za svaku je utakmicu u rasporedu predviđeno 90 minuta.",
+        "FIBA kurallarıyla on dakikalık dört çeyrek. Aralar ve takım değişimiyle birlikte programda her maça 90 dakika ayrılıyor."),
+    },
+    {
+      q: text("How many games are streamed each day?", "Koliko se utakmica prenosi po danima?", "Her gün kaç maç yayınlanıyor?"),
+      a: text(
+        `${onAir("thu")} on Thursday, ${onAir("fri")} on Friday, ${onAir("sat")} on Saturday and ${onAir("sun")} on Sunday. That is ${onAir()} of the ${games} games.`,
+        `U četvrtak ${onAir("thu")}, u petak ${onAir("fri")}, u subotu ${onAir("sat")} i u nedjelju ${onAir("sun")}. To je ${onAir()} od ukupno ${games} utakmica.`,
+        `Perşembe ${onAir("thu")}, cuma ${onAir("fri")}, cumartesi ${onAir("sat")} ve pazar ${onAir("sun")} maç. Toplamda ${games} maçın ${onAir()} tanesi.`),
+    },
+    {
+      q: text("Why do some games have no team names yet?", "Zašto uz neke utakmice još nema imena ekipa?", "Bazı maçlarda neden henüz takım adı yok?"),
+      a: text(
+        "Semifinals, finals and placement games depend on the group results. Until a group is finished, the schedule shows the place in the group, such as “1. 2010-A”. After that the names of the teams appear.",
+        "Polufinala, finala i utakmice za plasman zavise od rezultata u grupama. Dok se grupa ne završi, u rasporedu stoji mjesto u grupi, na primjer „1. 2010-A”. Nakon toga se pojave imena ekipa.",
+        "Yarı finaller, finaller ve sıralama maçları grup sonuçlarına bağlı. Grup bitene kadar programda gruptaki sıra yazıyor, örneğin “2010-A 1.”. Ardından takımların adları görünür."),
+    },
+    {
+      q: text("When is the opening ceremony?", "Kada je svečano otvaranje?", "Açılış töreni ne zaman?"),
+      a: text(
+        "On Friday 22 January at 22:00 on court Hills 3 at Hotel Hills. The closing ceremony is on Sunday at 15:00 on the same court.",
+        "U petak, 22. januara, u 22:00 na terenu Hills 3 u hotelu Hills. Zatvaranje je u nedjelju u 15:00 na istom terenu.",
+        "22 Ocak Cuma 22:00'de, Hotel Hills'teki Hills 3 sahasında. Kapanış töreni pazar 15:00'te aynı sahada."),
     },
   ],
   "/results": [
@@ -216,6 +311,41 @@ const FAQ: Record<FaqRoute, readonly Entry[]> = {
         "Na mapi na ovoj stranici odaberite broj dvorane i otvorite upute u Google mapama. Na kojem je terenu koja utakmica, piše u rasporedu.",
         "Bu sayfadaki haritada salonun numarasını seçin ve yol tarifini Google Haritalar'da açın. Hangi maçın hangi sahada olduğu programda yazıyor."),
     },
+    {
+      q: text("In which halls are the finals played?", "U kojim se dvoranama igraju finala?", "Finaller hangi salonlarda oynanıyor?"),
+      a: text(
+        "On three courts. Both girls' finals are in the Goran Čengić hall on Saturday. On Sunday, court Hills 3 hosts the finals of U12-B, U15-B and U18 and one of the two U17 finals. The others are at Goran Čengić and Skenderija 1.",
+        "Na tri terena. Oba finala djevojčica su u subotu u dvorani Goran Čengić. U nedjelju su na terenu Hills 3 finala kategorija U12-B, U15-B i U18 te jedno od dva finala U17. Ostala su u dvorani Goran Čengić i na terenu Skenderija 1.",
+        "Üç sahada. İki kız finali cumartesi günü Goran Čengić salonunda. Pazar günü Hills 3 sahasında U12-B, U15-B ve U18 finalleri ile iki U17 finalinden biri oynanıyor. Diğerleri Goran Čengić ve Skenderija 1'de."),
+    },
+    {
+      q: text("Do spectators pay for entry?", "Plaća li se ulaz u dvorane?", "Salonlara giriş ücretli mi?"),
+      a: text(
+        "No. Entry is free for everyone in all five halls and on all four days, from the first group game to the finals.",
+        "Ne. Ulaz je besplatan za sve, u svih pet dvorana i sva četiri dana, od prve utakmice u grupi do finala.",
+        "Hayır. İlk grup maçından finallere kadar, dört gün boyunca beş salonun tamamına giriş herkes için ücretsiz."),
+    },
+    {
+      q: text("Which hall is closest to the old town?", "Koja je dvorana najbliža starom gradu?", "Eski şehre en yakın salon hangisi?"),
+      a: text(
+        "Skenderija, on Terezije street. If your team plays there, you can combine the game with a walk to Baščaršija. Hotel Hills, Malak and Richmond College are in Ilidža, on the western edge of the city.",
+        "Skenderija, u ulici Terezije. Ako vaša ekipa igra tamo, utakmicu možete spojiti sa šetnjom do Baščaršije. Hotel Hills, Malak i Richmond College su na Ilidži, na zapadnom rubu grada.",
+        "Terezije caddesindeki Skenderija. Takımınız orada oynuyorsa maçı Başçarşı'ya bir yürüyüşle birleştirebilirsiniz. Hotel Hills, Malak ve Richmond College ise şehrin batı ucundaki Ilidža'da."),
+    },
+    {
+      q: text("Can a team play in two halls on the same day?", "Može li ekipa u istom danu igrati u dvije dvorane?", "Bir takım aynı gün iki farklı salonda oynayabilir mi?"),
+      a: text(
+        "Yes. A team can play at Hotel Hills in the morning and in the city in the evening. There are at least three hours between its two games, which leaves time for a meal and the drive. Look at the court in the schedule as well as the time.",
+        "Može. Ekipa ujutro može igrati u hotelu Hills, a uveče u gradu. Između njene dvije utakmice su najmanje tri sata, dovoljno za obrok i vožnju. U rasporedu zato uz termin pogledajte i teren.",
+        "Evet. Bir takım sabah Hotel Hills'te, akşam şehir merkezinde oynayabilir. İki maçı arasında en az üç saat var; bu süre yemek ve yol için yeterli. Programda saatin yanında sahaya da bakın."),
+    },
+    {
+      q: text("How many games are played in each hall?", "Koliko se utakmica igra u kojoj dvorani?", "Hangi salonda kaç maç oynanıyor?"),
+      a: text(
+        `${at("Hills")} at Hotel Hills on three courts, ${at("Malak")} at Malak, ${at("Skenderija")} at Skenderija on two courts, ${at("Richmond")} at Richmond College and ${at("Goran")} in the Goran Čengić hall. That is ${games} games in four days.`,
+        `U hotelu Hills ${at("Hills")} na tri terena, u dvorani Malak ${at("Malak")}, u Skenderiji ${at("Skenderija")} na dva terena, u Richmond Collegeu ${at("Richmond")} i u dvorani Goran Čengić ${at("Goran")}. To je ukupno ${games} utakmica u četiri dana.`,
+        `Hotel Hills'te üç sahada ${at("Hills")}, Malak'ta ${at("Malak")}, Skenderija'da iki sahada ${at("Skenderija")}, Richmond College'da ${at("Richmond")} ve Goran Čengić salonunda ${at("Goran")} maç. Dört günde toplam ${games} maç.`),
+    },
   ],
   "/stay": [
     {
@@ -249,9 +379,30 @@ const FAQ: Record<FaqRoute, readonly Entry[]> = {
     {
       q: text("Can parents stay in the same hotels?", "Mogu li roditelji odsjesti u istim hotelima?", "Veliler aynı otellerde kalabilir mi?"),
       a: text(
-        "Parents can ask the organiser for a special offer. The family package has a hotel room with breakfast. Entry to all games is free.",
-        "Roditelji mogu od organizatora zatražiti posebnu ponudu. Porodični paket ima hotelsku sobu s doručkom. Ulaz na sve utakmice je besplatan.",
-        "Veliler organizatörden özel teklif isteyebilir. Aile paketinde kahvaltı dahil otel odası var. Tüm maçlara giriş ücretsiz."),
+        "Parents can ask the organiser for a special offer. The family package has a hotel room with breakfast. Entry to all games is free for everyone.",
+        "Roditelji mogu od organizatora zatražiti posebnu ponudu. Porodični paket ima hotelsku sobu s doručkom. Ulaz na sve utakmice je besplatan za sve.",
+        "Veliler organizatörden özel teklif isteyebilir. Aile paketinde kahvaltı dahil otel odası var. Tüm maçlara giriş herkes için ücretsiz."),
+    },
+    {
+      q: text("How many nights does a team need?", "Koliko noćenja treba ekipi?", "Takım kaç gece kalmalı?"),
+      a: text(
+        "The first games start on Thursday 21 January at 16:00, and the last finals on Sunday 24 January at 13:00. A stay from Thursday to Sunday is three nights. Choose four if you arrive a day earlier or leave on Monday.",
+        "Prve utakmice počinju u četvrtak, 21. januara, u 16:00, a posljednja finala u nedjelju, 24. januara, u 13:00. Od četvrtka do nedjelje su tri noćenja. Četiri odaberite ako dolazite dan ranije ili odlazite u ponedjeljak.",
+        "İlk maçlar 21 Ocak Perşembe 16:00'da, son finaller 24 Ocak Pazar 13:00'te başlıyor. Perşembeden pazara üç gece eder. Bir gün erken gelecek veya pazartesi dönecekseniz dört gece seçin."),
+    },
+    {
+      q: text("When should we arrive?", "Kada trebamo stići?", "Ne zaman gelmeliyiz?"),
+      a: text(
+        "Accreditation is on Thursday, before the first games. Try to be at the hotel by midday, so that players can eat and rest. January mornings in Sarajevo can be foggy and early flights are sometimes late, so do not land just before your first game.",
+        "Akreditacija je u četvrtak, prije prvih utakmica. Pokušajte biti u hotelu do podneva, da igrači ručaju i odmore se. Januarska jutra u Sarajevu znaju biti maglovita i rani letovi ponekad kasne, pa nemojte slijetati neposredno prije prve utakmice.",
+        "Akreditasyon perşembe günü, ilk maçlardan önce. Oyuncuların yemek yiyip dinlenmesi için öğlene kadar otelde olmaya çalışın. Saraybosna'da ocak sabahları sisli olabilir ve erken uçuşlar bazen gecikir; ilk maçtan hemen önce inecek bir uçuş seçmeyin."),
+    },
+    {
+      q: text("What should players pack?", "Šta igrači trebaju ponijeti?", "Oyuncular yanlarına ne almalı?"),
+      a: text(
+        "Two sets of jerseys in different colours, indoor shoes, a warm jacket for the trip between halls, a refillable bottle and a towel. Add swimwear and slippers for the hotel's indoor pool. The full list is in our team checklist.",
+        "Dva kompleta dresova različite boje, patike za dvoranu, toplu jaknu za put između dvorana, flašicu za vodu i peškir. Za zatvoreni hotelski bazen dodajte kupaći i papuče. Cijeli spisak je u našoj listi za pripremu ekipe.",
+        "Farklı renkte iki takım forma, salon ayakkabısı, salonlar arası yol için kalın bir mont, su matarası ve havlu. Otelin kapalı havuzu için mayo ve terlik de ekleyin. Listenin tamamı takım hazırlık rehberimizde."),
     },
   ],
   "/family": [
@@ -325,6 +476,62 @@ const FAQ: Record<FaqRoute, readonly Entry[]> = {
         "Yes. Photos, videos and reels are part of the team package.",
         "Da. Fotografije, videozapisi i kratki snimci za društvene mreže dio su paketa za ekipe.",
         "Evet. Fotoğraflar, videolar ve reels çekimleri takım paketine dahil."),
+    },
+    {
+      q: text("How many photos and videos are there?", "Koliko ima fotografija i snimaka?", "Kaç fotoğraf ve video var?"),
+      a: text(
+        "The four tournaments have more than 280 photos and 14 short videos. The largest album is January 2026, with more than 100 photos.",
+        "Na četiri turnira je više od 280 fotografija i 14 kratkih snimaka. Najveća je galerija iz januara 2026, s više od 100 fotografija.",
+        "Dört turnuvada 280'den fazla fotoğraf ve 14 kısa video var. En büyüğü, 100'den fazla fotoğrafla Ocak 2026 albümü."),
+    },
+    {
+      q: text("How do I find the photos of one day?", "Kako da pronađem fotografije jednog dana?", "Bir günün fotoğraflarını nasıl bulurum?"),
+      a: text(
+        "Open a tournament and choose the day. Every album is divided into days, and the award ceremony has its own part. A short text says what happened that day.",
+        "Otvorite turnir i odaberite dan. Svaka galerija je podijeljena po danima, a dodjela nagrada ima svoj dio. Kratak tekst kaže šta se tog dana dešavalo.",
+        "Turnuvayı açın ve günü seçin. Her albüm günlere ayrılmıştır, ödül töreninin de kendi bölümü var. Kısa bir metin o gün neler olduğunu anlatır."),
+    },
+    {
+      q: text("Which teams are in the photos?", "Koje su ekipe na fotografijama?", "Fotoğraflarda hangi takımlar var?"),
+      a: text(
+        "In January 2026, among others, RIM Basket Košice, Troti, İstanbul, Limaspor, Avcılar, Ilirija and Budućnost Novi Sad. In September 2025 Krka, Feniks and a team from Podgorica.",
+        "Iz januara 2026, između ostalih, RIM Basket Košice, Troti, İstanbul, Limaspor, Avcılar, Ilirija i Budućnost Novi Sad. Iz septembra 2025. Krka, Feniks i ekipa iz Podgorice.",
+        "Ocak 2026'da RIM Basket Košice, Troti, İstanbul, Limaspor, Avcılar, Ilirija ve Budućnost Novi Sad bunlardan bazıları. Eylül 2025'te Krka, Feniks ve Podgorica'dan bir takım."),
+    },
+    {
+      q: text("Where were the photos taken?", "Gdje su snimljene fotografije?", "Fotoğraflar nerede çekildi?"),
+      a: text(
+        "At Hotel Hills in Ilidža, the main venue of our tournaments, and in other halls where games were played. The last games of spring 2025 were also at Malak. Some teams took their photos in the old town of Sarajevo.",
+        "U hotelu Hills na Ilidži, glavnoj dvorani naših turnira, i u drugim dvoranama u kojima se igralo. Posljednje utakmice u proljeće 2025. igrane su i u dvorani Malak. Neke ekipe su se slikale u starom dijelu Sarajeva.",
+        "Turnuvalarımızın ana salonu olan Ilidža'daki Hotel Hills'te ve maç oynanan diğer salonlarda. 2025 baharının son maçları Malak'ta da oynandı. Bazı takımlar fotoğraflarını Saraybosna'nın eski şehrinde çektirdi."),
+    },
+    {
+      q: text("How big were these tournaments?", "Koliko su bili veliki ti turniri?", "Bu turnuvalar ne kadar büyüktü?"),
+      a: text(
+        "In January 2025 more than 500 players came from 7 countries. In spring 2025, 22 teams from 13 clubs and 6 countries played 44 games. The January 2026 tournament opened under the flags of eight countries.",
+        "U januaru 2025. igralo je više od 500 igrača iz 7 zemalja. U proljeće 2025. su 22 ekipe iz 13 klubova i 6 zemalja odigrale 44 utakmice. Turnir u januaru 2026. otvoren je pod zastavama osam zemalja.",
+        "Ocak 2025'e 7 ülkeden 500'den fazla oyuncu katıldı. 2025 baharında 6 ülkeden 13 kulübün 22 takımı 44 maç oynadı. Ocak 2026 turnuvası sekiz ülkenin bayrakları altında açıldı."),
+    },
+    {
+      q: text("Why are some tournaments missing?", "Zašto neki turniri nemaju galeriju?", "Neden bazı turnuvaların albümü yok?"),
+      a: text(
+        "Two tournaments have no album of their own: the U16 tournament in November 2023, which Fenerbahçe won, and Sarajevo Spring in May 2026. You can read about both on the tournament page.",
+        "Dva turnira nemaju svoju galeriju: U16 turnir iz novembra 2023, koji je osvojio Fenerbahçe, i Sarajevo Spring iz maja 2026. O oba možete čitati na stranici turnira.",
+        "İki turnuvanın kendi albümü yok: Fenerbahçe'nin kazandığı Kasım 2023 U16 turnuvası ve Mayıs 2026'daki Sarajevo Spring. İkisi hakkında turnuva sayfasında bilgi bulabilirsiniz."),
+    },
+    {
+      q: text("Are there photos of the award ceremonies?", "Ima li fotografija s dodjele nagrada?", "Ödül törenlerinin fotoğrafları var mı?"),
+      a: text(
+        "Yes, from all four tournaments. They show the trophies and medals, the individual awards, the teams with their flags and the confetti for the winners.",
+        "Da, sa sva četiri turnira. Na njima su pehari i medalje, pojedinačna priznanja, ekipe sa svojim zastavama i konfete za pobjednike.",
+        "Evet, dört turnuvanın hepsinden var: kupalar ve madalyalar, bireysel ödüller, bayraklarıyla takımlar ve şampiyonlar için konfeti."),
+    },
+    {
+      q: text("What do the videos show?", "Šta je na snimcima?", "Videolarda neler var?"),
+      a: text(
+        "Short clips of the tournament days. January 2025 also has a video of the opening, and in September 2025 players say what they think of the tournament.",
+        "Kratki snimci pojedinih dana turnira. Iz januara 2025. je i snimak otvaranja, a u septembru 2025. igrači govore šta misle o turniru.",
+        "Turnuva günlerinden kısa görüntüler. Ocak 2025'te açılışın videosu da var; Eylül 2025'te oyuncular turnuva hakkındaki düşüncelerini anlatıyor."),
     },
   ],
   "/blog": [
@@ -405,6 +612,69 @@ const FAQ: Record<FaqRoute, readonly Entry[]> = {
         `The same contacts. Parents can ask for the family package, companies for a partnership. ${CONTACT.name}, the founder of ${organization}, is the contact person.`,
         `Na iste kontakte. Roditelji mogu tražiti porodični paket, a firme partnerstvo. Kontakt osoba je ${CONTACT.name}, osnivač ${organization}a.`,
         `Aynı iletişim bilgilerini kullanabilirler: veliler aile paketi, şirketler sponsorluk için. İlgili kişi, ${organization} kurucusu ${CONTACT.name}.`),
+    },
+    {
+      q: text("Who is behind BT Organization?", "Ko stoji iza BT Organizationa?", "BT Organization'ın arkasında kim var?"),
+      a: text(
+        `${CONTACT.name}, its founder and a former Fenerbahçe player. Since November 2023 the organisation has held six youth basketball tournaments in Sarajevo. The seventh is played on ${date.en}.`,
+        `${CONTACT.name}, osnivač i nekadašnji igrač Fenerbahçea. Od novembra 2023. održano je šest košarkaških turnira za mlađe kategorije u Sarajevu. Sedmi se igra od 21. do 24. januara 2027.`,
+        `Kurucusu, eski Fenerbahçe oyuncusu ${CONTACT.name}. Kasım 2023'ten bu yana Saraybosna'da altı altyapı basketbol turnuvası düzenlendi. Yedincisi ${date.tr} tarihlerinde oynanıyor.`),
+    },
+    {
+      q: text("How much is entry for spectators?", "Koliko košta ulaz za gledaoce?", "Seyirciler için giriş ücreti ne kadar?"),
+      a: text(
+        "Nothing. Entry to all games is free for everyone: parents, friends and basketball fans. Times and courts are in the schedule, and the addresses of the halls are on the venues page.",
+        "Ništa. Ulaz na sve utakmice je besplatan za sve: roditelje, prijatelje i ljubitelje košarke. Termini i tereni su u rasporedu, a adrese dvorana na stranici Dvorane.",
+        "Giriş ücretsiz. Veliler, arkadaşlar ve basketbolseverler, herkes tüm maçları ücretsiz izleyebilir. Saatler ve sahalar programda, salonların adresleri salonlar sayfasında."),
+    },
+    {
+      q: text("How do I get a price for the team package?", "Kako da dobijem cijenu paketa za ekipu?", "Takım paketi için nasıl fiyat alırım?"),
+      a: text(
+        `Send the number of people and choose two, three or four nights. A team needs at least ${minAthletes} athletes. The package covers full board, airport transfers and all tournament costs, and one coach per team stays free.`,
+        `Pošaljite broj osoba i odaberite dva, tri ili četiri noćenja. Ekipa mora imati najmanje ${minAthletes} sportista. Paket pokriva puni pansion, prijevoz od i do aerodroma i sve troškove turnira, a jedan trener po ekipi boravi besplatno.`,
+        `Kişi sayısını gönderin ve iki, üç veya dört gece seçin. Bir takımda en az ${minAthletes} sporcu olmalı. Paket tam pansiyonu, havalimanı transferlerini ve tüm turnuva giderlerini kapsar; takım başına bir antrenör ücretsiz konaklar.`),
+    },
+    {
+      q: text("Can I still enter the January 2027 tournament?", "Mogu li se još prijaviti za turnir u januaru 2027?", "Ocak 2027 turnuvasına hâlâ başvurabilir miyim?"),
+      a: text(
+        `No, applications are closed and ${teams} teams are in the schedule. Write to us if you are interested in a later tournament. Its dates have not been announced yet.`,
+        `Ne, prijave su zatvorene i u rasporedu je ${teams} ekipa. Javite nam se ako vas zanima neki od narednih turnira. Njihovi termini još nisu objavljeni.`,
+        `Hayır, başvurular kapandı ve programda ${teams} takım var. Sonraki turnuvalarla ilgileniyorsanız bize yazın. Tarihleri henüz açıklanmadı.`),
+    },
+    {
+      q: text("What does the organiser need before we arrive?", "Šta organizatoru treba prije našeg dolaska?", "Gelmeden önce organizatöre ne bildirmeliyiz?"),
+      a: text(
+        "Your arrival time and the number of people. At accreditation on Thursday, bring a valid passport and a current club registration for every player. Each club also arranges travel and medical insurance for its delegation.",
+        "Vrijeme dolaska i broj osoba. Na akreditaciju u četvrtak donesite važeći pasoš i potvrdu o registraciji u klubu za svakog igrača. Svaki klub osigurava i putno i zdravstveno osiguranje za svoju delegaciju.",
+        "Varış saatinizi ve kişi sayısını. Perşembe günkü akreditasyona her oyuncunun geçerli pasaportunu ve güncel kulüp lisansını getirin. Her kulüp kafilesi için seyahat ve sağlık sigortasını da yaptırır."),
+    },
+    {
+      q: text("Where is the main venue?", "Gdje je glavna dvorana?", "Ana salon nerede?"),
+      a: text(
+        `Hills Sports Center is at Hotel Hills, ${hills.address}, near Sarajevo Airport. It has three of the ${courts} courts. The other halls are Malak, Richmond College, Goran Čengić and Skenderija.`,
+        `Hills Sports Center je u hotelu Hills, ${hills.address}, blizu aerodroma Sarajevo. U njemu su tri od ${courts} terena. Ostale dvorane su Malak, Richmond College, Goran Čengić i Skenderija.`,
+        `Hills Sports Center, Saraybosna Havalimanı yakınındaki Hotel Hills'te: ${hills.address}. ${courts} sahanın üçü burada. Diğer salonlar Malak, Richmond College, Goran Čengić ve Skenderija.`),
+    },
+    {
+      q: text("Where do you publish news and results?", "Gdje objavljujete novosti i rezultate?", "Haberleri ve sonuçları nerede yayımlıyorsunuz?"),
+      a: text(
+        "New dates are announced on this website and on our Instagram profile, bt.org_sarajevo.basketball. During the tournament, scores are on the live page, and group tables and final results on the results page.",
+        "Nove termine objavljujemo na ovoj web stranici i na Instagram profilu bt.org_sarajevo.basketball. Tokom turnira su rezultati na stranici Uživo, a tabele grupa i konačni rezultati na stranici Rezultati.",
+        "Yeni tarihleri bu sitede ve bt.org_sarajevo.basketball Instagram hesabımızda duyuruyoruz. Turnuva boyunca skorlar canlı sayfasında, grup tabloları ve kesin sonuçlar sonuçlar sayfasında."),
+    },
+    {
+      q: text("Can I follow the tournament if I cannot come?", "Mogu li pratiti turnir ako ne mogu doći?", "Gelemezsem turnuvayı takip edebilir miyim?"),
+      a: text(
+        `Yes. Games on ${streamed.en} are streamed live, all finals among them. The live page shows the games on all ${courts} courts, and every team has its own page with times, courts and results.`,
+        `Da. Utakmice s terena ${streamed.bs} prenose se uživo, među njima i sva finala. Na stranici Uživo su utakmice sa svih ${courts} terena, a svaka ekipa ima svoju stranicu s terminima, terenima i rezultatima.`,
+        `Evet. ${streamed.tr} sahalarındaki maçlar, finallerin tamamı dahil, canlı yayınlanıyor. Canlı sayfasında ${courts} sahanın tüm maçları var; her takımın da saatleri, sahaları ve sonuçları gösteren kendi sayfası var.`),
+    },
+    {
+      q: text("What can a company ask about?", "Šta firma može dogovoriti?", "Şirketler hangi konularda yazabilir?"),
+      a: text(
+        `About a partnership at one of three levels: title partner (gold), tournament partner (silver) or court partner (bronze). The sponsors page shows what each one includes. The details are agreed directly with ${CONTACT.name}.`,
+        `Partnerstvo na jednom od tri nivoa: glavni partner (zlatni), partner turnira (srebrni) ili partner terena (bronzani). Šta svaki uključuje, piše na stranici za sponzore. Detalji se dogovaraju direktno s organizatorom (${CONTACT.name}).`,
+        `Üç seviyeden birinde sponsorluk için: ana sponsor (altın), turnuva sponsoru (gümüş) veya saha sponsoru (bronz). Her birine nelerin dahil olduğu sponsorlar sayfasında. Ayrıntılar doğrudan ${CONTACT.name} ile görüşülür.`),
     },
   ],
 };

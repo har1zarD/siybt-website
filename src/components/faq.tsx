@@ -21,14 +21,15 @@ export function FaqList({ faqs }: { faqs: readonly Faq[] }) {
   );
 }
 
-/** The last section of a page. Its questions are also in the page's JSON-LD (pageJsonLd). */
-export function FaqSection({ route }: { route: FaqRoute }) {
+/** The last section of a page. Its questions are also in the page's JSON-LD (pageJsonLd, gameJsonLd). */
+export function FaqSection(props: { route: FaqRoute } | { faqs: readonly Faq[] }) {
   const t = useTranslations("faq");
+  const lang = useLang();
   return (
     <section className="border-t border-line-strong bg-paper print:hidden">
       <div className="container-edge mx-auto grid gap-6 py-10 md:grid-cols-12 md:gap-12 md:py-16">
         <h2 className="text-big md:col-span-4">{t("title")}</h2>
-        <div className="md:col-span-8"><FaqList faqs={faqsFor(route, useLang())} /></div>
+        <div className="md:col-span-8"><FaqList faqs={"faqs" in props ? props.faqs : faqsFor(props.route, lang)} /></div>
       </div>
     </section>
   );

@@ -24,7 +24,7 @@ ${list([
   `Format: at least ${EVENT.minGames} games per team, ${EVENT.quarters} x ${EVENT.quarterMinutes} minutes, ${EVENT.rules} rules`,
   `Referees: ${EVENT.referees.en}`,
   `Coverage: ${EVENT.coverage.en}`,
-  "Spectators: entry to all games is free",
+  "Spectators: entry to all games is free for everyone",
   `Club applications: ${EVENT.registrationOpen ? "open" : "closed"}`,
   `Organiser: ${CONTACT.organization}, founder ${CONTACT.name}`,
 ])}

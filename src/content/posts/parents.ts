@@ -1,7 +1,7 @@
 import type { Post } from "../blog";
 
 export const parents: Post = {
-  id: "parents", published: "2026-12-30", image: "/photos/stands-hills.webp", width: 2048, height: 1365,
+  id: "parents", published: "2026-12-30", updated: "2027-01-01", image: "/photos/stands-hills.webp", width: 2048, height: 1365,
   en: {
     slug: "parents-guide-youth-basketball-tournament-sarajevo",
     title: "A parent's guide to a youth basketball tournament in Sarajevo",
@@ -21,7 +21,7 @@ Games on **Hills 3, Goran Čengić and Skenderija 1** are streamed. The [live pa
 
 ## The family package
 
-Families can ask the organiser for an offer. It includes a hotel room with breakfast and entry to all games, from the opening ceremony to the finals. A tour of Sarajevo can be added. [Send us](/contact) the dates and the number of people.
+Families can ask the organiser for an offer. It includes a hotel room with breakfast, and a tour of Sarajevo can be added. Entry to all games is free for everyone, from the opening ceremony to the finals. [Send us](/contact) the dates and the number of people.
 
 ## Between two games: the old town
 
@@ -55,7 +55,7 @@ Prenose se utakmice s terena **Hills 3, Goran Čengić i Skenderija 1**. Na stra
 
 ## Porodični paket
 
-Porodice mogu zatražiti ponudu od organizatora. Paket uključuje hotelsku sobu s doručkom i ulaz na sve utakmice, od svečanog otvaranja do finala. Po želji se dodaje obilazak Sarajeva. [Pošaljite nam](/contact) datume i broj osoba.
+Porodice mogu zatražiti ponudu od organizatora. Paket uključuje hotelsku sobu s doručkom, a po želji se dodaje obilazak Sarajeva. Ulaz na sve utakmice je besplatan za sve, od svečanog otvaranja do finala. [Pošaljite nam](/contact) datume i broj osoba.
 
 ## Između dvije utakmice: stari grad
 
@@ -89,7 +89,7 @@ Veliler turnuvamızın her maçını tribünden izleyebilir; üç sahadaki maçl
 
 ## Aile paketi
 
-Aileler organizatörden teklif isteyebilir. Paket, kahvaltı dahil otel odasını ve açılış töreninden finallere kadar tüm maçlara girişi kapsar. İsteğe bağlı olarak Saraybosna turu eklenebilir. Tarihleri ve kişi sayısını [bize gönderin](/contact).
+Aileler organizatörden teklif isteyebilir. Paket, kahvaltı dahil otel odasını kapsar; isteğe bağlı olarak Saraybosna turu eklenebilir. Açılış töreninden finallere kadar tüm maçlara giriş herkes için ücretsiz. Tarihleri ve kişi sayısını [bize gönderin](/contact).
 
 ## İki maç arasında: eski şehir
 

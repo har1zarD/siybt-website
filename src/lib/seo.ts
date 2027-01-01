@@ -6,6 +6,7 @@ import type { TournamentAlbum } from "@/lib/albums";
 import { siteOrigin } from "@/lib/site-url";
 import { POSTS, type Post } from "@/content/blog";
 import { faqsFor, type FaqRoute } from "@/content/faq";
+import { matchFaqs } from "@/content/match-faq";
 import { GAMES, gamesFor, isTeam } from "@/lib/tournament/schedule";
 import type { Game, Side, Team } from "@/lib/tournament/types";
 
@@ -61,9 +62,9 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
     tr: { title: "Takım otelleri ve tam pansiyon", description: "Basketbol takımları için Ilidža'da Hotel Hills (5 yıldız) ve Hotel Hollywood (4 yıldız): tam pansiyon, havalimanı transferi ve kapalı havuz. Fiyat sorunuz." },
   },
   "/family": {
-    en: { title: "Family package for parents", description: "Watch your child play basketball in Sarajevo: a hotel room with breakfast, entry to every game and an optional city tour. Price on request." },
-    bs: { title: "Porodični paket za roditelje", description: "Gledajte svoje dijete na košarkaškom turniru u Sarajevu: soba s doručkom, ulaz na sve utakmice i obilazak grada po želji. Cijena na upit." },
-    tr: { title: "Veliler için aile paketi", description: "Çocuğunuzu Saraybosna'daki basketbol turnuvasında izleyin: kahvaltı dahil oda, tüm maçlara giriş ve isteğe bağlı şehir turu. Fiyat için bize yazın." },
+    en: { title: "Family package for parents", description: "Watch your child play basketball in Sarajevo: a hotel room with breakfast, free entry to every game and an optional city tour. Price on request." },
+    bs: { title: "Porodični paket za roditelje", description: "Gledajte svoje dijete na košarkaškom turniru u Sarajevu: soba s doručkom, besplatan ulaz na sve utakmice i obilazak grada po želji. Cijena na upit." },
+    tr: { title: "Veliler için aile paketi", description: "Çocuğunuzu Saraybosna'daki basketbol turnuvasında izleyin: kahvaltı dahil oda, tüm maçlara ücretsiz giriş ve isteğe bağlı şehir turu. Fiyat için bize yazın." },
   },
   "/sponsors": {
     en: { title: "Sponsor youth basketball", description: `Put your logo next to ${teams} youth basketball teams and ${athletes}+ athletes in Sarajevo. Three partner packages, in the hall, on the stream and online.` },
@@ -192,7 +193,7 @@ const detailPath = (route: DetailRoute, id: string | number, lang: Lang) => {
 export const detailUrls = (route: DetailRoute, id: string | number, origin: string) => alternates((lang) => origin + detailPath(route, id, lang));
 
 /** Chat apps remember a link picture by its address: raise this when public/og changes. */
-const SHARE_VERSION = 9;
+const SHARE_VERSION = 10;
 
 /** The picture of a shared link: its own for every address, drawn in src/app/og. */
 const shareImage = (origin: string, lang: Lang, kind: "page" | "post" | "album" | "team" | "match", name: string | number, alt: string, stamp = "") => ({
@@ -381,6 +382,7 @@ export async function gameJsonLd(game: Game, stage: string, locale: string) {
   const name = gameName(game, stage, lang);
   return graph([
     gameNode(game, name, lang, origin),
+    faqNode(url, matchFaqs(game, stage, lang)),
     breadcrumb(url, [
       { name: HOME[lang], url: origin + localPath("/", lang) },
       { name: PAGES["/schedule"][lang].title, url: origin + localPath("/schedule", lang) },

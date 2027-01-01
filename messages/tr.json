@@ -98,7 +98,7 @@
       },
       "family": {
         "title": "Aileler için",
-        "body": "Kahvaltı dahil oda, tüm maçlara giriş ve isteğe bağlı Saraybosna turu."
+        "body": "Kahvaltı dahil oda ve isteğe bağlı Saraybosna turu. Tüm maçlara giriş herkes için ücretsiz."
       },
       "sponsors": {
         "title": "Sponsorluk",
@@ -207,7 +207,7 @@
       "q5": "Her takım kaç maç oynayacak?",
       "a5": "Her takım en az dört maç oynar. Maçlar on dakikalık dört çeyrek üzerinden oynanır.",
       "q6": "Veliler turnuvaya gelebilir mi, giriş ücretli mi?",
-      "a6": "Evet, tüm maçlara giriş ücretsiz. Konaklamaya ihtiyacınız varsa aile paketi kahvaltı dahil otel odasını kapsar. Teklif için organizatörle iletişime geçin."
+      "a6": "Evet, tüm maçlara giriş herkes için ücretsiz. Konaklamaya ihtiyacınız varsa aile paketi kahvaltı dahil otel odasını kapsar. Teklif için organizatörle iletişime geçin."
     }
   },
   "editions": {
@@ -361,7 +361,7 @@
   },
   "family": {
     "title": "Aile paketi",
-    "lead": "Kahvaltı dahil oda, tüm maçlara giriş ve isteğe bağlı Saraybosna turu. Fiyat için iletişime geçin.",
+    "lead": "Kahvaltı dahil oda ve isteğe bağlı Saraybosna turu, fiyat için iletişime geçin. Tüm maçlara giriş herkes için ücretsiz.",
     "imageAlt": "Kış akşamında Başçarşı'daki Sebil Çeşmesi",
     "imageCaption": "Başçarşı · Saraybosna",
     "imageHeadline": "Maç aralarında.",
@@ -370,7 +370,7 @@
     "includesBody": "Açılış töreninden son finale kadar takımınızı destekleyin. Maç aralarında vaktiniz olursa Saraybosna turu hakkında bilgi alın.",
     "list": [
       "Kahvaltı dahil otel odası",
-      "Tüm maçlara giriş",
+      "Tüm maçlara ücretsiz giriş",
       "Açılış töreni ve finaller",
       "İsteğe bağlı Saraybosna turu"
     ],
@@ -381,7 +381,7 @@
       },
       "games": {
         "title": "Tüm maçlar",
-        "body": "Takımınızı açılıştan finallere kadar takip edin."
+        "body": "Açılıştan finallere kadar giriş herkes için ücretsiz."
       },
       "city": {
         "title": "Şehir turu",

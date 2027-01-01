@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FaqSection } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { Match } from "@/components/live/match";
+import { matchFaqs } from "@/content/match-faq";
+import { langOf } from "@/i18n/lang";
 import { gameJsonLd, gameMetadata } from "@/lib/seo";
 import { findGame } from "@/lib/tournament/schedule";
 
@@ -24,6 +27,7 @@ export default async function MatchPage({ params }: Props) {
   return (
     <>
       <Match id={id} />
+      <FaqSection faqs={matchFaqs(game, t(`stages.${game.stage}`), langOf(locale))} />
       <JsonLd data={await gameJsonLd(game, t(`stages.${game.stage}`), locale)} />
     </>
   );

@@ -98,7 +98,7 @@
       },
       "family": {
         "title": "Family experience",
-        "body": "A room with breakfast, access to every game and an optional city tour."
+        "body": "A room with breakfast and an optional city tour. Entry to all games is free for everyone."
       },
       "sponsors": {
         "title": "Partnerships",
@@ -207,7 +207,7 @@
       "q5": "How many games will each team play?",
       "a5": "Every team plays at least four games, each with four ten-minute quarters.",
       "q6": "Can parents attend, and is entry free?",
-      "a6": "Yes, entry to every game is free. If you need somewhere to stay, the family package includes a hotel room with breakfast. Ask the organiser for an offer."
+      "a6": "Yes, entry to every game is free for everyone. If you need somewhere to stay, the family package includes a hotel room with breakfast. Ask the organiser for an offer."
     }
   },
   "editions": {
@@ -361,7 +361,7 @@
   },
   "family": {
     "title": "Family package",
-    "lead": "A room with breakfast, access to every game and an optional Sarajevo tour. Price on request.",
+    "lead": "A room with breakfast and an optional Sarajevo tour, price on request. Entry to all games is free for everyone.",
     "imageAlt": "The Sebilj fountain on Baščaršija on a winter evening",
     "imageCaption": "Baščaršija · Sarajevo",
     "imageHeadline": "Between games.",
@@ -370,7 +370,7 @@
     "includesBody": "Cheer from the opening ceremony to the last final. If you have time between games, ask about an optional tour of Sarajevo.",
     "list": [
       "Hotel room with breakfast",
-      "Admission to all games",
+      "Free entry to all games",
       "Opening ceremony and finals",
       "Optional city tour of Sarajevo"
     ],
@@ -381,7 +381,7 @@
       },
       "games": {
         "title": "All games",
-        "body": "Follow your team from the opening ceremony to the finals."
+        "body": "Entry is free for everyone, from the opening ceremony to the finals."
       },
       "city": {
         "title": "City tour",

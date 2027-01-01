@@ -98,7 +98,7 @@
       },
       "family": {
         "title": "Za porodice",
-        "body": "Soba s doručkom, ulaz na sve utakmice i mogućnost obilaska Sarajeva."
+        "body": "Soba s doručkom i obilazak Sarajeva po želji. Ulaz na sve utakmice je besplatan za sve."
       },
       "sponsors": {
         "title": "Partnerstva",
@@ -207,7 +207,7 @@
       "q5": "Koliko utakmica igra svaka ekipa?",
       "a5": "Svaka ekipa igra najmanje četiri utakmice. Igraju se četiri četvrtine po deset minuta.",
       "q6": "Mogu li roditelji doći na turnir i plaća li se ulaz?",
-      "a6": "Da, ulaz na sve utakmice je besplatan. Ako vam treba smještaj, porodični paket uključuje hotelsku sobu s doručkom. Za ponudu se javite organizatoru."
+      "a6": "Da, ulaz na sve utakmice je besplatan za sve. Ako vam treba smještaj, porodični paket uključuje hotelsku sobu s doručkom. Za ponudu se javite organizatoru."
     }
   },
   "editions": {
@@ -361,7 +361,7 @@
   },
   "family": {
     "title": "Porodični paket",
-    "lead": "Soba s doručkom, ulaz na sve utakmice i mogućnost obilaska Sarajeva. Cijena na upit.",
+    "lead": "Soba s doručkom i obilazak Sarajeva po želji, cijena na upit. Ulaz na sve utakmice je besplatan za sve.",
     "imageAlt": "Sebilj na Baščaršiji u zimsku večer",
     "imageCaption": "Baščaršija · Sarajevo",
     "imageHeadline": "Između utakmica.",
@@ -370,7 +370,7 @@
     "includesBody": "Bodrite ekipu od svečanog otvaranja do posljednjeg finala. Ako imate vremena između utakmica, raspitajte se o obilasku Sarajeva.",
     "list": [
       "Hotelska soba s doručkom",
-      "Ulaz na sve utakmice",
+      "Besplatan ulaz na sve utakmice",
       "Svečano otvaranje i finala",
       "Obilazak Sarajeva po želji"
     ],
@@ -381,7 +381,7 @@
       },
       "games": {
         "title": "Sve utakmice",
-        "body": "Pratite svoju ekipu od otvaranja do finala."
+        "body": "Ulaz je besplatan za sve, od otvaranja do finala."
       },
       "city": {
         "title": "Obilazak grada",
