@@ -87,9 +87,9 @@ const PAGES: Record<StaticRoute, Record<Lang, { title: string; description: stri
     tr: { title: "Kulüp başvuruları", description: `Saraybosna'daki Ocak 2027 altyapı basketbol turnuvasının başvuruları kapandı. Takımınız veya gelecek turnuvalar için bize ulaşın.` },
   },
   "/contact": {
-    en: { title: "Contact", description: `Contact ${brand}, organiser of youth basketball tournaments in Sarajevo. WhatsApp ${CONTACT.whatsapp}, phone ${CONTACT.phone}, or email.` },
-    bs: { title: "Kontakt", description: `Kontaktirajte ${brand}, organizatora omladinskih košarkaških turnira u Sarajevu. WhatsApp ${CONTACT.whatsapp}, telefon ${CONTACT.phone} ili e-mail.` },
-    tr: { title: "İletişim", description: `Saraybosna'daki altyapı basketbol turnuvalarının organizatörü ${brand} ile iletişime geçin. WhatsApp ${CONTACT.whatsapp}, telefon ${CONTACT.phone}.` },
+    en: { title: "Contact: WhatsApp, phone and email", description: `Contact ${brand}, organiser of youth basketball tournaments in Sarajevo. WhatsApp ${CONTACT.whatsapp}, phone ${CONTACT.phone}, or email.` },
+    bs: { title: "Kontakt: WhatsApp, telefon i e-mail", description: `Kontaktirajte ${brand}, organizatora omladinskih košarkaških turnira u Sarajevu. WhatsApp ${CONTACT.whatsapp}, telefon ${CONTACT.phone} ili e-mail.` },
+    tr: { title: "İletişim: WhatsApp, telefon ve e-posta", description: `Saraybosna'daki altyapı basketbol turnuvalarının organizatörü ${brand} ile iletişime geçin. WhatsApp ${CONTACT.whatsapp}, telefon ${CONTACT.phone}.` },
   },
   "/qr": {
     en: { title: "Printable QR poster", description: "Print the QR code that opens the live games and the schedule." },
@@ -243,13 +243,17 @@ export function gameMetadata(game: Game, stage: string, locale: string) {
   }[lang], known, `-${game.day}${game.time.replace(":", "")}`); // A game that moves gets a new picture in chats.
 }
 
+/** People who search for the brand should land on the home page: its title starts with the name, and the contact title leaves it out. */
+const titleTag = (route: StaticRoute, title: string) =>
+  route === "/" ? `${brand} | ${title}` : route === "/contact" ? title : `${title} | ${brand}`;
+
 export const pageCopy = (route: StaticRoute, lang: Lang) => PAGES[route][lang];
 
 export async function pageMetadata(route: StaticRoute, locale: string): Promise<Metadata> {
   const lang = langOf(locale);
   const origin = await siteOrigin();
   const { title, description } = PAGES[route][lang];
-  const fullTitle = `${title} | ${brand}`;
+  const fullTitle = titleTag(route, title);
   const url = origin + localPath(route, lang);
   const image = route === "/"
     ? { url: `${origin}/og/${lang}.jpg?v=${SHARE_VERSION}`, width: 1200, height: 630, alt: title }
